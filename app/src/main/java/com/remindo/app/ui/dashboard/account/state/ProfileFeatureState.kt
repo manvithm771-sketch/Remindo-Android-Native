@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.profile.presentation
+package com.remindo.app.features.profile.presentation
 
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
 
 /**

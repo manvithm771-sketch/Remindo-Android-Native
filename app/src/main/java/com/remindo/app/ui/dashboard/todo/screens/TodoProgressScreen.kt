@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

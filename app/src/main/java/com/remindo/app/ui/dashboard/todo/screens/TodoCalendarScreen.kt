@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +53,7 @@ internal fun TodoCalendarScreen(
     }
     val firstWeekday = monthCalendar.get(Calendar.DAY_OF_WEEK) - 1
     val daysInMonth = monthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-    val tasks = (state.todos as? com.pixel.callreminderprototype.core.presentation.state.RemindoUiState.Success)?.data.orEmpty()
+    val tasks = (state.todos as? com.remindo.app.core.presentation.state.RemindoUiState.Success)?.data.orEmpty()
     val tasksByDate = tasks.filter { it.dueAt != null }.groupBy { todoDateKey(it.dueAt!!) }
     val selectedTasks = tasksByDate[selectedKey].orEmpty()
     val todayStart = todoStartOfDay(System.currentTimeMillis())

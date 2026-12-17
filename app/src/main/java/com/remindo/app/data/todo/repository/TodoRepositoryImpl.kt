@@ -1,11 +1,11 @@
-package com.pixel.callreminderprototype.features.todo.data.repository
+package com.remindo.app.features.todo.data.repository
 
 import androidx.room.withTransaction
 import android.content.Context
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
-import com.pixel.callreminderprototype.core.data.local.room.toDomain
-import com.pixel.callreminderprototype.core.data.local.room.toEntity
+import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.core.data.local.room.RemindoDatabase
+import com.remindo.app.core.data.local.room.toDomain
+import com.remindo.app.core.data.local.room.toEntity
 import com.remindo.app.domain.todo.model.TodoItem
 import com.remindo.app.domain.todo.repository.TodoRepository
 import kotlinx.coroutines.Dispatchers

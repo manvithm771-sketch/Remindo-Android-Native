@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.profile.data.mapper
+package com.remindo.app.features.profile.data.mapper
 
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
+import com.remindo.app.features.profile.domain.model.UserProfile
 import org.json.JSONObject
 import java.util.Locale
 

@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.tts
+package com.remindo.app.platform.tts
 
 /** Validates and normalizes requests before they reach Android TextToSpeech. */
 internal object NativeSpeechRequestPolicy {

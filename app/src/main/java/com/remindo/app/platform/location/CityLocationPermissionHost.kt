@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.location
+package com.remindo.app.platform.location
 
 import android.content.Context
 import android.content.ContextWrapper

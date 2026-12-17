@@ -7,8 +7,8 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.remindo.app.app.alarm.ReminderAlarmEventService
-import com.pixel.callreminderprototype.platform.notification.ReminderNotification
-import com.pixel.callreminderprototype.platform.tts.ReminderTtsPreloader
+import com.remindo.app.platform.notification.ReminderNotification
+import com.remindo.app.platform.tts.ReminderTtsPreloader
 import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 
 class ReminderAlarmReceiver : BroadcastReceiver() {

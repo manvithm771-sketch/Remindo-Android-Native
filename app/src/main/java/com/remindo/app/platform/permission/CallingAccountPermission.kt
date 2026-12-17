@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.permission
+package com.remindo.app.platform.permission
 
 /**
  * Owns the system calling-account availability and settings hand-off.

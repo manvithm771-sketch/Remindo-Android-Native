@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.profile.presentation
+package com.remindo.app.features.profile.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pixel.callreminderprototype.features.profile.domain.repository.ProfileRepository
+import com.remindo.app.domain.settings.repository.ProfileRepository
 
 /** Creates the Profile presentation model from its domain repository contract. */
 class ProfileViewModelFactory(

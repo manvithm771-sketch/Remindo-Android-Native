@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.notification
+package com.remindo.app.platform.notification
 
 /**
  * Owns creation and configuration of Android notification channels.

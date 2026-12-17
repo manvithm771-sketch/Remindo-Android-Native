@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.features.profile.presentation
+package com.remindo.app.features.profile.presentation
 
 import android.util.Log
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoViewModel
 import com.remindo.app.domain.settings.model.UserProfile
 import com.remindo.app.domain.settings.repository.ProfileRepository
 import kotlinx.coroutines.launch
@@ -63,7 +63,7 @@ class ProfileViewModel(
 
     fun saveProfile() {
         Log.i("RemindoOnboarding", "SAVE_TAPPED")
-        com.pixel.callreminderprototype.application.navigation.OnboardingNavigationTrace.record("SAVE tapped")
+        com.remindo.app.application.navigation.OnboardingNavigationTrace.record("SAVE tapped")
         val current = uiState.value
         if (current.isSaving) return
 
@@ -107,7 +107,7 @@ class ProfileViewModel(
                 )
                 repository.saveProfile(savedProfile)
                 Log.i("RemindoOnboarding", "PROFILE_REPOSITORY_SAVE_OK")
-                com.pixel.callreminderprototype.application.navigation.OnboardingNavigationTrace.record("PROFILE repository save OK")
+                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE repository save OK")
                 updateUiState {
                     it.copy(
                         profile = RemindoUiState.Success(savedProfile),
@@ -119,11 +119,11 @@ class ProfileViewModel(
                     )
                 }
                 Log.i("RemindoOnboarding", "PROFILE_SAVED_EVENT_EMIT")
-                com.pixel.callreminderprototype.application.navigation.OnboardingNavigationTrace.record("PROFILE saved event emitted")
+                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE saved event emitted")
                 sendUiEvent(ProfileFeatureEvent.ProfileSaved)
             } catch (error: Exception) {
                 Log.e("RemindoOnboarding", "PROFILE_SAVE_FAILED", error)
-                com.pixel.callreminderprototype.application.navigation.OnboardingNavigationTrace.record("PROFILE SAVE FAILED: ${error.javaClass.simpleName}")
+                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE SAVE FAILED: ${error.javaClass.simpleName}")
                 updateUiState { it.copy(isSaving = false) }
                 sendUiEvent(ProfileFeatureEvent.ShowMessage("Unable to save your profile. Please try again."))
             }

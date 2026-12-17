@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.location
+package com.remindo.app.platform.location
 
 import android.annotation.SuppressLint
 import android.app.Activity

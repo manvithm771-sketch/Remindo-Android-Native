@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.tts
+package com.remindo.app.platform.tts
 
 import android.content.Context
 import android.media.AudioAttributes

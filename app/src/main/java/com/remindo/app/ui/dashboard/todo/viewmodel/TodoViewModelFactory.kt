@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pixel.callreminderprototype.features.todo.domain.repository.TodoRepository
+import com.remindo.app.domain.todo.repository.TodoRepository
 
 /** Creates the To-do presentation model from its domain repository contract. */
 class TodoViewModelFactory(

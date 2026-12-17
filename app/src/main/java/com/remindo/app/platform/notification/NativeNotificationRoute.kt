@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.platform.notification
+package com.remindo.app.platform.notification
 
 import android.content.Intent
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 /**
  * Validated native destination contract carried by reminder notification taps.

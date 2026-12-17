@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.notification
+package com.remindo.app.platform.notification
 
 /**
  * Shared stable identifiers used by Remindo's notification infrastructure.

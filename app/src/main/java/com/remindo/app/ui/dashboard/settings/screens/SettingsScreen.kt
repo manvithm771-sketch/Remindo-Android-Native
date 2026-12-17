@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.profile.presentation
+package com.remindo.app.features.profile.presentation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,9 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
+import com.remindo.app.core.designsystem.components.RemindoButton
+import com.remindo.app.core.designsystem.components.RemindoButtonStyle
+import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
 
 /** Read-only profile overview backed by the persisted local account record. */

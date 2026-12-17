@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.permission
+package com.remindo.app.platform.permission
 
 /**
  * Owns the special access required to schedule exact reminder alarms.

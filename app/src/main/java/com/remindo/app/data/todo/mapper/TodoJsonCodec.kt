@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.todo.data.mapper
+package com.remindo.app.features.todo.data.mapper
 
-import com.pixel.callreminderprototype.features.todo.domain.model.TodoItem
+import com.remindo.app.features.todo.domain.model.TodoItem
 import org.json.JSONArray
 import org.json.JSONObject
 

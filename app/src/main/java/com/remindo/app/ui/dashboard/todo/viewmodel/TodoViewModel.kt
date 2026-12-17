@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoViewModel
 import com.remindo.app.domain.todo.model.TodoItem
 import com.remindo.app.domain.todo.repository.TodoRepository
 import kotlinx.coroutines.launch

@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.notification
+package com.remindo.app.platform.notification
 
 /**
  * Builds the user-facing notification for a To-do task.

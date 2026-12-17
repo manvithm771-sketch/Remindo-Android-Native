@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.pixel.callreminderprototype.features.todo.domain.model.TodoItem
+import com.remindo.app.domain.todo.model.TodoItem
 import kotlin.math.roundToInt
 
 internal enum class TodoCardStatus(val label: String, val tint: Color) {

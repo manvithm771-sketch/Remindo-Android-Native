@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.platform.lifecycle
+package com.remindo.app.platform.lifecycle
 
 import android.content.Context
-import com.pixel.callreminderprototype.application.alarms.AlarmReconciliationService
-import com.pixel.callreminderprototype.platform.identity.InstallIdentity
-import com.pixel.callreminderprototype.platform.notification.ReminderNotification
-import com.pixel.callreminderprototype.platform.tts.ReminderTtsPreloader
+import com.remindo.app.app.alarm.AlarmReconciliationService
+import com.remindo.app.platform.identity.InstallIdentity
+import com.remindo.app.platform.notification.ReminderNotification
+import com.remindo.app.platform.tts.ReminderTtsPreloader
 
 /** Coordinates platform initialization and host-resume behavior. */
 object RemindoHostLifecycle {

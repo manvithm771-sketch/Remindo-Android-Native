@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.notification
+package com.remindo.app.platform.notification
 
 /**
  * Central entry point for posting and cancelling Remindo notifications.

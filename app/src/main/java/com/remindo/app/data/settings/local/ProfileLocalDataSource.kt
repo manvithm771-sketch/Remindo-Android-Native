@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.profile.data.local
+package com.remindo.app.features.profile.data.local
 
 import android.content.Context
-import com.pixel.callreminderprototype.core.data.local.DurableJsonStore
-import com.pixel.callreminderprototype.features.profile.data.mapper.ProfileJsonCodec
+import com.remindo.app.core.data.local.DurableJsonStore
+import com.remindo.app.features.profile.data.mapper.ProfileJsonCodec
 import java.util.Locale
 
 /** Handles durable profile I/O and one-time import from the previous SharedPreferences schema. */

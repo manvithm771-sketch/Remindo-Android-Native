@@ -3,7 +3,7 @@ package com.remindo.app.app.weather
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.util.Log
-import com.pixel.callreminderprototype.platform.notification.ReminderNotification
+import com.remindo.app.platform.notification.ReminderNotification
 import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking

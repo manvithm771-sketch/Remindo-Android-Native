@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.tts
+package com.remindo.app.platform.tts
 
 /** Typed speech boundary for native Compose features; contains no WebView contract. */
 internal interface NativeSpeechHost {

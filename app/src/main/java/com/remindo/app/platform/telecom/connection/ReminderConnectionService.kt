@@ -9,7 +9,7 @@ import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
-import com.pixel.callreminderprototype.platform.tts.ReminderSpeechController
+import com.remindo.app.platform.tts.ReminderSpeechController
 import com.remindo.app.platform.tts.message.ReminderSpeechMessageFactory
 import com.remindo.app.app.alarm.ReminderAlarmEventService
 import com.remindo.app.platform.telecom.contract.ReminderCallContract

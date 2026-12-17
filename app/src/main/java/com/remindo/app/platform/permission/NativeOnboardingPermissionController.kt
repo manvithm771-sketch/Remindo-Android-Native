@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.permission
+package com.remindo.app.platform.permission
 
 import android.Manifest
 import android.app.Activity

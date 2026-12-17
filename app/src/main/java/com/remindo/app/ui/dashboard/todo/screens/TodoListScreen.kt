@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.todo.presentation
+package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoUiState
 
 private val TodoPaper = Color(0xFFFADFB6)
 private val TodoQuotePaper = Color(0xFFEBD2AE)

@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.platform.permission
+package com.remindo.app.platform.permission
 
 import android.content.Context
 import android.content.ContextWrapper
-import com.pixel.callreminderprototype.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.features.onboarding.domain.model.OnboardingPermissionStatus
 
 /**
  * Typed boundary between native Compose onboarding and the Android Activity.
