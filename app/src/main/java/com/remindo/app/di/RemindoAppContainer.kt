@@ -4,13 +4,13 @@ import android.content.Context
 import com.remindo.app.app.session.AppSessionCoordinator
 import com.remindo.app.common.data.local.room.RemindoDatabaseProvider
 import com.remindo.app.features.automation.data.repository.AutomationRepositoryImpl
-import com.remindo.app.platform.alarm.AndroidAutomationAlarmController
+import com.remindo.app.platform.alarm.automation.AndroidAutomationAlarmController
 import com.remindo.app.features.automation.presentation.AutomationViewModelFactory
 import com.remindo.app.features.profile.data.repository.ProfileRepositoryImpl
 import com.remindo.app.features.profile.presentation.ProfileViewModelFactory
 import com.remindo.app.features.reminders.data.repository.ReminderRepositoryImpl
-import com.remindo.app.platform.alarm.AndroidReminderAlarmController
-import com.remindo.app.platform.alarm.AndroidWeatherAlarmController
+import com.remindo.app.platform.alarm.reminder.AndroidReminderAlarmController
+import com.remindo.app.platform.alarm.automation.AndroidWeatherAlarmController
 import com.remindo.app.features.reminders.presentation.ReminderViewModelFactory
 import com.remindo.app.features.todo.data.repository.TodoRepositoryImpl
 import com.remindo.app.features.todo.presentation.TodoViewModelFactory

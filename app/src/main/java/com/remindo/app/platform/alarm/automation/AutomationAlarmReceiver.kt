@@ -1,12 +1,12 @@
-package com.pixel.callreminderprototype.platform.alarm
+package com.remindo.app.platform.alarm.automation
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import com.pixel.callreminderprototype.application.alarms.AutomationAlarmEventService
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.policy.AutomationSpeechMessageFactory
+import com.remindo.app.app.alarm.AutomationAlarmEventService
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.automation.policy.AutomationSpeechMessageFactory
 import com.pixel.callreminderprototype.platform.notification.ReminderNotification
 import com.pixel.callreminderprototype.platform.telecom.ReminderTelecomGateway
 

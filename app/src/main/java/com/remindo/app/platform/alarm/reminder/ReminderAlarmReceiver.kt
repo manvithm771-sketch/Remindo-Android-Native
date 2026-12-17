@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.alarm
+package com.remindo.app.platform.alarm.reminder
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -6,7 +6,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.pixel.callreminderprototype.application.alarms.ReminderAlarmEventService
+import com.remindo.app.app.alarm.ReminderAlarmEventService
 import com.pixel.callreminderprototype.platform.notification.ReminderNotification
 import com.pixel.callreminderprototype.platform.telecom.ReminderTelecomGateway
 import com.pixel.callreminderprototype.platform.tts.ReminderTtsPreloader

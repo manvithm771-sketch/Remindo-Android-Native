@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.alarm
+package com.remindo.app.platform.alarm.automation
 
 import android.content.Context
 import com.remindo.app.domain.automation.model.AutomationItem

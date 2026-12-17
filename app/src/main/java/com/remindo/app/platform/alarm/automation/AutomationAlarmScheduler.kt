@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.platform.alarm
+package com.remindo.app.platform.alarm.automation
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 
 import android.app.AlarmManager
 import android.app.PendingIntent

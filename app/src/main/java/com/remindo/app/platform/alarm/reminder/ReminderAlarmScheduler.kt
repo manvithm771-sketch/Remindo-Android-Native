@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.platform.alarm
+package com.remindo.app.platform.alarm.reminder
 
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
-import com.pixel.callreminderprototype.features.reminders.domain.policy.ReminderOccurrencePolicy
+import com.remindo.app.domain.reminder.model.ReminderItem
+import com.remindo.app.domain.reminder.policy.ReminderOccurrencePolicy
 
 import android.app.AlarmManager
 import android.app.PendingIntent

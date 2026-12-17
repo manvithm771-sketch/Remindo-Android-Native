@@ -45,7 +45,7 @@
             </intent-filter>
         </service>
         <receiver
-            android:name=".platform.alarm.WeatherAlarmReceiver"
+            android:name=".platform.alarm.automation.WeatherAlarmReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -57,7 +57,7 @@
         </receiver>
 
         <receiver
-            android:name=".platform.alarm.AutomationAlarmReceiver"
+            android:name=".platform.alarm.automation.AutomationAlarmReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -69,7 +69,7 @@
         </receiver>
 
         <receiver
-            android:name=".platform.alarm.ReminderAlarmReceiver"
+            android:name=".platform.alarm.reminder.ReminderAlarmReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

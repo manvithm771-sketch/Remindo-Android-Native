@@ -1,7 +1,7 @@
-package com.remindo.app.application.alarms
+package com.remindo.app.app.alarm
 
 import android.content.Context
-import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.di.RemindoAppContainer
 import kotlinx.coroutines.runBlocking
 
 /**
