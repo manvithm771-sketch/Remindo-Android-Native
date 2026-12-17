@@ -1,8 +1,8 @@
 package com.pixel.callreminderprototype.platform.alarm
 
 import android.content.Context
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.scheduling.AutomationAlarmController
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.automation.scheduling.AutomationAlarmController
 
 /** Android adapter that translates the automation feature contract to AlarmManager operations. */
 class AndroidAutomationAlarmController(context: Context) : AutomationAlarmController {

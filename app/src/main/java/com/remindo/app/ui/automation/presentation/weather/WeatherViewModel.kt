@@ -3,8 +3,8 @@ package com.remindo.app.features.weather.presentation
 import androidx.lifecycle.viewModelScope
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.core.presentation.state.RemindoViewModel
-import com.remindo.app.features.weather.domain.model.WeatherSettings
-import com.remindo.app.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.domain.weather.model.WeatherSettings
+import com.remindo.app.domain.weather.repository.WeatherRepository
 import kotlinx.coroutines.launch
 
 /**

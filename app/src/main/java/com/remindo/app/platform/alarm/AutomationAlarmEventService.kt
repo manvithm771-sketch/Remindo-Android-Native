@@ -2,7 +2,7 @@ package com.remindo.app.application.alarms
 
 import android.content.Context
 import com.remindo.app.application.di.RemindoAppContainer
-import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.domain.automation.model.AutomationType
 import kotlinx.coroutines.runBlocking
 

@@ -1,9 +1,9 @@
-package com.remindo.app.features.automation.domain.policy
+package com.remindo.app.domain.automation.policy
 
-import com.remindo.app.features.automation.domain.model.AutomationItem
-import com.remindo.app.features.automation.domain.policy.auto.AutoReminderSpeechPolicy
-import com.remindo.app.features.automation.domain.policy.hydration.HydrationSpeechPolicy
-import com.remindo.app.features.automation.domain.policy.tablets.TabletSpeechPolicy
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.automation.policy.auto.AutoReminderSpeechPolicy
+import com.remindo.app.domain.automation.policy.hydration.HydrationSpeechPolicy
+import com.remindo.app.domain.automation.policy.tablets.TabletSpeechPolicy
 
 /**
  * Dispatches speech generation to the policy owned by each automation category.

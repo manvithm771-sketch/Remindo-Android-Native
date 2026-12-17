@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.profile.domain.model
+package com.remindo.app.domain.settings.model
 
 /**
  * Account profile information collected during Remindo's first-run setup.

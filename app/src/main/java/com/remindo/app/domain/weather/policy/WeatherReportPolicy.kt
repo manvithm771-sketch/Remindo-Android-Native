@@ -1,6 +1,6 @@
-package com.remindo.app.features.weather.domain.policy
+package com.remindo.app.domain.weather.policy
 
-import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
+import com.remindo.app.domain.weather.model.SpokenWeatherReportInput
 
 import java.util.Calendar
 

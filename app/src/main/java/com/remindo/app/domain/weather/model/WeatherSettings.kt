@@ -1,4 +1,4 @@
-package com.remindo.app.features.weather.domain.model
+package com.remindo.app.domain.weather.model
 
 /**
  * User-owned weather configuration.

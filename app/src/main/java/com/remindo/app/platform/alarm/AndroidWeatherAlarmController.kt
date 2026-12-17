@@ -1,7 +1,7 @@
 package com.pixel.callreminderprototype.platform.alarm
 
 import android.content.Context
-import com.pixel.callreminderprototype.features.weather.domain.scheduling.WeatherAlarmController
+import com.remindo.app.domain.weather.scheduling.WeatherAlarmController
 
 /** Android adapter for the weather feature's daily alarm contract. */
 class AndroidWeatherAlarmController(context: Context) : WeatherAlarmController {

@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.core.designsystem.components.SwipeActionButton
-import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date

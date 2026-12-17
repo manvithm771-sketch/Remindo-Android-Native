@@ -1,7 +1,7 @@
-package com.remindo.app.features.weather.domain.usecase
+package com.remindo.app.domain.weather.usecase
 
-import com.remindo.app.features.weather.domain.repository.WeatherRepository
-import com.remindo.app.features.weather.domain.policy.WeatherReportPolicy
+import com.remindo.app.domain.weather.repository.WeatherRepository
+import com.remindo.app.domain.weather.policy.WeatherReportPolicy
 
 /**
  * Builds the established spoken briefing from typed weather repository data.

@@ -1,7 +1,7 @@
 package com.pixel.callreminderprototype.features.profile.presentation
 
 import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
+import com.remindo.app.domain.settings.model.UserProfile
 
 /**
  * In-memory state for profile loading and editing.

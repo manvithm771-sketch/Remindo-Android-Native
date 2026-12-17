@@ -1,4 +1,4 @@
-package com.remindo.app.features.automation.domain.model
+package com.remindo.app.domain.automation.model
 
 /** Native daily automation record shared by automation storage and alarm delivery. */
 data class AutomationItem(

@@ -1,6 +1,6 @@
-package com.remindo.app.features.reminders.domain.repository
+package com.remindo.app.domain.reminder.repository
 
-import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.domain.reminder.model.ReminderItem
 
 /** Domain contract for reminder records and their lifecycle operations. */
 interface ReminderRepository {

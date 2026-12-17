@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
 import com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle
 import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
+import com.remindo.app.domain.settings.model.UserProfile
 
 /** Read-only profile overview backed by the persisted local account record. */
 @Composable

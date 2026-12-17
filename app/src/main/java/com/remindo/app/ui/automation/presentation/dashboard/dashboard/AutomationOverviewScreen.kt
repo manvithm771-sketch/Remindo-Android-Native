@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.core.designsystem.components.SwipeActionButton
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.UUID

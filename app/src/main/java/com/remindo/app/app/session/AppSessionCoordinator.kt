@@ -1,7 +1,7 @@
 package com.remindo.app.app.session
 
-import com.remindo.app.features.profile.domain.repository.ProfileRepository
-import com.remindo.app.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.domain.settings.repository.ProfileRepository
+import com.remindo.app.domain.weather.repository.WeatherRepository
 
 /**
  * Coordinates cross-feature application state.

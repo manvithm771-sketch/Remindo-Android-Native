@@ -1,10 +1,10 @@
 package com.remindo.app.core.data.local.room
 
-import com.remindo.app.features.automation.domain.model.AutomationItem
-import com.remindo.app.features.profile.domain.model.UserProfile
-import com.remindo.app.features.reminders.domain.model.ReminderItem
-import com.remindo.app.features.todo.domain.model.TodoItem
-import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.settings.model.UserProfile
+import com.remindo.app.domain.reminder.model.ReminderItem
+import com.remindo.app.domain.todo.model.TodoItem
+import com.remindo.app.domain.weather.model.WeatherSettings
 
 internal fun ReminderEntity.toDomain() = ReminderItem(
     id, title, timeMillis, language, repeat, enabled, description,

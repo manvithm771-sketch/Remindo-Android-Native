@@ -5,8 +5,8 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
 import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
-import com.pixel.callreminderprototype.features.profile.domain.repository.ProfileRepository
+import com.remindo.app.domain.settings.model.UserProfile
+import com.remindo.app.domain.settings.repository.ProfileRepository
 import kotlinx.coroutines.launch
 
 /**

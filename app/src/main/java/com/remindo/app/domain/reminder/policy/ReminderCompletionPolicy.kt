@@ -1,4 +1,4 @@
-package com.remindo.app.features.reminders.domain.policy
+package com.remindo.app.domain.reminder.policy
 
 /**
  * Prevents late or repeated Telecom callbacks from replacing a newer completed

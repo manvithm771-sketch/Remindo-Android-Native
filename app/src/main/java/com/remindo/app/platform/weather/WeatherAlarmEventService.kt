@@ -2,7 +2,7 @@ package com.remindo.app.application.weather
 
 import android.content.Context
 import com.remindo.app.application.di.RemindoAppContainer
-import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.domain.weather.model.WeatherSettings
 import kotlinx.coroutines.runBlocking
 
 /**

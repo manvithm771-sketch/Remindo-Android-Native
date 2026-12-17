@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.todo.domain.model
+package com.remindo.app.domain.todo.model
 
 /** Native to-do record persisted by TodoLocalDataSource and serialized through the local JSON codec. */
 data class TodoItem(

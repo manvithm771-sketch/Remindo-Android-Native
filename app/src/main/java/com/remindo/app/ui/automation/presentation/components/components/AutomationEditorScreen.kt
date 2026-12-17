@@ -38,8 +38,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.core.designsystem.components.SwipeActionButton
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.automation.domain.model.AutomationItem
-import com.remindo.app.features.automation.domain.policy.tablets.TabletMealTimingPolicy
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.automation.policy.tablets.TabletMealTimingPolicy
 import com.remindo.app.features.automation.presentation.hydration.HydrationQuantityField
 import com.remindo.app.features.automation.presentation.tablets.TabletMealTimingSelector
 import java.text.DateFormat

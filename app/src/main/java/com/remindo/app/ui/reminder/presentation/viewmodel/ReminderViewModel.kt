@@ -3,8 +3,8 @@ package com.remindo.app.features.reminders.presentation
 import androidx.lifecycle.viewModelScope
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.core.presentation.state.RemindoViewModel
-import com.remindo.app.features.reminders.domain.model.ReminderItem
-import com.remindo.app.features.reminders.domain.repository.ReminderRepository
+import com.remindo.app.domain.reminder.model.ReminderItem
+import com.remindo.app.domain.reminder.repository.ReminderRepository
 import kotlinx.coroutines.launch
 
 /** Owns reminder feature state and delegates persistence/scheduling to its repository. */

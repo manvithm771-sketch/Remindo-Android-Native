@@ -34,8 +34,8 @@ import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.core.designsystem.components.RemindoButton
 import com.remindo.app.core.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.weather.domain.model.DetailedWeather
-import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.WeatherSettings
 import java.text.DateFormat
 import java.util.Calendar
 

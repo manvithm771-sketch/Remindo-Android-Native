@@ -31,7 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.features.todo.domain.model.TodoItem
+import com.remindo.app.domain.todo.model.TodoItem
 import java.util.Calendar
 
 @Composable

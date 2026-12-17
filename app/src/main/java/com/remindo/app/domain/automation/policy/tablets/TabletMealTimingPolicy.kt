@@ -1,4 +1,4 @@
-package com.remindo.app.features.automation.domain.policy.tablets
+package com.remindo.app.domain.automation.policy.tablets
 
 /** Defines the existing meal-timing choices available for a tablet reminder. */
 internal object TabletMealTimingPolicy {

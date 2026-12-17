@@ -1,6 +1,6 @@
-package com.remindo.app.features.automation.domain.policy.hydration
+package com.remindo.app.domain.automation.policy.hydration
 
-import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 
 /** Speech wording policy for hydration reminders and their configured quantity. */
 internal object HydrationSpeechPolicy {

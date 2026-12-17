@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date

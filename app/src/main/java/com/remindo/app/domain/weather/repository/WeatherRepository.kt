@@ -1,8 +1,8 @@
-package com.remindo.app.features.weather.domain.repository
+package com.remindo.app.domain.weather.repository
 
-import com.remindo.app.features.weather.domain.model.DetailedWeather
-import com.remindo.app.features.weather.domain.model.WeatherSettings
-import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.WeatherSettings
+import com.remindo.app.domain.weather.model.SpokenWeatherReportInput
 
 /**
  * Domain-facing boundary for weather configuration and forecast retrieval.

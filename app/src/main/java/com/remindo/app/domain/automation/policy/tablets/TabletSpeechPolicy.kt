@@ -1,6 +1,6 @@
-package com.remindo.app.features.automation.domain.policy.tablets
+package com.remindo.app.domain.automation.policy.tablets
 
-import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 
 /** Speech wording policy for tablet reminders, including the saved meal timing. */
 internal object TabletSpeechPolicy {

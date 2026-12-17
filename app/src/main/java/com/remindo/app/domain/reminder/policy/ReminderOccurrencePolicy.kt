@@ -1,4 +1,4 @@
-package com.remindo.app.features.reminders.domain.policy
+package com.remindo.app.domain.reminder.policy
 
 import java.util.Calendar
 

@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.todo.domain.repository
+package com.remindo.app.domain.todo.repository
 
-import com.pixel.callreminderprototype.features.todo.domain.model.TodoItem
+import com.remindo.app.domain.todo.model.TodoItem
 
 /**
  * Domain-facing contract for To-do persistence and mutations.

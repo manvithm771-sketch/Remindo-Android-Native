@@ -1,8 +1,8 @@
 package com.remindo.app.features.weather.data.mapper
 
-import com.remindo.app.features.weather.domain.model.DetailedWeather
-import com.remindo.app.features.weather.domain.model.HourlyWeatherSlot
-import com.remindo.app.features.weather.domain.policy.WeatherReportPolicy
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.HourlyWeatherSlot
+import com.remindo.app.domain.weather.policy.WeatherReportPolicy
 
 import org.json.JSONObject
 

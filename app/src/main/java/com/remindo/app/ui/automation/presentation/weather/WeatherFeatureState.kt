@@ -1,8 +1,8 @@
 package com.remindo.app.features.weather.presentation
 
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.weather.domain.model.DetailedWeather
-import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.WeatherSettings
 
 /** Immutable state for Weather settings and forecast presentation. */
 data class WeatherFeatureState(

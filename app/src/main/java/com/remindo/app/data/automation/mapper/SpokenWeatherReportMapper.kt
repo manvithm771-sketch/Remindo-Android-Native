@@ -1,6 +1,6 @@
 package com.remindo.app.features.weather.data.mapper
 
-import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
+import com.remindo.app.domain.weather.model.SpokenWeatherReportInput
 import org.json.JSONObject
 
 /** Converts the Open-Meteo response envelope into typed domain input. */

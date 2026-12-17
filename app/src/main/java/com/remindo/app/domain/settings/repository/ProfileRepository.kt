@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.profile.domain.repository
+package com.remindo.app.domain.settings.repository
 
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
+import com.remindo.app.domain.settings.model.UserProfile
 
 /**
  * Domain-facing contract for the single Remindo account profile.

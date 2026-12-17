@@ -6,9 +6,9 @@ import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
 import com.remindo.app.core.data.local.room.RemindoDatabase
 import com.remindo.app.core.data.local.room.toDomain
 import com.remindo.app.core.data.local.room.toEntity
-import com.remindo.app.features.reminders.domain.model.ReminderItem
-import com.remindo.app.features.reminders.domain.repository.ReminderRepository
-import com.remindo.app.features.reminders.domain.scheduling.ReminderAlarmController
+import com.remindo.app.domain.reminder.model.ReminderItem
+import com.remindo.app.domain.reminder.repository.ReminderRepository
+import com.remindo.app.domain.reminder.scheduling.ReminderAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

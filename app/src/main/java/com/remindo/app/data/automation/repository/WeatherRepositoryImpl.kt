@@ -7,11 +7,11 @@ import com.remindo.app.core.data.local.room.toEntity
 import com.remindo.app.features.weather.data.mapper.SpokenWeatherReportMapper
 import android.content.Context
 import com.remindo.app.features.weather.data.remote.OpenMeteoWeatherDataSource
-import com.remindo.app.features.weather.domain.model.DetailedWeather
-import com.remindo.app.features.weather.domain.model.WeatherSettings
-import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
-import com.remindo.app.features.weather.domain.repository.WeatherRepository
-import com.remindo.app.features.weather.domain.scheduling.WeatherAlarmController
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.WeatherSettings
+import com.remindo.app.domain.weather.model.SpokenWeatherReportInput
+import com.remindo.app.domain.weather.repository.WeatherRepository
+import com.remindo.app.domain.weather.scheduling.WeatherAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

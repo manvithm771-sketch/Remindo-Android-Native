@@ -1,4 +1,4 @@
-package com.remindo.app.features.reminders.domain.model
+package com.remindo.app.domain.reminder.model
 
 /** Native reminder record persisted by the reminders local data source. */
 data class ReminderItem(

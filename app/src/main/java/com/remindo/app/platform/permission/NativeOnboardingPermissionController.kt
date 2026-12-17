@@ -10,7 +10,7 @@ import android.os.Build
 import android.provider.Settings
 import android.telecom.TelecomManager
 import androidx.core.content.ContextCompat
-import com.pixel.callreminderprototype.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
 import com.pixel.callreminderprototype.platform.telecom.ReminderTelecomGateway
 import com.pixel.callreminderprototype.platform.telecom.TelecomAccountCoordinator
 

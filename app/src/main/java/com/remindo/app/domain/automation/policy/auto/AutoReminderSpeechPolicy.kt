@@ -1,6 +1,6 @@
-package com.remindo.app.features.automation.domain.policy.auto
+package com.remindo.app.domain.automation.policy.auto
 
-import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.domain.automation.model.AutomationItem
 
 /** Speech wording policy for the generic daily auto-reminder category. */
 internal object AutoReminderSpeechPolicy {

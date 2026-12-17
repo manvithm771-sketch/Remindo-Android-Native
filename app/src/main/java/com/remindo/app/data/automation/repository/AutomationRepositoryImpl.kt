@@ -6,9 +6,9 @@ import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
 import com.remindo.app.core.data.local.room.RemindoDatabase
 import com.remindo.app.core.data.local.room.toDomain
 import com.remindo.app.core.data.local.room.toEntity
-import com.remindo.app.features.automation.domain.model.AutomationItem
-import com.remindo.app.features.automation.domain.repository.AutomationRepository
-import com.remindo.app.features.automation.domain.scheduling.AutomationAlarmController
+import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.domain.automation.repository.AutomationRepository
+import com.remindo.app.domain.automation.scheduling.AutomationAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
