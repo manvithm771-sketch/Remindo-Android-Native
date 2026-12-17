@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.application.alarms
+package com.remindo.app.application.alarms
 
 import android.content.Context
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
+import com.remindo.app.application.di.RemindoAppContainer
 import kotlinx.coroutines.runBlocking
 
 /**

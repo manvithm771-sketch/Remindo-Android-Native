@@ -1,9 +1,9 @@
-package com.pixel.callreminderprototype.application.alarms
+package com.remindo.app.application.alarms
 
 import android.content.Context
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationType
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.model.AutomationType
 import kotlinx.coroutines.runBlocking
 
 /** Application orchestration for automation alarm events. */
