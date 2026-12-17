@@ -51,7 +51,8 @@ internal fun TodoListScreen(
     viewModel: TodoViewModel,
     onOpenAddTodo: () -> Unit,
     onOpenCalendar: () -> Unit,
-    onOpenProgress: () -> Unit
+    onOpenProgress: () -> Unit,
+    onOpenTaskDetails: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var quoteIndex by remember { mutableIntStateOf(MotivationQuotes.nextIndex(-1)) }
@@ -131,6 +132,9 @@ internal fun TodoListScreen(
             }
             androidx.compose.material3.TextButton(onClick = onOpenAddTodo) {
                 Text("Add Task", color = TodoDarkBrown)
+            }
+            androidx.compose.material3.TextButton(onClick = onOpenTaskDetails) {
+                Text("Task Details", color = TodoDarkBrown)
             }
         }
         TodoBrushDivider(topEdge = true)

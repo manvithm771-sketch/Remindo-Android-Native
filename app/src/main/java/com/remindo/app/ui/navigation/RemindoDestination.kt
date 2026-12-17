@@ -37,7 +37,7 @@ sealed class RemindoDestination(
     data object SettingsFaq : RemindoDestination("settings/faq", "FAQ", "", "")
     data object SettingsPrivacy : RemindoDestination("settings/privacy", "Privacy Policy", "", "")
     data object SettingsVoice : RemindoDestination("settings/voice", "Voice", "", "")
-    data object SettingsFeatureRequest : RemindoDestination("settings/feature-request", "Feature Request", "", "")
+    data object SettingsFeatureRequest : RemindoDestination("settings/feature-request", "Feature Request and Issue", "", "")
     data object SettingsIssue : RemindoDestination("settings/issue", "Issue", "", "")
     // Permissions already has a working onboarding screen and shares that route.
     data object SettingsPermissions : RemindoDestination("onboarding/permissions", "Permissions", "", "")

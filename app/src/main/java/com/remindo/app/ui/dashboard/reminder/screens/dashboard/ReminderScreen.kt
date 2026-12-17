@@ -78,6 +78,9 @@ internal fun ReminderScreen(
             TextButton(onClick = onCalendar) {
                 Text("Remindo Calendar", color = ReminderBrown)
             }
+            TextButton(onClick = onAdd) {
+                Text("Add Reminder", color = ReminderBrown)
+            }
             FloatingActionButton(
                 onClick = onAdd,
                 containerColor = ReminderAccent,

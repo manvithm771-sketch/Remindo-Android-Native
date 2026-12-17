@@ -27,7 +27,8 @@ fun NavGraphBuilder.registerTodoDestinations(
                 viewModel = todoViewModel,
                 onOpenAddTodo = { navController.navigate(RemindoDestination.TodoEditor.route) },
                 onOpenCalendar = { navController.navigate(RemindoDestination.TodoCalendar.route) },
-                onOpenProgress = { navController.navigate(RemindoDestination.TodoProgress.route) }
+                onOpenProgress = { navController.navigate(RemindoDestination.TodoProgress.route) },
+                onOpenTaskDetails = { navController.navigate(RemindoDestination.TodoTaskDetails.route) }
             )
         }
 
