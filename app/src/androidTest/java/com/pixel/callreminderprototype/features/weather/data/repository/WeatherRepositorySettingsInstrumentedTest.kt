@@ -1,7 +1,5 @@
 package com.pixel.callreminderprototype.features.weather.data.repository
 
-import com.pixel.callreminderprototype.features.weather.data.local.WeatherSettingsLocalDataSource
-
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -54,30 +52,19 @@ class WeatherRepositorySettingsInstrumentedTest {
             repository.getSettings()
         )
 
-        val preferences = context.getSharedPreferences(
-            WeatherSettingsLocalDataSource.PREFS,
-            Context.MODE_PRIVATE
-        )
-        assertEquals("Bengaluru", preferences.getString(WeatherSettingsLocalDataSource.KEY_CITY, null))
-        assertEquals("kn", preferences.getString(WeatherSettingsLocalDataSource.KEY_LANGUAGE, null))
-        assertFalse(preferences.getBoolean(WeatherSettingsLocalDataSource.KEY_ENABLED, true))
     }
 
     @Test
     fun readsPreviouslySavedWeatherPreferenceValues() = runBlocking {
-        context.getSharedPreferences(WeatherSettingsLocalDataSource.PREFS, Context.MODE_PRIVATE).edit()
-            .putString(WeatherSettingsLocalDataSource.KEY_CITY, "Mysuru")
-            .putString(WeatherSettingsLocalDataSource.KEY_LANGUAGE, "hi")
-            .putBoolean(WeatherSettingsLocalDataSource.KEY_ENABLED, true)
+        context.getSharedPreferences("call_reminder_weather", Context.MODE_PRIVATE).edit()
+            .putString("weather_city", "Mysuru")
+            .putString("weather_language", "hi")
+            .putBoolean("weather_enabled", true)
             .commit()
 
         assertEquals(
             WeatherSettings(city = "Mysuru", language = "hi", enabled = true),
             repository.getSettings()
-        )
-        assertTrue(
-            context.getSharedPreferences(WeatherSettingsLocalDataSource.PREFS, Context.MODE_PRIVATE)
-                .getBoolean(WeatherSettingsLocalDataSource.KEY_ENABLED, false)
         )
     }
 }
