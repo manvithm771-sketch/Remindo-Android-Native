@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.onboarding.presentation
+package com.remindo.app.features.onboarding.presentation
 
-import com.pixel.callreminderprototype.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.features.onboarding.domain.model.OnboardingPermissionStatus
 
 data class OnboardingFeatureState(
     val permissionStatus: OnboardingPermissionStatus? = null,

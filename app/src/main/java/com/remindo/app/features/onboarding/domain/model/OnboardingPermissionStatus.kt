@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.onboarding.domain.model
+package com.remindo.app.features.onboarding.domain.model
 
 /** Snapshot of Android capabilities Remindo needs for its reminder-call workflow. */
 data class OnboardingPermissionStatus(

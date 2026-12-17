@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.onboarding.presentation
+package com.remindo.app.features.onboarding.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,9 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoCard
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
+import com.remindo.app.core.designsystem.components.RemindoButton
+import com.remindo.app.core.designsystem.components.RemindoCard
+import com.remindo.app.core.presentation.state.RemindoUiState
 
 /** Loading/error surface while the native launcher resolves the local onboarding state. */
 @Composable

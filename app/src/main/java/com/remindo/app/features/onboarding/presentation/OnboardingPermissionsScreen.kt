@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.onboarding.presentation
+package com.remindo.app.features.onboarding.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,9 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoCard
-import com.pixel.callreminderprototype.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.core.designsystem.components.RemindoButton
+import com.remindo.app.core.designsystem.components.RemindoCard
+import com.remindo.app.features.onboarding.domain.model.OnboardingPermissionStatus
 
 @Composable
 fun OnboardingPermissionsScreen(
@@ -104,7 +104,7 @@ fun OnboardingPermissionsScreen(
                 label = "Back",
                 onClick = onBack,
                 modifier = Modifier.fillMaxWidth(),
-                style = com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle.Text
+                style = com.remindo.app.core.designsystem.components.RemindoButtonStyle.Text
             )
         }
     }
