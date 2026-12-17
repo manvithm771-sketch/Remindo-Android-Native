@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -8,12 +8,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.features.todo.presentation.TodoCalendarScreen
-import com.pixel.callreminderprototype.features.todo.presentation.TodoEditorScreen
-import com.pixel.callreminderprototype.features.todo.presentation.TodoListScreen
-import com.pixel.callreminderprototype.features.todo.presentation.TodoProgressScreen
-import com.pixel.callreminderprototype.features.todo.presentation.TodoViewModel
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.features.todo.presentation.TodoCalendarScreen
+import com.remindo.app.features.todo.presentation.TodoEditorScreen
+import com.remindo.app.features.todo.presentation.TodoListScreen
+import com.remindo.app.features.todo.presentation.TodoProgressScreen
+import com.remindo.app.features.todo.presentation.TodoViewModel
 
 /** Registers To-do destinations and preserves the list-scoped ViewModel shared by child screens. */
 fun NavGraphBuilder.registerTodoDestinations(

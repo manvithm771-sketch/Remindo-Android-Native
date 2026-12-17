@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.application.weather
+package com.remindo.app.application.weather
 
 import android.content.Context
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.features.weather.domain.model.WeatherSettings
 import kotlinx.coroutines.runBlocking
 
 /**

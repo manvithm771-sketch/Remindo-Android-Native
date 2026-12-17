@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.application.session
+package com.remindo.app.application.session
 
-import com.pixel.callreminderprototype.features.profile.domain.repository.ProfileRepository
-import com.pixel.callreminderprototype.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.features.profile.domain.repository.ProfileRepository
+import com.remindo.app.features.weather.domain.repository.WeatherRepository
 
 /**
  * Coordinates cross-feature application state.
