@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.presentation
+package com.remindo.app.features.weather.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -30,12 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.designsystem.components.NativeBrushStrokeRow
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.weather.domain.model.DetailedWeather
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
+import com.remindo.app.core.designsystem.components.NativeBrushStrokeRow
+import com.remindo.app.core.designsystem.components.RemindoButton
+import com.remindo.app.core.designsystem.components.RemindoButtonStyle
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.weather.domain.model.DetailedWeather
+import com.remindo.app.features.weather.domain.model.WeatherSettings
 import java.text.DateFormat
 import java.util.Calendar
 

@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.features.weather.presentation
+package com.remindo.app.features.weather.presentation
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
-import com.pixel.callreminderprototype.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoViewModel
+import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.features.weather.domain.repository.WeatherRepository
 import kotlinx.coroutines.launch
 
 /**

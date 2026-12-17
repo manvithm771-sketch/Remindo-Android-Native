@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.weather.presentation
+package com.remindo.app.features.weather.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pixel.callreminderprototype.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.features.weather.domain.repository.WeatherRepository
 
 /** Creates the Weather presentation model from its domain repository contract. */
 class WeatherViewModelFactory(

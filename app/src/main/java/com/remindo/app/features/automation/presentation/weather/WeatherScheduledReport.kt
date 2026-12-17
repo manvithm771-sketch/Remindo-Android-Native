@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.presentation
+package com.remindo.app.features.weather.presentation
 
 /**
  * Weather-owned presentation projection of a scheduled weather automation.
