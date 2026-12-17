@@ -121,6 +121,18 @@ internal fun TodoListScreen(
             }
         }
 
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            androidx.compose.material3.TextButton(onClick = onOpenCalendar) {
+                Text("To-do Calendar", color = TodoDarkBrown)
+            }
+            androidx.compose.material3.TextButton(onClick = onOpenAddTodo) {
+                Text("Add Task", color = TodoDarkBrown)
+            }
+        }
         TodoBrushDivider(topEdge = true)
         Column(
             modifier = Modifier

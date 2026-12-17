@@ -75,8 +75,8 @@ internal fun ReminderScreen(
                 color = ReminderInk,
                 fontWeight = FontWeight.Bold
             )
-            IconButton(onClick = onCalendar) {
-                Icon(Icons.Default.CalendarMonth, contentDescription = "Reminders calendar", tint = ReminderBrown)
+            TextButton(onClick = onCalendar) {
+                Text("Remindo Calendar", color = ReminderBrown)
             }
             FloatingActionButton(
                 onClick = onAdd,
@@ -84,7 +84,7 @@ internal fun ReminderScreen(
                 contentColor = Color.White,
                 modifier = Modifier.size(52.dp)
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Add reminder")
+                Icon(Icons.Default.Add, contentDescription = "Add Reminder")
             }
         }
 
@@ -169,6 +169,7 @@ private fun ReminderCard(
             if (item.description.isNotBlank()) {
                 Text(item.description, color = ReminderInk.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
             }
+            Text("Reminder Details", color = ReminderBrown, style = MaterialTheme.typography.labelMedium)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically

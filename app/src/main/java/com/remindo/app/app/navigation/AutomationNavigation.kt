@@ -76,7 +76,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
             AutomationEventEffect(automationViewModel)
             AutomationScreen(automationViewModel) { category ->
                 val destination = when (category) {
-                    "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration
                     else -> RemindoDestination.AutoReminder
