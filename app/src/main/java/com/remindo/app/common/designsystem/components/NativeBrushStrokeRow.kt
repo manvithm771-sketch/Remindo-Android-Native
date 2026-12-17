@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.components
+package com.remindo.app.common.designsystem.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background

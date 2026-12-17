@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.components
+package com.remindo.app.common.designsystem.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -15,8 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.remindo.app.core.designsystem.tokens.RemindoShapes
-import com.remindo.app.core.designsystem.tokens.RemindoSpacing
+import com.remindo.app.common.designsystem.tokens.RemindoShapes
+import com.remindo.app.common.designsystem.tokens.RemindoSpacing
 
 enum class RemindoButtonStyle {
     Primary,

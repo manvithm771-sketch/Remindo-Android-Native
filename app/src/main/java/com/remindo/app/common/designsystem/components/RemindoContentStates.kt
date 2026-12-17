@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.components
+package com.remindo.app.common.designsystem.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import com.remindo.app.core.designsystem.tokens.RemindoSpacing
+import com.remindo.app.common.designsystem.tokens.RemindoSpacing
 
 /**
  * Neutral loading state for feature screens.

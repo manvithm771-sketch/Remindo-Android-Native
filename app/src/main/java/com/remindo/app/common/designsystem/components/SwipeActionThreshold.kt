@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.components
+package com.remindo.app.common.designsystem.components
 
 /** Pure completion thresholds shared by the swipe control and JVM tests. */
 internal object SwipeActionThreshold {
