@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.automation.domain.policy.auto
+package com.remindo.app.features.automation.domain.policy.auto
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.model.AutomationItem
 
 /** Speech wording policy for the generic daily auto-reminder category. */
 internal object AutoReminderSpeechPolicy {

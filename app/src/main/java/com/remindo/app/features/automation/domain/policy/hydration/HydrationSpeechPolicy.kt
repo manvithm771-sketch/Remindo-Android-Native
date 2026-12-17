@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.automation.domain.policy.hydration
+package com.remindo.app.features.automation.domain.policy.hydration
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.model.AutomationItem
 
 /** Speech wording policy for hydration reminders and their configured quantity. */
 internal object HydrationSpeechPolicy {
