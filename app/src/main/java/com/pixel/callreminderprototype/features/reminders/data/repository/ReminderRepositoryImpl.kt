@@ -1,6 +1,8 @@
 package com.pixel.callreminderprototype.features.reminders.data.repository
 
 import androidx.room.withTransaction
+import android.content.Context
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
 import com.pixel.callreminderprototype.core.data.local.room.toDomain
 import com.pixel.callreminderprototype.core.data.local.room.toEntity
@@ -15,6 +17,9 @@ class ReminderRepositoryImpl(
     private val database: RemindoDatabase,
     private val alarmController: ReminderAlarmController
 ) : ReminderRepository {
+    constructor(context: Context, alarmController: ReminderAlarmController) :
+        this(RemindoDatabaseProvider.get(context), alarmController)
+
     private val dao get() = database.reminderDao()
 
     override suspend fun getAll(): List<ReminderItem> = withContext(Dispatchers.IO) {
