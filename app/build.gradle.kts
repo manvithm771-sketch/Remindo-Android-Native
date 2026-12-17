@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.kapt")
 }
 
 android {
@@ -48,13 +49,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    kotlinOptions { jvmTarget = "17" }
 
-    buildFeatures {
-        compose = true
-    }
+    buildFeatures { compose = true }
 
     buildTypes {
         getByName("release") {
@@ -64,7 +61,6 @@ android {
         }
     }
 }
-
 
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
@@ -77,20 +73,21 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 
-    // Native Compose navigation.
+    // Native Compose navigation and lifecycle.
     implementation("androidx.navigation:navigation-compose:2.8.5")
-
-    // Lifecycle-aware ViewModel and Compose state collection for Phase 3.4.
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 
-    // Local JVM regression tests for pure feature and speech policies.
-    testImplementation("junit:junit:4.13.2")
+    // Room is the single source of truth for structured, offline application data.
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
 
-    // Android instrumentation tests for durable storage and legacy migration contracts.
+    testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:core-ktx:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
-
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
+kapt { correctErrorTypes = true }
