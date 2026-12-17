@@ -2,7 +2,6 @@ package com.remindo.app.app
 
 import android.app.Application
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.platform.diagnostics.CrashDiagnostics
 
 /**
  * Process-level application root.
@@ -12,11 +11,6 @@ import com.remindo.app.platform.diagnostics.CrashDiagnostics
  * reconstructing the graph during UI composition.
  */
 class RemindoApplication : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        CrashDiagnostics.install(this)
-    }
-
     val appContainer: RemindoAppContainer by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         RemindoAppContainer(applicationContext)
     }
