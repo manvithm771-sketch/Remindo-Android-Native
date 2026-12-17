@@ -1,6 +1,8 @@
 package com.pixel.callreminderprototype.features.todo.data.repository
 
 import androidx.room.withTransaction
+import android.content.Context
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
 import com.pixel.callreminderprototype.core.data.local.room.toDomain
 import com.pixel.callreminderprototype.core.data.local.room.toEntity
@@ -11,6 +13,8 @@ import kotlinx.coroutines.withContext
 
 /** Room-backed task repository with transactional bulk replacement. */
 class TodoRepositoryImpl(private val database: RemindoDatabase) : TodoRepository {
+    constructor(context: Context) : this(RemindoDatabaseProvider.get(context))
+
     private val dao get() = database.todoDao()
 
     override suspend fun getAll(): List<TodoItem> = withContext(Dispatchers.IO) {
