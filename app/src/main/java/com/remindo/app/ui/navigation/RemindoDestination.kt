@@ -1,6 +1,6 @@
 package com.remindo.app.core.navigation
 
-/** Single source of truth for the four Remindo dashboards and their subpages. */
+/** Single source of truth for the five Remindo dashboards and their subpages. */
 sealed class RemindoDestination(
     val route: String,
     val title: String,
@@ -31,15 +31,13 @@ sealed class RemindoDestination(
     data object TodoTaskDetails : RemindoDestination("todo/details", "Task Details", "", "")
     data object TodoProgress : RemindoDestination("todo/progress", "Progress", "", "")
 
-    // The existing Profile screen is retained as the Settings dashboard for now.
     data object Profile : RemindoDestination("settings", "Settings", "Settings", "S")
-    data object AccountSetup : RemindoDestination("settings/account", "Account Setup", "", "")
+    data object AccountSetup : RemindoDestination("settings/account", "Create Account", "Account", "C")
     data object SettingsFaq : RemindoDestination("settings/faq", "FAQ", "", "")
     data object SettingsPrivacy : RemindoDestination("settings/privacy", "Privacy Policy", "", "")
     data object SettingsVoice : RemindoDestination("settings/voice", "Voice", "", "")
     data object SettingsFeatureRequest : RemindoDestination("settings/feature-request", "Feature Request and Issue", "", "")
     data object SettingsIssue : RemindoDestination("settings/issue", "Issue", "", "")
-    // Permissions already has a working onboarding screen and shares that route.
     data object SettingsPermissions : RemindoDestination("onboarding/permissions", "Permissions", "", "")
 
     data object OnboardingGate : RemindoDestination("onboarding/gate", "Getting Started", "", "")

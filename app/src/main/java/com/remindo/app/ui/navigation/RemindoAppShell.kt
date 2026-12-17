@@ -16,7 +16,7 @@ import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.platform.audio.NavigationTabSoundPlayer
 import com.remindo.app.di.RemindoAppContainer
 
-/** Root Compose shell: owns the four dashboard tabs and the application NavHost. */
+/** Root Compose shell: owns the five dashboard tabs and the application NavHost. */
 @Composable
 fun RemindoAppShell(
     appContainer: RemindoAppContainer,
@@ -34,7 +34,8 @@ fun RemindoAppShell(
                 RemindoDestination.Reminders,
                 RemindoDestination.Automation,
                 RemindoDestination.Todo,
-                RemindoDestination.Profile
+                RemindoDestination.Profile,
+                RemindoDestination.AccountSetup
             )
         }
 
@@ -51,6 +52,7 @@ fun RemindoAppShell(
                                             RemindoDestination.Automation -> "automation"
                                             RemindoDestination.Todo -> "todo"
                                             RemindoDestination.Profile -> "settings"
+                                            RemindoDestination.AccountSetup -> "account"
                                             else -> "reminder"
                                         }
                                         NavigationTabSoundPlayer.play(soundKey)
