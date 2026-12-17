@@ -1,5 +1,7 @@
 package com.remindo.app.common.designsystem.components
 
+import com.remindo.app.platform.audio.WheelTickPlayer
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

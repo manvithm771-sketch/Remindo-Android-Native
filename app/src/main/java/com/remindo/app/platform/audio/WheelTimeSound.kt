@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.components
+package com.remindo.app.platform.audio
 
 import android.media.AudioAttributes
 import android.media.AudioFormat

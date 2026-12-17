@@ -44,7 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.common.designsystem.components.NavigationTabSoundPlayer
+import com.remindo.app.platform.audio.NavigationTabSoundPlayer
 import com.remindo.app.common.designsystem.components.RemindoTopAppBar
 import com.remindo.app.common.designsystem.theme.RemindoTheme
 import com.remindo.app.platform.host.ApplyNativeSystemBarStyle
