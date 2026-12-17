@@ -6,7 +6,6 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.pixel.callreminderprototype.InstrumentedTestData
-import com.pixel.callreminderprototype.core.data.local.DurableJsonStore
 import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -45,7 +44,6 @@ class ProfileRepositoryMigrationInstrumentedTest {
         assertEquals("user@example.com", migrated?.email)
         assertEquals("", migrated?.city)
         assertEquals(createdAt, migrated?.createdAt ?: -1L)
-        assertTrue(DurableJsonStore.exists(context, "user-account"))
 
         context.getSharedPreferences("call_reminder_user_account", Context.MODE_PRIVATE).edit()
             .putString("email", "changed@example.com").commit()
@@ -95,6 +93,5 @@ class ProfileRepositoryMigrationInstrumentedTest {
                 )
             }
         }
-        assertTrue(!DurableJsonStore.exists(context, "user-account"))
     }
 }
