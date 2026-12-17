@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.data.local
+package com.remindo.app.core.data.local
 
 import android.content.Context
 import android.util.AtomicFile

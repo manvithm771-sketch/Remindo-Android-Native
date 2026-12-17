@@ -1,17 +1,17 @@
-package com.pixel.callreminderprototype.core.data.local.room
+package com.remindo.app.core.data.local.room
 
 import android.content.ContentValues
 import android.content.Context
 import android.util.AtomicFile
 import android.util.Log
 import androidx.sqlite.db.SupportSQLiteDatabase
-import com.pixel.callreminderprototype.core.data.local.DurableJsonStore
-import com.pixel.callreminderprototype.features.automation.data.mapper.AutomationJsonCodec
-import com.pixel.callreminderprototype.features.profile.data.local.ProfileLocalDataSource
-import com.pixel.callreminderprototype.features.profile.data.mapper.ProfileJsonCodec
-import com.pixel.callreminderprototype.features.reminders.data.mapper.ReminderJsonCodec
-import com.pixel.callreminderprototype.features.todo.data.mapper.TodoJsonCodec
-import com.pixel.callreminderprototype.features.weather.data.local.WeatherSettingsLocalDataSource
+import com.remindo.app.core.data.local.DurableJsonStore
+import com.remindo.app.features.automation.data.mapper.AutomationJsonCodec
+import com.remindo.app.features.profile.data.local.ProfileLocalDataSource
+import com.remindo.app.features.profile.data.mapper.ProfileJsonCodec
+import com.remindo.app.features.reminders.data.mapper.ReminderJsonCodec
+import com.remindo.app.features.todo.data.mapper.TodoJsonCodec
+import com.remindo.app.features.weather.data.local.WeatherSettingsLocalDataSource
 import java.io.File
 
 /**

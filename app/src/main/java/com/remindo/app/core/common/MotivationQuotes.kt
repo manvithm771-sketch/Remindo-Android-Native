@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.common
+package com.remindo.app.core.common
 
 object MotivationQuotes {
     val all: List<Pair<String, String>> = listOf(

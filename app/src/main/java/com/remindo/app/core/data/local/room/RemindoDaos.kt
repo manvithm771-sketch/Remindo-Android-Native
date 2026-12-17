@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.data.local.room
+package com.remindo.app.core.data.local.room
 
 import androidx.room.Dao
 import androidx.room.Query
