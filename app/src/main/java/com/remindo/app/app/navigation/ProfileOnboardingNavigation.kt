@@ -178,10 +178,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
         }
 
         composable(RemindoDestination.AccountSetup.route) {
-            val profileEntry = remember(navController) {
-                navController.getBackStackEntry(RemindoDestination.Profile.route)
-            }
-            val profileViewModel: ProfileViewModel = viewModel(profileEntry, factory = appContainer.profileViewModelFactory)
+            val profileViewModel: ProfileViewModel = viewModel(factory = appContainer.profileViewModelFactory)
             val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
             val isEditing = (profileState.profile as? RemindoUiState.Success)?.data != null
             val cityLocationHost = remember(context) { CityLocationPermissionHost.find(context) }
