@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.core.data.local.room
+package com.remindo.app.core.data.local.room
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
-import com.pixel.callreminderprototype.features.todo.domain.model.TodoItem
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
+import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.profile.domain.model.UserProfile
+import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.features.todo.domain.model.TodoItem
+import com.remindo.app.features.weather.domain.model.WeatherSettings
 
 internal fun ReminderEntity.toDomain() = ReminderItem(
     id, title, timeMillis, language, repeat, enabled, description,
