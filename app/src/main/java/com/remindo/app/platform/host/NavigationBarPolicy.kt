@@ -14,7 +14,8 @@ internal object NavigationBarPolicy {
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.ReminderCalendar.route,
-        RemindoDestination.TodoCalendar.route -> Style(BLACK, useDarkIcons = false)
+        RemindoDestination.TodoCalendar.route,
+        RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
         else -> Style(TAN, useDarkIcons = true)
     }
 }

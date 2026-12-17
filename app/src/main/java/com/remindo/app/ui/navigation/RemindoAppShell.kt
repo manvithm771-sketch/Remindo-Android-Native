@@ -6,10 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
@@ -24,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,14 +82,16 @@ fun RemindoAppShell(
                             .navigationBarsPadding()
                             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(
                             modifier = Modifier
                                 .weight(1f)
+                                .shadow(12.dp, RoundedCornerShape(40.dp))
                                 .clip(RoundedCornerShape(40.dp))
                                 .background(BottomBrown)
-                                .padding(5.dp),
+                                .padding(4.dp)
+                                .height(62.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(0.dp)
                         ) {
@@ -99,8 +105,16 @@ fun RemindoAppShell(
                                 Column(
                                     modifier = Modifier
                                         .weight(1f)
+                                        .fillMaxHeight()
                                         .clip(RoundedCornerShape(32.dp))
                                         .background(if (selected) BottomTan else Color.Transparent)
+                                        .then(
+                                            if (selected) Modifier.border(
+                                                width = 2.dp,
+                                                color = BottomBrown,
+                                                shape = RoundedCornerShape(32.dp)
+                                            ) else Modifier
+                                        )
                                         .clickable {
                                             if (!selected) {
                                                 NavigationTabSoundPlayer.play(soundKey)
@@ -111,7 +125,7 @@ fun RemindoAppShell(
                                                 }
                                             }
                                         }
-                                        .padding(vertical = 7.dp),
+                                        .padding(vertical = 4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
@@ -119,13 +133,13 @@ fun RemindoAppShell(
                                         imageVector = icon,
                                         contentDescription = destination.navigationLabel,
                                         tint = if (selected) BottomBrown else BottomTan,
-                                        modifier = Modifier.size(25.dp)
+                                        modifier = Modifier.size(27.dp)
                                     )
                                     Text(
                                         text = destination.navigationLabel,
                                         color = if (selected) BottomBrown else BottomText,
                                         fontSize = 12.sp,
-                                        lineHeight = 16.sp
+                                        lineHeight = 15.sp
                                     )
                                 }
                             }
@@ -135,6 +149,7 @@ fun RemindoAppShell(
                         Column(
                             modifier = Modifier
                                 .size(62.dp)
+                                .shadow(12.dp, CircleShape)
                                 .clip(CircleShape)
                                 .background(if (settingsSelected) BottomTan else BottomBrown)
                                 .clickable {
