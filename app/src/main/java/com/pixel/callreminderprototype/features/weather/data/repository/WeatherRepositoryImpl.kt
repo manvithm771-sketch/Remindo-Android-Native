@@ -1,8 +1,9 @@
 package com.pixel.callreminderprototype.features.weather.data.repository
 
-import com.pixel.callreminderprototype.features.weather.data.local.WeatherSettingsLocalDataSource
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
+import com.pixel.callreminderprototype.core.data.local.room.toDomain
+import com.pixel.callreminderprototype.core.data.local.room.toEntity
 import com.pixel.callreminderprototype.features.weather.data.mapper.SpokenWeatherReportMapper
-
 import android.content.Context
 import com.pixel.callreminderprototype.features.weather.data.remote.OpenMeteoWeatherDataSource
 import com.pixel.callreminderprototype.features.weather.domain.model.DetailedWeather
@@ -13,32 +14,18 @@ import com.pixel.callreminderprototype.features.weather.domain.scheduling.Weathe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Android data adapter for the established weather settings, forecast source
- * and daily alarm scheduler.
- *
- * Existing SharedPreferences keys, Open-Meteo mapping and alarm PendingIntent
- * identity remain owned by their existing implementations.
- */
+/** Room-backed weather preferences with the existing forecast and alarm services. */
 class WeatherRepositoryImpl(
-    context: Context,
+    private val database: RemindoDatabase,
     private val alarmController: WeatherAlarmController
 ) : WeatherRepository {
-    private val appContext = context.applicationContext
-
     override suspend fun getSettings(): WeatherSettings = withContext(Dispatchers.IO) {
-        WeatherSettingsLocalDataSource.read(appContext).let { stored ->
-            WeatherSettings(
-                city = stored.city,
-                language = stored.language,
-                enabled = stored.enabled
-            )
-        }
+        database.weatherSettingsDao().get()?.toDomain() ?: WeatherSettings()
     }
 
     override suspend fun reconcileScheduledAlarm() {
         withContext(Dispatchers.IO) {
-            val settings = WeatherSettingsLocalDataSource.read(appContext)
+            val settings = database.weatherSettingsDao().get()?.toDomain() ?: WeatherSettings()
             val city = settings.city.trim()
             if (settings.enabled && city.isNotBlank()) {
                 alarmController.scheduleNext(enabled = true, city = city)
@@ -50,17 +37,10 @@ class WeatherRepositoryImpl(
 
     override suspend fun saveSettings(settings: WeatherSettings) {
         withContext(Dispatchers.IO) {
-            val city = settings.city.trim()
-            WeatherSettingsLocalDataSource.save(
-                context = appContext,
-                city = city,
-                language = settings.language,
-                enabled = settings.enabled
-            )
-
-            // Match the existing WebView bridge rule exactly.
-            if (settings.enabled && city.isNotBlank()) {
-                alarmController.scheduleNext(enabled = true, city = city)
+            val normalized = settings.copy(city = settings.city.trim())
+            database.weatherSettingsDao().save(normalized.toEntity())
+            if (normalized.enabled && normalized.city.isNotBlank()) {
+                alarmController.scheduleNext(enabled = true, city = normalized.city)
             } else {
                 alarmController.cancelScheduled()
             }
@@ -70,15 +50,11 @@ class WeatherRepositoryImpl(
     override suspend fun getSpokenWeatherReportInput(city: String): SpokenWeatherReportInput =
         withContext(Dispatchers.IO) {
             val forecast = OpenMeteoWeatherDataSource.fetchForecast(
-                city,
-                forecastDays = 1,
-                includeHourly = false
+                city, forecastDays = 1, includeHourly = false
             )
             SpokenWeatherReportMapper.map(forecast.city, forecast.forecast)
         }
 
     override suspend fun getDetailedWeather(city: String): DetailedWeather =
-        withContext(Dispatchers.IO) {
-            OpenMeteoWeatherDataSource.fetchDetailedWeather(city)
-        }
+        withContext(Dispatchers.IO) { OpenMeteoWeatherDataSource.fetchDetailedWeather(city) }
 }
