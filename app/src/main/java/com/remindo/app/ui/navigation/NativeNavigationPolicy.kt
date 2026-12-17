@@ -10,7 +10,6 @@ internal object NativeNavigationPolicy {
         RemindoDestination.Automation.route -> RemindoDestination.Automation
         RemindoDestination.Todo.route -> RemindoDestination.Todo
         RemindoDestination.Profile.route -> RemindoDestination.Profile
-        RemindoDestination.AccountSetup.route -> RemindoDestination.AccountSetup
         else -> null
     }
 }

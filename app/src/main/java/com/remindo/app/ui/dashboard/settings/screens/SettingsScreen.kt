@@ -1,7 +1,11 @@
 package com.remindo.app.features.profile.presentation
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,25 +13,49 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.RemindoButton
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
+import kotlin.random.Random
 
-/** Read-only profile overview backed by the persisted local account record. */
+private val SettingsBlack = Color(0xFF050505)
+private val SettingsPanel = Color(0xFF1E1E20)
+private val SettingsLine = Color(0xFF37373A)
+private val SettingsMuted = Color(0xFFB5B5BA)
+private val SettingsTan = Color(0xFFF4D9B0)
+private val SettingsBrown = Color(0xFF382315)
+
+/** Settings screen rebuilt from the Settingspage.jpg repository reference. */
 @Composable
 fun SettingsScreen(
     viewModel: ProfileViewModel,
@@ -36,128 +64,137 @@ fun SettingsScreen(
     onOpenPage: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val profile = (state.profile as? RemindoUiState.Success)?.data
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Settings", style = MaterialTheme.typography.headlineMedium)
-        Text(
-            "Your account information is stored locally on this device.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+    Box(modifier = Modifier.fillMaxSize().background(SettingsBlack)) {
+        UniverseDustBackground()
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Settings",
+                color = Color.White,
+                fontSize = 30.sp,
+                lineHeight = 38.sp,
+                modifier = Modifier.padding(top = 34.dp, bottom = 48.dp)
+            )
 
-        listOf(
-            "FAQ" to "faq",
-            "Privacy Policy" to "privacy",
-            "Permissions" to "permissions",
-            "Voice" to "voice",
-            "Feature Request and Issue" to "feature-issue"
-        ).forEach { (label, key) ->
-            Card(
-                modifier = Modifier.fillMaxWidth().clickable {
-                    if (key == "permissions") onOpenPermissions() else onOpenPage(key)
-                },
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            Box(
+                modifier = Modifier
+                    .size(132.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFD0D2D5)),
+                contentAlignment = Alignment.Center
             ) {
-                Text(label, modifier = Modifier.fillMaxWidth().padding(18.dp), style = MaterialTheme.typography.titleMedium)
+                Icon(
+                    imageVector = Icons.Filled.Person,
+                    contentDescription = "Profile",
+                    tint = Color(0xFFF5F5F5),
+                    modifier = Modifier.size(104.dp)
+                )
             }
-        }
 
-        when (val profileState = state.profile) {
-            RemindoUiState.Loading -> {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(24.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
-            is RemindoUiState.Error -> {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text("Profile unavailable", style = MaterialTheme.typography.titleMedium)
-                        Text(profileState.message, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        RemindoButton(
-                            label = "Try again",
-                            onClick = viewModel::loadProfile,
-                            style = RemindoButtonStyle.Secondary
-                        )
-                    }
-                }
-            }
-            is RemindoUiState.Success -> {
-                val profile = profileState.data
-                if (profile == null) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Text("Set up your account", style = MaterialTheme.typography.titleLarge)
-                            Text(
-                                "Add your name, phone number, email and city to create your local Remindo profile.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            RemindoButton(
-                                label = "Set up account",
-                                onClick = onOpenAccountSetup,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                    }
-                } else {
-                    ProfileDetailsCard(profile)
-                    RemindoButton(
-                        label = "Edit profile",
-                        onClick = onOpenAccountSetup,
-                        modifier = Modifier.fillMaxWidth()
+            Spacer(Modifier.height(48.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = profile?.name?.takeIf { it.isNotBlank() } ?: "Your Name",
+                    color = Color.White,
+                    fontSize = 27.sp,
+                    lineHeight = 34.sp
+                )
+                IconButton(onClick = onOpenAccountSetup, modifier = Modifier.size(42.dp)) {
+                    Icon(
+                        imageVector = Icons.Outlined.Edit,
+                        contentDescription = "Edit profile",
+                        tint = Color.White,
+                        modifier = Modifier.size(23.dp)
                     )
                 }
             }
+            Text(
+                text = profile?.email?.takeIf { it.isNotBlank() } ?: "Add your email address",
+                color = SettingsMuted,
+                fontSize = 18.sp,
+                lineHeight = 25.sp,
+                modifier = Modifier.padding(top = 12.dp, bottom = 62.dp)
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .clip(RoundedCornerShape(30.dp))
+                    .background(SettingsPanel)
+                    .border(1.dp, SettingsLine, RoundedCornerShape(30.dp))
+            ) {
+                SettingsMenuRow("Voice", Icons.Outlined.Mic) { onOpenPage("voice") }
+                SettingsMenuDivider()
+                SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
+                SettingsMenuDivider()
+                SettingsMenuRow("Permissions", Icons.Outlined.VerifiedUser, onOpenPermissions)
+                SettingsMenuDivider()
+                SettingsMenuRow("Feature Request & Issues", Icons.Outlined.AddComment) {
+                    onOpenPage("feature-issue")
+                }
+                SettingsMenuDivider()
+                SettingsMenuRow("Privacy Policy", Icons.Outlined.Lock) { onOpenPage("privacy") }
+            }
+            Spacer(Modifier.height(22.dp))
         }
-        RemindoButton(
-            label = "Review permissions",
-            onClick = onOpenPermissions,
-            modifier = Modifier.fillMaxWidth(),
-            style = RemindoButtonStyle.Secondary
+    }
+}
+
+@Composable
+private fun SettingsMenuRow(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(80.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 22.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = Color(0xFFE0E0E3),
+            modifier = Modifier.size(30.dp)
+        )
+        Text(
+            text = label,
+            color = Color(0xFFF2F2F3),
+            fontSize = 18.sp,
+            lineHeight = 24.sp,
+            modifier = Modifier.padding(start = 18.dp)
         )
     }
 }
 
 @Composable
-private fun ProfileDetailsCard(profile: UserProfile) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            ProfileDetail("Name", profile.name)
-            ProfileDetail("Phone number", profile.phoneNumber)
-            ProfileDetail("Email", profile.email)
-            ProfileDetail("City", profile.city.ifBlank { "Not provided" })
-        }
-    }
+private fun SettingsMenuDivider() {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(SettingsLine))
 }
 
+/** Subtle native Canvas recreation of the reference's dark dust texture. */
 @Composable
-private fun ProfileDetail(label: String, value: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.bodyLarge)
+private fun UniverseDustBackground() {
+    Canvas(Modifier.fillMaxSize()) {
+        drawRect(SettingsBlack)
+        val random = Random(20261214)
+        repeat(1900) {
+            val x = random.nextFloat() * size.width
+            val y = random.nextFloat() * size.height
+            val radius = random.nextFloat() * 1.15f + 0.25f
+            val alpha = random.nextFloat() * 0.19f + 0.025f
+            drawCircle(Color.White.copy(alpha = alpha), radius, androidx.compose.ui.geometry.Offset(x, y))
+        }
     }
 }
