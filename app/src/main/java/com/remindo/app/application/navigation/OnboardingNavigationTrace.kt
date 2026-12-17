@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
 import androidx.compose.runtime.mutableStateListOf
 

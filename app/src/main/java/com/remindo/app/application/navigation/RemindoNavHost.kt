@@ -1,13 +1,13 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
+import com.remindo.app.application.di.RemindoAppContainer
 
 /** Composes the feature-owned navigation graphs for the native Remindo application. */
 @Composable

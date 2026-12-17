@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import android.content.Context
 import android.util.Log
@@ -18,20 +18,20 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.core.presentation.events.NativeUiEventBus
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.onboarding.presentation.OnboardingFeatureEvent
-import com.pixel.callreminderprototype.features.onboarding.presentation.OnboardingGateScreen
-import com.pixel.callreminderprototype.features.onboarding.presentation.OnboardingPermissionAction
-import com.pixel.callreminderprototype.features.onboarding.presentation.OnboardingPermissionsScreen
-import com.pixel.callreminderprototype.features.onboarding.presentation.OnboardingViewModel
-import com.pixel.callreminderprototype.features.profile.presentation.AccountSetupScreen
-import com.pixel.callreminderprototype.features.profile.presentation.CityLocationRequest
-import com.pixel.callreminderprototype.platform.location.CityLocationPermissionHost
-import com.pixel.callreminderprototype.features.profile.presentation.ProfileScreen
-import com.pixel.callreminderprototype.features.profile.presentation.ProfileViewModel
-import com.pixel.callreminderprototype.platform.permission.NativeOnboardingPermissionHost
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.core.presentation.events.NativeUiEventBus
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.onboarding.presentation.OnboardingFeatureEvent
+import com.remindo.app.features.onboarding.presentation.OnboardingGateScreen
+import com.remindo.app.features.onboarding.presentation.OnboardingPermissionAction
+import com.remindo.app.features.onboarding.presentation.OnboardingPermissionsScreen
+import com.remindo.app.features.onboarding.presentation.OnboardingViewModel
+import com.remindo.app.features.profile.presentation.AccountSetupScreen
+import com.remindo.app.features.profile.presentation.CityLocationRequest
+import com.remindo.app.platform.location.CityLocationPermissionHost
+import com.remindo.app.features.profile.presentation.ProfileScreen
+import com.remindo.app.features.profile.presentation.ProfileViewModel
+import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

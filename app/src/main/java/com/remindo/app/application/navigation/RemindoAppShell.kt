@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
-import com.pixel.callreminderprototype.core.navigation.navigateTo
+import com.remindo.app.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.navigateTo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
@@ -43,13 +43,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.core.designsystem.components.NavigationTabSoundPlayer
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoTopAppBar
-import com.pixel.callreminderprototype.core.designsystem.theme.RemindoTheme
-import com.pixel.callreminderprototype.platform.host.ApplyNativeSystemBarStyle
-import com.pixel.callreminderprototype.platform.host.ApplyNativeNavigationBarStyle
-import com.pixel.callreminderprototype.core.presentation.events.NativeUiEventBus
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.core.designsystem.components.NavigationTabSoundPlayer
+import com.remindo.app.core.designsystem.components.RemindoTopAppBar
+import com.remindo.app.core.designsystem.theme.RemindoTheme
+import com.remindo.app.platform.host.ApplyNativeSystemBarStyle
+import com.remindo.app.platform.host.ApplyNativeNavigationBarStyle
+import com.remindo.app.core.presentation.events.NativeUiEventBus
 
 private val RootNavBrown = Color(0xFF362013)
 private val RootNavSelected = Color(0xFFE3CEAE)

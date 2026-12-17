@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -23,13 +23,13 @@ import androidx.navigation.NavType
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderCalendarScreen
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderDetailScreen
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderEditorScreen
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderHomeScreen
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderViewModel
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.reminders.presentation.ReminderCalendarScreen
+import com.remindo.app.features.reminders.presentation.ReminderDetailScreen
+import com.remindo.app.features.reminders.presentation.ReminderEditorScreen
+import com.remindo.app.features.reminders.presentation.ReminderHomeScreen
+import com.remindo.app.features.reminders.presentation.ReminderViewModel
 
 /** Registers reminder destinations while keeping their existing ViewModel scopes and routes. */
 fun NavGraphBuilder.registerReminderDestinations(
