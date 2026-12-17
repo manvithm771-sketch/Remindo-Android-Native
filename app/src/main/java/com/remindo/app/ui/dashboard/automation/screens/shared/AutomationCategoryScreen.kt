@@ -66,11 +66,15 @@ internal fun AutomationCategoryScreen(
                 Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AutomationInk)
             }
             Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            FloatingActionButton(
-                onClick = onAdd,
-                containerColor = AutomationGreen,
-                contentColor = Color.White
-            ) { Icon(Icons.Default.Add, contentDescription = "Add $title") }
+            androidx.compose.material3.TextButton(onClick = onAdd) {
+                val addLabel = when (category) {
+                    "tablets" -> "Add Tablet Reminder"
+                    "auto" -> "Add Auto Reminder"
+                    "hydration" -> "Add Hydration Reminder"
+                    else -> "Add $title"
+                }
+                Text(addLabel, color = AutomationGreen)
+            }
         }
         when (val data = state.automations) {
             RemindoUiState.Loading -> Text("Loading reminders…", color = AutomationInk, modifier = Modifier.padding(top = 24.dp))
