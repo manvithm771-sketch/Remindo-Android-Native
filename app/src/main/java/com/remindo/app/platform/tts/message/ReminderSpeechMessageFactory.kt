@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.tts
+package com.remindo.app.platform.tts.message
 
 import java.time.LocalTime
 
