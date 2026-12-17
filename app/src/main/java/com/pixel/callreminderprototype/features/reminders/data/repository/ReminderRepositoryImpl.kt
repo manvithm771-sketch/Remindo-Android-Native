@@ -1,95 +1,82 @@
 package com.pixel.callreminderprototype.features.reminders.data.repository
 
-import android.content.Context
-import com.pixel.callreminderprototype.features.reminders.data.local.ReminderLocalDataSource
+import androidx.room.withTransaction
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
+import com.pixel.callreminderprototype.core.data.local.room.toDomain
+import com.pixel.callreminderprototype.core.data.local.room.toEntity
 import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
 import com.pixel.callreminderprototype.features.reminders.domain.repository.ReminderRepository
 import com.pixel.callreminderprototype.features.reminders.domain.scheduling.ReminderAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Owns reminder collection persistence and its matching Android alarm lifecycle.
- *
- * Store schema, migration, alarm identity and scheduling policy remain in their
- * existing dedicated owners. Callers use this repository for collection-level
- * state changes so the compatibility bridge does not orchestrate alarms.
- */
+/** Room-backed reminder repository; alarm scheduling follows committed database changes. */
 class ReminderRepositoryImpl(
-    context: Context,
+    private val database: RemindoDatabase,
     private val alarmController: ReminderAlarmController
 ) : ReminderRepository {
-    private val appContext = context.applicationContext
+    private val dao get() = database.reminderDao()
 
     override suspend fun getAll(): List<ReminderItem> = withContext(Dispatchers.IO) {
-        ReminderLocalDataSource.all(appContext).toList()
+        dao.getAll().map { it.toDomain() }
     }
 
     override suspend fun save(item: ReminderItem) {
         withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.save(appContext, item)
+            dao.upsert(item.toEntity())
             if (item.enabled) alarmController.schedule(item) else alarmController.cancel(item.id)
         }
     }
 
     override suspend fun replaceAll(items: List<ReminderItem>) {
         withContext(Dispatchers.IO) {
-            val previousItems = ReminderLocalDataSource.all(appContext)
-            ReminderLocalDataSource.saveAll(appContext, items)
-
-            // Preserve the legacy bridge rule: cancel old alarms when their
-            // record disappears or is replaced by a disabled record.
-            previousItems
-                .filter { previous ->
-                    items.none { next -> next.id == previous.id && next.enabled }
-                }
-                .forEach { previous -> alarmController.cancel(previous.id) }
-
-            // Recreate/update every enabled alarm from the committed collection.
-            items.filter { it.enabled }.forEach { item ->
-                alarmController.schedule(item)
+            val previous = database.withTransaction {
+                val old = dao.getAll().map { it.toDomain() }
+                dao.deleteAll()
+                dao.upsertAll(items.map { it.toEntity() })
+                old
             }
+            previous.filter { old -> items.none { it.id == old.id && it.enabled } }
+                .forEach { alarmController.cancel(it.id) }
+            items.forEach { if (it.enabled) alarmController.schedule(it) }
         }
     }
 
     override suspend fun setEnabled(id: String, enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            val existing = ReminderLocalDataSource.all(appContext).firstOrNull { it.id == id } ?: return@withContext
-            ReminderLocalDataSource.setEnabled(appContext, id, enabled)
-            if (enabled) alarmController.schedule(existing.copy(enabled = true)) else alarmController.cancel(id)
+            val existing = dao.getAll().firstOrNull { it.id == id } ?: return@withContext
+            dao.setEnabled(id, enabled)
+            if (enabled) alarmController.schedule(existing.toDomain().copy(enabled = true))
+            else alarmController.cancel(id)
         }
     }
 
     override suspend fun hideOneTimeReminderFromHome(id: String) {
-        withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.hideFromHome(appContext, id)
-        }
+        withContext(Dispatchers.IO) { dao.hideFromHome(id) }
     }
 
     override suspend fun rescheduleRecurringReminder(id: String) {
         withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.all(appContext).firstOrNull { it.id == id }
-                ?.let { alarmController.schedule(it) }
+            dao.getAll().firstOrNull { it.id == id }?.toDomain()?.let { alarmController.schedule(it) }
         }
     }
 
     override suspend fun markOccurrenceCompleted(id: String, occurrenceTimeMillis: Long) {
-        withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.markOccurrenceCompleted(appContext, id, occurrenceTimeMillis)
-        }
+        withContext(Dispatchers.IO) { dao.markOccurrenceCompleted(id, occurrenceTimeMillis) }
     }
 
     override suspend fun reconcileAlarms() {
         withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.all(appContext).forEach { item ->
-                if (item.enabled) alarmController.schedule(item) else alarmController.cancel(item.id)
+            dao.getAll().forEach { item ->
+                val reminder = item.toDomain()
+                if (reminder.enabled) alarmController.schedule(reminder) else alarmController.cancel(reminder.id)
             }
         }
     }
 
     override suspend fun delete(id: String) {
         withContext(Dispatchers.IO) {
-            ReminderLocalDataSource.delete(appContext, id)
+            dao.delete(id)
             alarmController.cancel(id)
         }
     }
