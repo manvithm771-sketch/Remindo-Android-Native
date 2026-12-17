@@ -40,7 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.core.designsystem.components.NativeBrushStrokeRow
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.reminders.domain.model.ReminderItem
 import java.text.DateFormat
@@ -154,7 +154,7 @@ private fun ReminderCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp)) {
-            NativeBrushStrokeRow(
+            BrushStrokeRow(
                 index = index,
                 title = item.title,
                 subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)

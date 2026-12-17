@@ -35,7 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.core.designsystem.components.NativeTimeWheelField
+import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.core.designsystem.components.SwipeActionButton
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.domain.model.AutomationItem

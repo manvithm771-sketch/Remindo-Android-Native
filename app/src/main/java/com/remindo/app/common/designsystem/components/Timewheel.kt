@@ -142,7 +142,7 @@ internal object NativeTimeWheel {
 
 /** Native three-column 12-hour wheel port of the React TimePickerField. */
 @Composable
-internal fun NativeTimeWheelField(
+internal fun Timewheel(
     hour24: Int,
     minute: Int,
     isEmpty: Boolean,

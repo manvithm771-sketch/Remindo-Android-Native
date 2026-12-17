@@ -29,7 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.remindo.app.core.designsystem.components.NativeTimeWheelField
+import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.core.designsystem.components.SwipeActionButton
 import com.remindo.app.features.reminders.domain.model.ReminderItem
 import java.text.DateFormat
@@ -105,7 +105,7 @@ internal fun ReminderEditorScreen(
                 Icon(Icons.Default.CalendarMonth, contentDescription = null)
                 Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1)
             }
-            NativeTimeWheelField(
+            Timewheel(
                 hour24 = hour,
                 minute = minute,
                 isEmpty = !hasTime,

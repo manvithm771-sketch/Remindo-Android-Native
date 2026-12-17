@@ -33,7 +33,7 @@ private val BrushRowPaper = Color(0xFFF3D8B0)
  * The brush texture is drawn locally so this component has no WebView asset dependency.
  */
 @Composable
-fun NativeBrushStrokeRow(
+fun BrushStrokeRow(
     index: Int,
     title: String,
     subtitle: String? = null,

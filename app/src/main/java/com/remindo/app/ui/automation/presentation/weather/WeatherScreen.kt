@@ -30,7 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.core.designsystem.components.NativeBrushStrokeRow
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.core.designsystem.components.RemindoButton
 import com.remindo.app.core.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
@@ -154,7 +154,7 @@ fun WeatherScreen(
                 }.time
                 val timeLabel = DateFormat.getTimeInstance(DateFormat.SHORT).format(time)
                 val dayLabel = item.days.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "Every day"
-                NativeBrushStrokeRow(
+                BrushStrokeRow(
                     index = index,
                     title = "Weather Report ${item.city}",
                     subtitle = "$dayLabel\n$timeLabel",
