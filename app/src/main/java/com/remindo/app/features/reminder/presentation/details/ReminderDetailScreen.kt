@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.reminders.presentation
+package com.remindo.app.features.reminders.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.pixel.callreminderprototype.core.designsystem.components.SwipeActionButton
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.core.designsystem.components.SwipeActionButton
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

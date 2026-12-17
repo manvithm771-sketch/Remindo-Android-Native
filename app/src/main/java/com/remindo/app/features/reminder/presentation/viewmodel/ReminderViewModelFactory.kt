@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.reminders.presentation
+package com.remindo.app.features.reminders.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pixel.callreminderprototype.features.reminders.domain.repository.ReminderRepository
+import com.remindo.app.features.reminders.domain.repository.ReminderRepository
 
 /** Creates the reminder presentation model from its domain repository contract. */
 class ReminderViewModelFactory(

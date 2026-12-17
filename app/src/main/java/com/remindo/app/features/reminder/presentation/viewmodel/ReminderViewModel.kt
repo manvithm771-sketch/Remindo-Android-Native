@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.features.reminders.presentation
+package com.remindo.app.features.reminders.presentation
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
-import com.pixel.callreminderprototype.features.reminders.domain.repository.ReminderRepository
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoViewModel
+import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.features.reminders.domain.repository.ReminderRepository
 import kotlinx.coroutines.launch
 
 /** Owns reminder feature state and delegates persistence/scheduling to its repository. */
