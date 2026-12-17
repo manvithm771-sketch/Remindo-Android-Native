@@ -27,7 +27,7 @@ class RemindoRoomConverters {
         StorageMetadataEntity::class
     ],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 @TypeConverters(RemindoRoomConverters::class)
 abstract class RemindoDatabase : RoomDatabase() {
