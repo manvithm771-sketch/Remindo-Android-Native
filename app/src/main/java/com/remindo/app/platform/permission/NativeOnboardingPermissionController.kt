@@ -43,7 +43,13 @@ internal class NativeOnboardingPermissionController(
         ) == PackageManager.PERMISSION_GRANTED
         val exactAlarmsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             activity.getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
-        val callingAccountEnabled = telecom?.isIncomingCallPermitted(accountHandle) == true
+        // Remindo registers a managed call-provider account. The enabled-account
+        // list is protected by READ_PHONE_STATE and reflects the user's setting.
+        // isIncomingCallPermitted() is not an account-enabled check and can throw
+        // MANAGE_OWN_CALLS SecurityException on devices that enforce that permission.
+        val callingAccountEnabled = phoneStateGranted && runCatching {
+            telecom?.callCapablePhoneAccounts?.contains(accountHandle) == true
+        }.getOrDefault(false)
 
         return OnboardingPermissionStatus(
             notifications = notificationsGranted,
