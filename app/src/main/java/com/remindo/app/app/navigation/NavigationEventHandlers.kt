@@ -21,7 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.remindo.app.common.designsystem.components.RemindoCard
-import com.remindo.app.common.presentation.events.NativeUiEventBus
+import com.remindo.app.core.presentation.events.NativeUiEventBus
 import com.remindo.app.features.automation.presentation.AutomationFeatureEvent
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.reminders.presentation.ReminderFeatureEvent

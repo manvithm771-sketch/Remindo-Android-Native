@@ -36,7 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.Timewheel
-import com.remindo.app.core.designsystem.components.SwipeActionButton
+import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.DateFormat

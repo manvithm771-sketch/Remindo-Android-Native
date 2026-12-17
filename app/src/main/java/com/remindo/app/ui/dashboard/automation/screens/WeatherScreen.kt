@@ -31,8 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.BrushStrokeRow
-import com.remindo.app.core.designsystem.components.RemindoButton
-import com.remindo.app.core.designsystem.components.RemindoButtonStyle
+import com.remindo.app.common.designsystem.components.RemindoButton
+import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.weather.model.DetailedWeather
 import com.remindo.app.domain.weather.model.WeatherSettings

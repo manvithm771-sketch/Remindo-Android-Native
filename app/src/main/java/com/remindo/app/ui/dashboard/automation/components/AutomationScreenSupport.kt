@@ -78,7 +78,7 @@ internal fun AutomationDotClock(modifier: Modifier = Modifier) {
 
     Canvas(modifier = modifier.fillMaxWidth().height(94.dp)) {
         val chars = time.filter { it.isDigit() || it == ':' }
-        val columnCount = chars.sumOf { if (it == ':') 1 else 5 } + chars.size - 1
+        val columnCount = chars.fold(0) { total, char -> total + if (char == ':') 1 else 5 } + chars.length - 1
         val cell = (size.width / (columnCount + 2)).coerceAtMost(size.height / 8.5f)
         val radius = cell * 0.28f
         val totalWidth = (columnCount - 1) * cell

@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.remindo.app.core.designsystem.components.SwipeActionButton
+import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.SimpleDateFormat
 import java.util.Date

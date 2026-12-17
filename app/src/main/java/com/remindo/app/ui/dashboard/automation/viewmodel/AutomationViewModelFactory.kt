@@ -2,7 +2,7 @@ package com.remindo.app.features.automation.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.remindo.app.features.automation.domain.repository.AutomationRepository
+import com.remindo.app.domain.automation.repository.AutomationRepository
 
 /** Creates the Automation presentation model from its domain repository contract. */
 class AutomationViewModelFactory(

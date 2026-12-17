@@ -23,7 +23,7 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.common.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationCategoryScreen
 import com.remindo.app.features.automation.presentation.AutomationEditorScreen
 import com.remindo.app.features.automation.presentation.AutomationScreen

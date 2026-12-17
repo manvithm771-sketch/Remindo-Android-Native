@@ -16,7 +16,7 @@ import com.remindo.app.common.designsystem.components.RemindoLoadingState
 import com.remindo.app.common.designsystem.components.RemindoTextField
 import com.remindo.app.common.designsystem.components.RemindoTopAppBar
 import com.remindo.app.common.designsystem.theme.RemindoTheme
-import com.remindo.app.common.designsystem.tokens.RemindoSpacing
+import com.remindo.app.core.designsystem.tokens.RemindoSpacing
 
 @Preview(showBackground = true, name = "Remindo design system")
 @Composable

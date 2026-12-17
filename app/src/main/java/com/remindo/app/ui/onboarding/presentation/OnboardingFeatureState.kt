@@ -1,6 +1,6 @@
 package com.remindo.app.features.onboarding.presentation
 
-import com.remindo.app.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
 
 data class OnboardingFeatureState(
     val permissionStatus: OnboardingPermissionStatus? = null,

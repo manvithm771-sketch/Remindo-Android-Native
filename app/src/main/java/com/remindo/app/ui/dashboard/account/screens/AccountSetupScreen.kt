@@ -26,8 +26,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.core.designsystem.components.RemindoButton
-import com.remindo.app.core.designsystem.components.RemindoTextField
+import com.remindo.app.common.designsystem.components.RemindoButton
+import com.remindo.app.common.designsystem.components.RemindoTextField
 import com.remindo.app.core.presentation.state.RemindoUiState
 
 /** Request contract injected by application navigation; this feature does not depend on Android hosts. */
@@ -54,7 +54,7 @@ fun AccountSetupScreen(
             when (event) {
                 is ProfileFeatureEvent.ProfileSaved -> {
                     Log.i("RemindoOnboarding", "PROFILE_SAVED_EVENT_RECEIVED")
-                    com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE saved event received")
+                    com.remindo.app.app.navigation.OnboardingNavigationTrace.record("PROFILE saved event received")
                     onSaved()
                 }
                 is ProfileFeatureEvent.ShowMessage -> Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
@@ -124,7 +124,7 @@ fun AccountSetupScreen(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !state.isSaving && !isLoading,
-                style = com.remindo.app.core.designsystem.components.RemindoButtonStyle.Secondary
+                style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Secondary
             )
         }
 
@@ -150,7 +150,7 @@ fun AccountSetupScreen(
                 onClick = onBack,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !state.isSaving,
-                style = com.remindo.app.core.designsystem.components.RemindoButtonStyle.Text
+                style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Text
             )
         }
     }

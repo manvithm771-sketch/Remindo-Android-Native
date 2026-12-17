@@ -1,6 +1,6 @@
 package com.remindo.app.features.profile.data.mapper
 
-import com.remindo.app.features.profile.domain.model.UserProfile
+import com.remindo.app.domain.settings.model.UserProfile
 import org.json.JSONObject
 import java.util.Locale
 

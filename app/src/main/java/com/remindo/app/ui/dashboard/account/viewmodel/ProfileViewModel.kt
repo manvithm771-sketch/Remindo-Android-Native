@@ -63,7 +63,7 @@ class ProfileViewModel(
 
     fun saveProfile() {
         Log.i("RemindoOnboarding", "SAVE_TAPPED")
-        com.remindo.app.application.navigation.OnboardingNavigationTrace.record("SAVE tapped")
+        com.remindo.app.app.navigation.OnboardingNavigationTrace.record("SAVE tapped")
         val current = uiState.value
         if (current.isSaving) return
 
@@ -107,7 +107,7 @@ class ProfileViewModel(
                 )
                 repository.saveProfile(savedProfile)
                 Log.i("RemindoOnboarding", "PROFILE_REPOSITORY_SAVE_OK")
-                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE repository save OK")
+                com.remindo.app.app.navigation.OnboardingNavigationTrace.record("PROFILE repository save OK")
                 updateUiState {
                     it.copy(
                         profile = RemindoUiState.Success(savedProfile),
@@ -119,11 +119,11 @@ class ProfileViewModel(
                     )
                 }
                 Log.i("RemindoOnboarding", "PROFILE_SAVED_EVENT_EMIT")
-                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE saved event emitted")
+                com.remindo.app.app.navigation.OnboardingNavigationTrace.record("PROFILE saved event emitted")
                 sendUiEvent(ProfileFeatureEvent.ProfileSaved)
             } catch (error: Exception) {
                 Log.e("RemindoOnboarding", "PROFILE_SAVE_FAILED", error)
-                com.remindo.app.application.navigation.OnboardingNavigationTrace.record("PROFILE SAVE FAILED: ${error.javaClass.simpleName}")
+                com.remindo.app.app.navigation.OnboardingNavigationTrace.record("PROFILE SAVE FAILED: ${error.javaClass.simpleName}")
                 updateUiState { it.copy(isSaving = false) }
                 sendUiEvent(ProfileFeatureEvent.ShowMessage("Unable to save your profile. Please try again."))
             }

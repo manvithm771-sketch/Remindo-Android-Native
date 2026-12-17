@@ -19,8 +19,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.common.presentation.events.NativeUiEventBus
-import com.remindo.app.common.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.events.NativeUiEventBus
+import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.onboarding.presentation.OnboardingFeatureEvent
 import com.remindo.app.features.onboarding.presentation.OnboardingGateScreen
 import com.remindo.app.features.onboarding.presentation.OnboardingPermissionAction

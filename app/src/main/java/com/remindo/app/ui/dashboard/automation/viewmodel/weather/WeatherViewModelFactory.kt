@@ -2,7 +2,7 @@ package com.remindo.app.features.weather.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.remindo.app.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.domain.weather.repository.WeatherRepository
 
 /** Creates the Weather presentation model from its domain repository contract. */
 class WeatherViewModelFactory(

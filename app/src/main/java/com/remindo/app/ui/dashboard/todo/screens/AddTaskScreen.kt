@@ -28,8 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.remindo.app.core.designsystem.components.RemindoButton
-import com.remindo.app.core.designsystem.components.RemindoTextField
+import com.remindo.app.common.designsystem.components.RemindoButton
+import com.remindo.app.common.designsystem.components.RemindoTextField
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

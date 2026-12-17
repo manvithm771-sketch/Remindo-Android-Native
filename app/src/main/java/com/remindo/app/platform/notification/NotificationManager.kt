@@ -1,9 +1,13 @@
 package com.remindo.app.platform.notification
 
-/**
- * Central entry point for posting and cancelling Remindo notifications.
- *
- * Shared Android notification operations belong here; notification content
- * remains in the three type-specific notification builders.
- */
-internal object NotificationManager
+import android.content.Context
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.NotificationCompat
+
+internal object NotificationManager {
+    fun show(context: Context, id: Int, notification: android.app.Notification) {
+        runCatching {
+            NotificationManagerCompat.from(context.applicationContext).notify(id, notification)
+        }
+    }
+}

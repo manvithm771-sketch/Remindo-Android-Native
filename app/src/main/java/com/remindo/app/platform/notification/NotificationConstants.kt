@@ -1,9 +1,7 @@
 package com.remindo.app.platform.notification
 
-/**
- * Shared stable identifiers used by Remindo's notification infrastructure.
- *
- * Add channel IDs, notification ID conventions, and Intent extra keys here
- * when their concrete contracts are implemented.
- */
-internal object NotificationConstants
+internal object NotificationConstants {
+    const val REMINDER_CHANNEL_ID = "remindo_reminders"
+    const val REMINDER_CHANNEL_NAME = "Reminders"
+    const val REMINDER_NOTIFICATION_ID_BASE = 20_000
+}

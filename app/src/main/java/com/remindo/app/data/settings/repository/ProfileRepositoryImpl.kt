@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.profile.data.repository
+package com.remindo.app.features.profile.data.repository
 
 import androidx.room.withTransaction
 import android.content.Context

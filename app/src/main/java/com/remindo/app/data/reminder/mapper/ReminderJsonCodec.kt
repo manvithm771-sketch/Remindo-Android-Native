@@ -1,6 +1,6 @@
 package com.remindo.app.features.reminders.data.mapper
 
-import com.remindo.app.features.reminders.domain.model.ReminderItem
+import com.remindo.app.domain.reminder.model.ReminderItem
 import org.json.JSONArray
 import org.json.JSONObject
 
