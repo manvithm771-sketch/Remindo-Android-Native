@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.navigation
+package com.remindo.app.core.navigation
 
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController

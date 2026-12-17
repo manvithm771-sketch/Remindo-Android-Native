@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.presentation.state
+package com.remindo.app.core.presentation.state
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.channels.Channel

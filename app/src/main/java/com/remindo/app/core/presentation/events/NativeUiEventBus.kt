@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.presentation.events
+package com.remindo.app.core.presentation.events
 
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow

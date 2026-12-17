@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.presentation.state
+package com.remindo.app.core.presentation.state
 
 /**
  * Standard state for native feature screens.
