@@ -83,7 +83,7 @@ internal fun AutomationDotClock(modifier: Modifier = Modifier) {
         val radius = cell * 0.28f
         val totalWidth = (columnCount - 1) * cell
         val left = (size.width - totalWidth) / 2f
-        val top = (size.height - 6 * cell) / 2f
+        val top = (size.height - 7 * cell) / 2f
         var column = 0
         chars.forEachIndexed { index, char ->
             if (char == ':') {

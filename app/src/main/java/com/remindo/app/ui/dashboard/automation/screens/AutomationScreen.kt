@@ -39,8 +39,6 @@ internal fun AutomationScreen(
     onOpenCategory: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val saved = (state.automations as? RemindoUiState.Success)?.data.orEmpty()
-
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
@@ -74,7 +72,7 @@ internal fun AutomationScreen(
                     Text("Location selected", color = AutomationInk, fontSize = 12.sp, maxLines = 1)
                 }
                 Row(
-                    modifier = Modifier.fillMaxSize().padding(top = 3.dp),
+                    modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("🌤️", fontSize = 48.sp)
