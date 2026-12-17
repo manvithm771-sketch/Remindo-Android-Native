@@ -1,18 +1,15 @@
 package com.remindo.app.app.navigation
 
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
-/**
- * Maps native top-level destinations to the shared Remindo root navigation.
- * Nested screens intentionally return null so they do not acquire a root tab bar.
- */
+/** Resolves which dashboard owns the currently visible root destination. */
 internal object NativeNavigationPolicy {
     fun rootSelection(route: String?): RemindoDestination? = when (route) {
         RemindoDestination.Home.route,
         RemindoDestination.Reminders.route -> RemindoDestination.Reminders
-
         RemindoDestination.Automation.route -> RemindoDestination.Automation
         RemindoDestination.Todo.route -> RemindoDestination.Todo
+        RemindoDestination.Profile.route -> RemindoDestination.Profile
         else -> null
     }
 }

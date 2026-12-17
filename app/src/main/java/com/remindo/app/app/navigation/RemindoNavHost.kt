@@ -1,6 +1,6 @@
 package com.remindo.app.app.navigation
 
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -9,7 +9,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.remindo.app.di.RemindoAppContainer
 
-/** Composes the feature-owned navigation graphs for the native Remindo application. */
+/** Composes the four dashboard graphs and their registered subpage destinations. */
 @Composable
 fun RemindoNavHost(
     navController: NavHostController,

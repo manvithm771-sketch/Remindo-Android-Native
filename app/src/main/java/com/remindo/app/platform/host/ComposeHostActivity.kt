@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.view.WindowCompat
 import com.remindo.app.app.navigation.RemindoAppShell
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.app.RemindoApplication
 import com.remindo.app.platform.lifecycle.RemindoHostLifecycle
 import com.remindo.app.platform.location.CityLocationPermissionController

@@ -1,6 +1,6 @@
 package com.remindo.app.platform.host
 
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 /** Route-specific navigation-bar appearance; calendar surfaces use a black system bar. */
 internal object NavigationBarPolicy {

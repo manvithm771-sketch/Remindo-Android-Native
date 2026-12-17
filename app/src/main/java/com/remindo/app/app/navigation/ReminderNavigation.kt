@@ -1,6 +1,6 @@
 package com.remindo.app.app.navigation
 
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement

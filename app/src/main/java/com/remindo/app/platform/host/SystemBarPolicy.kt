@@ -1,6 +1,6 @@
 package com.remindo.app.platform.host
 
-import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 /**
  * Single route-to-status-bar policy for the native Compose host.
