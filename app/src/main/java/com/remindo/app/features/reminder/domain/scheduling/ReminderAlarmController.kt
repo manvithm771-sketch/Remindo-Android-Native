@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.reminders.domain.scheduling
+package com.remindo.app.features.reminders.domain.scheduling
 
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 
 /** Feature-facing contract for scheduling a reminder with the host platform. */
 interface ReminderAlarmController {

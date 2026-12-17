@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.reminders.presentation
+package com.remindo.app.features.reminders.presentation
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.background
@@ -29,9 +29,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.pixel.callreminderprototype.core.designsystem.components.NativeTimeWheelField
-import com.pixel.callreminderprototype.core.designsystem.components.SwipeActionButton
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.core.designsystem.components.NativeTimeWheelField
+import com.remindo.app.core.designsystem.components.SwipeActionButton
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date

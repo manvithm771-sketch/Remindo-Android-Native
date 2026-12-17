@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.reminders.domain.repository
+package com.remindo.app.features.reminders.domain.repository
 
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 
 /** Domain contract for reminder records and their lifecycle operations. */
 interface ReminderRepository {

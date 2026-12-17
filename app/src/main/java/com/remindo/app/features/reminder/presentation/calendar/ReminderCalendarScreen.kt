@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.reminders.presentation
+package com.remindo.app.features.reminders.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,8 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
