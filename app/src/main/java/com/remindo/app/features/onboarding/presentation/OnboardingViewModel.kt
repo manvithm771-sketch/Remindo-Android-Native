@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.onboarding.presentation
+package com.remindo.app.features.onboarding.presentation
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
-import com.pixel.callreminderprototype.features.onboarding.domain.model.OnboardingPermissionStatus
+import com.remindo.app.core.presentation.state.RemindoViewModel
+import com.remindo.app.features.onboarding.domain.model.OnboardingPermissionStatus
 import kotlinx.coroutines.launch
 
 /** Owns onboarding permission snapshot state and emits platform-action requests. */

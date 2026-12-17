@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.reminders.data.mapper
+package com.remindo.app.features.reminders.data.mapper
 
-import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
+import com.remindo.app.features.reminders.domain.model.ReminderItem
 import org.json.JSONArray
 import org.json.JSONObject
 

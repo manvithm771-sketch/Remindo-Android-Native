@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.reminders.domain.model
+package com.remindo.app.features.reminders.domain.model
 
 /** Native reminder record persisted by the reminders local data source. */
 data class ReminderItem(
