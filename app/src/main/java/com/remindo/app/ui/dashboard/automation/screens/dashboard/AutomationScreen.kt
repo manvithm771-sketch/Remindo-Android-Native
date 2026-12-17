@@ -53,8 +53,8 @@ internal fun AutomationScreen(
         modifier = Modifier.fillMaxSize().background(AutomationPaper).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("Daily Automation", style = MaterialTheme.typography.headlineMedium, color = AutomationInk, fontWeight = FontWeight.Bold)
-        Text("Manage your recurring Auto, Tablets and Hydration reminders.", color = AutomationInk.copy(alpha = 0.72f))
+        Text("Automation", style = MaterialTheme.typography.headlineMedium, color = AutomationInk, fontWeight = FontWeight.Bold)
+        Text("Manage Weather, Tablets, Auto and Hydration.", color = AutomationInk.copy(alpha = 0.72f))
         when (val records = state.automations) {
             RemindoUiState.Loading -> Text("Loading automations…", color = AutomationInk)
             is RemindoUiState.Error -> Text(records.message, color = AutomationInk)
