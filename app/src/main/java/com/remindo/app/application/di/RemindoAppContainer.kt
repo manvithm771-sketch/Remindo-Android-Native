@@ -1,21 +1,21 @@
-package com.pixel.callreminderprototype.application.di
+package com.remindo.app.application.di
 
 import android.content.Context
-import com.pixel.callreminderprototype.application.session.AppSessionCoordinator
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
-import com.pixel.callreminderprototype.features.automation.data.repository.AutomationRepositoryImpl
-import com.pixel.callreminderprototype.platform.alarm.AndroidAutomationAlarmController
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationViewModelFactory
-import com.pixel.callreminderprototype.features.profile.data.repository.ProfileRepositoryImpl
-import com.pixel.callreminderprototype.features.profile.presentation.ProfileViewModelFactory
-import com.pixel.callreminderprototype.features.reminders.data.repository.ReminderRepositoryImpl
-import com.pixel.callreminderprototype.platform.alarm.AndroidReminderAlarmController
-import com.pixel.callreminderprototype.platform.alarm.AndroidWeatherAlarmController
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderViewModelFactory
-import com.pixel.callreminderprototype.features.todo.data.repository.TodoRepositoryImpl
-import com.pixel.callreminderprototype.features.todo.presentation.TodoViewModelFactory
-import com.pixel.callreminderprototype.features.weather.data.repository.WeatherRepositoryImpl
-import com.pixel.callreminderprototype.features.weather.presentation.WeatherViewModelFactory
+import com.remindo.app.application.session.AppSessionCoordinator
+import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.features.automation.data.repository.AutomationRepositoryImpl
+import com.remindo.app.platform.alarm.AndroidAutomationAlarmController
+import com.remindo.app.features.automation.presentation.AutomationViewModelFactory
+import com.remindo.app.features.profile.data.repository.ProfileRepositoryImpl
+import com.remindo.app.features.profile.presentation.ProfileViewModelFactory
+import com.remindo.app.features.reminders.data.repository.ReminderRepositoryImpl
+import com.remindo.app.platform.alarm.AndroidReminderAlarmController
+import com.remindo.app.platform.alarm.AndroidWeatherAlarmController
+import com.remindo.app.features.reminders.presentation.ReminderViewModelFactory
+import com.remindo.app.features.todo.data.repository.TodoRepositoryImpl
+import com.remindo.app.features.todo.presentation.TodoViewModelFactory
+import com.remindo.app.features.weather.data.repository.WeatherRepositoryImpl
+import com.remindo.app.features.weather.presentation.WeatherViewModelFactory
 
 /** Single application composition root for the Room-backed native app. */
 class RemindoAppContainer(context: Context) {

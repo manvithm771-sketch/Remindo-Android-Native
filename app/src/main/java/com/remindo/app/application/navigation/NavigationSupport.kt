@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,16 +20,16 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoCard
-import com.pixel.callreminderprototype.core.presentation.events.NativeUiEventBus
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationFeatureEvent
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationViewModel
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderFeatureEvent
-import com.pixel.callreminderprototype.features.reminders.presentation.ReminderViewModel
-import com.pixel.callreminderprototype.features.todo.presentation.TodoFeatureEvent
-import com.pixel.callreminderprototype.features.todo.presentation.TodoViewModel
-import com.pixel.callreminderprototype.features.weather.presentation.WeatherFeatureEvent
-import com.pixel.callreminderprototype.features.weather.presentation.WeatherViewModel
+import com.remindo.app.core.designsystem.components.RemindoCard
+import com.remindo.app.core.presentation.events.NativeUiEventBus
+import com.remindo.app.features.automation.presentation.AutomationFeatureEvent
+import com.remindo.app.features.automation.presentation.AutomationViewModel
+import com.remindo.app.features.reminders.presentation.ReminderFeatureEvent
+import com.remindo.app.features.reminders.presentation.ReminderViewModel
+import com.remindo.app.features.todo.presentation.TodoFeatureEvent
+import com.remindo.app.features.todo.presentation.TodoViewModel
+import com.remindo.app.features.weather.presentation.WeatherFeatureEvent
+import com.remindo.app.features.weather.presentation.WeatherViewModel
 
 @Composable
 internal fun ReminderEventEffect(viewModel: ReminderViewModel) {

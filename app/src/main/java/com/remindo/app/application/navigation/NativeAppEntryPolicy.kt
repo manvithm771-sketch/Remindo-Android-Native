@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
 /**
  * Resolves the native app's first-run gate without performing navigation.

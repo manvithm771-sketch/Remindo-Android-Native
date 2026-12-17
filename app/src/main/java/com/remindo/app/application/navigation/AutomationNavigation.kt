@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.application.navigation
+package com.remindo.app.application.navigation
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.core.navigation.RemindoDestination
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +22,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
-import com.pixel.callreminderprototype.application.di.RemindoAppContainer
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationCategoryScreen
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationEditorScreen
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationOverviewScreen
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationViewModel
-import com.pixel.callreminderprototype.features.weather.presentation.WeatherScreen
-import com.pixel.callreminderprototype.features.weather.presentation.WeatherViewModel
+import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.automation.presentation.AutomationCategoryScreen
+import com.remindo.app.features.automation.presentation.AutomationEditorScreen
+import com.remindo.app.features.automation.presentation.AutomationOverviewScreen
+import com.remindo.app.features.automation.presentation.AutomationViewModel
+import com.remindo.app.features.weather.presentation.WeatherScreen
+import com.remindo.app.features.weather.presentation.WeatherViewModel
 
 /** Registers weather and automation destinations, including their shared editor route. */
 fun NavGraphBuilder.registerAutomationDestinations(
@@ -45,7 +45,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 ?.filter { it.type == "WEATHER" }
                 ?.sortedWith(compareBy({ it.hour }, { it.minute }))
                 ?.map { item ->
-                    com.pixel.callreminderprototype.features.weather.presentation.WeatherScheduledReport(
+                    com.remindo.app.features.weather.presentation.WeatherScheduledReport(
                         id = item.id,
                         city = item.city,
                         hour = item.hour,
