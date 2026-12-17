@@ -47,6 +47,12 @@ object RemindoDatabaseProvider {
             instance ?: build(context.applicationContext).also { instance = it }
         }
 
+    @Synchronized
+    fun resetForTests() {
+        instance?.close()
+        instance = null
+    }
+
     private fun build(context: Context): RemindoDatabase {
         val importer = LegacyStorageImporter(context)
         return Room.databaseBuilder(
