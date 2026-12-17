@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.designsystem.components
+package com.remindo.app.core.designsystem.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
@@ -11,8 +11,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.pixel.callreminderprototype.core.designsystem.tokens.RemindoShapes
-import com.pixel.callreminderprototype.core.designsystem.tokens.RemindoSpacing
+import com.remindo.app.core.designsystem.tokens.RemindoShapes
+import com.remindo.app.core.designsystem.tokens.RemindoSpacing
 
 /**
  * Reusable content surface. It deliberately knows nothing about reminders,
