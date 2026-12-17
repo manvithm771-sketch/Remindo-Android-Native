@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.host
+package com.remindo.app.platform.host
 
 import android.app.Activity
 import android.content.Context
@@ -15,10 +15,10 @@ import androidx.core.view.WindowCompat
  * navigation-bar styling, edge-to-edge layout, or Activity ownership.
  */
 @Composable
-internal fun ApplyNativeSystemBarStyle(route: String?) {
+internal fun ApplySystemBarStyle(route: String?) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
-    val style = NativeSystemBarPolicy.forDestination(route)
+    val style = SystemBarPolicy.forDestination(route)
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
@@ -29,10 +29,10 @@ internal fun ApplyNativeSystemBarStyle(route: String?) {
 }
 
 @Composable
-internal fun ApplyNativeNavigationBarStyle(route: String?) {
+internal fun ApplyNavigationBarStyle(route: String?) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
-    val style = NativeNavigationBarPolicy.forDestination(route)
+    val style = NavigationBarPolicy.forDestination(route)
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect

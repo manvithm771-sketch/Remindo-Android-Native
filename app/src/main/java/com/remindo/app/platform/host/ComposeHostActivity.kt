@@ -28,7 +28,7 @@ import com.remindo.app.platform.tts.NativeSpeechHost
  * navigation bar; the active Compose destination owns status-bar colour and
  * status-icon contrast through ApplyNativeSystemBarStyle.
  */
-open class NativeComposeHostActivity :
+open class ComposeHostActivity :
     ComponentActivity(),
     CityLocationPermissionHost,
     NativeOnboardingPermissionHost,

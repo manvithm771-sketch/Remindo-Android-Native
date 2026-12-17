@@ -1,13 +1,13 @@
-package com.pixel.callreminderprototype.platform.host
+package com.remindo.app.platform.host
 
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
+import com.remindo.app.common.navigation.RemindoDestination
 
 /**
  * Single route-to-status-bar policy for the native Compose host.
  *
  * Navigation-bar styling is Activity-owned and intentionally excluded here.
  */
-internal object NativeSystemBarPolicy {
+internal object SystemBarPolicy {
     data class Style(
         val color: Int,
         val useDarkIcons: Boolean
