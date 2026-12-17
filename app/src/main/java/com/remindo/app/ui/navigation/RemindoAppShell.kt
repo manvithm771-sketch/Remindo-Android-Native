@@ -37,6 +37,8 @@ import com.remindo.app.platform.audio.NavigationTabSoundPlayer
 private val BottomBrown = Color(0xFF382315)
 private val BottomTan = Color(0xFFF4D9B0)
 private val BottomText = Color(0xFFEAD6BD)
+private val DashboardPaper = Color(0xFFFADFB6)
+private val SettingsBlack = Color(0xFF050505)
 
 /** Dashboard navigation matching the four repository UI reference images. */
 @Composable
@@ -60,12 +62,19 @@ fun RemindoAppShell(
         }
 
         Scaffold(
-            containerColor = Color.Transparent,
+            containerColor = when (selectedDashboard) {
+                RemindoDestination.Profile -> SettingsBlack
+                RemindoDestination.Reminders,
+                RemindoDestination.Automation,
+                RemindoDestination.Todo -> DashboardPaper
+                else -> Color.Transparent
+            },
             bottomBar = {
                 if (selectedDashboard != null) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .background(if (selectedDashboard == RemindoDestination.Profile) SettingsBlack else DashboardPaper)
                             .navigationBarsPadding()
                             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,

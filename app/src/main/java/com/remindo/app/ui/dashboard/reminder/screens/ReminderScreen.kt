@@ -87,7 +87,7 @@ internal fun ReminderScreen(
             )
             Surface(
                 onClick = onCalendar,
-                modifier = Modifier.size(46.dp),
+                modifier = Modifier.size(48.dp),
                 shape = CircleShape,
                 color = ReminderButtonPaper,
                 border = BorderStroke(1.dp, ReminderBrown.copy(alpha = 0.35f)),
@@ -105,7 +105,7 @@ internal fun ReminderScreen(
             Spacer(Modifier.size(10.dp))
             Surface(
                 onClick = onAdd,
-                modifier = Modifier.size(46.dp),
+                modifier = Modifier.size(48.dp),
                 shape = CircleShape,
                 color = ReminderAccent,
                 contentColor = Color.White,
