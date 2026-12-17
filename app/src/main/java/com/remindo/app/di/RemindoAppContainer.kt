@@ -1,8 +1,8 @@
-package com.remindo.app.application.di
+package com.remindo.app.di
 
 import android.content.Context
-import com.remindo.app.application.session.AppSessionCoordinator
-import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.app.session.AppSessionCoordinator
+import com.remindo.app.common.data.local.room.RemindoDatabaseProvider
 import com.remindo.app.features.automation.data.repository.AutomationRepositoryImpl
 import com.remindo.app.platform.alarm.AndroidAutomationAlarmController
 import com.remindo.app.features.automation.presentation.AutomationViewModelFactory

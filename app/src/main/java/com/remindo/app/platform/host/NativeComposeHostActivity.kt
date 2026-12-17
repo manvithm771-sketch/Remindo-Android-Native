@@ -1,21 +1,21 @@
-package com.pixel.callreminderprototype.platform.host
+package com.remindo.app.platform.host
 
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.view.WindowCompat
-import com.pixel.callreminderprototype.application.navigation.RemindoAppShell
-import com.pixel.callreminderprototype.core.navigation.RemindoDestination
-import com.pixel.callreminderprototype.application.RemindoApplication
-import com.pixel.callreminderprototype.platform.lifecycle.RemindoHostLifecycle
-import com.pixel.callreminderprototype.platform.location.CityLocationPermissionController
-import com.pixel.callreminderprototype.platform.location.CityLocationPermissionHost
-import com.pixel.callreminderprototype.platform.notification.NativeNotificationRoute
-import com.pixel.callreminderprototype.platform.permission.NativeOnboardingPermissionController
-import com.pixel.callreminderprototype.platform.permission.NativeOnboardingPermissionHost
-import com.pixel.callreminderprototype.platform.tts.NativeSpeechCoordinator
-import com.pixel.callreminderprototype.platform.tts.NativeSpeechHost
+import com.remindo.app.app.navigation.RemindoAppShell
+import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.app.RemindoApplication
+import com.remindo.app.platform.lifecycle.RemindoHostLifecycle
+import com.remindo.app.platform.location.CityLocationPermissionController
+import com.remindo.app.platform.location.CityLocationPermissionHost
+import com.remindo.app.platform.notification.NativeNotificationRoute
+import com.remindo.app.platform.permission.NativeOnboardingPermissionController
+import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
+import com.remindo.app.platform.tts.NativeSpeechCoordinator
+import com.remindo.app.platform.tts.NativeSpeechHost
 
 /**
  * Production Compose application host.

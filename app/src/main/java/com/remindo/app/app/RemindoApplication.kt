@@ -1,7 +1,7 @@
-package com.remindo.app.application
+package com.remindo.app.app
 
 import android.app.Application
-import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.di.RemindoAppContainer
 
 /**
  * Process-level application root.

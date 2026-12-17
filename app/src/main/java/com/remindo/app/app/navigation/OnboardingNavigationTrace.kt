@@ -1,4 +1,4 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
 import androidx.compose.runtime.mutableStateListOf
 

@@ -1,7 +1,7 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
-import com.remindo.app.core.navigation.RemindoDestination
-import com.remindo.app.core.navigation.navigateTo
+import com.remindo.app.common.navigation.RemindoDestination
+import com.remindo.app.common.navigation.navigateTo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
@@ -43,13 +43,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.remindo.app.application.di.RemindoAppContainer
-import com.remindo.app.core.designsystem.components.NavigationTabSoundPlayer
-import com.remindo.app.core.designsystem.components.RemindoTopAppBar
-import com.remindo.app.core.designsystem.theme.RemindoTheme
+import com.remindo.app.di.RemindoAppContainer
+import com.remindo.app.common.designsystem.components.NavigationTabSoundPlayer
+import com.remindo.app.common.designsystem.components.RemindoTopAppBar
+import com.remindo.app.common.designsystem.theme.RemindoTheme
 import com.remindo.app.platform.host.ApplyNativeSystemBarStyle
 import com.remindo.app.platform.host.ApplyNativeNavigationBarStyle
-import com.remindo.app.core.presentation.events.NativeUiEventBus
+import com.remindo.app.common.presentation.events.NativeUiEventBus
 
 private val RootNavBrown = Color(0xFF362013)
 private val RootNavSelected = Color(0xFFE3CEAE)

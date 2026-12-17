@@ -1,6 +1,6 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
-import com.remindo.app.core.navigation.RemindoDestination
+import com.remindo.app.common.navigation.RemindoDestination
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,8 +20,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.remindo.app.core.designsystem.components.RemindoCard
-import com.remindo.app.core.presentation.events.NativeUiEventBus
+import com.remindo.app.common.designsystem.components.RemindoCard
+import com.remindo.app.common.presentation.events.NativeUiEventBus
 import com.remindo.app.features.automation.presentation.AutomationFeatureEvent
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.reminders.presentation.ReminderFeatureEvent

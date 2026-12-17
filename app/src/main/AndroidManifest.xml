@@ -15,7 +15,7 @@
     -->
 
     <application
-        android:name=".application.RemindoApplication"
+        android:name=".app.RemindoApplication"
         android:allowBackup="false"
         android:icon="@drawable/remindo_app_icon"
         android:label="Remindo"

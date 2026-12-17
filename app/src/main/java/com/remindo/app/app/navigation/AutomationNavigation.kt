@@ -1,6 +1,6 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
-import com.remindo.app.core.navigation.RemindoDestination
+import com.remindo.app.common.navigation.RemindoDestination
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +22,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
-import com.remindo.app.application.di.RemindoAppContainer
-import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.di.RemindoAppContainer
+import com.remindo.app.common.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationCategoryScreen
 import com.remindo.app.features.automation.presentation.AutomationEditorScreen
 import com.remindo.app.features.automation.presentation.AutomationOverviewScreen

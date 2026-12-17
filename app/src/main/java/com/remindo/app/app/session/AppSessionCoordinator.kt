@@ -1,4 +1,4 @@
-package com.remindo.app.application.session
+package com.remindo.app.app.session
 
 import com.remindo.app.features.profile.domain.repository.ProfileRepository
 import com.remindo.app.features.weather.domain.repository.WeatherRepository

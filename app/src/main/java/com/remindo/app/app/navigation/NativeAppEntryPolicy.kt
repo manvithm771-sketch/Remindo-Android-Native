@@ -1,4 +1,4 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
 /**
  * Resolves the native app's first-run gate without performing navigation.

@@ -1,6 +1,6 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
-import com.remindo.app.core.navigation.RemindoDestination
+import com.remindo.app.common.navigation.RemindoDestination
 
 /**
  * Maps native top-level destinations to the shared Remindo root navigation.

@@ -1,6 +1,6 @@
-package com.remindo.app.application.navigation
+package com.remindo.app.app.navigation
 
-import com.remindo.app.core.navigation.RemindoDestination
+import com.remindo.app.common.navigation.RemindoDestination
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -8,7 +8,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.features.todo.presentation.TodoCalendarScreen
 import com.remindo.app.features.todo.presentation.TodoEditorScreen
 import com.remindo.app.features.todo.presentation.TodoListScreen
