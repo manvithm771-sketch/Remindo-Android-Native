@@ -1,7 +1,5 @@
 package com.pixel.callreminderprototype.features.automation.data.repository
 
-import com.pixel.callreminderprototype.features.automation.data.local.AutomationLocalDataSource
-
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -38,7 +36,7 @@ class AutomationRepositoryOrchestrationInstrumentedTest {
             listOf(
                 AutomationItem(
                     id = "automation-replace-1",
-                    type = AutomationLocalDataSource.TYPE_REMINDER,
+                    type = "REMINDER",
                     title = "Vitamin reminder",
                     city = "",
                     hour = 8,
