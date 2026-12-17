@@ -164,7 +164,16 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
             SettingsScreen(
                 viewModel = profileViewModel,
                 onOpenAccountSetup = { navController.navigate(RemindoDestination.AccountSetup.route) },
-                onOpenPermissions = { navController.navigate(RemindoDestination.OnboardingPermissions.route) }
+                onOpenPermissions = { navController.navigate(RemindoDestination.OnboardingPermissions.route) },
+                onOpenPage = { page ->
+                    val destination = when (page) {
+                        "faq" -> RemindoDestination.SettingsFaq
+                        "privacy" -> RemindoDestination.SettingsPrivacy
+                        "voice" -> RemindoDestination.SettingsVoice
+                        else -> RemindoDestination.SettingsFeatureRequest
+                    }
+                    navController.navigate(destination.route)
+                }
             )
         }
 

@@ -1,5 +1,6 @@
 package com.pixel.callreminderprototype.features.profile.presentation
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,8 @@ import com.remindo.app.domain.settings.model.UserProfile
 fun SettingsScreen(
     viewModel: ProfileViewModel,
     onOpenAccountSetup: () -> Unit,
-    onOpenPermissions: () -> Unit
+    onOpenPermissions: () -> Unit,
+    onOpenPage: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -42,12 +44,34 @@ fun SettingsScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Profile", style = MaterialTheme.typography.headlineMedium)
+        Text("Settings", style = MaterialTheme.typography.headlineMedium)
         Text(
             "Your account information is stored locally on this device.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
+        val settingsPages = listOf(
+            "FAQ" to "faq",
+            "Privacy Policy" to "privacy",
+            "Permissions" to "permissions",
+            "Voice" to "voice",
+            "Feature Request and Issue" to "feature-issue"
+        )
+        settingsPages.forEach { (label, key) ->
+            Card(
+                modifier = Modifier.fillMaxWidth().clickable {
+                    if (key == "permissions") onOpenPermissions() else onOpenPage(key)
+                },
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Text(
+                    text = label,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        }
 
         when (val profileState = state.profile) {
             RemindoUiState.Loading -> {

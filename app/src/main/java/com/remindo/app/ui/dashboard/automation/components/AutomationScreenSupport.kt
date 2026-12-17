@@ -16,13 +16,14 @@ internal data class AutomationCategoryOption(
 )
 
 internal val automationCategories = listOf(
-    AutomationCategoryOption("auto", "Auto Reminder", "Create a daily reminder with a title and note."),
+    AutomationCategoryOption("weather", "Weather", "View scheduled weather reports and add a weather report."),
     AutomationCategoryOption("tablets", "Tablets", "Schedule tablet reminders with meal timing."),
+    AutomationCategoryOption("auto", "Auto", "Create a daily auto reminder with a title and note."),
     AutomationCategoryOption("hydration", "Hydration", "Set a daily water quantity reminder.")
 )
 
 internal fun categoryTitle(category: String): String =
-    automationCategories.firstOrNull { it.key == category }?.title ?: "Auto Reminder"
+    automationCategories.firstOrNull { it.key == category }?.title ?: "Auto"
 
 internal fun formatAutomationTime(hour: Int, minute: Int): String {
     val calendar = Calendar.getInstance().apply {
