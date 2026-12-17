@@ -40,7 +40,7 @@ internal class LegacyStorageImporter(private val context: Context) {
 
             database.insert(
                 "storage_metadata",
-                androidx.sqlite.db.SupportSQLiteDatabase.CONFLICT_REPLACE,
+                androidx.sqlite.db.android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE,
                 ContentValues().apply {
                     put("key", MARKER_KEY)
                     put("value", COMPLETE)
@@ -60,7 +60,7 @@ internal class LegacyStorageImporter(private val context: Context) {
             context, "reminders", "pixel_call_reminders", "items"
         )
         ReminderJsonCodec.decodeArrayStrict(raw).forEach { item ->
-            database.insert("reminders", SupportSQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
+            database.insert("reminders", android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
                 put("id", item.id); put("title", item.title); put("timeMillis", item.timeMillis)
                 put("language", item.language); put("repeat", item.repeat); put("enabled", item.enabled)
                 put("description", item.description); put("completedOccurrenceAt", item.completedOccurrenceAt)
@@ -74,7 +74,7 @@ internal class LegacyStorageImporter(private val context: Context) {
             context, "automations", "pixel_daily_automations", "items"
         )
         AutomationJsonCodec.decodeArrayStrict(raw).forEach { item ->
-            database.insert("automations", SupportSQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
+            database.insert("automations", android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
                 put("id", item.id); put("type", item.type); put("title", item.title); put("city", item.city)
                 put("hour", item.hour); put("minute", item.minute); put("language", item.language)
                 put("enabled", item.enabled); put("category", item.category); put("subtitle", item.subtitle)
@@ -89,7 +89,7 @@ internal class LegacyStorageImporter(private val context: Context) {
             context, "todos", "pixel_call_todos", "items"
         )
         TodoJsonCodec.decodeArrayStrict(raw).forEach { item ->
-            database.insert("todos", SupportSQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
+            database.insert("todos", android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
                 put("id", item.id); put("title", item.title); put("completed", item.completed)
                 put("createdAt", item.createdAt); put("dueAt", item.dueAt); put("missed", item.missed)
             })
@@ -100,7 +100,7 @@ internal class LegacyStorageImporter(private val context: Context) {
         val source = ProfileLocalDataSource(context)
         source.migrateLegacyPreferencesIfNeeded()
         val profile = ProfileJsonCodec.decode(source.readProfileDocument()) ?: return
-        database.insert("user_profile", SupportSQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
+        database.insert("user_profile", android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
             put("id", 1); put("name", profile.name); put("phoneNumber", profile.phoneNumber)
             put("email", profile.email); put("city", profile.city); put("createdAt", profile.createdAt)
         })
@@ -108,7 +108,7 @@ internal class LegacyStorageImporter(private val context: Context) {
 
     private fun importWeatherSettings(database: SupportSQLiteDatabase) {
         val settings = WeatherSettingsLocalDataSource.read(context)
-        database.insert("weather_settings", SupportSQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
+        database.insert("weather_settings", android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, ContentValues().apply {
             put("id", 1); put("city", settings.city); put("language", settings.language)
             put("enabled", settings.enabled)
         })
