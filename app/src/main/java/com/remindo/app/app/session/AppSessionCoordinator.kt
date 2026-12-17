@@ -1,0 +1,31 @@
+package com.remindo.app.app.session
+
+import com.remindo.app.domain.settings.repository.ProfileRepository
+import com.remindo.app.domain.weather.repository.WeatherRepository
+
+/**
+ * Coordinates cross-feature application state.
+ *
+ * This belongs to the application layer rather than core: it deliberately
+ * composes profile and weather contracts while each feature retains ownership
+ * of its own persistence and domain rules.
+ */
+class AppSessionCoordinator(
+    private val profileRepository: ProfileRepository,
+    private val weatherRepository: WeatherRepository
+) {
+    /**
+     * Preserve the account-creation behavior that synchronizes the saved
+     * profile city into Weather settings without changing other preferences.
+     */
+    suspend fun synchronizeWeatherCityFromProfile() {
+        val profile = profileRepository.getProfile() ?: return
+        val city = profile.city.trim()
+        if (city.isBlank()) return
+
+        val current = weatherRepository.getSettings()
+        if (current.city == city) return
+
+        weatherRepository.saveSettings(current.copy(city = city))
+    }
+}
