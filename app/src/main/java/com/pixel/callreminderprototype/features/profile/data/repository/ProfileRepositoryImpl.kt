@@ -1,6 +1,8 @@
 package com.pixel.callreminderprototype.features.profile.data.repository
 
 import androidx.room.withTransaction
+import android.content.Context
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
 import com.pixel.callreminderprototype.core.data.local.room.toDomain
 import com.pixel.callreminderprototype.core.data.local.room.toEntity
@@ -12,6 +14,8 @@ import java.util.Locale
 
 /** Room-backed local profile repository. */
 class ProfileRepositoryImpl(private val database: RemindoDatabase) : ProfileRepository {
+    constructor(context: Context) : this(RemindoDatabaseProvider.get(context))
+
     override suspend fun getProfile(): UserProfile? = withContext(Dispatchers.IO) {
         database.userProfileDao().get()?.toDomain()
     }
