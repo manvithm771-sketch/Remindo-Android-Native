@@ -1,6 +1,7 @@
 package com.pixel.callreminderprototype.features.weather.data.repository
 
 import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.core.data.local.room.toDomain
 import com.pixel.callreminderprototype.core.data.local.room.toEntity
 import com.pixel.callreminderprototype.features.weather.data.mapper.SpokenWeatherReportMapper
@@ -19,6 +20,9 @@ class WeatherRepositoryImpl(
     private val database: RemindoDatabase,
     private val alarmController: WeatherAlarmController
 ) : WeatherRepository {
+    constructor(context: Context, alarmController: WeatherAlarmController) :
+        this(RemindoDatabaseProvider.get(context), alarmController)
+
     override suspend fun getSettings(): WeatherSettings = withContext(Dispatchers.IO) {
         database.weatherSettingsDao().get()?.toDomain() ?: WeatherSettings()
     }
