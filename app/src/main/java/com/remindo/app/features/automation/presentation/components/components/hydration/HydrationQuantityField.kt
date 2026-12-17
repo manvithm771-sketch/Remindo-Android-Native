@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.presentation.hydration
+package com.remindo.app.features.automation.presentation.hydration
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.pixel.callreminderprototype.core.designsystem.components.WheelTickPlayer
+import com.remindo.app.core.designsystem.components.WheelTickPlayer
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch

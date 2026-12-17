@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.presentation
+package com.remindo.app.features.automation.presentation
 
 import androidx.compose.ui.graphics.Color
 import java.text.DateFormat

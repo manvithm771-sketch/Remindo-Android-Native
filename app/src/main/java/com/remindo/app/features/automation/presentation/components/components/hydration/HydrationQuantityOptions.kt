@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.presentation.hydration
+package com.remindo.app.features.automation.presentation.hydration
 
 /** Canonical hydration wheel values shared by the native picker and tests. */
 internal object HydrationQuantityOptions {

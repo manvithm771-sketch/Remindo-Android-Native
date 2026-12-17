@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.presentation
+package com.remindo.app.features.automation.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,13 +35,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.designsystem.components.NativeTimeWheelField
-import com.pixel.callreminderprototype.core.designsystem.components.SwipeActionButton
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.policy.tablets.TabletMealTimingPolicy
-import com.pixel.callreminderprototype.features.automation.presentation.hydration.HydrationQuantityField
-import com.pixel.callreminderprototype.features.automation.presentation.tablets.TabletMealTimingSelector
+import com.remindo.app.core.designsystem.components.NativeTimeWheelField
+import com.remindo.app.core.designsystem.components.SwipeActionButton
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.policy.tablets.TabletMealTimingPolicy
+import com.remindo.app.features.automation.presentation.hydration.HydrationQuantityField
+import com.remindo.app.features.automation.presentation.tablets.TabletMealTimingSelector
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.UUID
