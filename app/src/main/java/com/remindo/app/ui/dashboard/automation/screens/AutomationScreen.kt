@@ -1,47 +1,37 @@
 package com.remindo.app.features.automation.presentation
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.common.designsystem.components.Timewheel
-import com.remindo.app.core.designsystem.components.SwipeActionButton
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.domain.automation.model.AutomationItem
-import java.text.DateFormat
-import java.util.Calendar
-import java.util.UUID
 
 @Composable
 internal fun AutomationScreen(
@@ -49,34 +39,162 @@ internal fun AutomationScreen(
     onOpenCategory: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val saved = (state.automations as? RemindoUiState.Success)?.data.orEmpty()
+
     Column(
-        modifier = Modifier.fillMaxSize().background(AutomationPaper).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        modifier = Modifier.fillMaxSize().background(AutomationPaper)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 15.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Automation", style = MaterialTheme.typography.headlineMedium, color = AutomationInk, fontWeight = FontWeight.Bold)
-        Text("Manage Weather, Tablets, Auto and Hydration.", color = AutomationInk.copy(alpha = 0.72f))
-        when (val records = state.automations) {
-            RemindoUiState.Loading -> Text("Loading automations…", color = AutomationInk)
-            is RemindoUiState.Error -> Text(records.message, color = AutomationInk)
-            is RemindoUiState.Success -> {
-                Text("${records.data.count { it.enabled }} active · ${records.data.size} total", color = AutomationInk.copy(alpha = 0.72f), style = MaterialTheme.typography.labelLarge)
+        Card(
+            modifier = Modifier.fillMaxWidth().height(102.dp),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = AutomationCard),
+            border = BorderStroke(1.5.dp, AutomationBrown),
+            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        ) {
+            AutomationDotClock(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 3.dp))
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth().height(138.dp).clickable { onOpenCategory("weather") },
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = AutomationCard),
+            border = BorderStroke(1.5.dp, AutomationBrown),
+            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        ) {
+            Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 13.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text("Call Weather Report", color = AutomationBrown, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Every Day", color = AutomationBrown.copy(alpha = 0.75f), fontSize = 13.sp)
+                    }
+                    Text("📍", fontSize = 16.sp)
+                    Text("Location selected", color = AutomationInk, fontSize = 12.sp, maxLines = 1)
+                }
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(top = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("🌤️", fontSize = 48.sp)
+                    Spacer(Modifier.width(16.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("28°C", color = AutomationInk, fontSize = 25.sp, fontWeight = FontWeight.Medium)
+                        Text("Partly Cloudy", color = AutomationInk, fontSize = 14.sp)
+                    }
+                }
             }
         }
-        automationCategories.forEach { category ->
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.Top
+        ) {
             Card(
-                modifier = Modifier.fillMaxWidth().clickable { onOpenCategory(category.key) },
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFEBD2AE))
+                modifier = Modifier.weight(1f).height(224.dp).clickable { onOpenCategory("tablets") },
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = AutomationCard),
+                border = BorderStroke(1.5.dp, AutomationBrown),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
             ) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(category.title, style = MaterialTheme.typography.titleLarge, color = AutomationInk, fontWeight = FontWeight.SemiBold)
-                    Text(category.description, color = AutomationInk.copy(alpha = 0.72f), style = MaterialTheme.typography.bodyMedium)
-                    val count = (state.automations as? RemindoUiState.Success)?.data
-                        ?.count { it.type == "REMINDER" && it.category == category.key } ?: 0
-                    Text("$count saved", color = AutomationGreen, style = MaterialTheme.typography.labelLarge)
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 17.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(19.dp))
+                    Text("💊", fontSize = 62.sp)
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        "Set once your Tablet Reminder,\nIts auto Remind you every day",
+                        color = AutomationInk,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(Modifier.height(5.dp))
+                }
+            }
+
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().height(64.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFD6D5C9)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = java.text.SimpleDateFormat("dd / MM", java.util.Locale.getDefault()).format(java.util.Date()),
+                            color = Color(0xFF3C3C3A),
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 32.sp,
+                            letterSpacing = 3.sp
+                        )
+                    }
+                }
+                Card(
+                    modifier = Modifier.fillMaxWidth().height(224.dp).clickable { onOpenCategory("auto") },
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
+                    border = BorderStroke(1.5.dp, AutomationBrown),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
+                        Spacer(Modifier.height(12.dp))
+                        Text("⚙️", fontSize = 66.sp)
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "Set Daily Task Reminder Once,\nIts auto Remind you every day",
+                            color = AutomationInk,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+
+        Box(modifier = Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
+            Text(
+                "ReminDO",
+                color = AutomationBrown,
+                fontFamily = FontFamily.Serif,
+                fontSize = 30.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth().height(112.dp).clickable { onOpenCategory("hydration") },
+            shape = RoundedCornerShape(21.dp),
+            colors = CardDefaults.cardColors(containerColor = AutomationCard),
+            border = BorderStroke(1.5.dp, AutomationBrown),
+            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("💧🥤", fontSize = 38.sp)
+                Spacer(Modifier.width(18.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(
+                        "Set your Hydration Reminder Once,\nIts auto Remind you every day",
+                        color = AutomationInk,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp
+                    )
                 }
             }
         }
     }
 }
-

@@ -37,13 +37,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pixel.callreminderprototype.core.common.MotivationQuotes
 import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
 
 private val TodoPaper = Color(0xFFFADFB6)
 private val TodoQuotePaper = Color(0xFFEBD2AE)
-private val TodoInk = Color(0xFF19191D)
-private val TodoDarkBrown = Color(0xFF362013)
+private val TodoInk = Color(0xFF19110D)
+private val TodoDarkBrown = Color(0xFF351B0D)
 private val TodoAccent = Color(0xFFB95B1F)
 
 @Composable
@@ -55,19 +54,14 @@ internal fun TodoListScreen(
     onOpenTaskDetails: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var quoteIndex by remember { mutableIntStateOf(MotivationQuotes.nextIndex(-1)) }
-    val quote = MotivationQuotes.all[quoteIndex]
-
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(TodoPaper)
+        modifier = Modifier.fillMaxSize().background(TodoPaper)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 18.dp),
+                .padding(start = 19.dp, end = 19.dp, top = 18.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -79,74 +73,34 @@ internal fun TodoListScreen(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.8).sp
             )
-            TodoHeaderAction(
-                onClick = onOpenCalendar,
-                contentDescription = "Task calendar"
-            ) {
-                Icon(
-                    Icons.Default.CalendarMonth,
-                    contentDescription = null,
-                    tint = TodoDarkBrown,
-                    modifier = Modifier.size(23.dp)
-                )
+            TodoHeaderAction(onClick = onOpenCalendar, contentDescription = "Task calendar") {
+                Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = TodoDarkBrown, modifier = Modifier.size(23.dp))
             }
             Spacer(Modifier.size(10.dp))
-            TodoHeaderAction(
-                onClick = onOpenProgress,
-                contentDescription = "Task progress"
-            ) {
-                Icon(
-                    Icons.Default.BarChart,
-                    contentDescription = null,
-                    tint = TodoDarkBrown,
-                    modifier = Modifier.size(23.dp)
-                )
+            TodoHeaderAction(onClick = onOpenProgress, contentDescription = "Task progress") {
+                Icon(Icons.Default.BarChart, contentDescription = null, tint = TodoDarkBrown, modifier = Modifier.size(23.dp))
             }
             Spacer(Modifier.size(10.dp))
             Surface(
                 onClick = onOpenAddTodo,
-                modifier = Modifier.size(48.dp),
+                modifier = Modifier.size(46.dp),
                 shape = CircleShape,
                 color = TodoAccent,
                 contentColor = Color.White,
                 shadowElevation = 1.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Icons.Default.Add,
-                        contentDescription = "Add task",
-                        modifier = Modifier.size(32.dp),
-                        tint = Color.White
-                    )
+                    Icon(Icons.Default.Add, contentDescription = "Add task", modifier = Modifier.size(32.dp), tint = Color.White)
                 }
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            androidx.compose.material3.TextButton(onClick = onOpenCalendar) {
-                Text("To-do Calendar", color = TodoDarkBrown)
-            }
-            androidx.compose.material3.TextButton(onClick = onOpenAddTodo) {
-                Text("Add Task", color = TodoDarkBrown)
-            }
-            androidx.compose.material3.TextButton(onClick = onOpenTaskDetails) {
-                Text("Task Details", color = TodoDarkBrown)
-            }
-        }
         TodoBrushDivider(topEdge = true)
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(TodoQuotePaper)
-                .clickable { quoteIndex = MotivationQuotes.nextIndex(quoteIndex) }
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+            modifier = Modifier.fillMaxWidth().background(TodoQuotePaper).padding(horizontal = 20.dp, vertical = 17.dp)
         ) {
             Text(
-                text = "“${quote.first}”",
+                text = "“Do what is right, even when nobody is watching.”",
                 color = Color(0xFF3B1A08),
                 fontFamily = FontFamily.Serif,
                 fontSize = 20.sp,
@@ -154,10 +108,8 @@ internal fun TodoListScreen(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "— ${quote.second}",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
+                text = "— Marcus Aurelius",
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 color = Color(0xFF5B4938),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
@@ -167,29 +119,21 @@ internal fun TodoListScreen(
         }
         TodoBrushDivider(topEdge = false)
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             when (val todos = state.todos) {
-                RemindoUiState.Loading -> {
-                    Text(
-                        text = "Loading tasks",
-                        modifier = Modifier.align(Alignment.Center),
-                        color = TodoInk,
-                        fontSize = 16.sp
-                    )
-                }
-                is RemindoUiState.Error -> {
-                    Text(
-                        text = "Unable to load tasks",
-                        modifier = Modifier.align(Alignment.Center),
-                        color = TodoInk,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
+                RemindoUiState.Loading -> Text(
+                    text = "Loading tasks",
+                    modifier = Modifier.align(Alignment.Center),
+                    color = TodoInk,
+                    fontSize = 16.sp
+                )
+                is RemindoUiState.Error -> Text(
+                    text = "Unable to load tasks",
+                    modifier = Modifier.align(Alignment.Center),
+                    color = TodoInk,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
                 is RemindoUiState.Success -> {
                     val active = todos.data.filter { !it.completed && !it.missed }
                     if (active.isEmpty()) {
@@ -203,9 +147,7 @@ internal fun TodoListScreen(
                         )
                     } else {
                         LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 18.dp, vertical = 18.dp),
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 18.dp),
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             itemsIndexed(active, key = { _, item -> item.id }) { index, item ->
@@ -233,25 +175,21 @@ private fun TodoHeaderAction(
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(48.dp),
+        modifier = Modifier.size(46.dp),
         shape = CircleShape,
-        color = Color(0xFFFEEBCC),
+        color = Color(0xFFFCEBCF),
         contentColor = TodoDarkBrown,
         border = androidx.compose.foundation.BorderStroke(1.dp, TodoDarkBrown.copy(alpha = 0.35f)),
         shadowElevation = 1.dp
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            content()
-        }
+        Box(contentAlignment = Alignment.Center) { content() }
     }
 }
 
 @Composable
 private fun TodoBrushDivider(topEdge: Boolean) {
     Canvas(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(12.dp)
+        modifier = Modifier.fillMaxWidth().height(12.dp)
             .background(if (topEdge) TodoQuotePaper else TodoPaper)
     ) {
         val w = size.width
