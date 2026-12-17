@@ -62,3 +62,9 @@ data class WeatherSettingsEntity(
     val language: String,
     val enabled: Boolean
 )
+
+@Entity(tableName = "storage_metadata")
+data class StorageMetadataEntity(
+    @PrimaryKey val key: String,
+    val value: String
+)
