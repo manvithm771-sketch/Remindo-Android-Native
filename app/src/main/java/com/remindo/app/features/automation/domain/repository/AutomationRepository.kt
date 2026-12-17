@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.automation.domain.repository
+package com.remindo.app.features.automation.domain.repository
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.model.AutomationItem
 
 /**
  * Domain-facing contract for daily automation records and lifecycle operations.

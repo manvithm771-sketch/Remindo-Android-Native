@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.weather.domain.repository
+package com.remindo.app.features.weather.domain.repository
 
-import com.pixel.callreminderprototype.features.weather.domain.model.DetailedWeather
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
-import com.pixel.callreminderprototype.features.weather.domain.model.SpokenWeatherReportInput
+import com.remindo.app.features.weather.domain.model.DetailedWeather
+import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
 
 /**
  * Domain-facing boundary for weather configuration and forecast retrieval.

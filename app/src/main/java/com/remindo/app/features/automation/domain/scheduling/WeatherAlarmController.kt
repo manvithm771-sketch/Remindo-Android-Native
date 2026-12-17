@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.domain.scheduling
+package com.remindo.app.features.weather.domain.scheduling
 
 /** Feature-facing contract for the platform's daily weather alarm. */
 interface WeatherAlarmController {

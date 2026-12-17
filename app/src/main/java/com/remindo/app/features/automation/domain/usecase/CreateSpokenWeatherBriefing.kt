@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.features.weather.domain.usecase
+package com.remindo.app.features.weather.domain.usecase
 
-import com.pixel.callreminderprototype.features.weather.domain.repository.WeatherRepository
-import com.pixel.callreminderprototype.features.weather.domain.policy.WeatherReportPolicy
+import com.remindo.app.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.features.weather.domain.policy.WeatherReportPolicy
 
 /**
  * Builds the established spoken briefing from typed weather repository data.
