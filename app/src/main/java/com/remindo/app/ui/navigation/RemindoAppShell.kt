@@ -1,4 +1,4 @@
-package com.remindo.app.app.navigation
+package com.remindo.app.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.NavigationBar

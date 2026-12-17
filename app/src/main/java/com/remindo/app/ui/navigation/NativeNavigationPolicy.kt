@@ -1,4 +1,4 @@
-package com.remindo.app.app.navigation
+package com.remindo.app.ui.navigation
 
 import com.remindo.app.core.navigation.RemindoDestination
 

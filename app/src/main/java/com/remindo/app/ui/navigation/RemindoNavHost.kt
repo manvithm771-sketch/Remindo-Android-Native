@@ -1,12 +1,16 @@
-package com.remindo.app.app.navigation
-
-import com.remindo.app.core.navigation.RemindoDestination
+package com.remindo.app.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.remindo.app.app.navigation.registerAutomationDestinations
+import com.remindo.app.app.navigation.registerPlaceholderDestinations
+import com.remindo.app.app.navigation.registerProfileAndOnboardingDestinations
+import com.remindo.app.app.navigation.registerReminderDestinations
+import com.remindo.app.app.navigation.registerTodoDestinations
+import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.di.RemindoAppContainer
 
 /** Composes the four dashboard graphs and their registered subpage destinations. */
