@@ -1,6 +1,8 @@
 package com.pixel.callreminderprototype.features.automation.data.repository
 
 import androidx.room.withTransaction
+import android.content.Context
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
 import com.pixel.callreminderprototype.core.data.local.room.toDomain
 import com.pixel.callreminderprototype.core.data.local.room.toEntity
@@ -15,6 +17,9 @@ class AutomationRepositoryImpl(
     private val database: RemindoDatabase,
     private val alarmController: AutomationAlarmController
 ) : AutomationRepository {
+    constructor(context: Context, alarmController: AutomationAlarmController) :
+        this(RemindoDatabaseProvider.get(context), alarmController)
+
     private val dao get() = database.automationDao()
 
     override suspend fun getAll(): List<AutomationItem> = withContext(Dispatchers.IO) {
