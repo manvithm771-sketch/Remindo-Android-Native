@@ -1,0 +1,88 @@
+name: Build Remindo Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-apk.yml"
+      - "gradlew"
+      - "gradlew.bat"
+      - "**/*.gradle"
+      - "**/*.gradle.kts"
+      - "gradle.properties"
+      - "gradle/**"
+      - "app/**"
+      - "scripts/**"
+      - "docs/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-apk.yml"
+      - "gradlew"
+      - "gradlew.bat"
+      - "**/*.gradle"
+      - "**/*.gradle.kts"
+      - "gradle.properties"
+      - "gradle/**"
+      - "app/**"
+      - "scripts/**"
+      - "docs/**"
+
+concurrency:
+  group: remindo-native-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK components
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      # Generate the pinned wrapper only inside the ephemeral runner when absent.
+      - name: Generate verified Gradle 8.9 Wrapper locally when missing
+        if: ${{ hashFiles('gradle/wrapper/gradle-wrapper.jar') == '' }}
+        run: |
+          gradle wrapper --gradle-version 8.9 --distribution-type bin --gradle-distribution-sha256-sum d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab
+          echo "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
+
+      # Debug builds use Android's automatically generated debug signing key.
+      # No private release keystore or GitHub signing secrets are required.
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Upload debug APK to GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Remindo-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+# Development pipeline: build and publish one installable debug APK. Release signing is configured separately for the future Play Store release.

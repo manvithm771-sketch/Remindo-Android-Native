@@ -1,0 +1,68 @@
+package com.remindo.app.data.reminder.local
+
+import com.remindo.app.core.data.local.DurableJsonStore
+import com.remindo.app.features.reminders.data.mapper.ReminderJsonCodec
+import com.remindo.app.domain.reminder.model.ReminderItem
+import com.remindo.app.domain.reminder.policy.ReminderCompletionPolicy
+
+import android.content.Context
+
+object ReminderLocalDataSource {
+    private const val PREFS = "pixel_call_reminders"
+    private const val KEY_ITEMS = "items"
+    private const val DATA_FILE = "reminders"
+
+    fun all(context: Context): MutableList<ReminderItem> {
+        val raw = DurableJsonStore.readWithLegacyPreferences(
+            context = context,
+            name = DATA_FILE,
+            legacyPreferencesName = PREFS,
+            legacyKey = KEY_ITEMS
+        )
+        return ReminderJsonCodec.decodeArray(raw).toMutableList()
+    }
+
+    fun saveAll(context: Context, items: List<ReminderItem>) {
+        DurableJsonStore.write(context, DATA_FILE, ReminderJsonCodec.encodeArray(items))
+    }
+
+    fun save(context: Context, item: ReminderItem) {
+        val items = all(context)
+        val index = items.indexOfFirst { it.id == item.id }
+        if (index >= 0) items[index] = item else items.add(item)
+        saveAll(context, items)
+    }
+
+    fun markOccurrenceCompleted(context: Context, id: String, occurrenceTimeMillis: Long) {
+        val items = all(context)
+        val index = items.indexOfFirst { it.id == id }
+        if (index < 0) return
+        val currentCompletion = items[index].completedOccurrenceAt
+        if (!ReminderCompletionPolicy.shouldApply(currentCompletion, occurrenceTimeMillis)) return
+        items[index] = items[index].copy(completedOccurrenceAt = occurrenceTimeMillis)
+        saveAll(context, items)
+        android.util.Log.i("ReminderLocalDataSource", "Marked reminder occurrence completed id=$id")
+    }
+
+    fun hideFromHome(context: Context, id: String) {
+        val items = all(context)
+        val index = items.indexOfFirst { it.id == id }
+        if (index < 0) return
+        items[index] = items[index].copy(hiddenFromHome = true)
+        saveAll(context, items)
+    }
+
+    fun delete(context: Context, id: String) {
+        saveAll(context, all(context).filterNot { it.id == id })
+    }
+
+    fun setEnabled(context: Context, id: String, enabled: Boolean) {
+        val items = all(context)
+        val index = items.indexOfFirst { it.id == id }
+        if (index < 0) return
+        val updated = items[index].copy(enabled = enabled)
+        items[index] = updated
+        saveAll(context, items)
+    }
+
+}
