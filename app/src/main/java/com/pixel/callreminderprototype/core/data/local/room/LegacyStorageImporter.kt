@@ -29,7 +29,6 @@ internal class LegacyStorageImporter(private val context: Context) {
         ).use { cursor -> cursor.moveToFirst() && cursor.getString(0) == COMPLETE }
         if (marker) return
 
-        var committed = false
         database.beginTransaction()
         try {
             importReminders(database)
@@ -40,19 +39,21 @@ internal class LegacyStorageImporter(private val context: Context) {
 
             database.insert(
                 "storage_metadata",
-                androidx.sqlite.db.android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE,
+                android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE,
                 ContentValues().apply {
                     put("key", MARKER_KEY)
                     put("value", COMPLETE)
                 }
             )
             database.setTransactionSuccessful()
-            committed = true
+        } catch (error: Exception) {
+            Log.e(TAG, "Legacy storage import failed; source data was retained for retry", error)
+            return
         } finally {
             database.endTransaction()
         }
 
-        if (committed) removeLegacyStores()
+        removeLegacyStores()
     }
 
     private fun importReminders(database: SupportSQLiteDatabase) {
