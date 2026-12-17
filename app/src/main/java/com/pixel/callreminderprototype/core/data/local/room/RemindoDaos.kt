@@ -66,6 +66,9 @@ interface TodoDao {
     @Query("UPDATE todos SET completed = :completed WHERE id = :id")
     suspend fun setCompleted(id: String, completed: Boolean)
 
+    @Query("UPDATE todos SET completed = 0, missed = 1, createdAt = :missedTime, dueAt = CASE WHEN dueAt IS NOT NULL THEN :missedTime ELSE NULL END WHERE id = :id")
+    suspend fun markMissed(id: String, missedTime: Long)
+
     @Query("UPDATE todos SET title = :title WHERE id = :id")
     suspend fun updateTitle(id: String, title: String)
 
