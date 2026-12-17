@@ -1,8 +1,8 @@
-package com.pixel.callreminderprototype.features.automation.presentation
+package com.remindo.app.features.automation.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pixel.callreminderprototype.features.automation.domain.repository.AutomationRepository
+import com.remindo.app.features.automation.domain.repository.AutomationRepository
 
 /** Creates the Automation presentation model from its domain repository contract. */
 class AutomationViewModelFactory(

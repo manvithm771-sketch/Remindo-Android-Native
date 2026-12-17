@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.features.automation.presentation
+package com.remindo.app.features.automation.presentation
 
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.automation.domain.model.AutomationItem
 
 /** Immutable screen state for the native daily automation feature. */
 data class AutomationFeatureState(

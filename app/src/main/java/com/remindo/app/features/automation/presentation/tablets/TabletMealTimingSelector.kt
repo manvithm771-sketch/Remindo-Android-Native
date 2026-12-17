@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.presentation.tablets
+package com.remindo.app.features.automation.presentation.tablets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationInk
-import com.pixel.callreminderprototype.features.automation.presentation.AutomationPaper
+import com.remindo.app.features.automation.presentation.AutomationInk
+import com.remindo.app.features.automation.presentation.AutomationPaper
 
 /** Tablet-specific meal timing control used by the shared automation editor. */
 @Composable

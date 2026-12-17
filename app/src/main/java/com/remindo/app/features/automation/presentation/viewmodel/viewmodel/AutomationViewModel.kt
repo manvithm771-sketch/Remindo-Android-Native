@@ -1,10 +1,10 @@
-package com.pixel.callreminderprototype.features.automation.presentation
+package com.remindo.app.features.automation.presentation
 
 import androidx.lifecycle.viewModelScope
-import com.pixel.callreminderprototype.core.presentation.state.RemindoUiState
-import com.pixel.callreminderprototype.core.presentation.state.RemindoViewModel
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.repository.AutomationRepository
+import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.core.presentation.state.RemindoViewModel
+import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.repository.AutomationRepository
 import kotlinx.coroutines.launch
 
 /**
