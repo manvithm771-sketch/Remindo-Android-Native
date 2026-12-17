@@ -1,9 +1,12 @@
 package com.pixel.callreminderprototype.core.data.local.room
 
+import android.content.Context
 import androidx.room.Database
+import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 class RemindoRoomConverters {
     @TypeConverter
@@ -20,7 +23,8 @@ class RemindoRoomConverters {
         AutomationEntity::class,
         TodoEntity::class,
         UserProfileEntity::class,
-        WeatherSettingsEntity::class
+        WeatherSettingsEntity::class,
+        StorageMetadataEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -32,4 +36,31 @@ abstract class RemindoDatabase : RoomDatabase() {
     abstract fun todoDao(): TodoDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun weatherSettingsDao(): WeatherSettingsDao
+}
+
+object RemindoDatabaseProvider {
+    @Volatile
+    private var instance: RemindoDatabase? = null
+
+    fun get(context: Context): RemindoDatabase =
+        instance ?: synchronized(this) {
+            instance ?: build(context.applicationContext).also { instance = it }
+        }
+
+    private fun build(context: Context): RemindoDatabase {
+        val importer = LegacyStorageImporter(context)
+        return Room.databaseBuilder(
+            context,
+            RemindoDatabase::class.java,
+            "remindo-local.db"
+        )
+            .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
+            .addCallback(object : RoomDatabase.Callback() {
+                override fun onOpen(db: SupportSQLiteDatabase) {
+                    super.onOpen(db)
+                    importer.importIfNeeded(db)
+                }
+            })
+            .build()
+    }
 }
