@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.domain.model
+package com.remindo.app.features.weather.domain.model
 
 /**
  * One item on the weather timeline. This model contains presentation-ready

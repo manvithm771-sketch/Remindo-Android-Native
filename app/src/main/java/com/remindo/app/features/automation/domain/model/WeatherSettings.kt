@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.domain.model
+package com.remindo.app.features.weather.domain.model
 
 /**
  * User-owned weather configuration.

@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.domain.model
+package com.remindo.app.features.weather.domain.model
 
 /** Typed values required to build the established spoken weather briefing. */
 data class SpokenWeatherReportInput(
