@@ -1,12 +1,8 @@
-package com.pixel.callreminderprototype.platform.telecom
+package com.remindo.app.platform.telecom.contract
 
 import android.os.Bundle
 
-/**
- * Canonical payload contract shared by every producer and the Telecom connection.
- * Keep the literal extra names stable: existing calls and Android Telecom requests
- * depend on these keys.
- */
+/** Stable payload contract shared by call producers and the Telecom connection. */
 object ReminderCallContract {
     const val EXTRA_REMINDER_TITLE = "extra_reminder_title"
     const val EXTRA_CALLER_NAME = "extra_caller_name"

@@ -4,9 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.remindo.app.app.weather.WeatherAlarmEventService
-import com.pixel.callreminderprototype.platform.telecom.WeatherCallCoordinator
+import com.remindo.app.app.weather.WeatherCallCoordinator
 
-/** Weather alarm entry point; configuration and data access are delegated to the application layer. */
+/** Weather alarm entry point; configuration and delivery orchestration stay in the application layer. */
 class WeatherAlarmReceiver : BroadcastReceiver() {
     companion object {
         const val PREFS = WeatherAlarmEventService.PREFS
@@ -22,7 +22,6 @@ class WeatherAlarmReceiver : BroadcastReceiver() {
         ) {
             WeatherCallCoordinator.fetchAndCall(context, city, language, pendingResult)
         }
-
     }
 
     override fun onReceive(context: Context, intent: Intent) {

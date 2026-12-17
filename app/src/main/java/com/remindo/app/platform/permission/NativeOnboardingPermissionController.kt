@@ -11,8 +11,8 @@ import android.provider.Settings
 import android.telecom.TelecomManager
 import androidx.core.content.ContextCompat
 import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
-import com.pixel.callreminderprototype.platform.telecom.ReminderTelecomGateway
-import com.pixel.callreminderprototype.platform.telecom.TelecomAccountCoordinator
+import com.remindo.app.platform.telecom.account.TelecomAccountCoordinator
+import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 
 /**
  * Activity-scoped native owner for onboarding runtime permissions and special

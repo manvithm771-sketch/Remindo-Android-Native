@@ -1,18 +1,14 @@
-package com.pixel.callreminderprototype.platform.telecom
+package com.remindo.app.app.weather
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.util.Log
-import com.remindo.app.app.weather.WeatherBriefingService
 import com.pixel.callreminderprototype.platform.notification.ReminderNotification
+import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 
-/**
- * Delivers a weather briefing through the existing incoming-call integration.
- * The platform adapter delegates weather retrieval and interpretation to the
- * application service rather than accessing feature data implementations.
- */
+/** Application-level orchestration for delivering a weather briefing through the shared Telecom adapter. */
 object WeatherCallCoordinator {
     private const val TAG = "WeatherBriefing"
 

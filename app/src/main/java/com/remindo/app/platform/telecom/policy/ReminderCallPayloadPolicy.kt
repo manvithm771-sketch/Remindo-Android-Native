@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.platform.telecom
+package com.remindo.app.platform.telecom.policy
 
 /** Normalizes Telecom payload metadata without changing the public extra-key contract. */
 internal object ReminderCallPayloadPolicy {

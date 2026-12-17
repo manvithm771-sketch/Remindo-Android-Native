@@ -9,17 +9,13 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
-    <!--
-        Remindo uses exact alarms for user-scheduled reminder calls.
-        Android may require the user to grant "Alarms & reminders" special access.
-    -->
+    <!-- Remindo uses exact alarms for user-scheduled reminder calls. -->
 
     <application
         android:name=".app.RemindoApplication"
         android:allowBackup="false"
         android:icon="@drawable/remindo_app_icon"
-        android:label="Remindo"
->
+        android:label="Remindo">
 
         <activity
             android:name=".platform.host.ComposeHostActivity"
@@ -30,20 +26,15 @@
             </intent-filter>
         </activity>
 
-        <!--
-            Android Telecom connection provider used only for reminder-call
-            presentation and speech after the user answers.
-            BIND_TELECOM_CONNECTION_SERVICE is a service binding protection,
-            not a runtime permission requested from the user.
-        -->
         <service
-            android:name=".platform.telecom.ReminderConnectionService"
+            android:name=".platform.telecom.connection.ReminderConnectionService"
             android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.telecom.ConnectionService" />
             </intent-filter>
         </service>
+
         <receiver
             android:name=".platform.alarm.automation.WeatherAlarmReceiver"
             android:enabled="true"

@@ -8,7 +8,7 @@ import com.remindo.app.app.alarm.AutomationAlarmEventService
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.domain.automation.policy.AutomationSpeechMessageFactory
 import com.pixel.callreminderprototype.platform.notification.ReminderNotification
-import com.pixel.callreminderprototype.platform.telecom.ReminderTelecomGateway
+import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 
 /** Delivers daily automations while delegating persistence coordination to application services. */
 class AutomationAlarmReceiver : BroadcastReceiver() {

@@ -1,9 +1,4 @@
-package com.pixel.callreminderprototype.platform.telecom
-
-import com.pixel.callreminderprototype.application.alarms.ReminderAlarmEventService
-import com.pixel.callreminderprototype.platform.tts.ReminderSpeechMessageFactory
-import com.pixel.callreminderprototype.platform.tts.ReminderSpeechController
-import com.pixel.callreminderprototype.platform.telecom.ReminderCallContract
+package com.remindo.app.platform.telecom.connection
 
 import android.os.Handler
 import android.os.Looper
@@ -14,21 +9,24 @@ import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
+import com.pixel.callreminderprototype.platform.tts.ReminderSpeechController
+import com.pixel.callreminderprototype.platform.tts.ReminderSpeechMessageFactory
+import com.remindo.app.app.alarm.ReminderAlarmEventService
+import com.remindo.app.platform.telecom.contract.ReminderCallContract
 
 /**
- * Handles a locally generated reminder-call connection.
- * Call lifecycle stays in Telecom; spoken playback is delegated to the voice platform.
+ * Owns Android Telecom connection lifecycle for Remindo's locally generated reminder calls.
+ * Speech playback and reminder completion are delegated to their existing platform/application services.
  */
 class ReminderConnectionService : ConnectionService() {
     companion object {
-        // Compatibility aliases. The canonical payload keys live in ReminderCallContract.
         const val EXTRA_REMINDER_TITLE = ReminderCallContract.EXTRA_REMINDER_TITLE
         const val EXTRA_CALLER_NAME = ReminderCallContract.EXTRA_CALLER_NAME
         const val EXTRA_SPEECH_LANGUAGE = ReminderCallContract.EXTRA_SPEECH_LANGUAGE
         const val EXTRA_SPOKEN_MESSAGE = ReminderCallContract.EXTRA_SPOKEN_MESSAGE
         const val EXTRA_REMINDER_ID = ReminderCallContract.EXTRA_REMINDER_ID
         const val EXTRA_OCCURRENCE_TIME = ReminderCallContract.EXTRA_OCCURRENCE_TIME
-        private const val TAG = "ReminderTelecomTest"
+        private const val TAG = "ReminderTelecom"
     }
 
     override fun onCreateIncomingConnection(
@@ -36,7 +34,8 @@ class ReminderConnectionService : ConnectionService() {
         request: ConnectionRequest
     ): Connection {
         val title = request.extras?.getString(ReminderCallContract.EXTRA_REMINDER_TITLE) ?: "Reminder"
-        val callerName = request.extras?.getString(ReminderCallContract.EXTRA_CALLER_NAME)?.trim().orEmpty().ifBlank { title }
+        val callerName = request.extras?.getString(ReminderCallContract.EXTRA_CALLER_NAME)
+            ?.trim().orEmpty().ifBlank { title }
         val customSpokenMessage = request.extras?.getString(ReminderCallContract.EXTRA_SPOKEN_MESSAGE)
         val reminderId = request.extras?.getString(ReminderCallContract.EXTRA_REMINDER_ID).orEmpty()
         val occurrenceTimeMillis = request.extras?.getLong(
@@ -60,7 +59,6 @@ class ReminderConnectionService : ConnectionService() {
                 setCallerDisplayName(callerName, TelecomManager.PRESENTATION_ALLOWED)
                 setAudioModeIsVoip(true)
                 Log.i(TAG, "Requested Telecom VoIP audio mode for reminder connection")
-                // Warm TTS before exposing the incoming-call UI.
                 initializeReminderTts()
                 setRinging()
             }
@@ -70,12 +68,11 @@ class ReminderConnectionService : ConnectionService() {
                 answerHandled = true
                 answeredAtMs = System.currentTimeMillis()
                 markReminderOccurrenceCompleted()
-                Log.i(TAG, "Reminder answered; reminder speech scheduled 1000ms after answer")
+                Log.i(TAG, "Reminder answered; speech scheduled 1000ms after answer")
                 setActive()
-                // postDelayed uses the main looper's uptime clock.
                 mainHandler.postDelayed({
                     answerDelayElapsed = true
-                    Log.i(TAG, "One-second post-answer delay elapsed; TTS ready=$reminderTtsReady")
+                    Log.i(TAG, "Post-answer delay elapsed; TTS ready=$reminderTtsReady")
                     startReminderSpeechIfReady()
                 }, 1_000L)
             }
@@ -100,7 +97,6 @@ class ReminderConnectionService : ConnectionService() {
                     Log.e(TAG, "Android TextToSpeech received an empty reminder message")
                     return
                 }
-                Log.i(TAG, "Submitting reminder speech to Android TTS; textLength=${spokenText.length}")
                 if (!speechController.speak(spokenText)) {
                     Log.e(TAG, "Android TextToSpeech could not queue reminder announcement")
                 }
@@ -130,9 +126,7 @@ class ReminderConnectionService : ConnectionService() {
             }
 
             override fun onDisconnect() {
-                if (answeredAtMs > 0L) {
-                    markReminderOccurrenceCompleted()
-                }
+                if (answeredAtMs > 0L) markReminderOccurrenceCompleted()
                 releaseSpeech()
                 setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
                 destroy()

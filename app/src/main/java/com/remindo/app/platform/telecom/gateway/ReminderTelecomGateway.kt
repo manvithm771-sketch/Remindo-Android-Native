@@ -1,16 +1,15 @@
-package com.pixel.callreminderprototype.platform.telecom
+package com.remindo.app.platform.telecom.gateway
 
 import android.content.ComponentName
 import android.content.Context
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
+import com.remindo.app.platform.telecom.connection.ReminderConnectionService
+import com.remindo.app.platform.telecom.contract.ReminderCallContract
+import com.remindo.app.platform.telecom.policy.ReminderCallPayloadPolicy
 
-/**
- * Single native boundary for Remindo's managed PhoneAccount identity and
- * incoming-call submission. Reminder, automation and weather alarm producers
- * must use this gateway rather than constructing Telecom identities themselves.
- */
+/** Single platform boundary for the managed PhoneAccount and incoming-call requests. */
 internal object ReminderTelecomGateway {
     const val PHONE_ACCOUNT_ID = "call_reminder_managed_account"
     const val PHONE_ACCOUNT_LABEL = "Call Reminder - Reminder Alerts"
