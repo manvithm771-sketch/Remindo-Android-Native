@@ -1,6 +1,6 @@
-package com.pixel.callreminderprototype.features.automation.data.mapper
+package com.remindo.app.features.automation.data.mapper
 
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.model.AutomationItem
 
 import org.json.JSONArray
 import org.json.JSONObject

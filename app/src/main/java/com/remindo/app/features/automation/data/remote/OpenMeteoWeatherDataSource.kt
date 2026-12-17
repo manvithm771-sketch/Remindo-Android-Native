@@ -1,7 +1,7 @@
-package com.pixel.callreminderprototype.features.weather.data.remote
+package com.remindo.app.features.weather.data.remote
 
-import com.pixel.callreminderprototype.features.weather.data.mapper.DetailedWeatherMapper
-import com.pixel.callreminderprototype.features.weather.domain.model.DetailedWeather
+import com.remindo.app.features.weather.data.mapper.DetailedWeatherMapper
+import com.remindo.app.features.weather.domain.model.DetailedWeather
 
 import org.json.JSONObject
 import java.net.URLEncoder

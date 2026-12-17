@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.data.remote
+package com.remindo.app.features.weather.data.remote
 
 import org.json.JSONObject
 import java.net.HttpURLConnection
