@@ -33,13 +33,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.weather.presentation.WeatherViewModel
+import com.remindo.app.domain.weather.model.DetailedWeather
+import com.remindo.app.domain.weather.model.WeatherSettings
 
 @Composable
 internal fun AutomationScreen(
     viewModel: AutomationViewModel,
+    weatherViewModel: WeatherViewModel,
     onOpenCategory: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val weatherState by weatherViewModel.uiState.collectAsStateWithLifecycle()
+    val weather = (weatherState.forecast as? RemindoUiState.Success)?.data
+    val weatherSettings = (weatherState.settings as? RemindoUiState.Success)?.data
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
@@ -70,17 +77,32 @@ internal fun AutomationScreen(
                         Text("Every Day", color = AutomationBrown.copy(alpha = 0.75f), fontSize = 13.sp)
                     }
                     Text("📍", fontSize = 16.sp)
-                    Text("Location selected", color = AutomationInk, fontSize = 12.sp, maxLines = 1)
+                    Text(
+                        weatherSettings?.city?.takeIf { it.isNotBlank() } ?: "Set location",
+                        color = AutomationInk,
+                        fontSize = 12.sp,
+                        maxLines = 1
+                    )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("🌤️", fontSize = 48.sp)
+                    Text(weatherEmoji(weather?.condition), fontSize = 48.sp)
                     Spacer(Modifier.width(16.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("28°C", color = AutomationInk, fontSize = 25.sp, fontWeight = FontWeight.Medium)
-                        Text("Partly Cloudy", color = AutomationInk, fontSize = 14.sp)
+                        Text(
+                            weather?.let { "${it.temperatureC}°C" } ?: "--°C",
+                            color = AutomationInk,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            weather?.condition?.replaceFirstChar { it.uppercase() } ?: "Weather report",
+                            color = AutomationInk,
+                            fontSize = 14.sp,
+                            maxLines = 1
+                        )
                     }
                 }
             }
@@ -195,5 +217,18 @@ internal fun AutomationScreen(
                 }
             }
         }
+    }
+}
+
+
+private fun weatherEmoji(condition: String?): String {
+    val value = condition.orEmpty().lowercase()
+    return when {
+        "rain" in value || "drizzle" in value -> "🌧️"
+        "thunder" in value || "storm" in value -> "⛈️"
+        "snow" in value -> "❄️"
+        "cloud" in value || "overcast" in value -> "🌤️"
+        "clear" in value || "sun" in value -> "☀️"
+        else -> "🌤️"
     }
 }

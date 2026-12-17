@@ -73,8 +73,10 @@ fun NavGraphBuilder.registerAutomationDestinations(
 
         composable(RemindoDestination.Automation.route) {
             val automationViewModel: AutomationViewModel = viewModel(factory = appContainer.automationViewModelFactory)
+            val weatherViewModel: WeatherViewModel = viewModel(factory = appContainer.weatherViewModelFactory)
             AutomationEventEffect(automationViewModel)
-            AutomationScreen(automationViewModel) { category ->
+            WeatherEventEffect(weatherViewModel)
+            AutomationScreen(automationViewModel, weatherViewModel) { category ->
                 val destination = when (category) {
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
