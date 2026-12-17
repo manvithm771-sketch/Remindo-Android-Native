@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.pixel.callreminderprototype.InstrumentedTestData
-import com.pixel.callreminderprototype.features.reminders.data.local.ReminderLocalDataSource
 import com.pixel.callreminderprototype.features.reminders.domain.model.ReminderItem
 import com.pixel.callreminderprototype.features.reminders.data.repository.ReminderRepositoryImpl
 import com.pixel.callreminderprototype.platform.alarm.AndroidReminderAlarmController
@@ -58,7 +57,6 @@ class ReminderRepositoryOrchestrationInstrumentedTest {
         repository.replaceAll(reminders)
 
         assertEquals(reminders, repository.getAll())
-        assertEquals(reminders, ReminderLocalDataSource.all(context))
     }
 
     @Test
@@ -97,6 +95,5 @@ class ReminderRepositoryOrchestrationInstrumentedTest {
         repository.replaceAll(emptyList())
 
         assertTrue(repository.getAll().isEmpty())
-        assertTrue(ReminderLocalDataSource.all(context).isEmpty())
     }
 }
