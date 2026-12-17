@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.designsystem.components
+package com.remindo.app.core.designsystem.components
 
 import android.media.AudioAttributes
 import android.media.AudioFormat

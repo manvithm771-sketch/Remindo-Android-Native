@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.designsystem.components.preview
+package com.remindo.app.core.designsystem.components.preview
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,15 +8,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButton
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoCard
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoEmptyState
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoLoadingState
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoTextField
-import com.pixel.callreminderprototype.core.designsystem.components.RemindoTopAppBar
-import com.pixel.callreminderprototype.core.designsystem.theme.RemindoTheme
-import com.pixel.callreminderprototype.core.designsystem.tokens.RemindoSpacing
+import com.remindo.app.core.designsystem.components.RemindoButton
+import com.remindo.app.core.designsystem.components.RemindoButtonStyle
+import com.remindo.app.core.designsystem.components.RemindoCard
+import com.remindo.app.core.designsystem.components.RemindoEmptyState
+import com.remindo.app.core.designsystem.components.RemindoLoadingState
+import com.remindo.app.core.designsystem.components.RemindoTextField
+import com.remindo.app.core.designsystem.components.RemindoTopAppBar
+import com.remindo.app.core.designsystem.theme.RemindoTheme
+import com.remindo.app.core.designsystem.tokens.RemindoSpacing
 
 @Preview(showBackground = true, name = "Remindo design system")
 @Composable
