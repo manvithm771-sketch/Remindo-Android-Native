@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.domain.model
+package com.remindo.app.features.automation.domain.model
 
 /** Stable domain identifiers for the supported daily automation kinds. */
 object AutomationType {

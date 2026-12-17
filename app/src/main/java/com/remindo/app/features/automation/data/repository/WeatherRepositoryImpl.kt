@@ -1,17 +1,17 @@
-package com.pixel.callreminderprototype.features.weather.data.repository
+package com.remindo.app.features.weather.data.repository
 
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
-import com.pixel.callreminderprototype.core.data.local.room.toDomain
-import com.pixel.callreminderprototype.core.data.local.room.toEntity
-import com.pixel.callreminderprototype.features.weather.data.mapper.SpokenWeatherReportMapper
+import com.remindo.app.core.data.local.room.RemindoDatabase
+import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.core.data.local.room.toDomain
+import com.remindo.app.core.data.local.room.toEntity
+import com.remindo.app.features.weather.data.mapper.SpokenWeatherReportMapper
 import android.content.Context
-import com.pixel.callreminderprototype.features.weather.data.remote.OpenMeteoWeatherDataSource
-import com.pixel.callreminderprototype.features.weather.domain.model.DetailedWeather
-import com.pixel.callreminderprototype.features.weather.domain.model.WeatherSettings
-import com.pixel.callreminderprototype.features.weather.domain.model.SpokenWeatherReportInput
-import com.pixel.callreminderprototype.features.weather.domain.repository.WeatherRepository
-import com.pixel.callreminderprototype.features.weather.domain.scheduling.WeatherAlarmController
+import com.remindo.app.features.weather.data.remote.OpenMeteoWeatherDataSource
+import com.remindo.app.features.weather.domain.model.DetailedWeather
+import com.remindo.app.features.weather.domain.model.WeatherSettings
+import com.remindo.app.features.weather.domain.model.SpokenWeatherReportInput
+import com.remindo.app.features.weather.domain.repository.WeatherRepository
+import com.remindo.app.features.weather.domain.scheduling.WeatherAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

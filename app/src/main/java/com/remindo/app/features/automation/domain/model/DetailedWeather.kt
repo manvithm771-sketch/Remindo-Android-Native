@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.weather.domain.model
+package com.remindo.app.features.weather.domain.model
 
 /**
  * Weather data consumed by the native weather feature.

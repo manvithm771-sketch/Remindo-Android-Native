@@ -1,14 +1,14 @@
-package com.pixel.callreminderprototype.features.automation.data.repository
+package com.remindo.app.features.automation.data.repository
 
 import androidx.room.withTransaction
 import android.content.Context
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
-import com.pixel.callreminderprototype.core.data.local.room.toDomain
-import com.pixel.callreminderprototype.core.data.local.room.toEntity
-import com.pixel.callreminderprototype.features.automation.domain.model.AutomationItem
-import com.pixel.callreminderprototype.features.automation.domain.repository.AutomationRepository
-import com.pixel.callreminderprototype.features.automation.domain.scheduling.AutomationAlarmController
+import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.core.data.local.room.RemindoDatabase
+import com.remindo.app.core.data.local.room.toDomain
+import com.remindo.app.core.data.local.room.toEntity
+import com.remindo.app.features.automation.domain.model.AutomationItem
+import com.remindo.app.features.automation.domain.repository.AutomationRepository
+import com.remindo.app.features.automation.domain.scheduling.AutomationAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

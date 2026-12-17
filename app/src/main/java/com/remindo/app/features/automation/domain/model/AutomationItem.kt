@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.features.automation.domain.model
+package com.remindo.app.features.automation.domain.model
 
 /** Native daily automation record shared by automation storage and alarm delivery. */
 data class AutomationItem(
