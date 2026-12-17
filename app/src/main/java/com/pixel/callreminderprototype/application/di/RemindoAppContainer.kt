@@ -2,6 +2,7 @@ package com.pixel.callreminderprototype.application.di
 
 import android.content.Context
 import com.pixel.callreminderprototype.application.session.AppSessionCoordinator
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
 import com.pixel.callreminderprototype.features.automation.data.repository.AutomationRepositoryImpl
 import com.pixel.callreminderprototype.platform.alarm.AndroidAutomationAlarmController
 import com.pixel.callreminderprototype.features.automation.presentation.AutomationViewModelFactory
@@ -16,29 +17,20 @@ import com.pixel.callreminderprototype.features.todo.presentation.TodoViewModelF
 import com.pixel.callreminderprototype.features.weather.data.repository.WeatherRepositoryImpl
 import com.pixel.callreminderprototype.features.weather.presentation.WeatherViewModelFactory
 
-/**
- * Application composition root for Remindo's single-process Android app.
- *
- * Android-specific implementations are created here and supplied to feature
- * presentation through domain repository interfaces. UI navigation consumes
- * factories and cross-feature coordinators; it does not construct data sources.
- *
- * This lightweight container deliberately avoids adding a DI framework while
- * the project is being reorganized. It can later be replaced by Hilt without
- * changing feature contracts.
- */
+/** Single application composition root for the Room-backed native app. */
 class RemindoAppContainer(context: Context) {
     private val appContext = context.applicationContext
+    val database = RemindoDatabaseProvider.get(appContext)
 
     val reminderAlarmController = AndroidReminderAlarmController(appContext)
     val automationAlarmController = AndroidAutomationAlarmController(appContext)
     val weatherAlarmController = AndroidWeatherAlarmController(appContext)
 
-    val reminderRepository = ReminderRepositoryImpl(appContext, reminderAlarmController)
-    val todoRepository = TodoRepositoryImpl(appContext)
-    val automationRepository = AutomationRepositoryImpl(appContext, automationAlarmController)
-    val weatherRepository = WeatherRepositoryImpl(appContext, weatherAlarmController)
-    val profileRepository = ProfileRepositoryImpl(appContext)
+    val reminderRepository = ReminderRepositoryImpl(database, reminderAlarmController)
+    val todoRepository = TodoRepositoryImpl(database)
+    val automationRepository = AutomationRepositoryImpl(database, automationAlarmController)
+    val weatherRepository = WeatherRepositoryImpl(database, weatherAlarmController)
+    val profileRepository = ProfileRepositoryImpl(database)
 
     val reminderViewModelFactory = ReminderViewModelFactory(reminderRepository)
     val todoViewModelFactory = TodoViewModelFactory(todoRepository)
