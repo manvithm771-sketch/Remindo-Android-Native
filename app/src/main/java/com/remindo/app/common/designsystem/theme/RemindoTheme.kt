@@ -1,4 +1,4 @@
-package com.remindo.app.core.designsystem.theme
+package com.remindo.app.common.designsystem.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
