@@ -1,21 +1,19 @@
 package com.pixel.callreminderprototype.features.profile.data.repository
 
-import android.content.Context
-import com.pixel.callreminderprototype.features.profile.data.local.ProfileLocalDataSource
-import com.pixel.callreminderprototype.features.profile.data.mapper.ProfileJsonCodec
+import androidx.room.withTransaction
+import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
+import com.pixel.callreminderprototype.core.data.local.room.toDomain
+import com.pixel.callreminderprototype.core.data.local.room.toEntity
 import com.pixel.callreminderprototype.features.profile.domain.model.UserProfile
 import com.pixel.callreminderprototype.features.profile.domain.repository.ProfileRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/** Local-only profile repository; storage and JSON schema are delegated to dedicated data components. */
-class ProfileRepositoryImpl(context: Context) : ProfileRepository {
-    private val localDataSource = ProfileLocalDataSource(context)
-
+/** Room-backed local profile repository. */
+class ProfileRepositoryImpl(private val database: RemindoDatabase) : ProfileRepository {
     override suspend fun getProfile(): UserProfile? = withContext(Dispatchers.IO) {
-        localDataSource.migrateLegacyPreferencesIfNeeded()
-        ProfileJsonCodec.decode(localDataSource.readProfileDocument())
+        database.userProfileDao().get()?.toDomain()
     }
 
     override suspend fun saveProfile(profile: UserProfile) = withContext(Dispatchers.IO) {
@@ -31,9 +29,7 @@ class ProfileRepositoryImpl(context: Context) : ProfileRepository {
                 normalized.phoneNumber.isNotBlank() &&
                 normalized.email.isNotBlank() &&
                 normalized.city.isNotBlank()
-        ) {
-            "Name, phone number, email and city are required"
-        }
-        localDataSource.writeProfileDocument(ProfileJsonCodec.encode(normalized))
+        ) { "Name, phone number, email and city are required" }
+        database.userProfileDao().save(normalized.toEntity())
     }
 }
