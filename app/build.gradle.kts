@@ -90,4 +90,9 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 
-kapt { correctErrorTypes = true }
+kapt {
+    correctErrorTypes = true
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
+}
