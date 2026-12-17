@@ -2,10 +2,10 @@ package com.remindo.app.features.profile.data.repository
 
 import androidx.room.withTransaction
 import android.content.Context
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabaseProvider
-import com.pixel.callreminderprototype.core.data.local.room.RemindoDatabase
-import com.pixel.callreminderprototype.core.data.local.room.toDomain
-import com.pixel.callreminderprototype.core.data.local.room.toEntity
+import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
+import com.remindo.app.core.data.local.room.RemindoDatabase
+import com.remindo.app.core.data.local.room.toDomain
+import com.remindo.app.core.data.local.room.toEntity
 import com.remindo.app.domain.settings.model.UserProfile
 import com.remindo.app.domain.settings.repository.ProfileRepository
 import kotlinx.coroutines.Dispatchers

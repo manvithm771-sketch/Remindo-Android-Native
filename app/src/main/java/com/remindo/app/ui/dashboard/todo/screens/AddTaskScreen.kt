@@ -65,7 +65,7 @@ internal fun AddTaskScreen(
         RemindoButton(
             label = if (selectedDateUtc == 0L) "Select date" else todoDisplayDate(todoLocalNoonFromUtcDate(selectedDateUtc)),
             onClick = { showDatePicker = true },
-            style = com.pixel.callreminderprototype.core.designsystem.components.RemindoButtonStyle.Secondary,
+            style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Secondary,
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = { Icon(Icons.Default.CalendarMonth, contentDescription = null) }
         )

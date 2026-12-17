@@ -1,7 +1,7 @@
 package com.remindo.app.app.weather
 
 import android.content.Context
-import com.remindo.app.application.di.RemindoAppContainer
+import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.domain.weather.usecase.CreateSpokenWeatherBriefing
 
 /**
