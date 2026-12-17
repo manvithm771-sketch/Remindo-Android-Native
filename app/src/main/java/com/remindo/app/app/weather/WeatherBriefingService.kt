@@ -1,4 +1,4 @@
-package com.remindo.app.application.weather
+package com.remindo.app.app.weather
 
 import android.content.Context
 import com.remindo.app.application.di.RemindoAppContainer

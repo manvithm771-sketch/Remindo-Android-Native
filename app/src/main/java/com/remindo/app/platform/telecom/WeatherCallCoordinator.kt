@@ -3,7 +3,7 @@ package com.pixel.callreminderprototype.platform.telecom
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.util.Log
-import com.pixel.callreminderprototype.application.weather.WeatherBriefingService
+import com.remindo.app.app.weather.WeatherBriefingService
 import com.pixel.callreminderprototype.platform.notification.ReminderNotification
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking

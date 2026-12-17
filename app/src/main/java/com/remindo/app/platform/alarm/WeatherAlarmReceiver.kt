@@ -3,7 +3,7 @@ package com.pixel.callreminderprototype.platform.alarm
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.pixel.callreminderprototype.application.weather.WeatherAlarmEventService
+import com.remindo.app.app.weather.WeatherAlarmEventService
 import com.pixel.callreminderprototype.platform.telecom.WeatherCallCoordinator
 
 /** Weather alarm entry point; configuration and data access are delegated to the application layer. */
