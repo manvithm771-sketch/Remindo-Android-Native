@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.navigation
+package com.remindo.app.core.navigation
 
 /** Single source of truth for native Remindo destinations. */
 sealed class RemindoDestination(

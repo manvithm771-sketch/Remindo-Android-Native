@@ -1,4 +1,4 @@
-package com.pixel.callreminderprototype.core.designsystem.tokens
+package com.remindo.app.core.designsystem.tokens
 
 import androidx.compose.ui.unit.dp
 
