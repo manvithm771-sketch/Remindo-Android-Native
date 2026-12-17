@@ -44,7 +44,7 @@ import java.util.Calendar
 import java.util.UUID
 
 @Composable
-internal fun AutomationOverviewScreen(
+internal fun AutomationScreen(
     viewModel: AutomationViewModel,
     onOpenCategory: (String) -> Unit
 ) {

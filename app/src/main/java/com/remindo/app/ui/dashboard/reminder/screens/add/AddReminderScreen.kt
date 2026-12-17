@@ -41,7 +41,7 @@ private val EditorPaper = Color(0xFFFADFB6)
 private val EditorInk = Color(0xFF19191D)
 
 @Composable
-internal fun ReminderEditorScreen(
+internal fun AddReminderScreen(
     item: ReminderItem?,
     onBack: () -> Unit,
     onSave: (ReminderItem) -> Unit

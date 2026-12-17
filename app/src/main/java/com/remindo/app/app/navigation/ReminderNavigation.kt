@@ -25,10 +25,10 @@ import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.common.presentation.state.RemindoUiState
-import com.remindo.app.features.reminders.presentation.ReminderCalendarScreen
-import com.remindo.app.features.reminders.presentation.ReminderDetailScreen
-import com.remindo.app.features.reminders.presentation.ReminderEditorScreen
-import com.remindo.app.features.reminders.presentation.ReminderHomeScreen
+import com.remindo.app.features.reminders.presentation.RemindoCalendarScreen
+import com.remindo.app.features.reminders.presentation.ReminderDetailsScreen
+import com.remindo.app.features.reminders.presentation.AddReminderScreen
+import com.remindo.app.features.reminders.presentation.ReminderScreen
 import com.remindo.app.features.reminders.presentation.ReminderViewModel
 
 /** Registers reminder destinations while keeping their existing ViewModel scopes and routes. */
@@ -40,7 +40,7 @@ fun NavGraphBuilder.registerReminderDestinations(
         composable(RemindoDestination.Home.route) {
             val reminderViewModel: ReminderViewModel = viewModel(factory = appContainer.reminderViewModelFactory)
             ReminderEventEffect(reminderViewModel)
-            ReminderHomeScreen(
+            ReminderScreen(
                 viewModel = reminderViewModel,
                 onAdd = { navController.navigate(RemindoDestination.ReminderEditor.route) },
                 onCalendar = { navController.navigate(RemindoDestination.ReminderCalendar.route) },
@@ -53,7 +53,7 @@ fun NavGraphBuilder.registerReminderDestinations(
         composable(RemindoDestination.Reminders.route) {
             val reminderViewModel: ReminderViewModel = viewModel(factory = appContainer.reminderViewModelFactory)
             ReminderEventEffect(reminderViewModel)
-            ReminderHomeScreen(
+            ReminderScreen(
                 viewModel = reminderViewModel,
                 onAdd = { navController.navigate(RemindoDestination.ReminderEditor.route) },
                 onCalendar = { navController.navigate(RemindoDestination.ReminderCalendar.route) },
@@ -75,7 +75,7 @@ fun NavGraphBuilder.registerReminderDestinations(
             val reminders = (reminderState.reminders as? RemindoUiState.Success)?.data
             val selected = reminders?.firstOrNull { it.id == id }
             when {
-                selected != null -> ReminderDetailScreen(
+                selected != null -> ReminderDetailsScreen(
                     item = selected,
                     index = reminders?.indexOf(selected) ?: 0,
                     onBack = { navController.popBackStack() },
@@ -115,7 +115,7 @@ fun NavGraphBuilder.registerReminderDestinations(
             val id = entry.arguments?.getString("id")
             val currentItems = (reminderViewModel.uiState.value.reminders as? RemindoUiState.Success)?.data.orEmpty()
             val selected = currentItems.firstOrNull { it.id == id }
-            ReminderEditorScreen(
+            AddReminderScreen(
                 item = selected,
                 onBack = { navController.popBackStack() },
                 onSave = { item ->
@@ -131,6 +131,6 @@ fun NavGraphBuilder.registerReminderDestinations(
             }
             val reminderViewModel: ReminderViewModel = viewModel(parentEntry, factory = appContainer.reminderViewModelFactory)
             ReminderEventEffect(reminderViewModel)
-            ReminderCalendarScreen(reminderViewModel, onBack = { navController.popBackStack() })
+            RemindoCalendarScreen(reminderViewModel, onBack = { navController.popBackStack() })
         }
 }

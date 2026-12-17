@@ -28,7 +28,7 @@ import com.remindo.app.domain.settings.model.UserProfile
 
 /** Read-only profile overview backed by the persisted local account record. */
 @Composable
-fun ProfileScreen(
+fun SettingsScreen(
     viewModel: ProfileViewModel,
     onOpenAccountSetup: () -> Unit,
     onOpenPermissions: () -> Unit

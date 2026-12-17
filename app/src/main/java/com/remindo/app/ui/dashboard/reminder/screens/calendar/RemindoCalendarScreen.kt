@@ -42,7 +42,7 @@ private val CalendarPanel = Color(0xFF242529)
 private val CalendarMint = Color(0xFF83D9CE)
 
 @Composable
-internal fun ReminderCalendarScreen(
+internal fun RemindoCalendarScreen(
     viewModel: ReminderViewModel,
     onBack: () -> Unit
 ) {

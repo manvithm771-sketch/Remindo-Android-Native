@@ -10,7 +10,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.features.todo.presentation.TodoCalendarScreen
-import com.remindo.app.features.todo.presentation.TodoEditorScreen
+import com.remindo.app.features.todo.presentation.AddTaskScreen
 import com.remindo.app.features.todo.presentation.TodoListScreen
 import com.remindo.app.features.todo.presentation.TodoProgressScreen
 import com.remindo.app.features.todo.presentation.TodoViewModel
@@ -37,7 +37,7 @@ fun NavGraphBuilder.registerTodoDestinations(
             }
             val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
             TodoEventEffect(todoViewModel)
-            TodoEditorScreen(
+            AddTaskScreen(
                 onBack = { navController.popBackStack() },
                 onSave = { title, dueAt ->
                     todoViewModel.addTask(title, dueAt)

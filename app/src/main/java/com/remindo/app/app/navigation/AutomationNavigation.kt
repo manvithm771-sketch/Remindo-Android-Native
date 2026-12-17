@@ -26,7 +26,7 @@ import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.common.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationCategoryScreen
 import com.remindo.app.features.automation.presentation.AutomationEditorScreen
-import com.remindo.app.features.automation.presentation.AutomationOverviewScreen
+import com.remindo.app.features.automation.presentation.AutomationScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.weather.presentation.WeatherViewModel
@@ -74,7 +74,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
         composable(RemindoDestination.Automation.route) {
             val automationViewModel: AutomationViewModel = viewModel(factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(automationViewModel)
-            AutomationOverviewScreen(automationViewModel) { category ->
+            AutomationScreen(automationViewModel) { category ->
                 val destination = when (category) {
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration

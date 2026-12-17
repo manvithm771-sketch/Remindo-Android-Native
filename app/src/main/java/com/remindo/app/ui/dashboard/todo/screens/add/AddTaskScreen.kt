@@ -33,7 +33,7 @@ import com.pixel.callreminderprototype.core.designsystem.components.RemindoTextF
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun TodoEditorScreen(
+internal fun AddTaskScreen(
     onBack: () -> Unit,
     onSave: (String, Long) -> Unit
 ) {

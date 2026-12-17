@@ -52,7 +52,7 @@ private val ReminderBrown = Color(0xFF362013)
 private val ReminderAccent = Color(0xFFB95B1F)
 
 @Composable
-internal fun ReminderHomeScreen(
+internal fun ReminderScreen(
     viewModel: ReminderViewModel,
     onAdd: () -> Unit,
     onCalendar: () -> Unit,

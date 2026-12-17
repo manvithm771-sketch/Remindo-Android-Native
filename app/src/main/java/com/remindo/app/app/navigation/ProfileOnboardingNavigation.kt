@@ -29,7 +29,7 @@ import com.remindo.app.features.onboarding.presentation.OnboardingViewModel
 import com.remindo.app.features.profile.presentation.AccountSetupScreen
 import com.remindo.app.features.profile.presentation.CityLocationRequest
 import com.remindo.app.platform.location.CityLocationPermissionHost
-import com.remindo.app.features.profile.presentation.ProfileScreen
+import com.remindo.app.features.profile.presentation.SettingsScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
 import kotlinx.coroutines.CoroutineScope
@@ -161,7 +161,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
 
         composable(RemindoDestination.Profile.route) {
             val profileViewModel: ProfileViewModel = viewModel(factory = appContainer.profileViewModelFactory)
-            ProfileScreen(
+            SettingsScreen(
                 viewModel = profileViewModel,
                 onOpenAccountSetup = { navController.navigate(RemindoDestination.AccountSetup.route) },
                 onOpenPermissions = { navController.navigate(RemindoDestination.OnboardingPermissions.route) }

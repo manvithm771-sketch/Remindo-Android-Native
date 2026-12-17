@@ -42,7 +42,7 @@ private val DetailBorder = Color(0xFFE5E4EA)
 private val DetailDanger = Color(0xFFDC2626)
 
 @Composable
-internal fun ReminderDetailScreen(
+internal fun ReminderDetailsScreen(
     item: ReminderItem,
     index: Int,
     onBack: () -> Unit,
