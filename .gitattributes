@@ -1,5 +1,0 @@
-# Keep Python files out of GitHub language statistics if any are introduced later.
-*.py linguist-vendored
-*.pyw linguist-vendored
-*.pyc linguist-vendored
-*.pyo linguist-vendored
