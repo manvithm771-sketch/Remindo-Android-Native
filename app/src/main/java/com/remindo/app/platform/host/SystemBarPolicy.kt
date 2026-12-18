@@ -20,7 +20,8 @@ internal object SystemBarPolicy {
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.ReminderCalendar.route,
-        RemindoDestination.TodoCalendar.route -> Style(BLACK, useDarkIcons = false)
+        RemindoDestination.TodoCalendar.route,
+        RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
 
         RemindoDestination.AutomationEditor.route -> Style(AUTOMATION_MINT, useDarkIcons = true)
         RemindoDestination.Weather.route -> Style(WEATHER_MINT, useDarkIcons = true)

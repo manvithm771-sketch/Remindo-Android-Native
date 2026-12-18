@@ -55,6 +55,8 @@ fun RemindoAppShell(
         val navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route
+        ApplySystemBarStyle(currentRoute)
+        ApplyNavigationBarStyle(currentRoute)
         val selectedDashboard = remember(currentRoute) {
             NativeNavigationPolicy.rootSelection(currentRoute)
         }
