@@ -35,6 +35,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.remindo.app.domain.todo.model.TodoItem
+import kotlin.math.roundToInt
 
 private val TodoBrushResources = intArrayOf(
     com.remindo.app.R.drawable.brush_2, // Coral
@@ -46,7 +47,6 @@ private val TodoBrushResources = intArrayOf(
     com.remindo.app.R.drawable.brush_7, // Coral
     com.remindo.app.R.drawable.brush_8  // Dusty blue
 )
-import kotlin.math.roundToInt
 
 internal enum class TodoCardStatus(val label: String, val tint: Color) {
     Completed("Completed", Color(0xFF22C55E)),
