@@ -16,6 +16,9 @@ object RemindoFonts {
     /** Sniglet regular: rounded, playful display family. */
     val Sniglet = FontFamily(Font(R.font.sniglet_regular))
 
+    /** Fredoka variable font: rounded display family. */
+    val Fredoka = FontFamily(Font(R.font.fredoka))
+
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
 
