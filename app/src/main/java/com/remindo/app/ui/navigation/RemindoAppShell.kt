@@ -119,8 +119,8 @@ fun RemindoAppShell(
                                             ) else Modifier
                                         )
                                         .clickable {
+                                            NavigationTabSoundPlayer.play(soundKey)
                                             if (!selected) {
-                                                NavigationTabSoundPlayer.play(soundKey)
                                                 navController.navigate(destination.route) {
                                                     popUpTo(navController.graph.startDestinationId) { saveState = true }
                                                     launchSingleTop = true
@@ -156,8 +156,8 @@ fun RemindoAppShell(
                                 .clip(CircleShape)
                                 .background(if (settingsSelected) BottomTan else BottomBrown)
                                 .clickable {
+                                    NavigationTabSoundPlayer.play("settings")
                                     if (!settingsSelected) {
-                                        NavigationTabSoundPlayer.play("settings")
                                         navController.navigate(RemindoDestination.Profile.route) {
                                             popUpTo(navController.graph.startDestinationId) { saveState = true }
                                             launchSingleTop = true
