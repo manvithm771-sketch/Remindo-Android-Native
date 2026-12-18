@@ -279,24 +279,6 @@ internal fun AutomationScreen(
 }
 
 
-/**
- * Reference-matched hard offset shadow for the Automation dashboard cards.
- * Kept in this screen file so the page geometry and its card treatment stay together.
- */
-private fun Modifier.automationCardShadow(cornerRadius: androidx.compose.ui.unit.Dp): Modifier =
-    androidx.compose.ui.draw.drawBehind {
-        val offsetX = 3.dp.toPx()
-        val offsetY = 5.dp.toPx()
-        drawRoundRect(
-            color = AutomationBrown,
-            topLeft = androidx.compose.ui.geometry.Offset(offsetX, offsetY),
-            size = androidx.compose.ui.geometry.Size(size.width, size.height),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(
-                cornerRadius.toPx(),
-                cornerRadius.toPx()
-            )
-        )
-    }
 
 private fun weatherEmoji(condition: String?): String {
     val value = condition.orEmpty().lowercase()
