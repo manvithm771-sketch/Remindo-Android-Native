@@ -15,7 +15,8 @@
         android:name=".app.RemindoApplication"
         android:allowBackup="false"
         android:icon="@drawable/remindo_app_icon"
-        android:label="Remindo">
+        android:label="Remindo"
+        android:theme="@style/RemindoTheme">
 
         <activity
             android:name=".platform.host.ComposeHostActivity"
