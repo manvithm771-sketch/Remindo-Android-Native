@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.features.weather.presentation.WeatherViewModel
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 import com.remindo.app.features.automation.presentation.auto.AutoReminderIllustration
 import com.remindo.app.features.automation.presentation.hydration.HydrationIllustration
@@ -69,14 +68,13 @@ import java.util.UUID
 @Composable
 internal fun AutomationScreen(
     viewModel: AutomationViewModel,
-    weatherViewModel: WeatherViewModel,
     profileViewModel: ProfileViewModel,
     onOpenCategory: (String) -> Unit
 ) {
-    val weatherState by weatherViewModel.uiState.collectAsStateWithLifecycle()
+    val automationState by viewModel.uiState.collectAsStateWithLifecycle()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val profile = (profileState.profile as? RemindoUiState.Success)?.data
-    val weather = (weatherState.forecast as? RemindoUiState.Success)?.data
+    val weather = (automationState.forecast as? RemindoUiState.Success)?.data
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
