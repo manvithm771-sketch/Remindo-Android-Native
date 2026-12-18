@@ -47,7 +47,6 @@ import com.remindo.app.common.designsystem.components.RemindoButton
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
-import kotlin.random.Random
 
 private val SettingsBlack = Color(0xFF050505)
 private val SettingsPanel = Color(0xFF1E1E20)
@@ -69,7 +68,6 @@ fun SettingsScreen(
     val profile = (state.profile as? RemindoUiState.Success)?.data
 
     Box(modifier = Modifier.fillMaxSize().background(SettingsBlack)) {
-        UniverseDustBackground()
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -199,20 +197,4 @@ private fun SettingsMenuRow(
 @Composable
 private fun SettingsMenuDivider() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(SettingsLine))
-}
-
-/** Subtle native Canvas recreation of the reference's dark dust texture. */
-@Composable
-private fun UniverseDustBackground() {
-    Canvas(Modifier.fillMaxSize()) {
-        drawRect(SettingsBlack)
-        val random = Random(20261214)
-        repeat(1900) {
-            val x = random.nextFloat() * size.width
-            val y = random.nextFloat() * size.height
-            val radius = random.nextFloat() * 1.15f + 0.25f
-            val alpha = random.nextFloat() * 0.19f + 0.025f
-            drawCircle(Color.White.copy(alpha = alpha), radius, androidx.compose.ui.geometry.Offset(x, y))
-        }
-    }
 }
