@@ -202,58 +202,57 @@ internal fun TodoTaskCard(
                     }
                 }
 
-                Row(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 54.dp)
-                        .padding(horizontal = 4.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        .padding(horizontal = 4.dp, vertical = 2.dp)
                 ) {
-                    Box(
+                    if (status == null) {
+                        Image(
+                            painter = painterResource(TodoBrushResources[index.mod(TodoBrushResources.size)]),
+                            contentDescription = null,
+                            modifier = Modifier.matchParentSize(),
+                            contentScale = ContentScale.FillBounds
+                        )
+                    }
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .heightIn(min = 54.dp)
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        if (status == null) {
-                            Image(
-                                painter = painterResource(TodoBrushResources[index.mod(TodoBrushResources.size)]),
-                                contentDescription = null,
-                                modifier = Modifier.matchParentSize(),
-                                contentScale = ContentScale.FillBounds
-                            )
-                        }
                         Text(
                             text = item.title,
-                            modifier = Modifier
-                                .align(Alignment.CenterStart)
-                                .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                            modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.titleMedium,
                             fontFamily = RemindoFonts.Baloo2,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             color = Color(0xFF1E1916),
                             textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
                         )
-                    }
-                    Column(
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        if (status != null) {
-                            Text(
-                                text = status.label,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                color = status.tint
-                            )
-                        }
-                        if (item.dueAt != null || (enableSwipe && isFuture)) {
-                            Text(
-                                text = todoDisplayDate(item.dueAt ?: item.createdAt),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                color = Color(0xFF1E1916).copy(alpha = 0.8f)
-                            )
+                        Column(
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            if (status != null) {
+                                Text(
+                                    text = status.label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                    color = status.tint
+                                )
+                            }
+                            if (item.dueAt != null || (enableSwipe && isFuture)) {
+                                Text(
+                                    text = todoDisplayDate(item.dueAt ?: item.createdAt),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                    color = Color(0xFF1E1916).copy(alpha = 0.85f)
+                                )
+                            }
                         }
                     }
                 }
