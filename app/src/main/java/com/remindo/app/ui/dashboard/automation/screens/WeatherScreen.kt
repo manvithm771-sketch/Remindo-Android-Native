@@ -1,6 +1,5 @@
 package com.remindo.app.features.weather.presentation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -74,7 +73,6 @@ fun WeatherScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFD9F0E5))
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
