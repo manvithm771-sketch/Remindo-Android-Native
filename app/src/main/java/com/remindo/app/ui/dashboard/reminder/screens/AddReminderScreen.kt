@@ -85,7 +85,7 @@ internal fun AddReminderScreen(
         )
 
         Text("Date and time", color = EditorInk, style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(
                 onClick = {
                     val cal = Calendar.getInstance().apply { timeInMillis = dateMillis ?: System.currentTimeMillis() }
@@ -98,7 +98,7 @@ internal fun AddReminderScreen(
                         validationMessage = null
                     }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.Default.CalendarMonth, contentDescription = null)
                 Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1)
@@ -107,7 +107,7 @@ internal fun AddReminderScreen(
                 hour24 = hour,
                 minute = minute,
                 isEmpty = !hasTime,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
                 selectedDateMillis = dateMillis,
                 allowPastTime = false,
                 onChange = { selectedHour, selectedMinute ->
