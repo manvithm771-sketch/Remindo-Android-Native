@@ -29,14 +29,7 @@ fun OnboardingGateScreen(
         verticalArrangement = Arrangement.Center
     ) {
         when (accountLoadState) {
-            RemindoUiState.Loading -> {
-                CircularProgressIndicator()
-                Text(
-                    "Preparing Remindo…",
-                    modifier = Modifier.padding(top = 16.dp),
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
+            RemindoUiState.Loading -> Unit
             is RemindoUiState.Error -> {
                 RemindoCard(modifier = Modifier.fillMaxWidth()) {
                     Column(
