@@ -69,7 +69,7 @@ internal fun ReminderScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(ReminderPaper)
-            .padding(start = 16.dp, end = 18.dp, top = 16.dp, bottom = 8.dp)
+            .padding(start = 20.dp, end = 18.dp, top = 16.dp, bottom = 8.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -87,7 +87,7 @@ internal fun ReminderScreen(
             )
             Surface(
                 onClick = onCalendar,
-                modifier = Modifier.size(50.dp),
+                modifier = Modifier.size(48.dp),
                 shape = CircleShape,
                 color = ReminderButtonPaper,
                 border = BorderStroke(1.dp, ReminderBrown.copy(alpha = 0.35f)),

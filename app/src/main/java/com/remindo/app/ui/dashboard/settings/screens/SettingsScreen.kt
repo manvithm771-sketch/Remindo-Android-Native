@@ -77,12 +77,12 @@ fun SettingsScreen(
                 color = Color.White,
                 fontSize = 30.sp,
                 lineHeight = 38.sp,
-                modifier = Modifier.padding(top = 34.dp, bottom = 48.dp)
+                modifier = Modifier.padding(top = 44.dp, bottom = 48.dp)
             )
 
             Box(
                 modifier = Modifier
-                    .size(138.dp)
+                    .size(132.dp)
                     .clip(CircleShape)
                     .background(Color(0xFFD0D2D5)),
                 contentAlignment = Alignment.Center
@@ -95,7 +95,7 @@ fun SettingsScreen(
                 )
             }
 
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(32.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
@@ -120,7 +120,7 @@ fun SettingsScreen(
                 color = SettingsMuted,
                 fontSize = 18.sp,
                 lineHeight = 25.sp,
-                modifier = Modifier.padding(top = 12.dp, bottom = 62.dp)
+                modifier = Modifier.padding(top = 12.dp, bottom = 36.dp)
             )
 
             Column(
@@ -157,7 +157,7 @@ private fun SettingsMenuRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(67.dp)
+            .height(64.dp)
             .clickable(onClick = onClick)
             .padding(horizontal = 22.dp),
         verticalAlignment = Alignment.CenterVertically

@@ -61,7 +61,7 @@ internal fun TodoListScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 19.dp, end = 19.dp, top = 18.dp, bottom = 16.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -83,7 +83,7 @@ internal fun TodoListScreen(
             Spacer(Modifier.size(10.dp))
             Surface(
                 onClick = onOpenAddTodo,
-                modifier = Modifier.size(50.dp),
+                modifier = Modifier.size(48.dp),
                 shape = CircleShape,
                 color = TodoAccent,
                 contentColor = Color.White,
@@ -175,7 +175,7 @@ private fun TodoHeaderAction(
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(46.dp),
+        modifier = Modifier.size(48.dp),
         shape = CircleShape,
         color = Color(0xFFFCEBCF),
         contentColor = TodoDarkBrown,
