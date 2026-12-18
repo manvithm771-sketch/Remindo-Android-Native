@@ -17,7 +17,7 @@ internal object SystemBarPolicy {
     private const val ACCOUNT_NAVY = 0xFF171D69.toInt()
     private const val BLACK = 0xFF080809.toInt()
     private const val AUTOMATION_MINT = 0xFFD9F0E5.toInt()
-    private const val WEATHER_MINT = 0xFFF5FAF7.toInt()
+    private const val WEATHER_MINT = 0xFFCFF1D8.toInt()
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.ReminderCalendar.route,
