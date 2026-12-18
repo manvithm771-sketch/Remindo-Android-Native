@@ -104,7 +104,7 @@ internal fun TodoListScreen(
             Text(
                 text = "“Do what is right, even when nobody is watching.”",
                 color = Color(0xFF3B1A08),
-                fontFamily = FontFamily.Serif,
+                fontFamily = RemindoFonts.Fredoka,
                 fontSize = 20.sp,
                 lineHeight = 27.sp,
                 fontWeight = FontWeight.Bold
@@ -115,6 +115,7 @@ internal fun TodoListScreen(
                 color = Color(0xFF5B4938),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
+                fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Medium,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End
             )
