@@ -1,42 +1,70 @@
 package com.remindo.app.features.profile.presentation
 
-import android.widget.Toast
 import android.util.Log
-
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.common.designsystem.components.RemindoButton
-import com.remindo.app.common.designsystem.components.RemindoTextField
 import com.remindo.app.core.presentation.state.RemindoUiState
 
-/** Request contract injected by application navigation; this feature does not depend on Android hosts. */
+/** Request contract retained for navigation compatibility; city is entered in the form. */
 typealias CityLocationRequest = (
     onCityDetected: (String) -> Unit,
     onError: (String) -> Unit
 ) -> Unit
 
-/** Native account creation/edit form. Onboarding permissions are deliberately handled in a later phase. */
+private val AccountNavy = Color(0xFF171D69)
+private val AccountNavyLight = Color(0xFF242D83)
+private val AccountInk = Color(0xFF11143F)
+private val AccountRed = Color(0xFFF12F50)
+private val AccountFieldBorder = Color(0xFFD9DAE2)
+private val AccountWhite = Color(0xFFFFFEFF)
+
+/** Native Compose recreation of the supplied Create Account reference screen. */
 @Composable
 fun AccountSetupScreen(
     viewModel: ProfileViewModel,
@@ -48,6 +76,8 @@ fun AccountSetupScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val isLoading = state.profile is RemindoUiState.Loading
+    val formEnabled = !state.isSaving && !isLoading
 
     LaunchedEffect(viewModel) {
         viewModel.uiEvents.collect { event ->
@@ -57,101 +87,208 @@ fun AccountSetupScreen(
                     com.remindo.app.app.navigation.OnboardingNavigationTrace.record("PROFILE saved event received")
                     onSaved()
                 }
-                is ProfileFeatureEvent.ShowMessage -> Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
+                is ProfileFeatureEvent.ShowMessage ->
+                    Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    val isLoading = state.profile is RemindoUiState.Loading
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .background(AccountWhite)
     ) {
-        Text(
-            text = if (isEditing) "Edit account" else "Create your account",
-            style = MaterialTheme.typography.headlineMedium
-        )
-        Text(
-            "Enter your details. Your profile is saved locally on this device.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        if (isLoading) {
-            CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
-        }
-
-        RemindoTextField(
-            value = state.name,
-            onValueChange = viewModel::updateName,
-            label = "Name",
-            placeholder = "Enter your name",
-            enabled = !state.isSaving && !isLoading,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
-        )
-        RemindoTextField(
-            value = state.phoneNumber,
-            onValueChange = { value ->
-                if (value.length <= 10 && value.all(Char::isDigit)) {
-                    viewModel.updatePhoneNumber(value)
-                }
-            },
-            label = "Phone number",
-            placeholder = "10-digit mobile number",
-            supportingText = "Enter exactly 10 digits.",
-            enabled = !state.isSaving && !isLoading,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
-        )
-        RemindoTextField(
-            value = state.email,
-            onValueChange = viewModel::updateEmail,
-            label = "Email",
-            placeholder = "name@example.com",
-            enabled = !state.isSaving && !isLoading,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-        )
-        if (onRequestCityLocation != null) {
-            RemindoButton(
-                label = "Use current location",
-                onClick = {
-                    onRequestCityLocation.invoke(
-                        viewModel::updateCity,
-                        { message -> Toast.makeText(context, message, Toast.LENGTH_SHORT).show() }
+        // The reference has a full-width navy banner with only its lower corners rounded.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(194.dp)
+                .shadow(7.dp, RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
+                .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color(0xFF171D65), Color(0xFF202A7B), Color(0xFF171D65))
                     )
+                ),
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            Text(
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(color = Color(0xFF03030A))) { append("REMIND") }
+                    withStyle(SpanStyle(color = AccountRed)) { append("O") }
                 },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !state.isSaving && !isLoading,
-                style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Secondary
+                fontSize = 51.sp,
+                fontWeight = FontWeight.Black,
+                fontStyle = FontStyle.Italic,
+                letterSpacing = (-2.5).sp,
+                modifier = Modifier.padding(bottom = 22.dp)
             )
         }
 
-        RemindoTextField(
-            value = state.city,
-            onValueChange = viewModel::updateCity,
-            label = "City",
-            placeholder = "Enter your city",
-            enabled = !state.isSaving && !isLoading,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
+        // Decorative navy footer is intentionally separate from the scrollable form.
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(64.dp)
+                .clip(RoundedCornerShape(topStart = 38.dp, topEnd = 38.dp))
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color(0xFF171D65), Color(0xFF202A7B), Color(0xFF171D65))
+                    )
+                )
         )
 
-        Spacer(Modifier.height(2.dp))
-        RemindoButton(
-            label = if (state.isSaving) "Saving…" else if (isEditing) "Save changes" else "Create account",
-            onClick = viewModel::saveProfile,
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !state.isSaving && !isLoading
-        )
-        if (showCancel) {
-            RemindoButton(
-                label = "Cancel",
-                onClick = onBack,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !state.isSaving,
-                style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Text
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 12.dp, end = 12.dp, top = 215.dp, bottom = 84.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = if (isEditing) "Edit Account" else "Create An Account",
+                color = AccountInk,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Normal
             )
+
+            Spacer(Modifier.height(27.dp))
+
+            AccountInputField(
+                value = state.name,
+                onValueChange = viewModel::updateName,
+                placeholder = "First Name",
+                icon = { Icon(Icons.Filled.Person, contentDescription = "First Name", tint = AccountNavy, modifier = Modifier.padding(start = 1.dp)) },
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+                enabled = formEnabled
+            )
+            Spacer(Modifier.height(20.dp))
+
+            AccountInputField(
+                value = state.phoneNumber,
+                onValueChange = { value ->
+                    if (value.length <= 10 && value.all(Char::isDigit)) viewModel.updatePhoneNumber(value)
+                },
+                placeholder = "Phone Number",
+                icon = { Icon(Icons.Filled.Call, contentDescription = "Phone Number", tint = AccountNavy) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                enabled = formEnabled
+            )
+            Spacer(Modifier.height(20.dp))
+
+            AccountInputField(
+                value = state.email,
+                onValueChange = viewModel::updateEmail,
+                placeholder = "Email",
+                icon = { Icon(Icons.Filled.Email, contentDescription = "Email", tint = AccountNavy) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                enabled = formEnabled
+            )
+            Spacer(Modifier.height(20.dp))
+
+            AccountInputField(
+                value = state.city,
+                onValueChange = viewModel::updateCity,
+                placeholder = "Your City",
+                icon = { Icon(Icons.Filled.LocationOn, contentDescription = "Your City", tint = AccountNavy) },
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+                enabled = formEnabled
+            )
+
+            Spacer(Modifier.height(22.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 19.dp)
+                    .height(48.dp)
+                    .shadow(7.dp, CircleShape)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color(0xFF171D65), Color(0xFF202A7B), Color(0xFF171D65))
+                        )
+                    )
+                    .clickable(enabled = formEnabled) { viewModel.saveProfile() },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = when {
+                        state.isSaving -> "Creating..."
+                        isEditing -> "Save changes"
+                        else -> "Create"
+                    },
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Normal
+                )
+            }
+
+            if (showCancel) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = "Cancel",
+                    color = AccountNavy,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable(enabled = !state.isSaving, onClick = onBack).padding(8.dp)
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun AccountInputField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    icon: @Composable () -> Unit,
+    keyboardOptions: KeyboardOptions,
+    enabled: Boolean
+) {
+    val shape = RoundedCornerShape(23.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .shadow(5.dp, shape)
+            .clip(shape)
+            .background(AccountWhite)
+            .border(0.8.dp, AccountFieldBorder, shape)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier.padding(end = 13.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.runtime.key(placeholder) { icon() }
+        }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.weight(1f),
+            enabled = enabled,
+            singleLine = true,
+            keyboardOptions = keyboardOptions,
+            cursorBrush = SolidColor(AccountNavy),
+            textStyle = androidx.compose.ui.text.TextStyle(
+                color = AccountInk,
+                fontSize = 16.sp
+            ),
+            decorationBox = { innerTextField ->
+                Box(contentAlignment = Alignment.CenterStart) {
+                    if (value.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            color = AccountInk,
+                            fontSize = 16.sp
+                        )
+                    }
+                    innerTextField()
+                }
+            }
+        )
     }
 }
