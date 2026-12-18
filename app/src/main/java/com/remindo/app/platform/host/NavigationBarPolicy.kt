@@ -14,7 +14,6 @@ internal object NavigationBarPolicy {
     private const val BLACK = 0xFF050506.toInt()
 
     fun forDestination(route: String?): Style = when (route) {
-        RemindoDestination.OnboardingAccountSetup.route,
         RemindoDestination.ReminderCalendar.route,
         RemindoDestination.TodoCalendar.route,
         RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)

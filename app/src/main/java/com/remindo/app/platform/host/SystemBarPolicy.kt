@@ -20,14 +20,13 @@ internal object SystemBarPolicy {
     private const val WEATHER_MINT = 0xFFF5FAF7.toInt()
 
     fun forDestination(route: String?): Style = when (route) {
-        RemindoDestination.OnboardingAccountSetup.route,
         RemindoDestination.ReminderCalendar.route,
         RemindoDestination.TodoCalendar.route,
         RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
 
+        RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
         RemindoDestination.AutomationEditor.route -> Style(AUTOMATION_MINT, useDarkIcons = true)
         RemindoDestination.Weather.route -> Style(WEATHER_MINT, useDarkIcons = true)
-        RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
         else -> Style(TAN, useDarkIcons = true)
     }
 }
