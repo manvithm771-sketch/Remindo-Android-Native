@@ -1,5 +1,6 @@
 package com.remindo.app.features.todo.presentation
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,7 +25,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.input.pointer.pointerInput
@@ -171,52 +176,83 @@ internal fun TodoTaskCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 7.dp)
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
-                if (status == null) {
-                    Image(
-                        painter = painterResource(TodoBrushResources[index.mod(TodoBrushResources.size)]),
-                        contentDescription = null,
-                        modifier = Modifier.matchParentSize(),
-                        contentScale = ContentScale.FillBounds
+                Canvas(modifier = Modifier.matchParentSize()) {
+                    val palette = listOf(
+                        Color(0xFF471700), Color(0xFF5C2A0C),
+                        Color(0xFF713B18), Color(0xFF3B1A08)
                     )
+                    val seed = item.id.hashCode()
+                    repeat(28) { line ->
+                        val a = (seed * 31 + line * 73).ushr(1)
+                        val b = (seed * 17 + line * 127).ushr(2)
+                        val x1 = (a % 380).toFloat() / 380f * size.width
+                        val y1 = (b % 106).toFloat() / 106f * size.height
+                        val length = (16 + (a ushr 5) % 38).toFloat() / 400f * size.width
+                        val direction = ((b ushr 4) % 100 - 50).toFloat() / 100f
+                        drawLine(
+                            color = palette[line % palette.size].copy(alpha = 0.24f + (line % 5) * 0.04f),
+                            start = Offset(x1, y1),
+                            end = Offset((x1 + length).coerceAtMost(size.width), (y1 + length * direction).coerceIn(0f, size.height)),
+                            strokeWidth = 1.1.dp.toPx(),
+                            cap = StrokeCap.Round
+                        )
+                    }
                 }
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.Transparent)
-                        .padding(horizontal = 18.dp, vertical = 18.dp),
+                        .heightIn(min = 54.dp)
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 54.dp)
+                    ) {
+                        if (status == null) {
+                            Image(
+                                painter = painterResource(TodoBrushResources[index.mod(TodoBrushResources.size)]),
+                                contentDescription = null,
+                                modifier = Modifier.matchParentSize(),
+                                contentScale = ContentScale.FillBounds
+                            )
+                        }
                         Text(
                             text = item.title,
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                             style = MaterialTheme.typography.titleMedium,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             color = Color(0xFF1E1916),
                             textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
                         )
-                        if (item.dueAt != null) {
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        if (status != null) {
                             Text(
-                                text = todoDisplayDate(item.dueAt),
+                                text = status.label,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFF1E1916).copy(alpha = 0.78f)
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                color = status.tint
                             )
                         }
-                    }
-                    if (status != null) {
-                        Text(
-                            text = status.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFF1E1916)
-                        )
-                    } else if (enableSwipe && isFuture) {
-                        Text(
-                            text = todoDisplayDate(item.dueAt ?: item.createdAt),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF1E1916)
-                        )
+                        if (item.dueAt != null || (enableSwipe && isFuture)) {
+                            Text(
+                                text = todoDisplayDate(item.dueAt ?: item.createdAt),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                color = Color(0xFF1E1916).copy(alpha = 0.8f)
+                            )
+                        }
                     }
                 }
             }
