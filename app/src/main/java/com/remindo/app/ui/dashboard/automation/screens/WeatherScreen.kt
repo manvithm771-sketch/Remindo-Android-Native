@@ -149,6 +149,8 @@ fun WeatherScreen(
                 )
             }
         }
+    }
+
     if (cityDialogOpen) {
         AlertDialog(
             onDismissRequest = { cityDialogOpen = false },
