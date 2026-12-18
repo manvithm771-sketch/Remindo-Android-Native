@@ -189,42 +189,56 @@ private fun ReminderCard(
     onToggle: (Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onEdit),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFCEBCF)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 5.dp)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp)) {
-            BrushStrokeRow(
-                index = index,
-                title = item.title,
-                subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-                    .format(Date(item.timeMillis)),
-                topRightLabel = if (item.enabled) null else "Paused",
-                trailingContent = {
-                    IconButton(onClick = onEdit) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit reminder", tint = ReminderBrown)
-                    }
+        BrushStrokeRow(
+            index = index,
+            title = item.title,
+            subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                .format(Date(item.timeMillis)),
+            topRightLabel = if (item.enabled) null else "Paused",
+            onClick = onEdit,
+            trailingContent = {
+                IconButton(onClick = onEdit) {
+                    Icon(Icons.Default.Edit, contentDescription = "Edit reminder", tint = ReminderBrown)
                 }
-            )
-            if (item.description.isNotBlank()) {
-                Text(item.description, color = ReminderInk.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
             }
-            Text("Reminder Details", color = ReminderBrown, style = MaterialTheme.typography.labelMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = if (item.repeat == "None") "One-time" else item.repeat,
-                    modifier = Modifier.weight(1f),
-                    color = ReminderInk.copy(alpha = 0.72f),
-                    style = MaterialTheme.typography.labelMedium
-                )
-                Text(if (item.enabled) "Active" else "Paused", color = ReminderInk.copy(alpha = 0.72f), style = MaterialTheme.typography.labelSmall)
-                Switch(checked = item.enabled, onCheckedChange = onToggle, modifier = Modifier.padding(start = 4.dp))
-                IconButton(onClick = onDelete) { Icon(Icons.Default.DeleteOutline, contentDescription = "Delete reminder", tint = ReminderBrown) }
+        )
+        if (item.description.isNotBlank()) {
+            Text(
+                item.description,
+                color = ReminderInk.copy(alpha = 0.8f),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(start = 36.dp, top = 4.dp)
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 36.dp, top = 5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = if (item.repeat == "None") "One-time" else item.repeat,
+                modifier = Modifier.weight(1f),
+                color = ReminderInk.copy(alpha = 0.72f),
+                style = MaterialTheme.typography.labelMedium
+            )
+            Text(
+                if (item.enabled) "Active" else "Paused",
+                color = ReminderInk.copy(alpha = 0.72f),
+                style = MaterialTheme.typography.labelSmall
+            )
+            Switch(
+                checked = item.enabled,
+                onCheckedChange = onToggle,
+                modifier = Modifier.padding(start = 4.dp)
+            )
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Default.DeleteOutline, contentDescription = "Delete reminder", tint = ReminderBrown)
             }
         }
     }
