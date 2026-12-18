@@ -103,7 +103,7 @@ fun SettingsScreen(
         value = displayedPhotoUri?.let { uri ->
             withContext(Dispatchers.IO) {
                 runCatching {
-                    context.contentResolver.openInputStream(uri)?.use(BitmapFactory::decodeStream)
+                    context.contentResolver.openInputStream(uri)?.use { stream -> BitmapFactory.decodeStream(stream) }
                 }.getOrNull()
             }
         }
