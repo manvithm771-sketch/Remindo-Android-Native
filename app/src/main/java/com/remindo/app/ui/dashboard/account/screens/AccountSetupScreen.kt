@@ -2,6 +2,7 @@ package com.remindo.app.features.profile.presentation
 
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -46,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
@@ -111,6 +114,19 @@ fun AccountSetupScreen(
                 ),
             contentAlignment = Alignment.BottomCenter
         ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val stripeWidth = 68.dp.toPx()
+                var startX = -size.height
+                while (startX < size.width + size.height) {
+                    drawLine(
+                        color = Color(0xFF080F48).copy(alpha = 0.20f),
+                        start = Offset(startX, 0f),
+                        end = Offset(startX + size.height, size.height),
+                        strokeWidth = stripeWidth
+                    )
+                    startX += size.width * 0.34f
+                }
+            }
             Text(
                 text = buildAnnotatedString {
                     withStyle(SpanStyle(color = Color(0xFF03030A))) { append("REMIND") }
@@ -142,7 +158,7 @@ fun AccountSetupScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 12.dp, end = 12.dp, top = 232.dp, bottom = 66.dp),
+                .padding(start = 12.dp, end = 14.dp, top = 234.dp, bottom = 66.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -158,7 +174,7 @@ fun AccountSetupScreen(
                 value = state.name,
                 onValueChange = viewModel::updateName,
                 placeholder = "First Name",
-                icon = { Icon(Icons.Filled.Person, contentDescription = "First Name", tint = AccountNavy, modifier = Modifier.padding(start = 1.dp)) },
+                icon = { Icon(Icons.Filled.Person, contentDescription = "First Name", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 enabled = formEnabled
             )
@@ -170,7 +186,7 @@ fun AccountSetupScreen(
                     if (value.length <= 10 && value.all(Char::isDigit)) viewModel.updatePhoneNumber(value)
                 },
                 placeholder = "Phone Number",
-                icon = { Icon(Icons.Filled.Call, contentDescription = "Phone Number", tint = AccountNavy) },
+                icon = { Icon(Icons.Filled.Call, contentDescription = "Phone Number", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 enabled = formEnabled
             )
@@ -180,7 +196,7 @@ fun AccountSetupScreen(
                 value = state.email,
                 onValueChange = viewModel::updateEmail,
                 placeholder = "Email",
-                icon = { Icon(Icons.Filled.Email, contentDescription = "Email", tint = AccountNavy) },
+                icon = { Icon(Icons.Filled.Email, contentDescription = "Email", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 enabled = formEnabled
             )
@@ -190,7 +206,7 @@ fun AccountSetupScreen(
                 value = state.city,
                 onValueChange = viewModel::updateCity,
                 placeholder = "Your City",
-                icon = { Icon(Icons.Filled.LocationOn, contentDescription = "Your City", tint = AccountNavy) },
+                icon = { Icon(Icons.Filled.LocationOn, contentDescription = "Your City", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 enabled = formEnabled
             )
@@ -200,7 +216,7 @@ fun AccountSetupScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 19.dp)
+                    .padding(horizontal = 32.dp)
                     .height(50.dp)
                     .shadow(7.dp, CircleShape)
                     .clip(CircleShape)
@@ -282,7 +298,7 @@ private fun AccountInputField(
                         Text(
                             text = placeholder,
                             color = AccountInk,
-                            fontSize = 16.sp
+                            fontSize = 17.sp
                         )
                     }
                     innerTextField()
