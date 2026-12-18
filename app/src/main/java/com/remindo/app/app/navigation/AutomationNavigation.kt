@@ -58,7 +58,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                         city = item.city,
                         hour = item.hour,
                         minute = item.minute,
-                        days = item.days,
+                        days = item.days.map { it.toString() },
                         enabled = item.enabled
                     )
                 }
