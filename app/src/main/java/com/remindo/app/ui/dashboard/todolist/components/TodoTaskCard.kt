@@ -23,11 +23,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.remindo.app.domain.todo.model.TodoItem
+
+private val TodoBrushResources = intArrayOf(
+    com.remindo.app.R.drawable.brush_2, // Coral
+    com.remindo.app.R.drawable.brush_3, // Dusty blue
+    com.remindo.app.R.drawable.brush_1, // Golden yellow
+    com.remindo.app.R.drawable.brush_4, // Sage green
+    com.remindo.app.R.drawable.brush_5, // Light pink
+    com.remindo.app.R.drawable.brush_6, // Golden yellow
+    com.remindo.app.R.drawable.brush_7, // Coral
+    com.remindo.app.R.drawable.brush_8  // Dusty blue
+)
 import kotlin.math.roundToInt
 
 internal enum class TodoCardStatus(val label: String, val tint: Color) {
@@ -155,40 +168,56 @@ internal fun TodoTaskCard(
             color = baseColor,
             border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF471700))
         ) {
-            Row(
+            Box(
                 modifier = Modifier
-                    .background(Color.Transparent)
-                    .padding(horizontal = 18.dp, vertical = 18.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 7.dp)
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = item.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Color(0xFF1E1916),
-                        textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
+                if (status == null) {
+                    Image(
+                        painter = painterResource(TodoBrushResources[index.mod(TodoBrushResources.size)]),
+                        contentDescription = null,
+                        modifier = Modifier.matchParentSize(),
+                        contentScale = ContentScale.FillBounds
                     )
-                    if (item.dueAt != null) {
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color.Transparent)
+                        .padding(horizontal = 18.dp, vertical = 18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = todoDisplayDate(item.dueAt),
+                            text = item.title,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color(0xFF1E1916),
+                            textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
+                        )
+                        if (item.dueAt != null) {
+                            Text(
+                                text = todoDisplayDate(item.dueAt),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFF1E1916).copy(alpha = 0.78f)
+                            )
+                        }
+                    }
+                    if (status != null) {
+                        Text(
+                            text = status.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFF1E1916)
+                        )
+                    } else if (enableSwipe && isFuture) {
+                        Text(
+                            text = todoDisplayDate(item.dueAt ?: item.createdAt),
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF1E1916).copy(alpha = 0.78f)
+                            color = Color(0xFF1E1916)
                         )
                     }
-                }
-                if (status != null) {
-                    Text(
-                        text = status.label,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color(0xFF1E1916)
-                    )
-                } else if (enableSwipe && isFuture) {
-                    Text(
-                        text = todoDisplayDate(item.dueAt ?: item.createdAt),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFF1E1916)
-                    )
                 }
             }
         }
