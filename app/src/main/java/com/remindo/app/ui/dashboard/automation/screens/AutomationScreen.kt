@@ -1,6 +1,7 @@
 package com.remindo.app.features.automation.presentation
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.remindo.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -175,8 +179,12 @@ internal fun AutomationScreen(
                     ) {
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                        }
+                        Image(
+                            painter = painterResource(id = R.drawable.tablet_icon),
+                            contentDescription = "Tablets reminder icon",
+                            modifier = Modifier.size(width = 150.dp, height = 112.dp),
+                            contentScale = ContentScale.Fit
+                        )
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set once your Tablet\nReminder,\nIts auto Remind you\nevery day",
@@ -233,6 +241,12 @@ internal fun AutomationScreen(
                     ) {
                         Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
                         Spacer(Modifier.height(12.dp))
+                        Image(
+                            painter = painterResource(id = R.drawable.auto_icon),
+                            contentDescription = "Auto reminder icon",
+                            modifier = Modifier.size(width = 160.dp, height = 145.dp),
+                            contentScale = ContentScale.Fit
+                        )
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set Daily Task Reminder\nOnce,\nIts auto Remind you\nevery day",
@@ -257,6 +271,12 @@ internal fun AutomationScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Image(
+                    painter = painterResource(id = R.drawable.hydration_icon),
+                    contentDescription = "Hydration reminder icon",
+                    modifier = Modifier.size(width = 72.dp, height = 90.dp),
+                    contentScale = ContentScale.Fit
+                )
                 Spacer(Modifier.width(18.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
