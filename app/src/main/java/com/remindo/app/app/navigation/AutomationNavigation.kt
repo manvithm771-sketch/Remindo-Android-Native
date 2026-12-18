@@ -34,7 +34,6 @@ import com.remindo.app.features.automation.presentation.screens.auto.AddAutoRemi
 import com.remindo.app.features.automation.presentation.screens.weather.add.AddWeatherReportScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
-import com.remindo.app.features.weather.presentation.WeatherViewModel
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 
 /** Registers weather and automation destinations, including their shared editor route. */
@@ -43,8 +42,10 @@ fun NavGraphBuilder.registerAutomationDestinations(
     appContainer: RemindoAppContainer
 ) {
         composable(RemindoDestination.Weather.route) {
-            val weatherViewModel: WeatherViewModel = viewModel(factory = appContainer.weatherViewModelFactory)
-            val automationViewModel: AutomationViewModel = viewModel(factory = appContainer.automationViewModelFactory)
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Automation.route)
+            }
+            val automationViewModel: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             val automationState by automationViewModel.uiState.collectAsStateWithLifecycle()
             val scheduledWeatherReports = (automationState.automations as? RemindoUiState.Success)
                 ?.data
@@ -61,24 +62,21 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     )
                 }
                 .orEmpty()
-            WeatherEventEffect(weatherViewModel)
             AutomationEventEffect(automationViewModel)
             WeatherScreen(
-                viewModel = weatherViewModel,
+                viewModel = automationViewModel,
                 scheduledReports = scheduledWeatherReports,
                 onBack = { navController.popBackStack() },
-                onAddWeatherReport = { navController.navigate(RemindoDestination.WeatherAdd.route + "?city=" + Uri.encode((weatherViewModel.uiState.value.settings as? RemindoUiState.Success)?.data?.city.orEmpty())) },
+                onAddWeatherReport = { navController.navigate(RemindoDestination.WeatherAdd.route + "?city=" + Uri.encode((automationViewModel.uiState.value.settings as? RemindoUiState.Success)?.data?.city.orEmpty())) },
                 onEditWeatherReport = { reportId -> navController.navigate(RemindoDestination.WeatherAdd.route + "?id=" + Uri.encode(reportId)) }
             )
         }
 
         composable(RemindoDestination.Automation.route) {
             val automationViewModel: AutomationViewModel = viewModel(factory = appContainer.automationViewModelFactory)
-            val weatherViewModel: WeatherViewModel = viewModel(factory = appContainer.weatherViewModelFactory)
             val profileViewModel: ProfileViewModel = viewModel(factory = appContainer.profileViewModelFactory)
             AutomationEventEffect(automationViewModel)
-            WeatherEventEffect(weatherViewModel)
-            AutomationScreen(automationViewModel, weatherViewModel, profileViewModel) { category ->
+            AutomationScreen(automationViewModel, profileViewModel) { category ->
                 val destination = when (category) {
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
@@ -215,7 +213,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 )
             }
         }
-}
 
         composable(RemindoDestination.WeatherAdd.route + "?id={id}&city={city}",arguments=listOf(navArgument("id"){type=NavType.StringType;nullable=true;defaultValue=null},navArgument("city"){type=NavType.StringType;defaultValue=""})){entry->
             val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
@@ -225,3 +222,4 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val selected=(state.automations as? RemindoUiState.Success)?.data?.firstOrNull{it.id==entry.arguments?.getString("id") && it.type=="WEATHER"}
             AddWeatherReportScreen(selected,entry.arguments?.getString("city").orEmpty(),onBack={navController.popBackStack()},onSave={vm.save(it);navController.popBackStack()},onDelete={vm.delete(it);navController.popBackStack()})
         }
+}
