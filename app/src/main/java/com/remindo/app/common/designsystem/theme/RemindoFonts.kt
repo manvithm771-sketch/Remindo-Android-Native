@@ -1,5 +1,6 @@
 package com.remindo.app.common.designsystem.theme
 
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 
 /**
@@ -10,6 +11,9 @@ import androidx.compose.ui.text.font.FontFamily
  * FontFamily(Font(R.font.font_resource_name)) and use that entry in the theme.
  */
 object RemindoFonts {
+    /** Comic Neue regular: a Comic Sans-inspired family used by Automation helper copy. */
+    val ComicNeue = FontFamily(Font(R.font.comic_neue_regular))
+
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
 

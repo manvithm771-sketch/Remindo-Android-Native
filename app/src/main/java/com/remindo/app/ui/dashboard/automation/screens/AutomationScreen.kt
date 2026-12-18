@@ -58,6 +58,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.automation.model.AutomationItem
@@ -193,6 +194,7 @@ internal fun AutomationScreen(
                             "Set once your Tablet Reminder,\nIt's auto Remind you every day.",
                             color = Color(0xFF514943),
                             fontSize = 12.sp,
+                            fontFamily = RemindoFonts.ComicNeue,
                             fontWeight = FontWeight.Normal,
                             lineHeight = 16.sp,
                             textAlign = TextAlign.Center
@@ -256,6 +258,7 @@ internal fun AutomationScreen(
                             "Set daily task Reminder Once,\nIt's auto remind you every day.",
                             color = Color(0xFF514943),
                             fontSize = 12.sp,
+                            fontFamily = RemindoFonts.ComicNeue,
                             fontWeight = FontWeight.Normal,
                             lineHeight = 16.sp,
                             textAlign = TextAlign.Center
@@ -289,7 +292,8 @@ internal fun AutomationScreen(
                         "Set your hydration reminder once,\nIt's auto remind you every day.",
                         color = Color(0xFF514943),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
+                        fontFamily = RemindoFonts.ComicNeue,
+                            fontWeight = FontWeight.Normal,
                         lineHeight = 16.sp
                     )
                 }
