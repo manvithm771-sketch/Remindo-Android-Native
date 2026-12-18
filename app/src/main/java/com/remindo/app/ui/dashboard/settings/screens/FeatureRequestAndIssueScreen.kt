@@ -1,5 +1,7 @@
 package com.remindo.app.ui.dashboard.settings.screens.feature_request
 
+
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -39,7 +41,7 @@ fun FeatureRequestAndIssueScreen() {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
                 Text("‹", Modifier.align(Alignment.CenterStart).size(40.dp).clickable { backDispatcher?.onBackPressed() }, color = Color.White, fontSize = 34.sp)
-                Text("Feedback & Issues", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                Text("Feedback & Issues", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Fredoka)
             }
             Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 FeedbackCard(
