@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -102,7 +101,7 @@ fun AccountSetupScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(194.dp)
+                .height(207.dp)
                 .shadow(7.dp, RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
                 .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
                 .background(
@@ -130,7 +129,7 @@ fun AccountSetupScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(64.dp)
+                .height(50.dp)
                 .clip(RoundedCornerShape(topStart = 38.dp, topEnd = 38.dp))
                 .background(
                     Brush.horizontalGradient(
@@ -143,7 +142,7 @@ fun AccountSetupScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 12.dp, end = 12.dp, top = 215.dp, bottom = 84.dp),
+                .padding(start = 12.dp, end = 12.dp, top = 232.dp, bottom = 66.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -153,7 +152,7 @@ fun AccountSetupScreen(
                 fontWeight = FontWeight.Normal
             )
 
-            Spacer(Modifier.height(27.dp))
+            Spacer(Modifier.height(26.dp))
 
             AccountInputField(
                 value = state.name,
@@ -163,7 +162,7 @@ fun AccountSetupScreen(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 enabled = formEnabled
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(22.dp))
 
             AccountInputField(
                 value = state.phoneNumber,
@@ -196,13 +195,13 @@ fun AccountSetupScreen(
                 enabled = formEnabled
             )
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(24.dp))
 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 19.dp)
-                    .height(48.dp)
+                    .height(50.dp)
                     .shadow(7.dp, CircleShape)
                     .clip(CircleShape)
                     .background(
@@ -251,7 +250,7 @@ private fun AccountInputField(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(50.dp)
             .shadow(5.dp, shape)
             .clip(shape)
             .background(AccountWhite)
