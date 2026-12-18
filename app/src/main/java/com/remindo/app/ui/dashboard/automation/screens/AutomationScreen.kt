@@ -113,6 +113,7 @@ internal fun AutomationScreen(
                         modifier = Modifier.weight(1f),
                         color = AutomationBrown,
                         fontSize = 15.sp,
+                        fontFamily = RemindoFonts.Fredoka,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1
                     )
@@ -181,7 +182,7 @@ internal fun AutomationScreen(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 17.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
+                        Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
                         Image(
                             painter = painterResource(id = R.drawable.tablet_icon),
@@ -245,7 +246,7 @@ internal fun AutomationScreen(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
+                        Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
                         Spacer(Modifier.height(12.dp))
                         Image(
                             painter = painterResource(id = R.drawable.auto_icon),
@@ -287,7 +288,7 @@ internal fun AutomationScreen(
                 )
                 Spacer(Modifier.width(18.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka, fontWeight = FontWeight.Medium)
                     Text(
                         "Set your hydration reminder once,\nIt's auto remind you every day.",
                         color = Color(0xFF514943),
