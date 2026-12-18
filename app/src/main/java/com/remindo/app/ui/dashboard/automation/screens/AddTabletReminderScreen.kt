@@ -2,8 +2,8 @@ package com.remindo.app.features.automation.presentation.screens.tablets
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -45,8 +45,10 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
     var pending by remember(item?.id){ mutableStateOf<AutomationItem?>(null) }
     val options=TabletMealTimingPolicy.availableOptions(hour)
     Column(Modifier.fillMaxSize().background(TabletAddBg).padding(20.dp), verticalArrangement=Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
-            IconButton(onClick=onBack){ Icon(Icons.Default.ArrowBack,null,tint=TabletAddInk) }
+        Box(modifier=Modifier.fillMaxWidth(), contentAlignment=Alignment.Center) {
+            IconButton(onClick=onBack, modifier=Modifier.align(Alignment.CenterStart)){
+                Icon(Icons.Default.ArrowBack,null,tint=TabletAddInk)
+            }
             Text(if(item==null) "Add Tablet Reminder" else "Edit Tablet Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold)
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold)
