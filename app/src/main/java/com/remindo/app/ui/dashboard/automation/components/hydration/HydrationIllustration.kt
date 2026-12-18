@@ -1,4 +1,4 @@
-package com.remindo.app.features.automation.presentation
+package com.remindo.app.features.automation.presentation.hydration
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
