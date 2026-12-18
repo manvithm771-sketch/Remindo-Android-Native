@@ -120,7 +120,7 @@ fun WeatherScreen(
             modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFF28C28),
+                containerColor = Color(0xFF23865C),
                 contentColor = Color.White
             )
         ) {
