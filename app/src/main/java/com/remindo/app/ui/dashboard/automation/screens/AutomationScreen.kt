@@ -190,9 +190,10 @@ internal fun AutomationScreen(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "Set once your Tablet\nReminder,\nIts auto Remind you\nevery day",
-                            color = AutomationInk,
+                            "Set once your Tablet Reminder,\nIt's auto Remind you every day.",
+                            color = Color(0xFF514943),
                             fontSize = 12.sp,
+                            fontWeight = FontWeight.Normal,
                             lineHeight = 16.sp,
                             textAlign = TextAlign.Center
                         )
@@ -252,9 +253,10 @@ internal fun AutomationScreen(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "Set Daily Task Reminder\nOnce,\nIts auto Remind you\nevery day",
-                            color = AutomationInk,
+                            "Set daily task Reminder Once,\nIt's auto remind you every day.",
+                            color = Color(0xFF514943),
                             fontSize = 12.sp,
+                            fontWeight = FontWeight.Normal,
                             lineHeight = 16.sp,
                             textAlign = TextAlign.Center
                         )
@@ -284,9 +286,10 @@ internal fun AutomationScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
                     Text(
-                        "Set your Hydration Reminder Once,\nIts auto Remind you every day",
-                        color = AutomationInk,
+                        "Set your hydration reminder once,\nIt's auto remind you every day.",
+                        color = Color(0xFF514943),
                         fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
                         lineHeight = 16.sp
                     )
                 }
