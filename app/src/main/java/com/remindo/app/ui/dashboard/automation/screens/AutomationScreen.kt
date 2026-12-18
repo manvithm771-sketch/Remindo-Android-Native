@@ -29,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -62,29 +61,17 @@ internal fun AutomationScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth().height(107.dp).graphicsLayer {
-                            shadowElevation = 8.dp.toPx()
-                            this.shape = RoundedCornerShape(24.dp)
-                            clip = false
-                            spotShadowColor = AutomationBrown
-                            ambientShadowColor = AutomationBrown
-                        },
+            modifier = Modifier.fillMaxWidth().height(107.dp).automationDimensionalShadow(24.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             AutomationDotClock(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 3.dp))
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(155.dp).clickable { onOpenCategory("weather") }.graphicsLayer {
-                            shadowElevation = 8.dp.toPx()
-                            this.shape = RoundedCornerShape(20.dp)
-                            clip = false
-                            spotShadowColor = AutomationBrown
-                            ambientShadowColor = AutomationBrown
-                        },
+            modifier = Modifier.fillMaxWidth().height(155.dp).automationDimensionalShadow(20.dp).clickable { onOpenCategory("weather") },
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -144,13 +131,7 @@ internal fun AutomationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(236.dp).clickable { onOpenCategory("tablets") }.graphicsLayer {
-                            shadowElevation = 8.dp.toPx()
-                            this.shape = RoundedCornerShape(22.dp)
-                            clip = false
-                            spotShadowColor = AutomationBrown
-                            ambientShadowColor = AutomationBrown
-                        },
+                    modifier = Modifier.fillMaxWidth().height(236.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
@@ -207,13 +188,7 @@ internal fun AutomationScreen(
                     }
                 }
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(236.dp).clickable { onOpenCategory("auto") }.graphicsLayer {
-                            shadowElevation = 8.dp.toPx()
-                            this.shape = RoundedCornerShape(22.dp)
-                            clip = false
-                            spotShadowColor = AutomationBrown
-                            ambientShadowColor = AutomationBrown
-                        },
+                    modifier = Modifier.fillMaxWidth().height(236.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("auto") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
@@ -240,13 +215,7 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(112.dp).clickable { onOpenCategory("hydration") }.graphicsLayer {
-                            shadowElevation = 8.dp.toPx()
-                            this.shape = RoundedCornerShape(21.dp)
-                            clip = false
-                            spotShadowColor = AutomationBrown
-                            ambientShadowColor = AutomationBrown
-                        },
+            modifier = Modifier.fillMaxWidth().height(112.dp).automationDimensionalShadow(21.dp).clickable { onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),

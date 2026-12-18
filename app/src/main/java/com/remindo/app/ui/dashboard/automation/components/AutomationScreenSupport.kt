@@ -11,6 +11,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -114,3 +117,16 @@ internal fun AutomationDotClock(modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** Hard, offset brown extrusion used by the cream cards in the Automation reference. */
+internal fun Modifier.automationDimensionalShadow(cornerRadius: androidx.compose.ui.unit.Dp): Modifier =
+    drawBehind {
+        val dx = 3.dp.toPx()
+        val dy = 6.dp.toPx()
+        drawRoundRect(
+            color = AutomationBrown,
+            topLeft = Offset(dx, dy),
+            size = Size(size.width, size.height),
+            cornerRadius = CornerRadius(cornerRadius.toPx(), cornerRadius.toPx())
+        )
+    }
