@@ -38,6 +38,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.weather.presentation.WeatherViewModel
 import com.remindo.app.features.profile.presentation.ProfileViewModel
+import com.remindo.app.features.automation.presentation.auto.AutoReminderIllustration
+import com.remindo.app.features.automation.presentation.hydration.HydrationIllustration
+import com.remindo.app.features.automation.presentation.tablets.TabletIllustration
+import com.remindo.app.features.automation.presentation.weather.WeatherIllustration
 
 @Composable
 internal fun AutomationScreen(
