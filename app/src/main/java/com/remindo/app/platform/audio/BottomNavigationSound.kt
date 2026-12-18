@@ -9,6 +9,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.expm1
+import kotlin.math.ln
 import kotlin.math.sin
 
 /** Native PCM equivalent of the React bottom-navigation tab sound. */
@@ -25,7 +27,7 @@ internal object NavigationTabSoundPlayer {
 
         val (startFrequency, endFrequency) = when (tab) {
             "automation" -> 660.0 to 460.0
-            "todo" -> 620.0 to 440.0
+            "todo", "settings" -> 620.0 to 440.0
             else -> 580.0 to 410.0
         }
 
@@ -33,24 +35,25 @@ internal object NavigationTabSoundPlayer {
         try {
             val frameCount = (SAMPLE_RATE * DURATION_SECONDS).toInt()
             val pcm = ByteArray(frameCount * 2)
+            val mainRampRate = ln(endFrequency / startFrequency) / 0.06
+            val clickStartFrequency = 1_180.0
+            val clickEndFrequency = 640.0
+            val clickRampRate = ln(clickEndFrequency / clickStartFrequency) / 0.018
+            val mainDecayRate = ln(0.0008 / 0.16) / 0.065
+            val clickDecayRate = ln(0.0008 / 0.045) / 0.02
+
             for (frame in 0 until frameCount) {
                 val time = frame.toDouble() / SAMPLE_RATE
-                val progress = (time / 0.06).coerceIn(0.0, 1.0)
-                val mainPhase = 2.0 * PI * (
-                    startFrequency * time +
-                        0.5 * (endFrequency - startFrequency) * time * progress
-                    )
-                val mainGain = when {
-                    time < 0.005 -> 0.16 * (time / 0.005)
-                    else -> 0.16 * exp(-time * 110.0)
+                val mainPhase = 2.0 * PI * startFrequency * expm1(mainRampRate * time) / mainRampRate
+                val mainGain = if (time < 0.005) {
+                    0.001 + (0.16 - 0.001) * (time / 0.005)
+                } else {
+                    0.16 * exp(mainDecayRate * (time - 0.005))
                 }
-                val clickTime = time
-                val clickProgress = (clickTime / 0.018).coerceIn(0.0, 1.0)
-                val clickFrequency = 1_180.0 + (640.0 - 1_180.0) * clickProgress
-                val clickPhase = 2.0 * PI * clickFrequency * clickTime
+                val clickPhase = 2.0 * PI * clickStartFrequency * expm1(clickRampRate * time) / clickRampRate
                 val phaseUnit = (clickPhase / (2.0 * PI)) % 1.0
                 val triangle = 4.0 * abs(phaseUnit - 0.5) - 1.0
-                val clickGain = if (time <= 0.02) 0.045 * exp(-time * 260.0) else 0.0
+                val clickGain = if (time <= 0.02) 0.045 * exp(clickDecayRate * time) else 0.0
                 val sample = (sin(mainPhase) * mainGain + triangle * clickGain).coerceIn(-1.0, 1.0)
                 val value = (sample * Short.MAX_VALUE).toInt().toShort()
                 pcm[frame * 2] = (value.toInt() and 0xFF).toByte()
