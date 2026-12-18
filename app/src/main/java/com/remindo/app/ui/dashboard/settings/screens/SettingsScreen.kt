@@ -88,7 +88,7 @@ fun SettingsScreen(
                 color = Color.White,
                 fontSize = 30.sp,
                 lineHeight = 38.sp,
-                modifier = Modifier.padding(top = 44.dp, bottom = 48.dp)
+                modifier = Modifier.padding(top = 20.dp, bottom = 48.dp)
             )
 
             Canvas(
