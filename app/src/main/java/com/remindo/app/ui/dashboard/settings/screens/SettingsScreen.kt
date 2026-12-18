@@ -71,6 +71,7 @@ import com.remindo.app.R
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private val SettingsBlack = Color(0xFF050505)
 private val SettingsPanel = Color(0xFF1E1E20)
@@ -213,6 +214,7 @@ fun SettingsScreen(
                 color = Color.White,
                 fontSize = 30.sp,
                 lineHeight = 38.sp,
+                fontFamily = RemindoFonts.Sniglet,
                 modifier = Modifier.padding(top = 20.dp, bottom = 48.dp)
             )
 
