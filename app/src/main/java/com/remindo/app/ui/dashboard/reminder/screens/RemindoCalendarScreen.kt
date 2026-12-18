@@ -25,7 +25,7 @@ internal fun RemindoCalendarScreen(
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(R.drawable.universe_dust),
+            painter = painterResource(R.drawable.calendar),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
