@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 
@@ -47,7 +48,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
     Column(Modifier.fillMaxSize().background(AutoBg).padding(18.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
             IconButton(onClick=onBack) { Icon(Icons.Default.ArrowBack, null, tint=AutoInk) }
-            Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold)
+            Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Text("Daily tasks that remind you automatically", color=AutoInk.copy(alpha=.7f), modifier=Modifier.padding(start=12.dp, bottom=16.dp))
         when(val result=state.automations) {
