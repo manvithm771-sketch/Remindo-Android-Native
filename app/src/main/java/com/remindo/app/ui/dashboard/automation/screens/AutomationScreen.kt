@@ -57,11 +57,11 @@ internal fun AutomationScreen(
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 15.dp, vertical = 8.dp),
+            .padding(horizontal = 15.dp, vertical = 0.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth().height(107.dp).automationDimensionalShadow(24.dp),
+            modifier = Modifier.fillMaxWidth().height(98.dp).automationDimensionalShadow(24.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -71,47 +71,61 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(155.dp).automationDimensionalShadow(20.dp).clickable { onOpenCategory("weather") },
+            modifier = Modifier.fillMaxWidth().height(144.dp).automationDimensionalShadow(20.dp).clickable { onOpenCategory("weather") },
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 13.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text("Call Weather Report", color = AutomationBrown, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Every Day", color = AutomationBrown.copy(alpha = 0.75f), fontSize = 13.sp)
-                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Call Weather Report",
+                        modifier = Modifier.weight(1f),
+                        color = AutomationBrown,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
                     Icon(
                         imageVector = Icons.Filled.LocationOn,
                         contentDescription = "Account email",
                         tint = Color(0xFFE53935),
-                        modifier = Modifier.size(19.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                     Text(
                         profile?.email?.takeIf { it.isNotBlank() } ?: "Add your email address",
                         color = AutomationInk,
-                        fontSize = 14.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.width(150.dp)
                     )
                 }
+                Text(
+                    "Every Day",
+                    color = AutomationBrown.copy(alpha = 0.75f),
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
                 Row(
-                    modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 3.dp),
+                    modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(weatherEmoji(weather?.condition), fontSize = 60.sp)
-                    Spacer(Modifier.width(16.dp))
+                    Text(weatherEmoji(weather?.condition), fontSize = 58.sp)
+                    Spacer(Modifier.width(14.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            weather?.let { "${it.temperatureC}°C" } ?: "--°C",
+                            weather?.let { "${it.temperatureC}° C" } ?: "--° C",
                             color = AutomationInk,
                             fontSize = 25.sp,
                             fontWeight = FontWeight.Medium
                         )
                         Text(
-                            weather?.condition?.replaceFirstChar { it.uppercase() } ?: "Weather report",
+                            weather?.condition?.replaceFirstChar { it.uppercase() } ?: "Partly Cloudy",
                             color = AutomationInk,
                             fontSize = 14.sp,
                             maxLines = 1
@@ -131,7 +145,7 @@ internal fun AutomationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(236.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
+                    modifier = Modifier.fillMaxWidth().height(226.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
@@ -143,7 +157,10 @@ internal fun AutomationScreen(
                     ) {
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
-                        Text("💊", fontSize = 72.sp)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("💊", fontSize = 55.sp)
+                            Text("💊", fontSize = 43.sp)
+                        }
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set once your Tablet Reminder,\nIts auto Remind you every day",
@@ -200,7 +217,7 @@ internal fun AutomationScreen(
                     ) {
                         Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
                         Spacer(Modifier.height(12.dp))
-                        Text("⚙️", fontSize = 80.sp)
+                        Text("⚙️", fontSize = 76.sp, color = Color(0xFF1976A8))
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set Daily Task Reminder Once,\nIts auto Remind you every day",
@@ -215,7 +232,7 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(112.dp).automationDimensionalShadow(21.dp).clickable { onOpenCategory("hydration") },
+            modifier = Modifier.fillMaxWidth().height(106.dp).automationDimensionalShadow(21.dp).clickable { onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
