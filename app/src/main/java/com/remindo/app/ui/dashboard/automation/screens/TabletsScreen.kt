@@ -52,7 +52,6 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
             }
             Text("Tablets Reminder", color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
         }
-        Text("Your daily tablet schedule", color = TabletInk.copy(alpha=.7f), modifier = Modifier.padding(start=12.dp, bottom=16.dp))
         when (val result = state.automations) {
             RemindoUiState.Loading -> Text("Loading tablet reminders…", color=TabletInk)
             is RemindoUiState.Error -> Text(result.message, color=TabletInk)
