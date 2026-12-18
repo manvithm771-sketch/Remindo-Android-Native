@@ -15,7 +15,6 @@ import com.remindo.app.features.reminders.presentation.ReminderViewModelFactory
 import com.remindo.app.features.todo.data.repository.TodoRepositoryImpl
 import com.remindo.app.features.todo.presentation.TodoViewModelFactory
 import com.remindo.app.features.weather.data.repository.WeatherRepositoryImpl
-import com.remindo.app.features.weather.presentation.WeatherViewModelFactory
 
 /** Single application composition root for the Room-backed native app. */
 class RemindoAppContainer(context: Context) {
@@ -34,8 +33,7 @@ class RemindoAppContainer(context: Context) {
 
     val reminderViewModelFactory = ReminderViewModelFactory(reminderRepository)
     val todoViewModelFactory = TodoViewModelFactory(todoRepository)
-    val automationViewModelFactory = AutomationViewModelFactory(automationRepository)
-    val weatherViewModelFactory = WeatherViewModelFactory(weatherRepository)
+    val automationViewModelFactory = AutomationViewModelFactory(automationRepository, weatherRepository)
     val profileViewModelFactory = ProfileViewModelFactory(profileRepository)
 
     val appSessionCoordinator = AppSessionCoordinator(
