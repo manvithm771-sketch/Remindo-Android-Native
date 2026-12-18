@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
@@ -83,18 +84,20 @@ fun RemindoAppShell(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 16.dp, end = 16.dp, top = if (selectedDashboard == RemindoDestination.Automation) 0.dp else 8.dp, bottom = 8.dp),
+                            .padding(start = 16.dp, end = 16.dp, bottom = 54.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
                     ) {
                         Row(
                             modifier = Modifier
                                 .weight(1f)
+                                .widthIn(max = 356.dp)
                                 .shadow(12.dp, RoundedCornerShape(40.dp))
                                 .clip(RoundedCornerShape(40.dp))
+                                .border(1.dp, Color(0xFF24140B), RoundedCornerShape(40.dp))
                                 .background(BottomBrown)
-                                .padding(4.dp)
-                                .height(62.dp),
+                                .height(62.dp)
+                                .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(0.dp)
                         ) {
@@ -128,7 +131,7 @@ fun RemindoAppShell(
                                                 }
                                             }
                                         }
-                                        .padding(vertical = 4.dp),
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
@@ -136,13 +139,13 @@ fun RemindoAppShell(
                                         imageVector = icon,
                                         contentDescription = destination.navigationLabel,
                                         tint = if (selected) BottomBrown else BottomTan,
-                                        modifier = Modifier.size(27.dp)
+                                        modifier = Modifier.size(22.dp)
                                     )
                                     Text(
                                         text = destination.navigationLabel,
                                         color = if (selected) BottomBrown else BottomText,
-                                        fontSize = 12.sp,
-                                        lineHeight = 15.sp
+                                        fontSize = 11.5.sp,
+                                        lineHeight = 14.sp
                                     )
                                 }
                             }
@@ -151,9 +154,10 @@ fun RemindoAppShell(
                         val settingsSelected = selectedDashboard == RemindoDestination.Profile
                         Column(
                             modifier = Modifier
-                                .size(62.dp)
+                                .size(60.dp)
                                 .shadow(12.dp, CircleShape)
                                 .clip(CircleShape)
+                                .border(1.dp, Color(0xFF24140B), CircleShape)
                                 .background(if (settingsSelected) BottomTan else BottomBrown)
                                 .clickable {
                                     NavigationTabSoundPlayer.play("settings")
@@ -172,7 +176,7 @@ fun RemindoAppShell(
                                 imageVector = Icons.Filled.Settings,
                                 contentDescription = "Settings",
                                 tint = if (settingsSelected) BottomBrown else BottomTan,
-                                modifier = Modifier.size(31.dp)
+                                modifier = Modifier.size(25.dp)
                             )
                         }
                     }
