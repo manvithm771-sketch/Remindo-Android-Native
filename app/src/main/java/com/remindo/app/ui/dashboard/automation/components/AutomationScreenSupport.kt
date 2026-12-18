@@ -122,7 +122,7 @@ internal fun AutomationDotClock(modifier: Modifier = Modifier) {
 internal fun Modifier.automationDimensionalShadow(cornerRadius: androidx.compose.ui.unit.Dp): Modifier =
     drawBehind {
         val dx = 3.dp.toPx()
-        val dy = 6.dp.toPx()
+        val dy = 5.dp.toPx()
         drawRoundRect(
             color = AutomationBrown,
             topLeft = Offset(dx, dy),

@@ -58,7 +58,7 @@ internal fun AutomationScreen(
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 15.dp, vertical = 0.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 0.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
@@ -146,7 +146,7 @@ internal fun AutomationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(235.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
+                    modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
@@ -205,7 +205,7 @@ internal fun AutomationScreen(
                     }
                 }
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(236.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("auto") },
+                    modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("auto") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
