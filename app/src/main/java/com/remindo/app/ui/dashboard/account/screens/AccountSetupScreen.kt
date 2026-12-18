@@ -80,6 +80,11 @@ fun AccountSetupScreen(
     val context = LocalContext.current
     val isLoading = state.profile is RemindoUiState.Loading
     val formEnabled = !state.isSaving && !isLoading
+    val normalizedName = state.name.trim()
+    val validName = normalizedName.length in 4..15 && normalizedName.all(Char::isLetter)
+    val validPhone = state.phoneNumber.length == 10 &&
+        state.phoneNumber.all(Char::isDigit) &&
+        state.phoneNumber.firstOrNull() in listOf('6', '7', '8', '9')
 
     LaunchedEffect(viewModel) {
         viewModel.uiEvents.collect { event ->
@@ -172,7 +177,11 @@ fun AccountSetupScreen(
 
             AccountInputField(
                 value = state.name,
-                onValueChange = viewModel::updateName,
+                onValueChange = { value ->
+                    val lettersOnly = value.filter(Char::isLetter).take(15)
+                    val formatted = lettersOnly.lowercase().replaceFirstChar { it.uppercase() }
+                    viewModel.updateName(formatted)
+                },
                 placeholder = "First Name",
                 icon = { Icon(Icons.Filled.Person, contentDescription = "First Name", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
@@ -183,7 +192,10 @@ fun AccountSetupScreen(
             AccountInputField(
                 value = state.phoneNumber,
                 onValueChange = { value ->
-                    if (value.length <= 10 && value.all(Char::isDigit)) viewModel.updatePhoneNumber(value)
+                    val startsCorrectly = value.isEmpty() || value.firstOrNull() in listOf('6', '7', '8', '9')
+                    if (value.length <= 10 && value.all(Char::isDigit) && startsCorrectly) {
+                        viewModel.updatePhoneNumber(value)
+                    }
                 },
                 placeholder = "Phone Number",
                 icon = { Icon(Icons.Filled.Call, contentDescription = "Phone Number", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
@@ -225,7 +237,13 @@ fun AccountSetupScreen(
                             listOf(Color(0xFF171D65), Color(0xFF202A7B), Color(0xFF171D65))
                         )
                     )
-                    .clickable(enabled = formEnabled) { viewModel.saveProfile() },
+                    .clickable(enabled = formEnabled) {
+                        when {
+                            !validName -> Toast.makeText(context, "Name must contain 4–15 letters only.", Toast.LENGTH_SHORT).show()
+                            !validPhone -> Toast.makeText(context, "Enter a 10-digit phone number starting with 6, 7, 8, or 9.", Toast.LENGTH_SHORT).show()
+                            else -> viewModel.saveProfile()
+                        }
+                    },
                 contentAlignment = Alignment.Center
             ) {
                 Text(
