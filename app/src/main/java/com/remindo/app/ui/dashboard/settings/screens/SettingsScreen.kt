@@ -34,12 +34,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.VerifiedUser
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
@@ -147,64 +153,193 @@ fun SettingsScreen(
         )
 
         if (showEditProfile) {
-            AlertDialog(
+            Dialog(
                 onDismissRequest = { showEditProfile = false; selectedPhotoUri = null },
-                containerColor = SettingsTan,
-                title = {
-                    Text("Edit Profile", color = SettingsBrown, style = MaterialTheme.typography.titleLarge)
-                },
-                text = {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                properties = DialogProperties(usePlatformDefaultWidth = false)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .clip(RoundedCornerShape(30.dp))
+                        .background(SettingsPanel)
+                        .border(1.dp, SettingsLine, RoundedCornerShape(30.dp))
+                        .padding(horizontal = 20.dp, vertical = 20.dp)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier.size(104.dp).clip(CircleShape).background(Color(0xFFD0D2D5)),
-                            contentAlignment = Alignment.Center
+                        Text(
+                            text = "Edit Profile",
+                            color = Color.White,
+                            fontSize = 23.sp,
+                            lineHeight = 30.sp,
+                            fontFamily = RemindoFonts.Fredoka,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(
+                            onClick = { showEditProfile = false; selectedPhotoUri = null },
+                            modifier = Modifier.size(36.dp)
                         ) {
-                            if (profileBitmap != null) {
-                                Image(profileBitmap!!.asImageBitmap(), contentDescription = "Selected profile image", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                            } else {
-                                Icon(Icons.Outlined.Edit, contentDescription = null, tint = SettingsBrown, modifier = Modifier.size(36.dp))
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = "Close edit profile",
+                                tint = SettingsMuted,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(20.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(112.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFD0D2D5)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (profileBitmap != null) {
+                            Image(
+                                bitmap = profileBitmap!!.asImageBitmap(),
+                                contentDescription = "Selected profile image",
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        } else {
+                            Canvas(Modifier.fillMaxSize()) {
+                                drawCircle(
+                                    color = Color(0xFFF5F5F5),
+                                    radius = 23.5.dp.toPx(),
+                                    center = Offset(size.width * 0.5f, size.height * 0.36f)
+                                )
+                                val shoulders = Path().apply {
+                                    moveTo(size.width * 0.12f, size.height)
+                                    cubicTo(size.width * 0.14f, size.height * 0.77f, size.width * 0.31f, size.height * 0.69f, size.width * 0.5f, size.height * 0.69f)
+                                    cubicTo(size.width * 0.69f, size.height * 0.69f, size.width * 0.86f, size.height * 0.77f, size.width * 0.88f, size.height)
+                                    close()
+                                }
+                                drawPath(shoulders, Color(0xFFF5F5F5))
                             }
                         }
-                        TextButton(onClick = {
-                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        }) { Text("Change profile image", color = SettingsBrown) }
-                        OutlinedTextField(
-                            value = editName,
-                            onValueChange = { editName = it },
-                            label = { Text("Name", fontFamily = RemindoFonts.Fredoka) },
-                            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka),
-                            singleLine = true
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(Color(0xFF303034))
+                            .clickable {
+                                photoPicker.launch(
+                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                )
+                            }
+                            .padding(horizontal = 18.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.CameraAlt,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
                         )
-                        OutlinedTextField(
-                            value = editEmail,
-                            onValueChange = { editEmail = it },
-                            label = { Text("Email", fontFamily = RemindoFonts.Fredoka) },
-                            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka),
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                        Text(
+                            text = "Edit Photo",
+                            color = Color.White,
+                            fontSize = 16.sp,
+                            fontFamily = RemindoFonts.Fredoka
                         )
                     }
-                },
-                confirmButton = {
-                    TextButton(
-                        enabled = !state.isSaving,
+
+                    Spacer(Modifier.height(20.dp))
+                    Text(
+                        text = "Name",
+                        color = Color(0xFFE0E0E3),
+                        fontSize = 15.sp,
+                        fontFamily = RemindoFonts.Fredoka,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = editName,
+                        onValueChange = { editName = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(
+                            color = Color.White,
+                            fontFamily = RemindoFonts.Fredoka
+                        ),
+                        singleLine = true,
+                        shape = RoundedCornerShape(15.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            focusedContainerColor = Color(0xFF111113),
+                            unfocusedContainerColor = Color(0xFF111113),
+                            focusedBorderColor = SettingsLine,
+                            unfocusedBorderColor = SettingsLine,
+                            cursorColor = SettingsTan
+                        )
+                    )
+
+                    Spacer(Modifier.height(16.dp))
+                    Text(
+                        text = "Email",
+                        color = Color(0xFFE0E0E3),
+                        fontSize = 15.sp,
+                        fontFamily = RemindoFonts.Fredoka,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = editEmail,
+                        onValueChange = { editEmail = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(
+                            color = Color.White,
+                            fontFamily = RemindoFonts.Fredoka
+                        ),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        shape = RoundedCornerShape(15.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            focusedContainerColor = Color(0xFF111113),
+                            unfocusedContainerColor = Color(0xFF111113),
+                            focusedBorderColor = SettingsLine,
+                            unfocusedBorderColor = SettingsLine,
+                            cursorColor = SettingsTan
+                        )
+                    )
+
+                    Spacer(Modifier.height(22.dp))
+                    Button(
                         onClick = {
                             viewModel.updateName(editName)
                             viewModel.updateEmail(editEmail)
                             viewModel.saveProfile()
-                        }
-                    ) { Text(if (state.isSaving) "Saving..." else "Save", color = SettingsBrown) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showEditProfile = false; selectedPhotoUri = null }) {
-                        Text("Cancel", color = SettingsBrown)
+                        },
+                        enabled = !state.isSaving,
+                        modifier = Modifier.fillMaxWidth().height(54.dp),
+                        shape = RoundedCornerShape(15.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = SettingsTan,
+                            contentColor = SettingsBrown,
+                            disabledContainerColor = SettingsTan.copy(alpha = 0.65f),
+                            disabledContentColor = SettingsBrown
+                        )
+                    ) {
+                        Text(
+                            text = if (state.isSaving) "Saving..." else "Save Changes",
+                            fontSize = 17.sp,
+                            fontFamily = RemindoFonts.Fredoka
+                        )
                     }
                 }
-            )
+            }
         }
 
         Column(
