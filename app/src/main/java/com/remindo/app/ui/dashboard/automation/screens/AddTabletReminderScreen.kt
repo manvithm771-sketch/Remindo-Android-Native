@@ -31,7 +31,7 @@ import com.remindo.app.features.automation.presentation.tablets.TabletMealTiming
 import java.util.Calendar
 import java.util.UUID
 
-private val TabletAddBg=Color(0xFFFADFB6)
+private val TabletAddBg=Color(0xFFCFF1D8)
 private val TabletAddInk=Color(0xFF302216)
 
 @Composable
