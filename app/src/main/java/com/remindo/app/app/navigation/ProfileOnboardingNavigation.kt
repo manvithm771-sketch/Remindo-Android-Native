@@ -88,11 +88,9 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                     gateDecision
                 ) {
                     NativeAppEntryPolicy.Decision.WAIT -> Unit
-                    NativeAppEntryPolicy.Decision.ACCOUNT_SETUP -> {
-                        navController.navigate(RemindoDestination.OnboardingAccountSetup.route) {
-                            launchSingleTop = true
-                        }
-                    }
+                    // The account form is rendered directly on the gate while the
+                    // profile is new or incomplete; do not navigate through a loading page.
+                    NativeAppEntryPolicy.Decision.ACCOUNT_SETUP -> Unit
                     NativeAppEntryPolicy.Decision.PERMISSIONS -> {
                         navController.navigate(RemindoDestination.OnboardingPermissions.route) {
                             popUpTo(RemindoDestination.OnboardingGate.route) { inclusive = true }
@@ -113,11 +111,45 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                 is RemindoUiState.Error -> RemindoUiState.Error(state.message)
                 is RemindoUiState.Success -> RemindoUiState.Success(Unit)
             }
-            OnboardingGateScreen(
-                accountLoadState = accountLoadState,
-                permissionCheckAvailable = permissionHost != null,
-                onRetry = profileViewModel::loadProfile
-            )
+            when (val loadedProfile = profileState.profile) {
+                is RemindoUiState.Error -> OnboardingGateScreen(
+                    accountLoadState = accountLoadState,
+                    permissionCheckAvailable = permissionHost != null,
+                    onRetry = profileViewModel::loadProfile
+                )
+                else -> {
+                    val profile = (loadedProfile as? RemindoUiState.Success)?.data
+                    if (loadedProfile is RemindoUiState.Loading || profile == null || profile.city.isBlank()) {
+                        AccountSetupScreen(
+                            viewModel = profileViewModel,
+                            isEditing = profile != null,
+                            onBack = {},
+                            onSaved = {
+                                if (navController.currentDestination?.route != RemindoDestination.OnboardingPermissions.route) {
+                                    navController.navigate(RemindoDestination.OnboardingPermissions.route) {
+                                        popUpTo(RemindoDestination.OnboardingGate.route) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                }
+                                sessionScope.launch {
+                                    try {
+                                        appContainer.appSessionCoordinator.synchronizeWeatherCityFromProfile()
+                                    } catch (_: Exception) {
+                                        NativeUiEventBus.showMessage("Account saved, but the weather city could not be synchronized.")
+                                    }
+                                }
+                            },
+                            showCancel = false
+                        )
+                    } else {
+                        OnboardingGateScreen(
+                            accountLoadState = accountLoadState,
+                            permissionCheckAvailable = permissionHost != null,
+                            onRetry = profileViewModel::loadProfile
+                        )
+                    }
+                }
+            }
         }
 
         composable(RemindoDestination.OnboardingAccountSetup.route) {
