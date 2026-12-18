@@ -6,6 +6,7 @@ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -80,12 +81,14 @@ private fun FeedbackCard(icon: ImageVector, title: String, background: Color, on
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
             .background(background)
+            .border(BorderStroke(1.2.dp, FeedbackBorder), RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
             .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 23.dp)
     ) {
         Box(
             Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
-                .background(Color(0x33201F18)).padding(1.dp),
+                .background(Color(0x33201F18))
+                .border(BorderStroke(1.2.dp, FeedbackBorder), RoundedCornerShape(13.dp)),
             contentAlignment = Alignment.Center
         ) {
             Box(Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(background), contentAlignment = Alignment.Center) {
