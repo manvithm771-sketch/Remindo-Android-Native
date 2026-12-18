@@ -98,7 +98,7 @@ internal fun ReminderScreen(
                         Icons.Default.CalendarMonth,
                         contentDescription = "Remindo Calendar",
                         tint = ReminderBrown,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                 }
             }
@@ -112,7 +112,7 @@ internal fun ReminderScreen(
                 shadowElevation = 1.dp
             ) {
                 androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Add, contentDescription = "Add Reminder", modifier = Modifier.size(31.dp))
+                    Icon(Icons.Default.Add, contentDescription = "Add Reminder", modifier = Modifier.size(24.dp))
                 }
             }
         }

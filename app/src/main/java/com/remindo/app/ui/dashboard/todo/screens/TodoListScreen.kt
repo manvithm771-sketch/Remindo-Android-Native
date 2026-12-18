@@ -74,7 +74,7 @@ internal fun TodoListScreen(
                 letterSpacing = (-0.8).sp
             )
             TodoHeaderAction(onClick = onOpenCalendar, contentDescription = "Task calendar") {
-                Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = TodoDarkBrown, modifier = Modifier.size(23.dp))
+                Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = TodoDarkBrown, modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.size(10.dp))
             TodoHeaderAction(onClick = onOpenProgress, contentDescription = "Task progress") {
@@ -90,7 +90,7 @@ internal fun TodoListScreen(
                 shadowElevation = 1.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Add, contentDescription = "Add task", modifier = Modifier.size(32.dp), tint = Color.White)
+                    Icon(Icons.Default.Add, contentDescription = "Add task", modifier = Modifier.size(24.dp), tint = Color.White)
                 }
             }
         }

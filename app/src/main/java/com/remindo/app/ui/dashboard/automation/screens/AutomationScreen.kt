@@ -101,7 +101,7 @@ internal fun AutomationScreen(
                     modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(weatherEmoji(weather?.condition), fontSize = 48.sp)
+                    Text(weatherEmoji(weather?.condition), fontSize = 60.sp)
                     Spacer(Modifier.width(16.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
@@ -144,7 +144,7 @@ internal fun AutomationScreen(
                     ) {
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
-                        Text("💊", fontSize = 62.sp)
+                        Text("💊", fontSize = 72.sp)
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set once your Tablet Reminder,\nIts auto Remind you every day",
@@ -201,7 +201,7 @@ internal fun AutomationScreen(
                     ) {
                         Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
                         Spacer(Modifier.height(12.dp))
-                        Text("⚙️", fontSize = 66.sp)
+                        Text("⚙️", fontSize = 80.sp)
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set Daily Task Reminder Once,\nIts auto Remind you every day",
@@ -226,7 +226,7 @@ internal fun AutomationScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("💧🥤", fontSize = 38.sp)
+                Text("💧🥤", fontSize = 32.sp)
                 Spacer(Modifier.width(18.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
