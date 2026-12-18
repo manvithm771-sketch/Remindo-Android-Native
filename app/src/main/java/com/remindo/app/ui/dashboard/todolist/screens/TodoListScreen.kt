@@ -69,8 +69,8 @@ internal fun TodoListScreen(
                 text = "To Do List",
                 modifier = Modifier.weight(1f),
                 color = TodoInk,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 32.sp,
+                lineHeight = 38.sp,
                 fontFamily = RemindoFonts.Sniglet,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.8).sp
