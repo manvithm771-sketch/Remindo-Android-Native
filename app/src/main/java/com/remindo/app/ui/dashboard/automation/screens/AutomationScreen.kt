@@ -36,15 +36,19 @@ import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.weather.presentation.WeatherViewModel
 import com.remindo.app.domain.weather.model.DetailedWeather
 import com.remindo.app.domain.weather.model.WeatherSettings
+import com.remindo.app.features.profile.presentation.ProfileViewModel
 
 @Composable
 internal fun AutomationScreen(
     viewModel: AutomationViewModel,
     weatherViewModel: WeatherViewModel,
+    profileViewModel: ProfileViewModel,
     onOpenCategory: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val weatherState by weatherViewModel.uiState.collectAsStateWithLifecycle()
+    val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
+    val profile = (profileState.profile as? RemindoUiState.Success)?.data
     val weather = (weatherState.forecast as? RemindoUiState.Success)?.data
     val weatherSettings = (weatherState.settings as? RemindoUiState.Success)?.data
     Column(
@@ -54,7 +58,7 @@ internal fun AutomationScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth().height(102.dp),
+            modifier = Modifier.fillMaxWidth().height(107.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -76,12 +80,18 @@ internal fun AutomationScreen(
                         Text("Call Weather Report", color = AutomationBrown, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Text("Every Day", color = AutomationBrown.copy(alpha = 0.75f), fontSize = 13.sp)
                     }
-                    Text("📍", fontSize = 16.sp)
+                    Icon(
+                        imageVector = Icons.Filled.LocationOn,
+                        contentDescription = "Account email",
+                        tint = Color(0xFFE53935),
+                        modifier = Modifier.size(19.dp)
+                    )
                     Text(
-                        weatherSettings?.city?.takeIf { it.isNotBlank() } ?: "Set location",
+                        profile?.email?.takeIf { it.isNotBlank() } ?: "Add your email address",
                         color = AutomationInk,
-                        fontSize = 12.sp,
-                        maxLines = 1
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
                 Row(

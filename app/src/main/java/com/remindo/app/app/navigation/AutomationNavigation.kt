@@ -30,6 +30,7 @@ import com.remindo.app.features.automation.presentation.AutomationScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.weather.presentation.WeatherViewModel
+import com.remindo.app.features.profile.presentation.ProfileViewModel
 
 /** Registers weather and automation destinations, including their shared editor route. */
 fun NavGraphBuilder.registerAutomationDestinations(
@@ -74,9 +75,10 @@ fun NavGraphBuilder.registerAutomationDestinations(
         composable(RemindoDestination.Automation.route) {
             val automationViewModel: AutomationViewModel = viewModel(factory = appContainer.automationViewModelFactory)
             val weatherViewModel: WeatherViewModel = viewModel(factory = appContainer.weatherViewModelFactory)
+            val profileViewModel: ProfileViewModel = viewModel(factory = appContainer.profileViewModelFactory)
             AutomationEventEffect(automationViewModel)
             WeatherEventEffect(weatherViewModel)
-            AutomationScreen(automationViewModel, weatherViewModel) { category ->
+            AutomationScreen(automationViewModel, weatherViewModel, profileViewModel) { category ->
                 val destination = when (category) {
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
