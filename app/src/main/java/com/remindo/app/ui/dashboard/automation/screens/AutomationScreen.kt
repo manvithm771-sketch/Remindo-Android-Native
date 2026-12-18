@@ -37,9 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.profile.presentation.ProfileViewModel
-import com.remindo.app.features.automation.presentation.auto.AutoReminderIllustration
-import com.remindo.app.features.automation.presentation.hydration.HydrationIllustration
-import com.remindo.app.features.automation.presentation.tablets.TabletIllustration
 import com.remindo.app.features.automation.presentation.weather.WeatherIllustration
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -179,7 +176,6 @@ internal fun AutomationScreen(
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            TabletIllustration(Modifier.size(width = 150.dp, height = 112.dp))
                         }
                         Spacer(Modifier.weight(1f))
                         Text(
@@ -237,7 +233,6 @@ internal fun AutomationScreen(
                     ) {
                         Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
                         Spacer(Modifier.height(12.dp))
-                        AutoReminderIllustration(Modifier.size(width = 160.dp, height = 145.dp))
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set Daily Task Reminder\nOnce,\nIts auto Remind you\nevery day",
@@ -262,7 +257,6 @@ internal fun AutomationScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                HydrationIllustration(Modifier.size(width = 72.dp, height = 96.dp))
                 Spacer(Modifier.width(18.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
