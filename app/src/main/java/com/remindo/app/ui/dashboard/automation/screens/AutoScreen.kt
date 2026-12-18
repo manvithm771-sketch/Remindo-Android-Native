@@ -35,7 +35,7 @@ import com.remindo.app.features.automation.presentation.AutomationViewModel
 
 import java.util.Locale
 
-private val AutoBg = Color(0xFFFADFB6)
+private val AutoBg = Color(0xFFCFF1D8)
 private val AutoInk = Color(0xFF302216)
 
 @Composable
