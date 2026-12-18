@@ -48,7 +48,16 @@ import com.remindo.app.domain.weather.model.WeatherSettings
 import java.text.DateFormat
 import java.util.Calendar
 
-/** Native Weather settings and forecast screen. */
+/** Weather automation screen and its scheduled report row model. */
+data class WeatherScheduledReport(
+    val id: String,
+    val city: String,
+    val hour: Int,
+    val minute: Int,
+    val days: List<String>,
+    val enabled: Boolean
+)
+
 @Composable
 fun WeatherScreen(
     viewModel: AutomationViewModel,
@@ -59,9 +68,6 @@ fun WeatherScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val settings = (state.settings as? RemindoUiState.Success)?.data
-    var city by remember(settings) { mutableStateOf(settings?.city.orEmpty()) }
-    var language by remember(settings) { mutableStateOf(settings?.language ?: "en") }
-    var enabled by remember(settings) { mutableStateOf(settings?.enabled ?: false) }
     var cityDialogOpen by remember { mutableStateOf(false) }
     var cityDialogInput by remember(settings) { mutableStateOf(settings?.city.orEmpty()) }
 
@@ -143,23 +149,6 @@ fun WeatherScreen(
                 )
             }
         }
-        when (val forecast = state.forecast) {
-            RemindoUiState.Loading -> {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.padding(20.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        CircularProgressIndicator()
-                        Spacer(Modifier.width(14.dp))
-                        Text("Loading weather forecast…")
-                    }
-                }
-            }
-            is RemindoUiState.Success -> WeatherForecastCard(forecast.data)
-        }
-    }
-
     if (cityDialogOpen) {
         AlertDialog(
             onDismissRequest = { cityDialogOpen = false },
@@ -179,11 +168,10 @@ fun WeatherScreen(
                     enabled = cityDialogInput.trim().isNotEmpty() && !state.isSaving,
                     onClick = {
                         val nextCity = cityDialogInput.trim()
-                        city = nextCity
-                        viewModel.saveSettings(
+                        viewModel.saveWeatherSettings(
                             city = nextCity,
-                            language = settings?.language ?: language,
-                            enabled = settings?.enabled ?: enabled
+                            language = settings?.language ?: "en",
+                            enabled = settings?.enabled ?: false
                         )
                         cityDialogOpen = false
                     }
@@ -195,70 +183,4 @@ fun WeatherScreen(
         )
     }
 
-}
-
-@Composable
-private fun WeatherForecastCard(weather: DetailedWeather) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = listOf(weather.city, weather.country).filter { it.isNotBlank() }.joinToString(", "),
-                style = MaterialTheme.typography.titleLarge
-            )
-            Text(
-                text = "${weather.temperatureC}°C",
-                style = MaterialTheme.typography.displayMedium
-            )
-            Text(weather.condition.replaceFirstChar { it.uppercase() })
-            Text(
-                "Feels like ${weather.feelsLikeC}°C",
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                WeatherMetric("High", "${weather.highC}°C")
-                WeatherMetric("Low", "${weather.lowC}°C")
-                WeatherMetric("Rain", "${weather.rainChancePercent}%")
-            }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                WeatherMetric("Humidity", "${weather.humidityPercent}%")
-                WeatherMetric("Wind", "${weather.windKmh} km/h")
-            }
-            Text("Sunrise  ${weather.sunrise}     Sunset  ${weather.sunset}")
-            if (weather.hourlySummary.isNotBlank()) {
-                Text(weather.hourlySummary, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (weather.hourlySlots.isNotEmpty()) {
-                Text("Hourly forecast", style = MaterialTheme.typography.titleMedium)
-                weather.hourlySlots.forEach { slot ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(slot.timeLabel)
-                        Text(
-                            when (slot.kind) {
-                                "sunrise" -> "Sunrise"
-                                "sunset" -> "Sunset"
-                                else -> slot.temperatureC?.let { "${it}°C" } ?: "—"
-                            }
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun WeatherMetric(label: String, value: String) {
-    Column {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleMedium)
-    }
 }
