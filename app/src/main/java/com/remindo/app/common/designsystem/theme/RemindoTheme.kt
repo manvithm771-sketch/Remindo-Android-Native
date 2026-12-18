@@ -26,7 +26,7 @@ fun RemindoTheme(
 ) {
     MaterialTheme(
         colorScheme = RemindoDarkColorScheme,
-        typography = Typography(),
+        typography = Typography(defaultFontFamily = RemindoFonts.App),
         content = content
     )
 }
