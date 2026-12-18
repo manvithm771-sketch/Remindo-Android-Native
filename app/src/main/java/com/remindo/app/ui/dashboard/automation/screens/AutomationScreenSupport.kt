@@ -44,7 +44,22 @@ internal val automationCategories = listOf(
 )
 
 internal fun categoryTitle(category: String): String =
-    automationCategories.firstOrNull { it.key == category }?.title ?: "Auto"
+    automationCategories.firstOrNull { it.key == category.trim().lowercase() }?.title ?: "Auto"
+
+internal fun isAutomationCategory(category: String): Boolean =
+    automationCategories.any { it.key == category.trim().lowercase() }
+
+internal fun Modifier.automationCardShadow(cornerRadius: androidx.compose.ui.unit.Dp): Modifier =
+    drawBehind {
+        val dx = 3.dp.toPx()
+        val dy = 5.dp.toPx()
+        drawRoundRect(
+            color = AutomationBrown,
+            topLeft = Offset(dx, dy),
+            size = Size(size.width, size.height),
+            cornerRadius = CornerRadius(cornerRadius.toPx(), cornerRadius.toPx())
+        )
+    }
 
 internal fun formatAutomationTime(hour: Int, minute: Int): String {
     val calendar = Calendar.getInstance().apply {
