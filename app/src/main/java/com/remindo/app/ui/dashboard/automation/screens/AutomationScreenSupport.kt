@@ -107,7 +107,7 @@ internal fun AutomationDotClock(modifier: Modifier = Modifier) {
             if (char == ':') {
                 listOf(2, 5).forEach { row ->
                     drawCircle(
-                        color = Color(0xFFE53935),
+                        color = Color(0xFF0E0E0E),
                         radius = radius,
                         center = Offset(left + column * cell, top + row * cell)
                     )
