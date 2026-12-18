@@ -103,14 +103,21 @@ internal fun AddReminderScreen(
             minLines = 3
         )
 
-        Text("Date and time", color = EditorInk, style = MaterialTheme.typography.labelLarge)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(
                 onClick = { showDatePicker = true },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Icon(Icons.Default.CalendarMonth, contentDescription = null)
-                Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text("Date", style = MaterialTheme.typography.labelSmall, color = EditorInk.copy(alpha = 0.7f))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.CalendarMonth, contentDescription = null)
+                        Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1)
+                    }
+                }
             }
             Timewheel(
                 hour24 = hour,
@@ -119,6 +126,7 @@ internal fun AddReminderScreen(
                 modifier = Modifier.fillMaxWidth(),
                 selectedDateMillis = dateMillis,
                 allowPastTime = false,
+                label = "Time",
                 onChange = { selectedHour, selectedMinute ->
                     hour = selectedHour
                     minute = selectedMinute
