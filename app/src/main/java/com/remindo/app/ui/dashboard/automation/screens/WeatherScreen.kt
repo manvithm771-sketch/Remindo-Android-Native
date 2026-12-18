@@ -202,22 +202,6 @@ fun WeatherScreen(
                     }
                 }
             }
-            is RemindoUiState.Error -> {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text("Forecast unavailable", style = MaterialTheme.typography.titleMedium)
-                        Text(forecast.message, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        RemindoButton(
-                            label = "Retry",
-                            onClick = viewModel::retryForecast,
-                            style = RemindoButtonStyle.Secondary
-                        )
-                    }
-                }
-            }
             is RemindoUiState.Success -> WeatherForecastCard(forecast.data)
         }
     }
