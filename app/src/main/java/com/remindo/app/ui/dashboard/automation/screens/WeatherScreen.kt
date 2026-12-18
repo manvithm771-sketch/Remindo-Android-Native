@@ -109,52 +109,6 @@ fun WeatherScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text("Weather settings", style = MaterialTheme.typography.titleLarge)
-                OutlinedTextField(
-                    value = language,
-                    onValueChange = { language = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Speech language code") },
-                    placeholder = { Text("en") },
-                    supportingText = { Text("Keep the language code used by your existing weather voice settings.") },
-                    singleLine = true
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("Daily weather reminder", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "Schedule the existing daily weather call.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Switch(checked = enabled, onCheckedChange = { enabled = it })
-                }
-                RemindoButton(
-                    label = if (state.isSaving) "Saving…" else "Save settings",
-                    onClick = { viewModel.saveWeatherSettings(city, language, enabled) },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = !state.isSaving
-                )
-                if (state.isSaving) {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
-                }
-            }
-        }
-
         Button(
             onClick = onAddWeatherReport,
             modifier = Modifier.fillMaxWidth().height(54.dp),
