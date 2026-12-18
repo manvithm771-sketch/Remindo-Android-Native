@@ -54,7 +54,7 @@ internal fun AutomationScreen(
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 15.dp, vertical = 12.dp),
+            .padding(horizontal = 15.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Card(
@@ -123,29 +123,48 @@ internal fun AutomationScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.Top
         ) {
-            Card(
-                modifier = Modifier.weight(1f).height(236.dp).clickable { onOpenCategory("tablets") },
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = AutomationCard),
-                border = BorderStroke(1.5.dp, AutomationBrown),
-                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 17.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Card(
+                    modifier = Modifier.fillMaxWidth().height(236.dp)
+                        .clickable { onOpenCategory("tablets") },
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
+                    border = BorderStroke(1.5.dp, AutomationBrown),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
-                    Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
-                    Spacer(Modifier.height(19.dp))
-                    Text("💊", fontSize = 62.sp)
-                    Spacer(Modifier.weight(1f))
+                    Column(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 17.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
+                        Spacer(Modifier.height(19.dp))
+                        Text("💊", fontSize = 62.sp)
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "Set once your Tablet Reminder,\nIts auto Remind you every day",
+                            color = AutomationInk,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(Modifier.height(5.dp))
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
-                        "Set once your Tablet Reminder,\nIts auto Remind you every day",
-                        color = AutomationInk,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp,
-                        textAlign = TextAlign.Center
+                        "ReminDO",
+                        color = AutomationBrown,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Bold
                     )
-                    Spacer(Modifier.height(5.dp))
                 }
             }
 
@@ -191,16 +210,6 @@ internal fun AutomationScreen(
                     }
                 }
             }
-        }
-
-        Box(modifier = Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
-            Text(
-                "ReminDO",
-                color = AutomationBrown,
-                fontFamily = FontFamily.Serif,
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold
-            )
         }
 
         Card(
