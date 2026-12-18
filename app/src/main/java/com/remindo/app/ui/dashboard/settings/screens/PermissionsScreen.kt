@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Smartphone
@@ -72,7 +73,7 @@ fun PermissionsScreen() {
         ) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.ArrowBack,
+                    imageVector = Icons.Outlined.ArrowBack,
                     contentDescription = "Back",
                     tint = Color.White,
                     modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() }
