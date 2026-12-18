@@ -43,6 +43,7 @@ import java.util.TimeZone
 private val EditorPaper = Color(0xFFFADFB6)
 private val EditorInk = Color(0xFF19191D)
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun AddReminderScreen(
     item: ReminderItem?,
@@ -50,6 +51,7 @@ internal fun AddReminderScreen(
     onSave: (ReminderItem) -> Unit
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
+    var dateMillis by remember(item?.id) { mutableStateOf(item?.timeMillis) }
     val initialDateUtc = remember(dateMillis) {
         dateMillis?.let { millis ->
             val local = Calendar.getInstance().apply { timeInMillis = millis }
@@ -62,7 +64,6 @@ internal fun AddReminderScreen(
     val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialDateUtc)
     var title by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
     var description by remember(item?.id) { mutableStateOf(item?.description.orEmpty()) }
-    var dateMillis by remember(item?.id) { mutableStateOf(item?.timeMillis) }
     var hour by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.HOUR_OF_DAY) } ?: 8) }
     var minute by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.MINUTE) } ?: 0) }
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
