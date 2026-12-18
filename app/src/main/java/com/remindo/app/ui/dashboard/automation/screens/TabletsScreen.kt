@@ -56,7 +56,6 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
             is RemindoUiState.Success -> if (entries.isEmpty()) {
                 Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment=Alignment.CenterHorizontally, verticalArrangement=Arrangement.Center) {
                     Text("No tablet reminders yet", color=TabletInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.Bold)
-                    Text("Add a tablet and choose its daily meal timing.", color=TabletInk.copy(alpha=.7f), modifier=Modifier.padding(top=6.dp))
                 }
             } else {
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(12.dp)) {
