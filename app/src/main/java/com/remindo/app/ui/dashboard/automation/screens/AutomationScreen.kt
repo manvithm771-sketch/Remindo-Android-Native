@@ -1,7 +1,6 @@
 package com.remindo.app.features.automation.presentation
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +22,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,8 +36,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.weather.presentation.WeatherViewModel
-import com.remindo.app.domain.weather.model.DetailedWeather
-import com.remindo.app.domain.weather.model.WeatherSettings
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 
 @Composable
@@ -49,12 +45,10 @@ internal fun AutomationScreen(
     profileViewModel: ProfileViewModel,
     onOpenCategory: (String) -> Unit
 ) {
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
     val weatherState by weatherViewModel.uiState.collectAsStateWithLifecycle()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val profile = (profileState.profile as? RemindoUiState.Success)?.data
     val weather = (weatherState.forecast as? RemindoUiState.Success)?.data
-    val weatherSettings = (weatherState.settings as? RemindoUiState.Success)?.data
     Column(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
@@ -62,7 +56,7 @@ internal fun AutomationScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth().height(102.dp).automationDimensionalShadow(24.dp),
+            modifier = Modifier.fillMaxWidth().height(102.dp).automationCardShadow(24.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -236,7 +230,7 @@ internal fun AutomationScreen(
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
@@ -258,6 +252,25 @@ internal fun AutomationScreen(
     }
 }
 
+
+/**
+ * Reference-matched hard offset shadow for the Automation dashboard cards.
+ * Kept in this screen file so the page geometry and its card treatment stay together.
+ */
+private fun Modifier.automationCardShadow(cornerRadius: androidx.compose.ui.unit.Dp): Modifier =
+    androidx.compose.ui.draw.drawBehind {
+        val offsetX = 3.dp.toPx()
+        val offsetY = 5.dp.toPx()
+        drawRoundRect(
+            color = AutomationBrown,
+            topLeft = androidx.compose.ui.geometry.Offset(offsetX, offsetY),
+            size = androidx.compose.ui.geometry.Size(size.width, size.height),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(
+                cornerRadius.toPx(),
+                cornerRadius.toPx()
+            )
+        )
+    }
 
 private fun weatherEmoji(condition: String?): String {
     val value = condition.orEmpty().lowercase()
