@@ -42,6 +42,7 @@ import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.common.designsystem.components.RemindoButton
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.domain.weather.model.DetailedWeather
 import com.remindo.app.domain.weather.model.WeatherSettings
 import java.text.DateFormat
@@ -50,7 +51,7 @@ import java.util.Calendar
 /** Native Weather settings and forecast screen. */
 @Composable
 fun WeatherScreen(
-    viewModel: WeatherViewModel,
+    viewModel: AutomationViewModel,
     scheduledReports: List<WeatherScheduledReport>,
     onBack: () -> Unit,
     onAddWeatherReport: () -> Unit,
@@ -144,7 +145,7 @@ fun WeatherScreen(
                 }
                 RemindoButton(
                     label = if (state.isSaving) "Saving…" else "Save settings",
-                    onClick = { viewModel.saveSettings(city, language, enabled) },
+                    onClick = { viewModel.saveWeatherSettings(city, language, enabled) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !state.isSaving
                 )
