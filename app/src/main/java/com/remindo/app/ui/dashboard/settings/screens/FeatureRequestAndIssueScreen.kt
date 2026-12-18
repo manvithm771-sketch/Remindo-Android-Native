@@ -34,9 +34,6 @@ fun FeatureRequestAndIssueScreen() {
         val uri = Uri.parse("https://wa.me/$REMINDO_WHATSAPP?text=" + Uri.encode(message))
         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
     }
-    Column(Modifier.fillMaxSize()) {
-        Image(painterResource(R.drawable.universe_dust), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-    }
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.universe_dust), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
