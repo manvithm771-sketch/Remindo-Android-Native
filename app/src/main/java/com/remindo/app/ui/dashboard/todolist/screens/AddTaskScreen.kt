@@ -3,7 +3,6 @@ package com.remindo.app.features.todo.presentation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -28,7 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.remindo.app.common.designsystem.components.RemindoButton
+import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.RemindoTextField
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,6 +40,8 @@ internal fun AddTaskScreen(
     var selectedDateUtc by remember { mutableLongStateOf(0L) }
     var showDatePicker by remember { mutableStateOf(false) }
     var dateError by remember { mutableStateOf(false) }
+    var titleError by remember { mutableStateOf(false) }
+    var pendingTask by remember { mutableStateOf<Pair<String, Long>?>(null) }
 
     Column(
         modifier = Modifier.fillMaxSize().background(Color(0xFFFADFB6)).padding(horizontal = 20.dp, vertical = 16.dp),
@@ -55,12 +56,15 @@ internal fun AddTaskScreen(
         Text("Task", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
         RemindoTextField(
             value = title,
-            onValueChange = { title = it },
+            onValueChange = { title = it; titleError = false },
             placeholder = "e.g. Buy groceries",
             singleLine = false,
             maxLines = 4,
             modifier = Modifier.fillMaxWidth()
         )
+        if (titleError) {
+            Text("Please enter a task.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
+        }
         Text("Date", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
         RemindoButton(
             label = if (selectedDateUtc == 0L) "Select date" else todoDisplayDate(todoLocalNoonFromUtcDate(selectedDateUtc)),
@@ -72,21 +76,35 @@ internal fun AddTaskScreen(
         if (dateError) {
             Text("Please select a date.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
         }
-        RemindoButton(
+        SwipeActionButton(
             label = "Add Task",
-            onClick = {
-                if (title.isBlank()) {
-                    onSave(title, 0L)
-                    return@RemindoButton
-                }
-                if (selectedDateUtc == 0L) {
-                    dateError = true
-                    return@RemindoButton
-                }
-                onSave(title.trim(), todoLocalNoonFromUtcDate(selectedDateUtc))
-            },
+            activeLabel = "Adding...",
+            doneLabel = "Task added",
+            trackColor = Color(0xFFF97316),
+            knobContentColor = Color(0xFFF97316),
+            delayMillis = 1_000L,
             modifier = Modifier.fillMaxWidth(),
-            enabled = true
+            onBegin = {
+                when {
+                    title.isBlank() -> {
+                        titleError = true
+                        pendingTask = null
+                        false
+                    }
+                    selectedDateUtc == 0L -> {
+                        dateError = true
+                        pendingTask = null
+                        false
+                    }
+                    else -> {
+                        pendingTask = title.trim() to todoLocalNoonFromUtcDate(selectedDateUtc)
+                        true
+                    }
+                }
+            },
+            onComplete = {
+                pendingTask?.let { (taskTitle, taskDate) -> onSave(taskTitle, taskDate) }
+            }
         )
     }
 
