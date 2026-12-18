@@ -1,5 +1,7 @@
 package com.remindo.app.features.profile.presentation
 
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -62,6 +64,7 @@ fun SettingsScreen(
     onOpenPermissions: () -> Unit,
     onOpenPage: (String) -> Unit
 ) {
+    val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val profile = (state.profile as? RemindoUiState.Success)?.data
 
@@ -144,7 +147,9 @@ fun SettingsScreen(
                     .background(SettingsPanel)
                     .border(1.dp, SettingsLine, RoundedCornerShape(30.dp))
             ) {
-                SettingsMenuRow("Voice", Icons.Outlined.Mic) { onOpenPage("voice") }
+                SettingsMenuRow("Voice", Icons.Outlined.Mic) {
+                    Toast.makeText(context, "Coming Soon", Toast.LENGTH_SHORT).show()
+                }
                 SettingsMenuDivider()
                 SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
                 SettingsMenuDivider()
