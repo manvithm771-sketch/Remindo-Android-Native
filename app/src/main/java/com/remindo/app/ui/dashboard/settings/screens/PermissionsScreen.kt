@@ -35,7 +35,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.remindo.app.R
-import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.platform.permission.NativeOnboardingPermissionController
 
 private val PermissionText = Color(0xFFEEE9D8)
@@ -78,10 +77,10 @@ fun PermissionsScreen() {
                     tint = Color.White,
                     modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() }
                 )
-                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
+                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.compose.ui.text.font.FontFamily.Default)
             }
             Column(
-                Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 28.dp),
+                Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 cards.forEach { card ->
