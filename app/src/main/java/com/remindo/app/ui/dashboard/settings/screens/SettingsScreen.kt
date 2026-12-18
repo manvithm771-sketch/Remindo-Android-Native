@@ -175,13 +175,15 @@ fun SettingsScreen(
                         OutlinedTextField(
                             value = editName,
                             onValueChange = { editName = it },
-                            label = { Text("Name") },
+                            label = { Text("Name", fontFamily = RemindoFonts.Fredoka) },
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka),
                             singleLine = true
                         )
                         OutlinedTextField(
                             value = editEmail,
                             onValueChange = { editEmail = it },
-                            label = { Text("Email") },
+                            label = { Text("Email", fontFamily = RemindoFonts.Fredoka) },
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
                         )
@@ -259,7 +261,8 @@ fun SettingsScreen(
                     text = profile?.name?.takeIf { it.isNotBlank() } ?: "Your Name",
                     color = Color.White,
                     fontSize = 27.sp,
-                    lineHeight = 34.sp
+                    lineHeight = 34.sp,
+                    fontFamily = RemindoFonts.Fredoka
                 )
                 IconButton(onClick = { editName = profile?.name.orEmpty(); editEmail = profile?.email.orEmpty(); selectedPhotoUri = null; showEditProfile = true }, modifier = Modifier.size(42.dp)) {
                     Icon(
@@ -275,6 +278,7 @@ fun SettingsScreen(
                 color = SettingsMuted,
                 fontSize = 18.sp,
                 lineHeight = 25.sp,
+                fontFamily = RemindoFonts.Fredoka,
                 modifier = Modifier.padding(top = 12.dp, bottom = 36.dp)
             )
 
