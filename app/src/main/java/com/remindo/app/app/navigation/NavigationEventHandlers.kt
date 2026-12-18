@@ -28,8 +28,6 @@ import com.remindo.app.features.reminders.presentation.ReminderFeatureEvent
 import com.remindo.app.features.reminders.presentation.ReminderViewModel
 import com.remindo.app.features.todo.presentation.TodoFeatureEvent
 import com.remindo.app.features.todo.presentation.TodoViewModel
-import com.remindo.app.features.weather.presentation.WeatherFeatureEvent
-import com.remindo.app.features.weather.presentation.WeatherViewModel
 
 @Composable
 internal fun ReminderEventEffect(viewModel: ReminderViewModel) {
@@ -77,19 +75,6 @@ internal fun AutomationEventEffect(viewModel: AutomationViewModel) {
         viewModel.uiEvents.collect { event ->
             when (event) {
                 is AutomationFeatureEvent.ShowMessage ->
-                    NativeUiEventBus.showMessage(event.message)
-            }
-        }
-    }
-}
-
-@Composable
-internal fun WeatherEventEffect(viewModel: WeatherViewModel) {
-    val context = LocalContext.current
-    LaunchedEffect(viewModel) {
-        viewModel.uiEvents.collect { event ->
-            when (event) {
-                is WeatherFeatureEvent.ShowMessage ->
                     NativeUiEventBus.showMessage(event.message)
             }
         }
