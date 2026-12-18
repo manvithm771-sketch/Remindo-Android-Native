@@ -1,7 +1,7 @@
 package com.remindo.app.common.designsystem.components
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,20 +18,40 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.remindo.app.R
 
 private val BrushRowInk = Color(0xFF23211E)
-private val BrushRowPaper = Color(0xFFF3D8B0)
 
-/**
- * Native Compose counterpart for the legacy BrushStrokeRow.
- * The brush texture is drawn locally so this component has no WebView asset dependency.
- */
+private val BrushResources = intArrayOf(
+    R.drawable.brush_1,
+    R.drawable.brush_2,
+    R.drawable.brush_3,
+    R.drawable.brush_4,
+    R.drawable.brush_5,
+    R.drawable.brush_6,
+    R.drawable.brush_7,
+    R.drawable.brush_8
+)
+
+private val CircleResources = intArrayOf(
+    R.drawable.circle_1,
+    R.drawable.circle_2,
+    R.drawable.circle_3,
+    R.drawable.circle_4,
+    R.drawable.circle_5,
+    R.drawable.circle_6,
+    R.drawable.circle_7,
+    R.drawable.circle_8
+)
+
+/** Jetpack Compose version of React Native BrushStrokeRow using the original PNG assets. */
 @Composable
 fun BrushStrokeRow(
     index: Int,
@@ -43,25 +63,38 @@ fun BrushStrokeRow(
     onClick: (() -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null
 ) {
+    val assetIndex = ((index % BrushResources.size) + BrushResources.size) % BrushResources.size
+
     Row(
-        modifier = (if (onClick != null) modifier.clickable(onClick = onClick) else modifier).fillMaxWidth().heightIn(min = 76.dp),
+        modifier = (if (onClick != null) modifier.clickable(onClick = onClick) else modifier)
+            .fillMaxWidth()
+            .heightIn(min = 76.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (showSerialNumber) {
-            Surface(
-                modifier = Modifier.size(30.dp),
-                shape = CircleShape,
-                color = if (index in 0..7) Color(0xFFEBD2AE) else Color.Transparent,
-                border = androidx.compose.foundation.BorderStroke(1.5.dp, BrushRowInk)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = (index + 1).toString(),
-                        color = BrushRowInk,
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+            if (index in 0..7) {
+                Image(
+                    painter = painterResource(CircleResources[index]),
+                    contentDescription = (index + 1).toString(),
+                    modifier = Modifier.size(30.dp),
+                    contentScale = ContentScale.Fit
+                )
+            } else {
+                Surface(
+                    modifier = Modifier.size(30.dp),
+                    shape = CircleShape,
+                    color = Color.Transparent,
+                    border = BorderStroke(1.5.dp, BrushRowInk)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = (index + 1).toString(),
+                            color = BrushRowInk,
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
             Spacer(Modifier.width(6.dp))
@@ -71,30 +104,22 @@ fun BrushStrokeRow(
             modifier = Modifier.weight(1f).heightIn(min = 68.dp),
             contentAlignment = Alignment.CenterStart
         ) {
-            Canvas(Modifier.matchParentSize()) {
-                val w = size.width
-                val h = size.height
-                val stroke = Path().apply {
-                    moveTo(0f, h * 0.20f)
-                    cubicTo(w * 0.12f, h * 0.02f, w * 0.20f, h * 0.32f, w * 0.34f, h * 0.17f)
-                    cubicTo(w * 0.52f, h * 0.02f, w * 0.62f, h * 0.28f, w * 0.78f, h * 0.14f)
-                    cubicTo(w * 0.90f, h * 0.04f, w * 0.96f, h * 0.18f, w, h * 0.12f)
-                    lineTo(w, h * 0.86f)
-                    cubicTo(w * 0.82f, h * 0.98f, w * 0.68f, h * 0.78f, w * 0.52f, h * 0.91f)
-                    cubicTo(w * 0.32f, h * 1.02f, w * 0.18f, h * 0.78f, 0f, h * 0.90f)
-                    close()
-                }
-                drawPath(stroke, BrushRowPaper)
-            }
+            Image(
+                painter = painterResource(BrushResources[assetIndex]),
+                contentDescription = null,
+                modifier = Modifier.matchParentSize(),
+                contentScale = ContentScale.FillBounds
+            )
+
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = title,
                     modifier = Modifier.weight(1f),
                     color = BrushRowInk,
-                    fontSize = 18.sp,
+                    fontSize = 19.sp,
                     lineHeight = 22.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -103,13 +128,14 @@ fun BrushStrokeRow(
                         text = subtitle,
                         color = BrushRowInk.copy(alpha = 0.85f),
                         fontFamily = FontFamily.Monospace,
-                        fontSize = 12.sp,
-                        lineHeight = 15.sp,
+                        fontSize = 13.5.sp,
+                        lineHeight = 16.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center
                     )
                 }
             }
+
             if (!topRightLabel.isNullOrBlank()) {
                 Surface(
                     modifier = Modifier.align(Alignment.TopEnd).padding(end = 8.dp),
@@ -120,7 +146,7 @@ fun BrushStrokeRow(
                         text = topRightLabel,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                         color = Color(0xFF6A4A2A),
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
