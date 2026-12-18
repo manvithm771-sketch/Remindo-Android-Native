@@ -136,6 +136,7 @@ internal fun AutomationScreen(
                     "Every Day",
                     color = AutomationBrown.copy(alpha = 0.75f),
                     fontSize = 13.sp,
+                    fontFamily = RemindoFonts.ComicNeue,
                     modifier = Modifier.padding(top = 2.dp)
                 )
                 Row(
