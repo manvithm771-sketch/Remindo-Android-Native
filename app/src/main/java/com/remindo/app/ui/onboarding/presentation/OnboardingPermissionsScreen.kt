@@ -1,6 +1,7 @@
 package com.remindo.app.features.onboarding.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,7 +78,7 @@ private val permissionSteps = listOf(
 fun OnboardingPermissionsScreen(
     viewModel: OnboardingViewModel,
     onBack: () -> Unit,
-    onComplete: () -> Unit,
+    onContinue: () -> Unit,
     showBack: Boolean = false
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -92,7 +93,7 @@ fun OnboardingPermissionsScreen(
     val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) 4 else it }
 
     LaunchedEffect(status?.isComplete) {
-        if (status?.isComplete == true) onComplete()
+        if (status?.isComplete == true) onContinue()
     }
 
     Column(
@@ -254,19 +255,17 @@ fun OnboardingPermissionsScreen(
                         .fillMaxWidth()
                         .height(50.dp)
                         .clip(RoundedCornerShape(30.dp))
-                        .background(SetupInk),
-                    contentAlignment = Alignment.Center
-                ) {
-                    androidx.compose.foundation.clickable(
-                        onClick = {
+                        .background(SetupInk)
+                        .clickable {
                             when (stepIndex) {
                                 0 -> viewModel.request(OnboardingPermissionAction.RequestNotifications)
                                 1 -> viewModel.request(OnboardingPermissionAction.OpenExactAlarmSettings)
                                 2 -> viewModel.request(OnboardingPermissionAction.RequestPhoneState)
                                 3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
                             }
-                        }
-                    )
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         step.button,
                         color = Color.White,
