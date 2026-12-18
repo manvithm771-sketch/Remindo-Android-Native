@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationScreen
+import com.remindo.app.features.automation.presentation.AutomationEditorScreen
 import com.remindo.app.features.automation.presentation.hydration.HydrationScreen
 import com.remindo.app.features.automation.presentation.hydration.AddHydrationReminderScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.TabletsScreen
