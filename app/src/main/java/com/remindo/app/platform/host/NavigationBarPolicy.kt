@@ -19,7 +19,10 @@ internal object NavigationBarPolicy {
         RemindoDestination.TodoCalendar.route,
         RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
         RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
-        RemindoDestination.Weather.route -> Style(WEATHER_MINT, useDarkIcons = true)
+        RemindoDestination.Weather.route,
+        RemindoDestination.Tablets.route,
+        RemindoDestination.AutoReminder.route,
+        RemindoDestination.Hydration.route -> Style(WEATHER_MINT, useDarkIcons = true)
         else -> Style(TAN, useDarkIcons = true)
     }
 }
