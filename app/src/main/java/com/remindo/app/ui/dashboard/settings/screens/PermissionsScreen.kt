@@ -5,6 +5,7 @@ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -87,14 +88,14 @@ fun PermissionsScreen() {
                         Modifier.fillMaxWidth()
                             .clip(RoundedCornerShape(22.dp))
                             .background(card.background)
-                            .then(Modifier)
+                            .border(BorderStroke(1.2.dp, PermissionBorder), RoundedCornerShape(22.dp))
                             .padding(horizontal = 22.dp, vertical = 22.dp)
                     ) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.SpaceBetween) {
                             Box(
                                 Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
                                     .background(Color(0x33201F18))
-                                    .padding(1.dp),
+                                    .border(BorderStroke(1.2.dp, PermissionBorder), RoundedCornerShape(13.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Box(
