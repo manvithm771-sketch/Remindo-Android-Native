@@ -83,7 +83,7 @@ internal fun TodoListScreen(
             Spacer(Modifier.size(10.dp))
             Surface(
                 onClick = onOpenAddTodo,
-                modifier = Modifier.size(46.dp),
+                modifier = Modifier.size(50.dp),
                 shape = CircleShape,
                 color = TodoAccent,
                 contentColor = Color.White,

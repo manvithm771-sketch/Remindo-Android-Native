@@ -82,7 +82,7 @@ fun SettingsScreen(
 
             Box(
                 modifier = Modifier
-                    .size(132.dp)
+                    .size(138.dp)
                     .clip(CircleShape)
                     .background(Color(0xFFD0D2D5)),
                 contentAlignment = Alignment.Center
@@ -157,7 +157,7 @@ private fun SettingsMenuRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(80.dp)
+            .height(67.dp)
             .clickable(onClick = onClick)
             .padding(horizontal = 22.dp),
         verticalAlignment = Alignment.CenterVertically

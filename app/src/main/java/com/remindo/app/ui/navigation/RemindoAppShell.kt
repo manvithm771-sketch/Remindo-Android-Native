@@ -38,6 +38,8 @@ import com.remindo.app.common.designsystem.theme.RemindoTheme
 import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.platform.audio.NavigationTabSoundPlayer
+import com.remindo.app.platform.host.ApplyNavigationBarStyle
+import com.remindo.app.platform.host.ApplySystemBarStyle
 
 private val BottomBrown = Color(0xFF382315)
 private val BottomTan = Color(0xFFF4D9B0)
