@@ -17,6 +17,8 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -31,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.reminder.model.ReminderItem
@@ -72,6 +75,7 @@ internal fun AddReminderScreen(
 
     val dateLabel = dateMillis?.let { DateFormat.getDateInstance(DateFormat.FULL).format(Date(it)) } ?: "Select date"
 
+    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka)) {
     Column(
         modifier = Modifier.fillMaxSize().background(EditorPaper).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -233,5 +237,6 @@ internal fun AddReminderScreen(
                 pendingSave?.let(onSave)
             }
         )
+    }
     }
 }
