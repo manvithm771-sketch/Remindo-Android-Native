@@ -1,6 +1,5 @@
 package com.remindo.app.features.reminders.presentation
 
-import android.app.DatePickerDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +12,10 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePickerDefaults
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -26,8 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.reminder.model.ReminderItem
@@ -35,6 +38,7 @@ import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.UUID
+import java.util.TimeZone
 
 private val EditorPaper = Color(0xFFFADFB6)
 private val EditorInk = Color(0xFF19191D)
@@ -45,7 +49,17 @@ internal fun AddReminderScreen(
     onBack: () -> Unit,
     onSave: (ReminderItem) -> Unit
 ) {
-    val context = LocalContext.current
+    var showDatePicker by remember { mutableStateOf(false) }
+    val initialDateUtc = remember(dateMillis) {
+        dateMillis?.let { millis ->
+            val local = Calendar.getInstance().apply { timeInMillis = millis }
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                clear()
+                set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
+            }.timeInMillis
+        }
+    }
+    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialDateUtc)
     var title by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
     var description by remember(item?.id) { mutableStateOf(item?.description.orEmpty()) }
     var dateMillis by remember(item?.id) { mutableStateOf(item?.timeMillis) }
@@ -87,17 +101,7 @@ internal fun AddReminderScreen(
         Text("Date and time", color = EditorInk, style = MaterialTheme.typography.labelLarge)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(
-                onClick = {
-                    val cal = Calendar.getInstance().apply { timeInMillis = dateMillis ?: System.currentTimeMillis() }
-                    DatePickerDialog(context, { _, y, m, d ->
-                        val selected = Calendar.getInstance().apply {
-                            set(Calendar.YEAR, y); set(Calendar.MONTH, m); set(Calendar.DAY_OF_MONTH, d)
-                            set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-                        }
-                        dateMillis = selected.timeInMillis
-                        validationMessage = null
-                    }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
-                },
+                onClick = { showDatePicker = true },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.Default.CalendarMonth, contentDescription = null)
@@ -117,6 +121,60 @@ internal fun AddReminderScreen(
                     validationMessage = null
                 }
             )
+        }
+
+        if (showDatePicker) {
+            DatePickerDialog(
+                onDismissRequest = { showDatePicker = false },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(
+                        onClick = {
+                            datePickerState.selectedDateMillis?.let { selectedUtcMillis ->
+                                val selectedUtc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                                    timeInMillis = selectedUtcMillis
+                                }
+                                dateMillis = Calendar.getInstance().apply {
+                                    set(Calendar.YEAR, selectedUtc.get(Calendar.YEAR))
+                                    set(Calendar.MONTH, selectedUtc.get(Calendar.MONTH))
+                                    set(Calendar.DAY_OF_MONTH, selectedUtc.get(Calendar.DAY_OF_MONTH))
+                                    set(Calendar.HOUR_OF_DAY, hour)
+                                    set(Calendar.MINUTE, minute)
+                                    set(Calendar.SECOND, 0)
+                                    set(Calendar.MILLISECOND, 0)
+                                }.timeInMillis
+                                validationMessage = null
+                            }
+                            showDatePicker = false
+                        }
+                    ) { Text("Select", color = EditorInk) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { showDatePicker = false }) {
+                        Text("Cancel", color = EditorInk)
+                    }
+                },
+                colors = DatePickerDefaults.colors(containerColor = EditorPaper),
+                properties = DialogProperties(usePlatformDefaultWidth = true)
+            ) {
+                DatePicker(
+                    state = datePickerState,
+                    title = { Text("Choose date", color = EditorInk) },
+                    colors = DatePickerDefaults.colors(
+                        containerColor = EditorPaper,
+                        titleContentColor = EditorInk,
+                        headlineContentColor = EditorInk,
+                        weekdayContentColor = EditorInk,
+                        subheadContentColor = EditorInk,
+                        yearContentColor = EditorInk,
+                        currentYearContentColor = EditorInk,
+                        selectedYearContainerColor = EditorInk,
+                        selectedYearContentColor = EditorPaper,
+                        selectedDayContainerColor = EditorInk,
+                        selectedDayContentColor = EditorPaper,
+                        todayDateBorderColor = EditorInk
+                    )
+                )
+            }
         }
 
         validationMessage?.let { Text(it, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall) }
