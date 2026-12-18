@@ -109,7 +109,7 @@ internal fun AutomationScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "Call Weather Report",
+                        "Weather Report",
                         modifier = Modifier.weight(1f),
                         color = AutomationBrown,
                         fontSize = 15.sp,
