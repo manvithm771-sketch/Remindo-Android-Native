@@ -201,6 +201,7 @@ private fun ReminderCard(
                 .format(Date(item.timeMillis)),
             topRightLabel = if (item.enabled) null else "Paused",
             onClick = onEdit,
+            titleFontFamily = RemindoFonts.Baloo2,
             trailingContent = {
                 IconButton(onClick = onEdit) {
                     Icon(Icons.Default.Edit, contentDescription = "Edit reminder", tint = ReminderBrown)

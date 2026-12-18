@@ -61,7 +61,8 @@ fun BrushStrokeRow(
     topRightLabel: String? = null,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    trailingContent: (@Composable () -> Unit)? = null
+    trailingContent: (@Composable () -> Unit)? = null,
+    titleFontFamily: FontFamily = FontFamily.Default
 ) {
     val assetIndex = ((index % BrushResources.size) + BrushResources.size) % BrushResources.size
 
@@ -119,6 +120,7 @@ fun BrushStrokeRow(
                     text = title,
                     modifier = Modifier.weight(1f),
                     color = BrushRowInk,
+                    fontFamily = titleFontFamily,
                     fontSize = 19.sp,
                     lineHeight = 22.sp,
                     fontWeight = FontWeight.Medium
