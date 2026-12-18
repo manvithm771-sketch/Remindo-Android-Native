@@ -31,7 +31,7 @@ import com.remindo.app.features.automation.presentation.screens.tablets.TabletsS
 import com.remindo.app.features.automation.presentation.screens.tablets.AddTabletReminderScreen
 import com.remindo.app.features.automation.presentation.screens.auto.AutoScreen
 import com.remindo.app.features.automation.presentation.screens.auto.AddAutoReminderScreen
-import com.remindo.app.features.weather.presentation.AddWeatherReportScreen
+import com.remindo.app.features.automation.presentation.screens.weather.add.AddWeatherReportScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.weather.presentation.WeatherViewModel
