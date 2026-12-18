@@ -14,9 +14,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.ReportProblem
+import androidx.compose.material.icons.outlined.SmsFailed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.R
-import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private const val REMINDO_WHATSAPP = "916366381703"
 private val FeedbackText = Color(0xFFEEE9D8)
@@ -57,9 +55,9 @@ fun FeatureRequestAndIssueScreen() {
                     tint = Color.White,
                     modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() }
                 )
-                Text("Feedback & Issues", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
+                Text("Feedback & Issues", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.compose.ui.text.font.FontFamily.Default
             }
-            Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            Column(Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 FeedbackCard(
                     icon = Icons.Outlined.Lightbulb,
                     title = "Feature request & feedback",
@@ -67,7 +65,7 @@ fun FeatureRequestAndIssueScreen() {
                     onClick = { openWhatsApp("Hello Remindo Team, I have a feature request.") }
                 )
                 FeedbackCard(
-                    icon = Icons.Outlined.ReportProblem,
+                    icon = Icons.Outlined.SmsFailed,
                     title = "Issues",
                     background = Color(0xFF572923),
                     onClick = { openWhatsApp("Hello Remindo Team, I found an issue in the Remindo app.") }
