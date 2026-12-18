@@ -151,6 +151,7 @@ internal fun Timewheel(
     modifier: Modifier = Modifier,
     selectedDateMillis: Long? = null,
     allowPastTime: Boolean = true,
+    label: String? = null,
     onChange: (Int, Int) -> Unit
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
@@ -168,7 +169,17 @@ internal fun Timewheel(
         },
         modifier = modifier.fillMaxWidth()
     ) {
-        Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute))
+        if (label == null) {
+            Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute))
+        } else {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f))
+                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute))
+            }
+        }
     }
 
     if (dialogOpen) {
