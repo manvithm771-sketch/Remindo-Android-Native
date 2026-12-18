@@ -3,7 +3,7 @@
     <style name="RemindoTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#FADFB6</item>
         <item name="android:windowSplashScreenBackground">#FADFB6</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/remindo_splash_icon</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/reminder_launch_logo</item>
         <item name="android:statusBarColor">#FADFB6</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
