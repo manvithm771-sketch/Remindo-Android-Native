@@ -56,7 +56,7 @@ fun AddAutoReminderScreen(item:AutomationItem?,onBack:()->Unit,onSave:(Automatio
         error?.let{Text(it,color=Color(0xFFB3261E))}
         SwipeActionButton(label=if(item==null)"Add Auto Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF97316),knobContentColor=Color(0xFFF97316),delayMillis=1000L,onBegin={
             val now=Calendar.getInstance();val chosen=(now.clone() as Calendar).apply{set(Calendar.HOUR_OF_DAY,hour);set(Calendar.MINUTE,minute);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}
-            error=when{name.isBlank()->"Enter a reminder name.";details.isBlank()->"Enter a short description.";!hasTime->"Choose a reminder time.";chosen.timeInMillis<now.timeInMillis->"Choose a future time.";else->null}
+            error=when{title.isBlank()->"Enter a reminder name.";details.isBlank()->"Enter a short description.";!hasTime->"Choose a reminder time.";chosen.timeInMillis<now.timeInMillis->"Choose a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=title.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="auto",subtitle=details.trim());true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Auto Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,onComplete={onDelete(item.id)})
