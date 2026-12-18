@@ -58,10 +58,10 @@ internal fun AutomationScreen(
         modifier = Modifier.fillMaxSize().background(AutomationPaper)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 15.dp, vertical = 0.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth().height(98.dp).automationDimensionalShadow(24.dp),
+            modifier = Modifier.fillMaxWidth().height(102.dp).automationDimensionalShadow(24.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -71,7 +71,7 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(144.dp).automationDimensionalShadow(20.dp).clickable { onOpenCategory("weather") },
+            modifier = Modifier.fillMaxWidth().height(149.dp).automationDimensionalShadow(20.dp).clickable { onOpenCategory("weather") },
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -145,7 +145,7 @@ internal fun AutomationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(226.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
+                    modifier = Modifier.fillMaxWidth().height(235.dp).automationDimensionalShadow(22.dp).clickable { onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
