@@ -52,7 +52,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
         Text("Remindo will speak the weather report for this city every day.",color=WeatherAddInk.copy(alpha=.72f),style=MaterialTheme.typography.bodySmall)
         error?.let{Text(it,color=Color(0xFFB3261E))}
-        SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFF23865C),knobContentColor=Color(0xFF23865C),delayMillis=1000L,onBegin={
+        SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,onBegin={
             val now=Calendar.getInstance();val chosen=(now.clone() as Calendar).apply{set(Calendar.HOUR_OF_DAY,hour);set(Calendar.MINUTE,minute);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}
             error=when{city.isBlank()->"Enter a city.";!hasTime->"Choose a report time.";chosen.timeInMillis<now.timeInMillis->"Choose a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather");true}else false
