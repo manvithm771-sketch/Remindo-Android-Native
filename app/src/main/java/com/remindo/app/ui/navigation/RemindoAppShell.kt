@@ -83,7 +83,6 @@ fun RemindoAppShell(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(if (selectedDashboard == RemindoDestination.Profile) SettingsBlack else DashboardPaper)
                             .navigationBarsPadding()
                             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
