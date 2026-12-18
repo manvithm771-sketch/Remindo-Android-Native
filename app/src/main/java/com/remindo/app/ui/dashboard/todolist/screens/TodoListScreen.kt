@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.core.presentation.state.RemindoUiState
 
 private val TodoPaper = Color(0xFFFADFB6)
@@ -70,6 +71,7 @@ internal fun TodoListScreen(
                 color = TodoInk,
                 fontSize = 28.sp,
                 lineHeight = 34.sp,
+                fontFamily = RemindoFonts.Sniglet,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.8).sp
             )
