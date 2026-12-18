@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.common.designsystem.components.RemindoButton
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.domain.weather.model.DetailedWeather
@@ -89,7 +90,7 @@ fun WeatherScreen(
             ) {
                 Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color(0xFF263B32))
             }
-            Text("Weather", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF263B32))
+            Text("Weather", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF263B32), fontFamily = RemindoFonts.Fredoka)
             TextButton(
                 onClick = viewModel::retryForecast,
                 modifier = Modifier.align(Alignment.CenterEnd)
