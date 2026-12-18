@@ -27,6 +27,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.remindo.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -61,7 +65,7 @@ internal fun RemindoCalendarScreen(
     val selectedReminders = reminders.filter { reminderOccursOn(it, selectedKey) }
 
     Column(
-        modifier = Modifier.fillMaxSize().background(CalendarBlack).padding(horizontal = 16.dp, vertical = 12.dp)
+        modifier = Modifier.fillMaxSize().paint(painterResource(R.drawable.universe_dust), contentScale = ContentScale.Crop).padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White) }
