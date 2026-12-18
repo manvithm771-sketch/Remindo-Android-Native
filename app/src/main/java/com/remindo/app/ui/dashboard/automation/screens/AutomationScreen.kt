@@ -185,7 +185,7 @@ internal fun AutomationScreen(
                         Image(
                             painter = painterResource(id = R.drawable.tablet_icon),
                             contentDescription = "Tablets reminder icon",
-                            modifier = Modifier.size(width = 150.dp, height = 112.dp),
+                            modifier = Modifier.size(width = 105.dp, height = 76.dp),
                             contentScale = ContentScale.Fit
                         )
                         Spacer(Modifier.weight(1f))
@@ -247,7 +247,7 @@ internal fun AutomationScreen(
                         Image(
                             painter = painterResource(id = R.drawable.auto_icon),
                             contentDescription = "Auto reminder icon",
-                            modifier = Modifier.size(width = 160.dp, height = 145.dp),
+                            modifier = Modifier.size(width = 105.dp, height = 84.dp),
                             contentScale = ContentScale.Fit
                         )
                         Spacer(Modifier.weight(1f))
