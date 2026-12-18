@@ -27,6 +27,8 @@ import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationCategoryScreen
 import com.remindo.app.features.automation.presentation.AutomationEditorScreen
 import com.remindo.app.features.automation.presentation.AutomationScreen
+import com.remindo.app.features.automation.presentation.hydration.HydrationScreen
+import com.remindo.app.features.automation.presentation.hydration.AddHydrationReminderScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.weather.presentation.WeatherViewModel
@@ -130,13 +132,37 @@ fun NavGraphBuilder.registerAutomationDestinations(
             }
             val automationViewModel: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(automationViewModel)
-            AutomationCategoryScreen(
-                category = "hydration",
+            HydrationScreen(
                 viewModel = automationViewModel,
                 onBack = { navController.popBackStack() },
-                onAdd = { navController.navigate(RemindoDestination.AutomationEditor.route + "?category=hydration") },
-                onEdit = { item ->
+                onAddHydrationReminder = { navController.navigate(RemindoDestination.HydrationAdd.route) },
+                onEditHydrationReminder = { item ->
                     navController.navigate(RemindoDestination.AutomationEditor.route + "?category=hydration&id=" + Uri.encode(item.id))
+                }
+            )
+        }
+
+        composable(RemindoDestination.HydrationAdd.route) {
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Automation.route)
+            }
+            val automationViewModel: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
+            AutomationEventEffect(automationViewModel)
+            val state by automationViewModel.uiState.collectAsStateWithLifecycle()
+            val id = navController.previousBackStackEntry?.arguments?.getString("id")
+            val selected = (state.automations as? RemindoUiState.Success)?.data?.firstOrNull {
+                it.id == id && it.category == "hydration"
+            }
+            AddHydrationReminderScreen(
+                item = selected,
+                onBack = { navController.popBackStack() },
+                onSave = { item ->
+                    automationViewModel.save(item)
+                    navController.popBackStack()
+                },
+                onDelete = { itemId ->
+                    automationViewModel.delete(itemId)
+                    navController.popBackStack()
                 }
             )
         }
