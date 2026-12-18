@@ -13,6 +13,9 @@ object RemindoFonts {
     /** Comic Neue regular: a Comic Sans-inspired family used by Automation helper copy. */
     val ComicNeue = FontFamily(Font(R.font.comic_neue_regular))
 
+    /** Sniglet regular: rounded, playful display family. */
+    val Sniglet = FontFamily(Font(R.font.sniglet_regular))
+
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
 
