@@ -2,7 +2,9 @@ package com.remindo.app.features.profile.presentation
 
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,10 +42,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.common.designsystem.components.RemindoButton
+import com.remindo.app.R
 import com.remindo.app.common.designsystem.components.RemindoButtonStyle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.settings.model.UserProfile
@@ -68,6 +72,13 @@ fun SettingsScreen(
     val profile = (state.profile as? RemindoUiState.Success)?.data
 
     Box(modifier = Modifier.fillMaxSize().background(SettingsBlack)) {
+        Image(
+            painter = painterResource(id = R.drawable.universe_dust),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
