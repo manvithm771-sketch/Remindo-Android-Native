@@ -94,8 +94,8 @@ fun AddHydrationReminderScreen(
             label = if (item == null) "Add Hydration Reminder" else "Save Changes",
             activeLabel = if (item == null) "Adding..." else "Saving...",
             doneLabel = if (item == null) "Reminder added" else "Reminder updated",
-            trackColor = Color(0xFFF97316),
-            knobContentColor = Color(0xFFF97316),
+            trackColor = Color(0xFF23865C),
+            knobContentColor = Color(0xFF23865C),
             delayMillis = 1_000L,
             onBegin = {
                 val now = Calendar.getInstance()
