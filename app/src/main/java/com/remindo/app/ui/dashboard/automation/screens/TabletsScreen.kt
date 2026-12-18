@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,11 +13,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,17 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
             }
             Text("Tablets Reminder", color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
         }
+        Button(
+            onClick = onAdd,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF23865C),
+                contentColor = Color.White
+            )
+        ) {
+            Text("Add Tablet Reminder", style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Fredoka)
+        }
         when (val result = state.automations) {
             RemindoUiState.Loading -> Text("Loading tablet reminders…", color=TabletInk)
             is RemindoUiState.Error -> Text(result.message, color=TabletInk)
@@ -77,9 +89,6 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
                     }
                 }
             }
-        }
-        FloatingActionButton(onClick=onAdd, modifier=Modifier.align(Alignment.End).padding(top=12.dp), containerColor=TabletInk, contentColor=TabletBg) {
-            Icon(Icons.Default.Add, contentDescription="Add tablet reminder")
         }
     }
 }
