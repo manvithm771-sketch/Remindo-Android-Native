@@ -211,7 +211,7 @@ internal fun AutomationScreen(
                     Text(
                         "ReminDO",
                         color = AutomationBrown,
-                        fontFamily = FontFamily.Serif,
+                        fontFamily = RemindoFonts.Sniglet,
                         fontSize = 30.sp,
                         fontWeight = FontWeight.Bold
                     )
