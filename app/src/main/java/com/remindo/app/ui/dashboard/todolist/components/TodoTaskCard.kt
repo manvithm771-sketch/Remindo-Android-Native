@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.todo.model.TodoItem
 import kotlin.math.roundToInt
 
@@ -228,6 +229,7 @@ internal fun TodoTaskCard(
                                 .align(Alignment.CenterStart)
                                 .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                             style = MaterialTheme.typography.titleMedium,
+                            fontFamily = RemindoFonts.Baloo2,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             color = Color(0xFF1E1916),
                             textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None

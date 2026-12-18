@@ -19,6 +19,9 @@ object RemindoFonts {
     /** Fredoka variable font: rounded display family. */
     val Fredoka = FontFamily(Font(R.font.fredoka))
 
+    /** Baloo 2 variable font: playful typeface for To-do brush-card titles. */
+    val Baloo2 = FontFamily(Font(R.font.baloo2, weight = androidx.compose.ui.text.font.FontWeight.Bold))
+
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
 
