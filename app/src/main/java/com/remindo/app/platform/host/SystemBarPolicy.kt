@@ -27,6 +27,7 @@ internal object SystemBarPolicy {
         // The three dashboard pages use one uninterrupted tan surface, including the status-bar area.
         RemindoDestination.Home.route,
         RemindoDestination.Reminders.route,
+        RemindoDestination.ReminderEditor.route,
         RemindoDestination.Automation.route,
         RemindoDestination.Todo.route -> Style(TAN, useDarkIcons = true)
 

@@ -71,11 +71,12 @@ fun RemindoAppShell(
         }
 
         Scaffold(
-            containerColor = when (selectedDashboard) {
-                RemindoDestination.Profile -> SettingsBlack
-                RemindoDestination.Reminders,
-                RemindoDestination.Automation,
-                RemindoDestination.Todo -> DashboardPaper
+            containerColor = when {
+                currentRoute == RemindoDestination.ReminderEditor.route -> DashboardPaper
+                selectedDashboard == RemindoDestination.Profile -> SettingsBlack
+                selectedDashboard == RemindoDestination.Reminders ||
+                    selectedDashboard == RemindoDestination.Automation ||
+                    selectedDashboard == RemindoDestination.Todo -> DashboardPaper
                 else -> Color.Transparent
             },
             bottomBar = {

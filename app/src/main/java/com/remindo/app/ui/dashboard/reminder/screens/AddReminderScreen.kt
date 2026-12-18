@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +52,6 @@ internal fun AddReminderScreen(
     var hour by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.HOUR_OF_DAY) } ?: 8) }
     var minute by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.MINUTE) } ?: 0) }
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
-    var repeat by remember(item?.id) { mutableStateOf(item?.repeat ?: "None") }
     var validationMessage by remember { mutableStateOf<String?>(null) }
     var pendingSave by remember(item?.id) { mutableStateOf<ReminderItem?>(null) }
 
@@ -121,17 +119,6 @@ internal fun AddReminderScreen(
             )
         }
 
-        Text("Repeat", color = EditorInk, style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("None", "Daily", "Weekly").forEach { option ->
-                FilterChip(
-                    selected = repeat == option,
-                    onClick = { repeat = option },
-                    label = { Text(if (option == "None") "Never" else option) }
-                )
-            }
-        }
-
         validationMessage?.let { Text(it, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall) }
 
         SwipeActionButton(
@@ -170,7 +157,7 @@ internal fun AddReminderScreen(
                         title = trimmedTitle,
                         timeMillis = scheduled,
                         language = item?.language ?: "en",
-                        repeat = repeat,
+                        repeat = "None",
                         enabled = true,
                         description = trimmedDescription,
                         completedOccurrenceAt = item?.completedOccurrenceAt,
