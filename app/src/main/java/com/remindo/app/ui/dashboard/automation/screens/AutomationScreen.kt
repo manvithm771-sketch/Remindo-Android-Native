@@ -1,6 +1,7 @@
 package com.remindo.app.features.automation.presentation
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +116,7 @@ internal fun AutomationScreen(
                     modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(weatherEmoji(weather?.condition), fontSize = 58.sp)
+                    WeatherIllustration(Modifier.size(width = 82.dp, height = 76.dp))
                     Spacer(Modifier.width(14.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
@@ -149,7 +150,7 @@ internal fun AutomationScreen(
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 17.dp),
@@ -158,8 +159,7 @@ internal fun AutomationScreen(
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("💊", fontSize = 55.sp)
-                            Text("💊", fontSize = 43.sp)
+                            TabletIllustration(Modifier.size(width = 150.dp, height = 112.dp))
                         }
                         Spacer(Modifier.weight(1f))
                         Text(
@@ -217,7 +217,7 @@ internal fun AutomationScreen(
                     ) {
                         Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp)
                         Spacer(Modifier.height(12.dp))
-                        Text("⚙️", fontSize = 76.sp, color = Color(0xFF1976A8))
+                        AutoReminderIllustration(Modifier.size(width = 160.dp, height = 145.dp))
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set Daily Task Reminder Once,\nIts auto Remind you every day",
@@ -232,7 +232,7 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(106.dp).automationDimensionalShadow(21.dp).clickable { onOpenCategory("hydration") },
+            modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -242,7 +242,7 @@ internal fun AutomationScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("💧🥤", fontSize = 32.sp)
+                HydrationIllustration(Modifier.size(width = 72.dp, height = 96.dp))
                 Spacer(Modifier.width(18.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Hydration", color = AutomationInk, fontSize = 17.sp, fontWeight = FontWeight.Medium)
