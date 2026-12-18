@@ -46,9 +46,11 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
         ?.filter { it.type == "REMINDER" && it.category == "tablets" }
         ?.sortedWith(compareBy<AutomationItem> { it.hour }.thenBy { it.minute }).orEmpty()
     Column(Modifier.fillMaxSize().background(TabletBg).padding(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null, tint = TabletInk) }
-            Text("Tablets Reminder", Modifier.weight(1f), color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+                Icon(Icons.Default.ArrowBack, null, tint = TabletInk)
+            }
+            Text("Tablets Reminder", color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
         }
         Text("Your daily tablet schedule", color = TabletInk.copy(alpha=.7f), modifier = Modifier.padding(start=12.dp, bottom=16.dp))
         when (val result = state.automations) {
