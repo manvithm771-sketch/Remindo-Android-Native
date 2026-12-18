@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
  */
 class AutomationViewModel(
     private val repository: AutomationRepository
-) : RemindoViewModel<AutomationFeatureState, AutomationFeatureEvent>(AutomationFeatureState()) {
+) : RemindoViewModel<AutomationState, AutomationFeatureEvent>(AutomationState()) {
 
     init {
         refresh()
