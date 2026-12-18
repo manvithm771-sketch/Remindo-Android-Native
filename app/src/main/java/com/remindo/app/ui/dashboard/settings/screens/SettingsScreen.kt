@@ -25,7 +25,6 @@ import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.VerifiedUser
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -39,6 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -80,19 +81,33 @@ fun SettingsScreen(
                 modifier = Modifier.padding(top = 44.dp, bottom = 48.dp)
             )
 
-            Box(
+            Canvas(
                 modifier = Modifier
                     .size(132.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFD0D2D5)),
-                contentAlignment = Alignment.Center
+                    .background(Color(0xFFD0D2D5))
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Person,
-                    contentDescription = "Profile",
-                    tint = Color(0xFFF5F5F5),
-                    modifier = Modifier.size(104.dp)
+                // Recreate the reference's flat white head-and-shoulders avatar.
+                drawCircle(
+                    color = Color(0xFFF5F5F5),
+                    radius = 23.5.dp.toPx(),
+                    center = Offset(size.width * 0.5f, size.height * 0.36f)
                 )
+                val shoulders = Path().apply {
+                    moveTo(size.width * 0.12f, size.height)
+                    cubicTo(
+                        size.width * 0.14f, size.height * 0.77f,
+                        size.width * 0.31f, size.height * 0.69f,
+                        size.width * 0.5f, size.height * 0.69f
+                    )
+                    cubicTo(
+                        size.width * 0.69f, size.height * 0.69f,
+                        size.width * 0.86f, size.height * 0.77f,
+                        size.width * 0.88f, size.height
+                    )
+                    close()
+                }
+                drawPath(shoulders, Color(0xFFF5F5F5))
             }
 
             Spacer(Modifier.height(32.dp))
