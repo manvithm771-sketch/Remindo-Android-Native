@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.calculateTopPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
@@ -182,7 +183,11 @@ fun RemindoAppShell(
             RemindoNavHost(
                 navController = navController,
                 appContainer = appContainer,
-                modifier = Modifier.padding(innerPadding),
+                modifier = if (currentRoute == RemindoDestination.Automation.route) {
+                    Modifier.padding(top = innerPadding.calculateTopPadding())
+                } else {
+                    Modifier.padding(innerPadding)
+                },
                 startDestination = startDestination
             )
         }

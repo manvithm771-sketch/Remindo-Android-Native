@@ -120,7 +120,7 @@ internal fun AutomationScreen(
                     Spacer(Modifier.width(14.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            weather?.let { "${it.temperatureC}° C" } ?: "--° C",
+                            weather?.let { "${it.temperatureC}°C" } ?: "--° C",
                             color = AutomationInk,
                             fontSize = 25.sp,
                             fontWeight = FontWeight.Medium
@@ -163,7 +163,7 @@ internal fun AutomationScreen(
                         }
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "Set once your Tablet Reminder,\nIts auto Remind you every day",
+                            "Set once your Tablet\nReminder,\nIts auto Remind you\nevery day",
                             color = AutomationInk,
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
@@ -209,7 +209,7 @@ internal fun AutomationScreen(
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
@@ -220,7 +220,7 @@ internal fun AutomationScreen(
                         AutoReminderIllustration(Modifier.size(width = 160.dp, height = 145.dp))
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "Set Daily Task Reminder Once,\nIts auto Remind you every day",
+                            "Set Daily Task Reminder\nOnce,\nIts auto Remind you\nevery day",
                             color = AutomationInk,
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
