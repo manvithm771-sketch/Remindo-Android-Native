@@ -32,7 +32,7 @@ internal object SystemBarPolicy {
         RemindoDestination.Todo.route -> Style(TAN, useDarkIcons = true)
 
         RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
-        RemindoDestination.AutomationEditor.route -> Style(AUTOMATION_MINT, useDarkIcons = true)
+        RemindoDestination.AutomationEditor.route -> Style(TAN, useDarkIcons = true)
         RemindoDestination.Weather.route -> Style(WEATHER_MINT, useDarkIcons = true)
         else -> Style(TAN, useDarkIcons = true)
     }

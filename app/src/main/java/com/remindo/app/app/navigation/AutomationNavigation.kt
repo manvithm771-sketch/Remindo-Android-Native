@@ -61,6 +61,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
             WeatherScreen(
                 viewModel = weatherViewModel,
                 scheduledReports = scheduledWeatherReports,
+                onBack = { navController.popBackStack() },
                 onAddWeatherReport = {
                     navController.navigate(RemindoDestination.AutomationEditor.route + "?category=weather&city=" + Uri.encode((weatherViewModel.uiState.value.settings as? RemindoUiState.Success)?.data?.city.orEmpty()))
                 },
