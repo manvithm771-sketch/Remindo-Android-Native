@@ -30,14 +30,14 @@ import com.remindo.app.R
 private val BrushRowInk = Color(0xFF23211E)
 
 private val BrushResources = intArrayOf(
-    R.drawable.brush_1,
-    R.drawable.brush_2,
-    R.drawable.brush_3,
-    R.drawable.brush_4,
-    R.drawable.brush_5,
-    R.drawable.brush_6,
-    R.drawable.brush_7,
-    R.drawable.brush_8,
+    R.drawable.brush_2, // Coral
+    R.drawable.brush_3, // Dusty blue
+    R.drawable.brush_1, // Golden yellow
+    R.drawable.brush_4, // Sage green
+    R.drawable.brush_5, // Light pink
+    R.drawable.brush_6, // Golden yellow
+    R.drawable.brush_7, // Coral
+    R.drawable.brush_8, // Dusty blue
 )
 
 private val CircleResources = intArrayOf(
