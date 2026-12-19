@@ -63,7 +63,7 @@ fun HydrationScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Text("←", color = HydrationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = HydrationInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text(
                 "Hydration",
@@ -140,7 +140,7 @@ fun HydrationScreen(
                                             color = HydrationInk,
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
-                                            fontFamily = RemindoFonts.Outfit
+                                            fontFamily = RemindoFonts.App
                                         )
                                         Text(if (item.enabled) "Active" else "Paused", color = HydrationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.labelSmall)
                                     }
