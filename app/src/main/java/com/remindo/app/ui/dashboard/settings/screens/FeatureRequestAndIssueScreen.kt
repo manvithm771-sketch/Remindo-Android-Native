@@ -1,5 +1,7 @@
 package com.remindo.app.ui.dashboard.settings.screens.feature_request
 
+import com.remindo.app.common.designsystem.theme.RemindoFonts
+
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
