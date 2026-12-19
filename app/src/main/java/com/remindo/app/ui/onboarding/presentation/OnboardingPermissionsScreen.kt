@@ -58,7 +58,7 @@ private val permissionSteps = listOf(
         button = "Allow notifications"
     ),
     PermissionStep(
-        title = "Allow alarms & reminders",
+        title = "Alarms & Reminders",
         description = "Remindo needs permission to schedule reminders at the times you select.",
         explanation = "Android will open Alarms & reminders. Enable Allow setting alarms and reminders, then return to Remindo.",
         button = "Open alarm access"
