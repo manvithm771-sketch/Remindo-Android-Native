@@ -53,8 +53,8 @@ private data class PermissionStep(
 private val permissionSteps = listOf(
     PermissionStep(
         title = "Notifications",
-        description = "Remindo shows an alert before a scheduled reminder call.",
-        explanation = "Allow notifications so reminder alerts can appear when the app is not open.",
+        description = "",
+        explanation = "Required to Remindo Send you the notification.",
         button = "Allow notifications"
     ),
     PermissionStep(
@@ -195,14 +195,16 @@ fun OnboardingPermissionsScreen(
 
                 Spacer(Modifier.height(10.dp))
 
-                Text(
-                    step.description,
-                    color = SetupMuted,
-                    fontSize = 14.sp,
-                    lineHeight = 23.sp
-                )
+                if (step.description.isNotBlank()) {
+                    Text(
+                        step.description,
+                        color = SetupMuted,
+                        fontSize = 14.sp,
+                        lineHeight = 23.sp
+                    )
 
-                Spacer(Modifier.height(17.dp))
+                    Spacer(Modifier.height(17.dp))
+                }
 
                 Box(
                     modifier = Modifier
