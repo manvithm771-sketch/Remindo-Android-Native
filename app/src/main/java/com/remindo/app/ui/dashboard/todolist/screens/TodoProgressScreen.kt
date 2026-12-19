@@ -1,27 +1,26 @@
 package com.remindo.app.features.todo.presentation
 
-import androidx.compose.ui.unit.sp
-
-import com.remindo.app.common.designsystem.theme.RemindoFonts
-
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,12 +28,31 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.remindo.app.R
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.domain.todo.model.TodoItem
+import java.util.Calendar
 
-@OptIn(ExperimentalMaterial3Api::class)
+private val ProgressWhite = Color(0xFFF5F3FA)
+private val ProgressMuted = Color(0xFFC4C2CF)
+private val ProgressPanel = Color(0xD91C1D22)
+private val ProgressMint = Color(0xFF80D8CD)
+private val ProgressGreen = Color(0xFF79C69B)
+private val ProgressRed = Color(0xFFE58A83)
+private val ProgressAmber = Color(0xFFE8C477)
+
 @Composable
 internal fun TodoProgressScreen(
     viewModel: TodoViewModel,
@@ -43,65 +61,215 @@ internal fun TodoProgressScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
     val all = (state.todos as? RemindoUiState.Success)?.data.orEmpty()
-    val todayStart = todoStartOfDay(System.currentTimeMillis())
+    val now = System.currentTimeMillis()
+    val todayStart = progressStartOfDay(now)
     val completed = all.filter { it.completed }
-    val pending = all.filter { !it.completed && (it.dueAt ?: it.createdAt) >= todayStart }
-    val missed = all.filter { !it.completed && (it.dueAt ?: it.createdAt) < todayStart }
-    val groups = listOf(completed, pending, missed)
-    val labels = listOf("Completed", "Pending", "Missed")
-    val emptyMessages = listOf("No completed tasks yet", "No pending tasks for today", "No missed tasks")
+    val missed = all.filter { !it.completed && (it.missed || (it.dueAt ?: it.createdAt) < todayStart) }
+    val pending = all.filter { !it.completed && it !in missed }
+    val consistency = if (all.isEmpty()) 0 else (completed.size * 100 / all.size).coerceIn(0, 100)
 
-    Column(modifier = Modifier.fillMaxSize().background(Color(0xFFFADFB6))) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+    val weekStart = Calendar.getInstance().apply {
+        timeInMillis = now
+        set(Calendar.DAY_OF_WEEK, firstDayOfWeek)
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+    val monthStart = Calendar.getInstance().apply {
+        timeInMillis = now
+        set(Calendar.DAY_OF_MONTH, 1)
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+    val weekItems = all.filter { (it.dueAt ?: it.createdAt) >= weekStart && (it.dueAt ?: it.createdAt) <= now }
+    val monthItems = all.filter { (it.dueAt ?: it.createdAt) >= monthStart && (it.dueAt ?: it.createdAt) <= now }
+
+    Box(Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(R.drawable.universe_dust),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
-            IconButton(onClick = onBack) {
-                Text("←", color = Color(0xFF19191D), fontFamily = RemindoFonts.App, fontSize = 28.sp)
-            }
-            Text("Progress", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF19191D))
-        }
-        TabRow(
-            selectedTabIndex = selectedTab,
-            containerColor = Color(0xFFFEEBCC),
-            contentColor = Color(0xFF362013)
-        ) {
-            labels.forEachIndexed { index, label ->
-                Tab(
-                    selected = selectedTab == index,
-                    onClick = { selectedTab = index },
-                    text = {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(label, style = MaterialTheme.typography.labelMedium)
-                            Text(groups[index].size.toString(), style = MaterialTheme.typography.labelSmall, color = Color(0xFFB95B1F))
-                        }
-                    }
+            Row(
+                modifier = Modifier.fillMaxWidth().height(46.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack, modifier = Modifier.size(42.dp)) {
+                    Text("←", color = ProgressWhite, fontFamily = RemindoFonts.Fredoka, fontSize = 30.sp)
+                }
+                Text(
+                    "Progress",
+                    color = ProgressWhite,
+                    fontFamily = RemindoFonts.Fredoka,
+                    fontSize = 27.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
-        }
-        val current = groups[selectedTab]
-        if (current.isEmpty()) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+
+            Spacer(Modifier.height(12.dp))
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(26.dp),
+                color = ProgressPanel,
+                shadowElevation = 7.dp
             ) {
-                Text(emptyMessages[selectedTab], color = Color(0xFF5B4938), style = MaterialTheme.typography.titleMedium)
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                itemsIndexed(current, key = { _, item -> item.id }) { index, item ->
-                    val status = when (selectedTab) {
-                        0 -> TodoCardStatus.Completed
-                        1 -> TodoCardStatus.Pending
-                        else -> TodoCardStatus.Missed
+                Column(
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        "To-Do Consistency",
+                        color = ProgressWhite,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(156.dp)) {
+                        Canvas(Modifier.fillMaxSize()) {
+                            drawArc(
+                                color = Color(0xFF484954),
+                                startAngle = -90f,
+                                sweepAngle = 360f,
+                                useCenter = false,
+                                style = Stroke(width = 13.dp.toPx(), cap = StrokeCap.Round)
+                            )
+                            if (consistency > 0) drawArc(
+                                color = ProgressMint,
+                                startAngle = -90f,
+                                sweepAngle = 360f * consistency / 100f,
+                                useCenter = false,
+                                style = Stroke(width = 13.dp.toPx(), cap = StrokeCap.Round)
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("$consistency%", color = ProgressWhite, fontFamily = RemindoFonts.Fredoka, fontSize = 35.sp, fontWeight = FontWeight.Bold)
+                            Text("Consistency", color = ProgressMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 12.sp)
+                        }
                     }
-                    TodoTaskCard(item, index, status = status, strikeThrough = status == TodoCardStatus.Completed)
+                    Spacer(Modifier.height(16.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        ProgressCount("Completed", completed.size, ProgressGreen)
+                        ProgressCount("Missed", missed.size, ProgressRed)
+                    }
                 }
             }
+
+            Spacer(Modifier.height(18.dp))
+            Text(
+                "Weekly and Monthly Overview",
+                color = ProgressWhite,
+                fontFamily = RemindoFonts.Fredoka,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                ProgressPeriodCard("This Week", weekItems, Modifier.weight(1f))
+                ProgressPeriodCard("This Month", monthItems, Modifier.weight(1f))
+            }
+
+            Spacer(Modifier.height(20.dp))
+            Text(
+                "All Tasks",
+                color = ProgressWhite,
+                fontFamily = RemindoFonts.Fredoka,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(8.dp))
+            val groups = listOf(completed, missed, pending)
+            val labels = listOf("Completed", "Missed", "Pending")
+            TabRow(
+                selectedTabIndex = selectedTab,
+                containerColor = Color(0xD925262D),
+                contentColor = ProgressMint
+            ) {
+                labels.forEachIndexed { index, label ->
+                    Tab(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        text = {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(label, fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
+                                Text(groups[index].size.toString(), fontFamily = RemindoFonts.Fredoka, fontSize = 12.sp)
+                            }
+                        }
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            val current = groups[selectedTab]
+            if (current.isEmpty()) {
+                Text(
+                    listOf("No completed tasks yet", "No missed tasks", "No pending tasks")[selectedTab],
+                    color = ProgressMuted,
+                    fontFamily = RemindoFonts.ComicNeue,
+                    fontSize = 15.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 30.dp)
+                )
+            } else {
+                current.forEachIndexed { index, item ->
+                    val status = when (selectedTab) {
+                        0 -> TodoCardStatus.Completed
+                        1 -> TodoCardStatus.Missed
+                        else -> TodoCardStatus.Pending
+                    }
+                    TodoTaskCard(item, index, status = status, strikeThrough = status == TodoCardStatus.Completed)
+                    Spacer(Modifier.height(10.dp))
+                }
+            }
+            Spacer(Modifier.height(12.dp))
         }
     }
 }
+
+@Composable
+private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: Modifier = Modifier) {
+    val completed = items.count { it.completed }
+    val missed = items.count { !it.completed && (it.missed || (it.dueAt ?: it.createdAt) < progressStartOfDay(System.currentTimeMillis())) }
+    val pending = items.size - completed - missed
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        color = ProgressPanel,
+        shadowElevation = 5.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp)
+        ) {
+            Text(title, color = ProgressWhite, fontFamily = RemindoFonts.Sniglet, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            ProgressCount("Completed", completed, ProgressGreen)
+            ProgressCount("Missed", missed, ProgressRed)
+            ProgressCount("Pending", pending, ProgressAmber)
+        }
+    }
+}
+
+@Composable
+private fun ProgressCount(label: String, count: Int, color: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        Box(Modifier.size(8.dp).background(color, RoundedCornerShape(50)))
+        Text(label, color = ProgressMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 12.sp, modifier = Modifier.weight(1f))
+        Text(count.toString(), color = ProgressWhite, fontFamily = RemindoFonts.Fredoka, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+private fun progressStartOfDay(timeMillis: Long): Long =
+    Calendar.getInstance().apply {
+        timeInMillis = timeMillis
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
