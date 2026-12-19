@@ -51,8 +51,8 @@ fun FeatureRequestAndIssueScreen() {
         Image(painterResource(R.drawable.universe_dust), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
-                Text("←", color = Color.White, fontFamily = RemindoFonts.App, fontSize = 28.sp, modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() })
-                Text("Feedback & Issues", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.compose.ui.text.font.FontFamily.Default
+                Text("←", color = Color.White, fontFamily = RemindoFonts.Fredoka, fontSize = 28.sp, modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() })
+                Text("Feedback & Issues", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Fredoka
                 )
             }
             Column(Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -99,7 +99,8 @@ private fun FeedbackCard(icon: ImageVector, title: String, background: Color, on
             color = FeedbackText,
             fontSize = 18.sp,
             lineHeight = 23.sp,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            fontFamily = RemindoFonts.Fredoka
         )
     }
 }
