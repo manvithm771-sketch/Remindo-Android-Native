@@ -2,7 +2,6 @@ package com.remindo.app.platform.audio
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
@@ -40,7 +39,7 @@ internal object NavigationTabSoundPlayer {
             val clickStartFrequency = 1_180.0
             val clickEndFrequency = 640.0
             val clickRampRate = ln(clickEndFrequency / clickStartFrequency) / 0.018
-            val mainDecayRate = ln(0.0008 / 0.16) / 0.065
+            val mainDecayRate = ln(0.0008 / 0.34) / 0.065
             val clickDecayRate = ln(0.0008 / 0.045) / 0.02
 
             for (frame in 0 until frameCount) {
