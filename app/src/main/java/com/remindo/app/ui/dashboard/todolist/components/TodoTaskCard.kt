@@ -231,6 +231,7 @@ internal fun TodoTaskCard(
                             text = item.title,
                             modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.titleMedium,
+                            fontFamily = RemindoFonts.Fredoka,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             color = Color(0xFF1E1916),
                             textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
