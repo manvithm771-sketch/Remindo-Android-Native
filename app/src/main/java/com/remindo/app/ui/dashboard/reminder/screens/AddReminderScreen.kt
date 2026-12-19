@@ -84,7 +84,7 @@ internal fun AddReminderScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Text("←", color = EditorInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp, fontWeight = FontWeight.Medium)
+                Text("←", color = EditorInk, fontFamily = RemindoFonts.App, fontSize = 28.sp, fontWeight = FontWeight.Medium)
             }
             Text(if (item == null) "Add Reminder" else "Edit Reminder", style = MaterialTheme.typography.headlineSmall, color = EditorInk)
         }
@@ -119,7 +119,7 @@ internal fun AddReminderScreen(
                     Text("Date", style = MaterialTheme.typography.labelSmall, color = EditorInk.copy(alpha = 0.7f))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.CalendarMonth, contentDescription = null)
-                        Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1, fontFamily = RemindoFonts.Outfit, fontWeight = FontWeight.Medium)
+                        Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1, fontFamily = RemindoFonts.App, fontWeight = FontWeight.Medium)
                     }
                 }
             }
