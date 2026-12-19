@@ -90,7 +90,7 @@ fun WeatherScreen(
                 onClick = onBack,
                 modifier = Modifier.align(Alignment.CenterStart)
             ) {
-                Text("←", color = Color(0xFF263B32), fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = Color(0xFF263B32), fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text("Weather", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF263B32), fontFamily = RemindoFonts.Fredoka)
             TextButton(
