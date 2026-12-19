@@ -45,7 +45,13 @@ object MotivationQuotes {
         "Make your work meaningful, not merely impressive." to "Satya Nadella",
         "Challenge yourself to make complicated things simpler." to "Tim Cook",
         "Focus on what you can control and improve." to "James Clear",
-        "Keep building, keep learning, and keep moving forward." to "Ratan Tata"
+        "Keep building, keep learning, and keep moving forward." to "Ratan Tata",
+        "Create something valuable that can outlast trends." to "Jeff Bezos",
+        "Keep believing in your ability to improve." to "Simone Biles",
+        "Think clearly and take ownership of your decisions." to "Naval Ravikant",
+        "Improve a little every day and let time compound it." to "James Clear",
+        "Let every challenge strengthen your determination." to "Dwayne Johnson",
+        "Build a life of contribution, learning and kindness." to "Ratan Tata"
     )
 
     fun nextIndex(excludeIndex: Int): Int {
