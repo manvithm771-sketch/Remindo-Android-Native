@@ -257,14 +257,14 @@ internal fun TodoTaskCard(
                                     Text(
                                         text = SimpleDateFormat("h:mm a", Locale.US).format(Date(displayTimestamp)),
                                         style = MaterialTheme.typography.labelSmall,
-                                        fontFamily = RemindoFonts.Outfit,
+                                        fontFamily = RemindoFonts.App,
                                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                                         color = Color(0xFF1E1916)
                                     )
                                     Text(
                                         text = SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date(displayTimestamp)),
                                         style = MaterialTheme.typography.labelSmall,
-                                        fontFamily = RemindoFonts.Outfit,
+                                        fontFamily = RemindoFonts.App,
                                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                                         color = Color(0xFF1E1916).copy(alpha = 0.85f)
                                     )
