@@ -3,6 +3,7 @@ package com.remindo.app.common.designsystem.components
 import com.remindo.app.platform.audio.WheelTickPlayer
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.SnapPosition
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
@@ -152,6 +154,9 @@ internal fun Timewheel(
     selectedDateMillis: Long? = null,
     allowPastTime: Boolean = true,
     label: String? = null,
+    emptyText: String = "Select time",
+    fieldShape: Shape = RoundedCornerShape(50),
+    fieldBorderColor: Color? = null,
     onChange: (Int, Int) -> Unit
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
@@ -167,10 +172,12 @@ internal fun Timewheel(
             selectedPeriod = parts.periodIndex
             dialogOpen = true
         },
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
+        shape = fieldShape,
+        border = fieldBorderColor?.let { BorderStroke(1.2.dp, it) }
     ) {
         if (label == null) {
-            Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute))
+            Text(if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute))
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
