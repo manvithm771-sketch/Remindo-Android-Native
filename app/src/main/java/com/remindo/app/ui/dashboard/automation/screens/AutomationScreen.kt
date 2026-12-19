@@ -230,8 +230,9 @@ internal fun AutomationScreen(
                         Text(
                             text = java.text.SimpleDateFormat("dd / MM", java.util.Locale.getDefault()).format(java.util.Date()),
                             color = Color(0xFF3C3C3A),
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = RemindoFonts.Outfit,
                             fontSize = 32.sp,
+                            fontWeight = FontWeight.Medium,
                             letterSpacing = 3.sp
                         )
                     }
