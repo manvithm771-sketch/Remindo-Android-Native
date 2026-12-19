@@ -302,7 +302,7 @@ private fun MonthArrow(
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier.size(42.dp).clickable { /* handled by the parent arrow callback */ },
+        modifier = Modifier.size(42.dp).clickable(onClick = onClick),
         shape = CircleShape,
         color = Color(0xFF25262B),
         shadowElevation = 2.dp
