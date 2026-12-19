@@ -200,7 +200,12 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
             SettingsScreen(
                 viewModel = profileViewModel,
                 onOpenAccountSetup = { navController.navigate(RemindoDestination.AccountSetup.route) },
-                onOpenPermissions = { navController.navigate(RemindoDestination.SettingsPermissions.route) },
+                onOpenPermissions = {
+                    Log.i("RemindoSettingsNavigation", "OPEN_PERMISSIONS requested route=${RemindoDestination.SettingsPermissions.route}")
+                    navController.navigate(RemindoDestination.SettingsPermissions.route) {
+                        launchSingleTop = true
+                    }
+                },
                 onOpenPage = { page ->
                     val destination = when (page) {
                         "faq" -> RemindoDestination.SettingsFaq
@@ -227,6 +232,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
         }
 
         composable(RemindoDestination.SettingsPermissions.route) {
+            Log.i("RemindoSettingsNavigation", "PERMISSIONS_SCREEN composed route=${navController.currentDestination?.route}")
             PermissionsScreen()
         }
 
