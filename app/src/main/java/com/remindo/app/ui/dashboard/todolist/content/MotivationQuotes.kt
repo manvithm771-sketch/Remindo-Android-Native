@@ -31,7 +31,14 @@ object MotivationQuotes {
         "Nothing is impossible. The word itself says 'I'm possible!'" to "Audrey Hepburn",
         "Don't count the days, make the days count." to "Muhammad Ali",
         "If you're going through hell, keep going." to "Winston Churchill",
-        "Never give up on what you really want to do." to "Albert Einstein"
+        "Never give up on what you really want to do." to "Albert Einstein",
+        "Keep learning, because curiosity creates opportunity." to "Bill Gates",
+        "Build something useful, then keep improving it." to "Mark Zuckerberg",
+        "Solve difficult problems instead of avoiding them." to "Elon Musk",
+        "Consistency matters more than occasional brilliance." to "Cristiano Ronaldo",
+        "Stay focused on your craft and keep improving." to "Lionel Messi",
+        "Learn from failure and return with a better approach." to "Sundar Pichai",
+        "Create value before expecting rewards." to "Warren Buffett"
     )
 
     fun nextIndex(excludeIndex: Int): Int {
