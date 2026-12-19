@@ -1,36 +1,38 @@
 package com.remindo.app.ui.dashboard.settings.screens.faq
 
-import com.remindo.app.common.designsystem.theme.RemindoFonts
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowBack
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.R
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private val FaqText = Color(0xFFEEE9D8)
 private val FaqBorder = Color(0xFFB8B19A)
-private val FaqAnswer = Color(0xFFD0CCBF)
+private val FaqAnswer = Color(0xFFEEE9D8)
 
 @Composable
 fun FaqScreen() {
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-    var expandedFaq by remember { mutableIntStateOf(0) }
     val cardColors = listOf(
         Color(0xFF183D29), Color(0xFF292719), Color(0xFF572923),
         Color(0xFF201F12), Color(0xFF183D29), Color(0xFF292719),
@@ -56,7 +58,12 @@ fun FaqScreen() {
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
         ) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
-                Text("‹", Modifier.align(Alignment.CenterStart).size(40.dp).clickable { backDispatcher?.onBackPressed() }, color = Color.White, fontSize = 34.sp)
+                Icon(
+                    imageVector = Icons.Outlined.ArrowBack,
+                    contentDescription = "Back",
+                    tint = Color.White,
+                    modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() }
+                )
                 Text("FAQ", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
             }
             Column(
@@ -64,25 +71,30 @@ fun FaqScreen() {
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 questions.forEachIndexed { index, pair ->
-                    val expanded = expandedFaq == index
                     Column(
                         Modifier.fillMaxWidth()
                             .clip(RoundedCornerShape(22.dp))
                             .background(cardColors[index])
-                            .border(1.2.dp, FaqBorder, RoundedCornerShape(22.dp))
-                            .clickable { expandedFaq = if (expanded) -1 else index }
+                            .border(BorderStroke(1.2.dp, FaqBorder), RoundedCornerShape(22.dp))
                             .padding(horizontal = 22.dp, vertical = 22.dp)
                     ) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text((index + 1).toString().padStart(2, '0'), color = FaqText, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                            Spacer(Modifier.width(12.dp))
-                            Text(pair.first, Modifier.weight(1f), color = FaqText, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
-                            Spacer(Modifier.width(8.dp))
-                            Text(if (expanded) "⌃" else "⌄", color = FaqText, fontSize = 23.sp)
+                            Box(
+                                Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
+                                    .background(Color(0x33201F18))
+                                    .border(BorderStroke(1.2.dp, FaqBorder), RoundedCornerShape(13.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text((index + 1).toString().padStart(2, '0'), color = FaqText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Spacer(Modifier.width(14.dp))
+                            Text(pair.first, Modifier.weight(1f), color = FaqText, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
                         }
-                        if (expanded) {
-                            Text(pair.second, Modifier.padding(start = 28.dp, end = 2.dp, top = 12.dp), color = FaqAnswer, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
-                        }
+                        Text(
+                            "•  " + pair.second,
+                            Modifier.fillMaxWidth().padding(top = 14.dp),
+                            color = FaqAnswer, fontSize = 15.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium
+                        )
                     }
                 }
             }
