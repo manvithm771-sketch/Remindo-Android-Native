@@ -36,6 +36,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.todo.model.TodoItem
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.math.roundToInt
 
 private val TodoBrushResources = intArrayOf(
@@ -246,12 +249,26 @@ internal fun TodoTaskCard(
                                 )
                             }
                             if (item.dueAt != null || (enableSwipe && isFuture)) {
-                                Text(
-                                    text = todoDisplayDate(item.dueAt ?: item.createdAt),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                    color = Color(0xFF1E1916).copy(alpha = 0.85f)
-                                )
+                                val displayTimestamp = item.dueAt ?: item.createdAt
+                                Column(
+                                    horizontalAlignment = Alignment.End,
+                                    verticalArrangement = Arrangement.spacedBy(1.dp)
+                                ) {
+                                    Text(
+                                        text = SimpleDateFormat("h:mm a", Locale.US).format(Date(displayTimestamp)),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontFamily = RemindoFonts.Outfit,
+                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                        color = Color(0xFF1E1916)
+                                    )
+                                    Text(
+                                        text = SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date(displayTimestamp)),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontFamily = RemindoFonts.Outfit,
+                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                        color = Color(0xFF1E1916).copy(alpha = 0.85f)
+                                    )
+                                }
                             }
                         }
                     }
