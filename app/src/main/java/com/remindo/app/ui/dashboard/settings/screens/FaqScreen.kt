@@ -77,18 +77,14 @@ fun FaqScreen() {
                             .border(BorderStroke(1.2.dp, FaqBorder), RoundedCornerShape(22.dp))
                             .padding(horizontal = 22.dp, vertical = 22.dp)
                     ) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
-                                    .background(Color(0x33201F18))
-                                    .border(BorderStroke(1.2.dp, FaqBorder), RoundedCornerShape(13.dp)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text((index + 1).toString().padStart(2, '0'), color = FaqText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                            }
-                            Spacer(Modifier.width(14.dp))
-                            Text(pair.first, Modifier.weight(1f), color = FaqText, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
-                        }
+                        Text(
+                            pair.first,
+                            Modifier.fillMaxWidth(),
+                            color = FaqText,
+                            fontSize = 18.sp,
+                            lineHeight = 23.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                         Text(
                             "•  " + pair.second,
                             Modifier.fillMaxWidth().padding(top = 14.dp),
