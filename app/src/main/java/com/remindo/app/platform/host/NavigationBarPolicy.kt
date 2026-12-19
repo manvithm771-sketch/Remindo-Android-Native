@@ -16,10 +16,10 @@ internal object NavigationBarPolicy {
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.SettingsFaq.route,
-        RemindoDestination.SettingsPermissions.route -> Style(0x00000000, useDarkIcons = false)
+        RemindoDestination.SettingsPermissions.route,
+        RemindoDestination.Profile.route -> Style(0x00000000, useDarkIcons = false)
         RemindoDestination.ReminderCalendar.route,
-        RemindoDestination.TodoCalendar.route,
-        RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
+        RemindoDestination.TodoCalendar.route -> Style(BLACK, useDarkIcons = false)
         RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
         RemindoDestination.Weather.route,
         RemindoDestination.Tablets.route,
