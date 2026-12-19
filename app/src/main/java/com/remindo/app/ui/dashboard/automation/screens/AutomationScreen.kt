@@ -175,7 +175,7 @@ internal fun AutomationScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE7E9D8)),
                     border = BorderStroke(1.5.dp, AutomationBrown),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
