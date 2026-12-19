@@ -92,7 +92,7 @@ fun BrushStrokeRow(
                         Text(
                             text = (index + 1).toString(),
                             color = BrushRowInk,
-                            fontFamily = RemindoFonts.Outfit,
+                            fontFamily = RemindoFonts.App,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -130,7 +130,7 @@ fun BrushStrokeRow(
                     Text(
                         text = subtitle,
                         color = BrushRowInk.copy(alpha = 0.85f),
-                        fontFamily = RemindoFonts.Outfit,
+                        fontFamily = RemindoFonts.App,
                         fontSize = 13.5.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.Medium,
