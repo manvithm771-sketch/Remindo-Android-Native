@@ -235,7 +235,7 @@ internal fun AutomationScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth().height(68.dp),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFD6D5C9)),
+                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
