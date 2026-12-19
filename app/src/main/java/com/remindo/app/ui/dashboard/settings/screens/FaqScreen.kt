@@ -83,12 +83,17 @@ fun FaqScreen() {
                             color = FaqText,
                             fontSize = 18.sp,
                             lineHeight = 23.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = RemindoFonts.Sniglet
                         )
                         Text(
                             "•  " + pair.second,
                             Modifier.fillMaxWidth().padding(top = 14.dp),
-                            color = FaqAnswer, fontSize = 15.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium
+                            color = FaqAnswer,
+                            fontSize = 15.sp,
+                            lineHeight = 23.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontFamily = RemindoFonts.ComicNeue
                         )
                     }
                 }
