@@ -1,7 +1,26 @@
 package com.remindo.app.core.common
 
 object MotivationQuotes {
-    val all: List<Pair<String, String>> = emptyList()
+    val all: List<Pair<String, String>> = listOf(
+        "Start where you are. Use what you have. Do what you can." to "Arthur Ashe",
+        "Discipline is choosing between what you want now and what you want most." to "Abraham Lincoln",
+        "Small daily improvements over time lead to stunning results." to "Robin Sharma",
+        "Well done is better than well said." to "Benjamin Franklin",
+        "Either you run the day, or the day runs you." to "Jim Rohn",
+        "Don't watch the clock; do what it does. Keep going." to "Sam Levenson",
+        "Amateurs sit and wait for inspiration, the rest of us just get up and go to work." to "Stephen King",
+        "It always seems impossible until it is done." to "Nelson Mandela",
+        "A year from now you may wish you had started today." to "Karen Lamb",
+        "Your time is limited, don't waste it living someone else's life." to "Steve Jobs",
+        "The way to get started is to quit talking and begin doing." to "Walt Disney",
+        "Do what you can, with what you have, where you are." to "Theodore Roosevelt",
+        "Don't let yesterday take up too much of today." to "Will Rogers",
+        "Energy and persistence conquer all things." to "Benjamin Franklin",
+        "Work hard in silence, let your success make the noise." to "Frank Ocean",
+        "Don't limit your challenges. Challenge your limits." to "Jerry Dunn",
+        "Slow progress is still progress." to "Maya Angelou",
+        "The pain you feel today will be the strength you feel tomorrow." to "Arnold Schwarzenegger"
+    )
 
     fun nextIndex(excludeIndex: Int): Int {
         val total = all.size
