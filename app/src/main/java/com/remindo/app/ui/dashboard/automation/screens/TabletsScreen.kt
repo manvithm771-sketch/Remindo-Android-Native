@@ -51,7 +51,7 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
     Column(Modifier.fillMaxSize().background(TabletBg).padding(18.dp)) {
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
-                Text("←", color = TabletInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = TabletInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text("Tablets Reminder", color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
         }
@@ -83,7 +83,7 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
                                     Text(item.mealTiming.ifBlank { "Every day" }, color=TabletInk.copy(alpha=.7f), style=MaterialTheme.typography.bodySmall)
                                 }
                                 Column(horizontalAlignment=Alignment.End) {
-                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=TabletInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Outfit)
+                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=TabletInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.App)
                                     Text(if(item.enabled) "Active" else "Paused", color=TabletInk.copy(alpha=.65f), style=MaterialTheme.typography.labelSmall)
                                 }
                             }
