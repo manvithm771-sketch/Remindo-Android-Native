@@ -469,6 +469,7 @@ private fun SettingsMenuRow(
             color = Color(0xFFF2F2F3),
             fontSize = 18.sp,
             lineHeight = 24.sp,
+            fontFamily = RemindoFonts.Sniglet,
             modifier = Modifier.padding(start = 18.dp)
         )
     }
