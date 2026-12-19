@@ -1,5 +1,9 @@
 package com.remindo.app.features.automation.presentation
 
+import androidx.compose.ui.unit.sp
+
+import com.remindo.app.common.designsystem.theme.RemindoFonts
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +67,7 @@ internal fun AutomationCategoryScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AutomationInk)
+                Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             androidx.compose.material3.TextButton(onClick = onAdd) {
