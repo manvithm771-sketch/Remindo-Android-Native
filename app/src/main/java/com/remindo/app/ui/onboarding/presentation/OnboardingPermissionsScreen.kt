@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
 import com.remindo.app.R
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private val SetupPeach = Color(0xFFFADFB6)
 private val SetupInk = Color(0xFF171719)
@@ -115,146 +116,147 @@ fun OnboardingPermissionsScreen(
                 .padding(top = 105.dp, bottom = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-        Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(20.dp))
 
-        Text(
-            text = "Required permissions",
-            color = SetupInk,
-            fontSize = 27.sp,
-            lineHeight = 33.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-            maxLines = 1
-        )
-
-        Spacer(Modifier.height(29.dp))
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(43.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFFFF7ED))
-                .padding(horizontal = 15.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
             Text(
-                "Setup progress",
+                text = "Required permissions",
                 color = SetupInk,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
+                fontFamily = RemindoFonts.Sniglet,
+                fontSize = 27.sp,
+                lineHeight = 33.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                maxLines = 1
             )
-            Text(
-                "$completedCount of 4 complete",
-                color = SetupInk,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
 
-        Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(29.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            repeat(4) { index ->
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (index < completedCount) SetupGreen else SetupTrack)
-                )
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        if (stepIndex < permissionSteps.size) {
-            val step = permissionSteps[stepIndex]
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(30.dp))
-                    .background(Color.White)
-                    .padding(horizontal = 20.dp, vertical = 19.dp)
+                    .height(43.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color(0xFFFFF7ED))
+                    .padding(horizontal = 15.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Spacer(Modifier.height(18.dp))
-
                 Text(
-                    step.title,
-                    modifier = Modifier.fillMaxWidth(),
+                    "Setup progress",
                     color = SetupInk,
-                    fontSize = 20.sp,
-                    lineHeight = 25.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    textAlign = TextAlign.Center
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium
                 )
+                Text(
+                    "$completedCount of 4 complete",
+                    color = SetupInk,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
 
-                Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(18.dp))
 
-                if (step.description.isNotBlank()) {
-                    Text(
-                        step.description,
-                        color = SetupMuted,
-                        fontSize = 14.sp,
-                        lineHeight = 23.sp
-                    )
-
-                    Spacer(Modifier.height(17.dp))
-                }
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(SetupSoft)
-                        .padding(horizontal = 16.dp, vertical = 16.dp)
-                ) {
-                    Text(
-                        step.explanation,
-                        color = Color(0xFF625E59),
-                        fontSize = 14.sp,
-                        lineHeight = 23.sp
-                    )
-                }
-
-                Spacer(Modifier.height(19.dp))
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                        .clip(RoundedCornerShape(30.dp))
-                        .background(SetupInk)
-                        .clickable {
-                            when (stepIndex) {
-                                0 -> viewModel.request(OnboardingPermissionAction.RequestNotifications)
-                                1 -> viewModel.request(OnboardingPermissionAction.OpenExactAlarmSettings)
-                                2 -> viewModel.request(OnboardingPermissionAction.RequestPhoneState)
-                                3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
-                            }
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        step.button,
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                repeat(4) { index ->
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(5.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (index < completedCount) SetupGreen else SetupTrack)
                     )
                 }
             }
-        } else {
-            Text(
-                "All required permissions are enabled.",
-                color = SetupInk,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
+
+            Spacer(Modifier.height(24.dp))
+
+            if (stepIndex < permissionSteps.size) {
+                val step = permissionSteps[stepIndex]
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(30.dp))
+                        .background(Color.White)
+                        .padding(horizontal = 20.dp, vertical = 19.dp)
+                ) {
+                    Spacer(Modifier.height(18.dp))
+
+                    Text(
+                        step.title,
+                        modifier = Modifier.fillMaxWidth(),
+                        color = SetupInk,
+                        fontSize = 20.sp,
+                        lineHeight = 25.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                    if (step.description.isNotBlank()) {
+                        Text(
+                            step.description,
+                            color = SetupMuted,
+                            fontSize = 14.sp,
+                            lineHeight = 23.sp
+                        )
+
+                        Spacer(Modifier.height(17.dp))
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(SetupSoft)
+                            .padding(horizontal = 16.dp, vertical = 16.dp)
+                    ) {
+                        Text(
+                            step.explanation,
+                            color = Color(0xFF625E59),
+                            fontSize = 14.sp,
+                            lineHeight = 23.sp
+                        )
+                    }
+
+                    Spacer(Modifier.height(19.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                            .clip(RoundedCornerShape(30.dp))
+                            .background(SetupInk)
+                            .clickable {
+                                when (stepIndex) {
+                                    0 -> viewModel.request(OnboardingPermissionAction.RequestNotifications)
+                                    1 -> viewModel.request(OnboardingPermissionAction.OpenExactAlarmSettings)
+                                    2 -> viewModel.request(OnboardingPermissionAction.RequestPhoneState)
+                                    3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
+                                }
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            step.button,
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    "All required permissions are enabled.",
+                    color = SetupInk,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
         }
     }
 }
