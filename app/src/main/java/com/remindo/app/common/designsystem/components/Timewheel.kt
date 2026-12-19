@@ -177,7 +177,7 @@ internal fun Timewheel(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f))
-                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = RemindoFonts.Outfit, fontWeight = FontWeight.Medium)
+                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = RemindoFonts.App, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -359,7 +359,7 @@ private fun TimeWheelColumn(
                         else -> TimeWheelInk.copy(alpha = 0.45f)
                     },
                     fontSize = 20.sp,
-                    fontFamily = RemindoFonts.Outfit,
+                    fontFamily = RemindoFonts.App,
                     fontWeight = if (index == safeIndex) FontWeight.Bold else FontWeight.Medium
                 )
             }
