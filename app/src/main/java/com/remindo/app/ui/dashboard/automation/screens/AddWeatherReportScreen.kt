@@ -34,7 +34,7 @@ import com.remindo.app.domain.automation.model.AutomationItem
 import java.util.Calendar
 import java.util.UUID
 
-private val WeatherAddBg=Color(0xFFD9F0E5)
+private val WeatherAddBg=Color(0xFFCFF1D8)
 private val WeatherAddInk=Color(0xFF263B32)
 
 @Composable
