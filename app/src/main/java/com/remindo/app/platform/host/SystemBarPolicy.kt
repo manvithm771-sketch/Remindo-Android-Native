@@ -22,7 +22,7 @@ internal object SystemBarPolicy {
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.ReminderCalendar.route,
         RemindoDestination.TodoCalendar.route,
-        RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
+        RemindoDestination.Profile.route -> Style(0x00000000, useDarkIcons = false)
 
         // The three dashboard pages use one uninterrupted tan surface, including the status-bar area.
         RemindoDestination.Home.route,
