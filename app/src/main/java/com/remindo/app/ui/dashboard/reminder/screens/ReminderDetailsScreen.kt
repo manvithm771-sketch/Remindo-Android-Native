@@ -1,11 +1,9 @@
 package com.remindo.app.features.reminders.presentation
 
-import androidx.compose.ui.unit.sp
-
-import com.remindo.app.common.designsystem.theme.RemindoFonts
-
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,23 +14,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.SwipeActionButton
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -68,16 +64,28 @@ internal fun ReminderDetailsScreen(
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Text("←", color = DetailInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
-            }
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
-                text = "Reminder details",
+                text = "Reminder Details",
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                fontFamily = RemindoFonts.Sniglet
             )
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.align(Alignment.CenterStart)
+            ) {
+                Text(
+                    "←",
+                    color = DetailInk,
+                    fontFamily = RemindoFonts.App,
+                    fontSize = 28.sp
+                )
+            }
         }
 
         Column(
@@ -91,16 +99,22 @@ internal fun ReminderDetailsScreen(
                 text = item.title,
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                fontFamily = RemindoFonts.Fredoka
             )
-            Text(text = timeLabel, color = DetailInk, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = timeLabel,
+                color = DetailInk,
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = RemindoFonts.Fredoka
+            )
         }
 
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = DetailCard),
-            border = androidx.compose.foundation.BorderStroke(1.dp, DetailBorder)
+            border = BorderStroke(1.dp, DetailBorder)
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),
@@ -108,15 +122,17 @@ internal fun ReminderDetailsScreen(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(
-                        text = "REMIND",
+                        text = "WHAT REMIND YOU",
                         color = DetailMuted,
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = RemindoFonts.Fredoka
                     )
                     Text(
                         text = item.description.ifBlank { "No description added." },
                         color = DetailInk,
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontFamily = RemindoFonts.Fredoka
                     )
                 }
                 Spacer(
@@ -140,28 +156,18 @@ internal fun ReminderDetailsScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
-
-        SwipeActionButton(
-            label = "Edit Reminder",
-            activeLabel = "Opening...",
-            doneLabel = "Opening...",
-            trackColor = Color(0xFFF97316),
-            knobContentColor = Color(0xFFF97316),
-            delayMillis = 150L,
-            onComplete = { onEdit(item) }
-        )
+                SwipeActionButton(
+                    label = "Edit Reminder",
+                    activeLabel = "Opening...",
+                    doneLabel = "Opening...",
+                    trackColor = Color(0xFFF97316),
+                    knobContentColor = Color(0xFFF97316),
+                    delayMillis = 150L,
+                    labelFontFamily = RemindoFonts.Fredoka,
+                    onComplete = { onEdit(item) }
+                )
             }
         }
-
-        SwipeActionButton(
-            label = "Edit Reminder",
-            activeLabel = "Opening...",
-            doneLabel = "Opening...",
-            trackColor = Color(0xFFF97316),
-            knobContentColor = Color(0xFFF97316),
-            delayMillis = 150L,
-            onComplete = { onEdit(item) }
-        )
 
         SwipeActionButton(
             label = "Delete Reminder",
@@ -170,6 +176,7 @@ internal fun ReminderDetailsScreen(
             trackColor = DetailDanger,
             knobContentColor = DetailDanger,
             delayMillis = 2_000L,
+            labelFontFamily = RemindoFonts.Fredoka,
             onComplete = { onDelete(item.id) }
         )
     }
@@ -186,13 +193,15 @@ private fun DetailValue(
             text = label,
             color = DetailMuted,
             style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            fontFamily = RemindoFonts.Fredoka
         )
         Text(
             text = value,
             color = DetailInk,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.Medium,
+            fontFamily = RemindoFonts.Fredoka
         )
     }
 }
