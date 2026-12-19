@@ -12,7 +12,6 @@ internal object NavigationBarPolicy {
     private const val TAN = 0xFFFADFB6.toInt()
     private const val ACCOUNT_NAVY = 0xFF171D69.toInt()
     private const val BLACK = 0xFF050506.toInt()
-    private const val WEATHER_MINT = 0xFFCFF1D8.toInt()
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.SettingsFaq.route,
@@ -24,7 +23,7 @@ internal object NavigationBarPolicy {
         RemindoDestination.Weather.route,
         RemindoDestination.Tablets.route,
         RemindoDestination.AutoReminder.route,
-        RemindoDestination.Hydration.route -> Style(WEATHER_MINT, useDarkIcons = true)
+        RemindoDestination.Hydration.route -> Style(TAN, useDarkIcons = true)
         else -> Style(TAN, useDarkIcons = true)
     }
 }
