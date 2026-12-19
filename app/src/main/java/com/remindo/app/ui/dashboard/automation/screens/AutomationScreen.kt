@@ -230,7 +230,7 @@ internal fun AutomationScreen(
                         Text(
                             text = java.text.SimpleDateFormat("dd / MM", java.util.Locale.getDefault()).format(java.util.Date()),
                             color = Color(0xFF3C3C3A),
-                            fontFamily = RemindoFonts.Outfit,
+                            fontFamily = RemindoFonts.App,
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Medium,
                             letterSpacing = 3.sp
@@ -369,7 +369,7 @@ internal fun AutomationEditorScreen(
                     onClick = onBack,
                     modifier = Modifier.align(Alignment.CenterStart)
                 ) {
-                    Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                    Text("←", color = AutomationInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
                 }
                 Text(
                     pageTitle,
@@ -380,7 +380,7 @@ internal fun AutomationEditorScreen(
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp) }
+                IconButton(onClick = onBack) { Text("←", color = AutomationInk, fontFamily = RemindoFonts.App, fontSize = 28.sp) }
                 Text(pageTitle, color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
         }
