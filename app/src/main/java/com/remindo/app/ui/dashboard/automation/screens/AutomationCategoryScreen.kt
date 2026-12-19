@@ -69,7 +69,7 @@ internal fun AutomationCategoryScreen(
             IconButton(onClick = onBack) {
                 Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
-            Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Outfit)
             androidx.compose.material3.TextButton(onClick = onAdd) {
                 val addLabel = when (category) {
                     "tablets" -> "Add Tablet Reminder"
