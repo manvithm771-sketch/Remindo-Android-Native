@@ -61,7 +61,7 @@ fun AddHydrationReminderScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = onBack) {
-                Text("←", color = AddHydrationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = AddHydrationInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text(
                 if (item == null) "Add Hydration Reminder" else "Edit Hydration Reminder",
