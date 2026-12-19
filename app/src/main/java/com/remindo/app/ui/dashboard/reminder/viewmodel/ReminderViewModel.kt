@@ -16,13 +16,19 @@ class ReminderViewModel(
 
     fun refresh() {
         viewModelScope.launch {
-            updateUiState { it.copy(reminders = RemindoUiState.Loading) }
+            // Keep the last successful list visible while refreshing after navigation or
+            // returning to the foreground. Only the initial load should show Loading.
             try {
                 val reminders = repository.getAll()
                 updateUiState { it.copy(reminders = RemindoUiState.Success(reminders)) }
             } catch (_: Exception) {
-                updateUiState { it.copy(reminders = RemindoUiState.Error("Unable to load reminders.")) }
-                sendUiEvent(ReminderFeatureEvent.ShowMessage("Unable to load reminders."))
+                val hasExistingData = uiState.value.reminders is RemindoUiState.Success
+                if (!hasExistingData) {
+                    updateUiState { it.copy(reminders = RemindoUiState.Error("Unable to load reminders.")) }
+                    sendUiEvent(ReminderFeatureEvent.ShowMessage("Unable to load reminders."))
+                } else {
+                    sendUiEvent(ReminderFeatureEvent.ShowMessage("Unable to refresh reminders. Showing the last saved list."))
+                }
             }
         }
     }
