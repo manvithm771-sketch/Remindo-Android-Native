@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontFamily
@@ -175,7 +177,7 @@ internal fun AutomationScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("tablets") },
                     shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE7E9D8)),
+                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
                     border = BorderStroke(1.5.dp, AutomationBrown),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
@@ -189,7 +191,17 @@ internal fun AutomationScreen(
                             painter = painterResource(id = R.drawable.tablet_icon),
                             contentDescription = "Tablets reminder icon",
                             modifier = Modifier.size(width = 105.dp, height = 76.dp),
-                            contentScale = ContentScale.Fit
+                            contentScale = ContentScale.Fit,
+                            colorFilter = ColorFilter.colorMatrix(
+                                ColorMatrix(
+                                    floatArrayOf(
+                                        1f, 0f, 0f, 0f, 0f,
+                                        0f, 1f, 0f, 0f, 0f,
+                                        0f, 0f, 1f, 0f, 0f,
+                                        0.299f, 0.587f, 0.114f, 0f, 0f
+                                    )
+                                )
+                            )
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
