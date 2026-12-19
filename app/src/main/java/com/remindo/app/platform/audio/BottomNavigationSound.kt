@@ -2,6 +2,7 @@ package com.remindo.app.platform.audio
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
@@ -46,14 +47,14 @@ internal object NavigationTabSoundPlayer {
                 val time = frame.toDouble() / SAMPLE_RATE
                 val mainPhase = 2.0 * PI * startFrequency * expm1(mainRampRate * time) / mainRampRate
                 val mainGain = if (time < 0.005) {
-                    0.001 + (0.16 - 0.001) * (time / 0.005)
+                    0.001 + (0.34 - 0.001) * (time / 0.005)
                 } else {
-                    0.16 * exp(mainDecayRate * (time - 0.005))
+                    0.34 * exp(mainDecayRate * (time - 0.005))
                 }
                 val clickPhase = 2.0 * PI * clickStartFrequency * expm1(clickRampRate * time) / clickRampRate
                 val phaseUnit = (clickPhase / (2.0 * PI)) % 1.0
                 val triangle = 4.0 * abs(phaseUnit - 0.5) - 1.0
-                val clickGain = if (time <= 0.02) 0.045 * exp(clickDecayRate * time) else 0.0
+                val clickGain = if (time <= 0.02) 0.075 * exp(clickDecayRate * time) else 0.0
                 val sample = (sin(mainPhase) * mainGain + triangle * clickGain).coerceIn(-1.0, 1.0)
                 val value = (sample * Short.MAX_VALUE).toInt().toShort()
                 pcm[frame * 2] = (value.toInt() and 0xFF).toByte()
@@ -66,7 +67,7 @@ internal object NavigationTabSoundPlayer {
                 .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                 .build()
             val attributes = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
             val player = AudioTrack.Builder()
@@ -76,6 +77,7 @@ internal object NavigationTabSoundPlayer {
                 .setBufferSizeInBytes(pcm.size)
                 .build()
             track = player
+            player.setVolume(1.0f)
             if (player.write(pcm, 0, pcm.size, AudioTrack.WRITE_BLOCKING) != pcm.size) {
                 player.release()
                 return
