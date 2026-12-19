@@ -20,9 +20,6 @@ object RemindoFonts {
     /** Fredoka variable font: rounded display family. */
     val Fredoka = FontFamily(Font(R.font.fredoka))
 
-    /** Baloo 2 variable font: playful typeface for To-do brush-card titles. */
-    val Baloo2 = FontFamily(Font(R.font.baloo2, weight = androidx.compose.ui.text.font.FontWeight.Bold))
-
     /** Outfit variable font: geometric numerals for the reminder date/time controls. */
     val Outfit = FontFamily(Font(R.font.outfit, weight = FontWeight.Normal))
 
