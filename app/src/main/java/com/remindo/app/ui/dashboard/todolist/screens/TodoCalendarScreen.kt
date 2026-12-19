@@ -34,11 +34,7 @@ internal fun TodoCalendarScreen(
             onClick = onBack,
             modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
         ) {
-            Icon(
-                imageVector = Icons.Default.ArrowBack,
-                contentDescription = "Back",
-                tint = Color.White
-            )
+            Text("←", color = Color.White, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
         }
     }
 }
