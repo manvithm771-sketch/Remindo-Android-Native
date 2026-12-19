@@ -165,7 +165,6 @@ private fun ReminderCard(
         title = item.title,
         subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
             .format(java.util.Date(item.timeMillis)),
-        onClick = onEdit,
-        titleFontFamily = RemindoFonts.Baloo2
+        onClick = onEdit
     )
 }
