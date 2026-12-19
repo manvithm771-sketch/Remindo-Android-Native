@@ -1,6 +1,5 @@
 package com.remindo.app.features.onboarding.presentation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,15 +23,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
-import com.remindo.app.R
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private val SetupPeach = Color(0xFFFADFB6)
@@ -100,14 +96,11 @@ fun OnboardingPermissionsScreen(
         if (status?.isComplete == true) onContinue()
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.universe_dust),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
-
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(SetupPeach)
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
