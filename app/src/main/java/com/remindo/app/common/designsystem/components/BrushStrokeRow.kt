@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.R
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 private val BrushRowInk = Color(0xFF23211E)
 
@@ -91,7 +92,7 @@ fun BrushStrokeRow(
                         Text(
                             text = (index + 1).toString(),
                             color = BrushRowInk,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = RemindoFonts.Outfit,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -129,7 +130,7 @@ fun BrushStrokeRow(
                     Text(
                         text = subtitle,
                         color = BrushRowInk.copy(alpha = 0.85f),
-                        fontFamily = FontFamily.Monospace,
+                        fontFamily = RemindoFonts.Outfit,
                         fontSize = 13.5.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.Medium,
