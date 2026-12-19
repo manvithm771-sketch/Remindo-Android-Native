@@ -1,43 +1,47 @@
 package com.remindo.app.features.todo.presentation
 
-import androidx.compose.ui.unit.sp
-
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.remindo.app.common.designsystem.theme.RemindoFonts
+import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.SwipeActionButton
-import com.remindo.app.common.designsystem.components.RemindoButton
-import com.remindo.app.common.designsystem.components.RemindoTextField
 import com.remindo.app.common.designsystem.components.Timewheel
 import java.util.Calendar
+
+private val AddTaskPaper = Color(0xFFFADFB6)
+private val AddTaskInk = Color(0xFF111111)
+private val AddTaskOrange = Color(0xFFFF7417)
+private val AddTaskFieldShape = RoundedCornerShape(14.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,48 +59,114 @@ internal fun AddTaskScreen(
     var dateError by remember { mutableStateOf(false) }
     var titleError by remember { mutableStateOf(false) }
     var pendingTask by remember { mutableStateOf<Pair<String, Long>?>(null) }
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedBorderColor = AddTaskInk,
+        unfocusedBorderColor = AddTaskInk,
+        focusedTextColor = AddTaskInk,
+        unfocusedTextColor = AddTaskInk,
+        focusedPlaceholderColor = Color(0xFF80715E),
+        unfocusedPlaceholderColor = Color(0xFF80715E),
+        cursorColor = AddTaskInk,
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent
+    )
 
-    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyLarge.copy(fontFamily = RemindoFonts.Fredoka)) {
     Column(
-        modifier = Modifier.fillMaxSize().background(Color(0xFFFADFB6)).padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        modifier = Modifier.fillMaxSize().background(AddTaskPaper)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Text("←", color = Color(0xFF19191D), fontFamily = RemindoFonts.App, fontSize = 28.sp)
-            }
-            Text("Add Task", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF19191D))
+        Box(modifier = Modifier.fillMaxWidth().height(58.dp), contentAlignment = Alignment.Center) {
+            Text(
+                text = "Add Task",
+                color = AddTaskInk,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "‹",
+                modifier = Modifier.align(Alignment.CenterStart).clickable(onClick = onBack)
+                    .padding(start = 1.dp, end = 16.dp),
+                color = AddTaskInk,
+                fontSize = 42.sp,
+                fontWeight = FontWeight.Normal
+            )
         }
-        Text("Task", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
-        RemindoTextField(
+
+        Text(
+            "Task",
+            modifier = Modifier.padding(top = 20.dp, bottom = 7.dp),
+            color = AddTaskInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        OutlinedTextField(
             value = title,
             onValueChange = { title = it; titleError = false },
-            placeholder = "e.g. Buy groceries",
-            singleLine = false,
-            maxLines = 4,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().height(104.dp),
+            placeholder = { Text("e.g. Buy groceries", fontSize = 16.sp) },
+            minLines = 3,
+            shape = AddTaskFieldShape,
+            colors = fieldColors
         )
         if (titleError) {
-            Text("Please enter a task.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
+            Text(
+                "Please enter a task.",
+                modifier = Modifier.padding(top = 5.dp),
+                color = Color(0xFFB91C1C),
+                style = MaterialTheme.typography.bodySmall
+            )
         }
-        Text("Date", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
-        RemindoButton(
-            label = if (selectedDateUtc == 0L) "Select date" else todoDisplayDate(todoLocalNoonFromUtcDate(selectedDateUtc)),
-            onClick = { showDatePicker = true },
-            style = com.remindo.app.common.designsystem.components.RemindoButtonStyle.Secondary,
-            modifier = Modifier.fillMaxWidth(),
-            leadingIcon = { Icon(Icons.Default.CalendarMonth, contentDescription = null) }
+
+        Text(
+            "Date",
+            modifier = Modifier.padding(top = 24.dp, bottom = 7.dp),
+            color = AddTaskInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold
         )
-        if (dateError) {
-            Text("Please select a date.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
+        Box(
+            modifier = Modifier.fillMaxWidth().height(48.dp)
+                .border(1.2.dp, AddTaskInk, AddTaskFieldShape)
+                .clickable { showDatePicker = true }
+                .padding(horizontal = 14.dp),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            if (selectedDateUtc != 0L) {
+                Text(
+                    todoDisplayDate(todoLocalNoonFromUtcDate(selectedDateUtc)),
+                    color = AddTaskInk,
+                    fontSize = 15.sp
+                )
+            }
         }
-        Text("Time", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
+        if (dateError) {
+            Text(
+                "Please select a date.",
+                modifier = Modifier.padding(top = 5.dp),
+                color = Color(0xFFB91C1C),
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        Text(
+            "Time",
+            modifier = Modifier.padding(top = 18.dp, bottom = 7.dp),
+            color = AddTaskInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold
+        )
         Timewheel(
             hour24 = selectedHour,
             minute = selectedMinute,
             isEmpty = !hasTime,
+            modifier = Modifier.fillMaxWidth().height(48.dp),
             selectedDateMillis = if (selectedDateUtc == 0L) null else todoLocalNoonFromUtcDate(selectedDateUtc),
             allowPastTime = true,
+            emptyText = "",
+            fieldShape = AddTaskFieldShape,
+            fieldBorderColor = AddTaskInk,
             onChange = { hour, minute ->
                 selectedHour = hour
                 selectedMinute = minute
@@ -105,54 +175,64 @@ internal fun AddTaskScreen(
             }
         )
         if (timeError) {
-            Text("Please select a time.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
+            Text(
+                "Please select a time.",
+                modifier = Modifier.padding(top = 5.dp),
+                color = Color(0xFFB91C1C),
+                style = MaterialTheme.typography.bodySmall
+            )
         }
-        SwipeActionButton(
-            label = "Add Task",
-            activeLabel = "Adding...",
-            doneLabel = "Task added",
-            trackColor = Color(0xFFF97316),
-            knobContentColor = Color(0xFFF97316),
-            delayMillis = 1_000L,
-            modifier = Modifier.fillMaxWidth(),
-            onBegin = {
-                when {
-                    title.isBlank() -> {
-                        titleError = true
-                        pendingTask = null
-                        false
+
+        Box(modifier = Modifier.padding(top = 20.dp)) {
+            SwipeActionButton(
+                label = "Add Task",
+                activeLabel = "Adding...",
+                doneLabel = "Task added",
+                trackColor = AddTaskOrange,
+                knobContentColor = AddTaskOrange,
+                delayMillis = 1_000L,
+                modifier = Modifier.fillMaxWidth().height(58.dp),
+                onBegin = {
+                    when {
+                        title.isBlank() -> {
+                            titleError = true
+                            pendingTask = null
+                            false
+                        }
+                        selectedDateUtc == 0L -> {
+                            dateError = true
+                            pendingTask = null
+                            false
+                        }
+                        !hasTime -> {
+                            timeError = true
+                            pendingTask = null
+                            false
+                        }
+                        else -> {
+                            val dueAt = Calendar.getInstance().apply {
+                                timeInMillis = todoLocalNoonFromUtcDate(selectedDateUtc)
+                                set(Calendar.HOUR_OF_DAY, selectedHour)
+                                set(Calendar.MINUTE, selectedMinute)
+                                set(Calendar.SECOND, 0)
+                                set(Calendar.MILLISECOND, 0)
+                            }.timeInMillis
+                            pendingTask = title.trim() to dueAt
+                            true
+                        }
                     }
-                    selectedDateUtc == 0L -> {
-                        dateError = true
-                        pendingTask = null
-                        false
-                    }
-                    !hasTime -> {
-                        timeError = true
-                        pendingTask = null
-                        false
-                    }
-                    else -> {
-                        val dueAt = Calendar.getInstance().apply {
-                            timeInMillis = todoLocalNoonFromUtcDate(selectedDateUtc)
-                            set(Calendar.HOUR_OF_DAY, selectedHour)
-                            set(Calendar.MINUTE, selectedMinute)
-                            set(Calendar.SECOND, 0)
-                            set(Calendar.MILLISECOND, 0)
-                        }.timeInMillis
-                        pendingTask = title.trim() to dueAt
-                        true
-                    }
+                },
+                onComplete = {
+                    pendingTask?.let { (taskTitle, taskDate) -> onSave(taskTitle, taskDate) }
                 }
-            },
-            onComplete = {
-                pendingTask?.let { (taskTitle, taskDate) -> onSave(taskTitle, taskDate) }
-            }
-        )
+            )
+        }
     }
 
     if (showDatePicker) {
-        val datePickerState = rememberDatePickerState()
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = if (selectedDateUtc == 0L) null else selectedDateUtc
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
@@ -160,14 +240,33 @@ internal fun AddTaskScreen(
                     selectedDateUtc = datePickerState.selectedDateMillis ?: 0L
                     dateError = selectedDateUtc == 0L
                     showDatePicker = false
-                }) { Text("Select") }
+                }) { Text("Select", color = AddTaskInk) }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("Cancel") }
-            }
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text("Cancel", color = AddTaskInk)
+                }
+            },
+            colors = DatePickerDefaults.colors(containerColor = AddTaskPaper)
         ) {
-            DatePicker(state = datePickerState)
+            DatePicker(
+                state = datePickerState,
+                title = { Text("Choose date", color = AddTaskInk) },
+                colors = DatePickerDefaults.colors(
+                    containerColor = AddTaskPaper,
+                    titleContentColor = AddTaskInk,
+                    headlineContentColor = AddTaskInk,
+                    weekdayContentColor = AddTaskInk,
+                    subheadContentColor = AddTaskInk,
+                    yearContentColor = AddTaskInk,
+                    currentYearContentColor = AddTaskInk,
+                    selectedYearContainerColor = AddTaskInk,
+                    selectedYearContentColor = AddTaskPaper,
+                    selectedDayContainerColor = AddTaskInk,
+                    selectedDayContentColor = AddTaskPaper,
+                    todayDateBorderColor = AddTaskInk
+                )
+            )
         }
-    }
     }
 }
