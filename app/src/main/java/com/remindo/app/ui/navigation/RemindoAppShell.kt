@@ -45,7 +45,6 @@ private val BottomBrown = Color(0xFF382315)
 private val BottomTan = Color(0xFFF4D9B0)
 private val BottomText = Color(0xFFEAD6BD)
 private val DashboardPaper = Color(0xFFFADFB6)
-private val SettingsBlack = Color(0xFF050505)
 
 /** Dashboard navigation matching the four repository UI reference images. */
 @Composable
@@ -73,7 +72,7 @@ fun RemindoAppShell(
         Scaffold(
             containerColor = when {
                 currentRoute == RemindoDestination.ReminderEditor.route -> DashboardPaper
-                selectedDashboard == RemindoDestination.Profile -> SettingsBlack
+                selectedDashboard == RemindoDestination.Profile -> Color.Transparent
                 selectedDashboard == RemindoDestination.Reminders ||
                     selectedDashboard == RemindoDestination.Automation ||
                     selectedDashboard == RemindoDestination.Todo -> DashboardPaper
@@ -186,7 +185,8 @@ fun RemindoAppShell(
             RemindoNavHost(
                 navController = navController,
                 appContainer = appContainer,
-                modifier = if (currentRoute == RemindoDestination.SettingsFaq.route ||
+                modifier = if (currentRoute == RemindoDestination.Profile.route ||
+                    currentRoute == RemindoDestination.SettingsFaq.route ||
                     currentRoute == RemindoDestination.SettingsPermissions.route) {
                     Modifier
                 } else if (currentRoute == RemindoDestination.Automation.route) {
