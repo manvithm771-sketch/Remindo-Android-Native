@@ -186,7 +186,9 @@ fun RemindoAppShell(
             RemindoNavHost(
                 navController = navController,
                 appContainer = appContainer,
-                modifier = if (currentRoute == RemindoDestination.Automation.route) {
+                modifier = if (currentRoute == RemindoDestination.SettingsFaq.route) {
+                    Modifier
+                } else if (currentRoute == RemindoDestination.Automation.route) {
                     Modifier.padding(top = innerPadding.calculateTopPadding())
                 } else {
                     Modifier.padding(innerPadding)
