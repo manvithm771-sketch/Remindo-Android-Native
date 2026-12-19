@@ -81,7 +81,7 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
                                     Text(item.mealTiming.ifBlank { "Every day" }, color=TabletInk.copy(alpha=.7f), style=MaterialTheme.typography.bodySmall)
                                 }
                                 Column(horizontalAlignment=Alignment.End) {
-                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=TabletInk, fontWeight=FontWeight.Bold)
+                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=TabletInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Outfit)
                                     Text(if(item.enabled) "Active" else "Paused", color=TabletInk.copy(alpha=.65f), style=MaterialTheme.typography.labelSmall)
                                 }
                             }
