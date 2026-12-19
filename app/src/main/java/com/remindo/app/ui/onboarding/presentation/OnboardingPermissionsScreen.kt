@@ -115,21 +115,6 @@ fun OnboardingPermissionsScreen(
                 .padding(top = 105.dp, bottom = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-        Box(
-            modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(SetupInk),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "R",
-                color = SetupPeach,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
         Spacer(Modifier.height(20.dp))
 
         Text(
