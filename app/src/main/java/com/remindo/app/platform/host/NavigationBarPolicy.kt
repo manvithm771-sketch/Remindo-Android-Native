@@ -15,6 +15,7 @@ internal object NavigationBarPolicy {
     private const val WEATHER_MINT = 0xFFCFF1D8.toInt()
 
     fun forDestination(route: String?): Style = when (route) {
+        RemindoDestination.SettingsFaq.route -> Style(0x00000000, useDarkIcons = false)
         RemindoDestination.ReminderCalendar.route,
         RemindoDestination.TodoCalendar.route,
         RemindoDestination.Profile.route -> Style(BLACK, useDarkIcons = false)
