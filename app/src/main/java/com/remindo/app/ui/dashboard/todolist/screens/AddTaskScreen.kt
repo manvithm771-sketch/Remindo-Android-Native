@@ -55,7 +55,7 @@ internal fun AddTaskScreen(
     ) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color(0xFF19191D))
+                Text("←", color = Color(0xFF19191D, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text("Add Task", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF19191D))
         }
