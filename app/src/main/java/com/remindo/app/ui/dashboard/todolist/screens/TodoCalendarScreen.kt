@@ -1,5 +1,9 @@
 package com.remindo.app.features.todo.presentation
 
+import androidx.compose.ui.unit.sp
+
+import com.remindo.app.common.designsystem.theme.RemindoFonts
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
