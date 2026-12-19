@@ -48,7 +48,9 @@ internal fun ApplyNavigationBarStyle(route: String?) {
     val activity = remember(context) { context.findActivity() }
     val style = NavigationBarPolicy.forDestination(route)
     val drawsBehindSystemBars = route == RemindoDestination.SettingsFaq.route ||
-        route == RemindoDestination.SettingsPermissions.route
+        route == RemindoDestination.SettingsPermissions.route ||
+        route == RemindoDestination.ReminderCalendar.route ||
+        route == RemindoDestination.TodoCalendar.route
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
