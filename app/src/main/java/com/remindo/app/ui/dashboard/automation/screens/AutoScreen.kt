@@ -47,7 +47,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
         ?.sortedWith(compareBy<AutomationItem> { it.hour }.thenBy { it.minute }).orEmpty()
     Column(Modifier.fillMaxSize().background(AutoBg).padding(18.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
-            IconButton(onClick=onBack) { Icon(Icons.Default.ArrowBack, null, tint=AutoInk) }
+            IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp) }
             Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Text("Daily tasks that remind you automatically", color=AutoInk.copy(alpha=.7f), modifier=Modifier.padding(start=12.dp, bottom=16.dp))
