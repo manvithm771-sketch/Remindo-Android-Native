@@ -139,7 +139,8 @@ fun HydrationScreen(
                                             ),
                                             color = HydrationInk,
                                             style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = RemindoFonts.Outfit
                                         )
                                         Text(if (item.enabled) "Active" else "Paused", color = HydrationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.labelSmall)
                                     }
