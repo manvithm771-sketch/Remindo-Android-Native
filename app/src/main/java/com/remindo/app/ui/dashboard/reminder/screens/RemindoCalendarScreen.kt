@@ -81,7 +81,7 @@ internal fun RemindoCalendarScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
         androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.remindo.app.R.drawable.calendar),
+            painter = androidx.compose.ui.res.painterResource(com.remindo.app.R.drawable.remindo_calendar),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = androidx.compose.ui.layout.ContentScale.Crop
