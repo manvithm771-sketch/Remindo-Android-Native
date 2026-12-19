@@ -49,7 +49,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 private val TimeWheelPaper = Color(0xFFFADFB6)
 private val TimeWheelInk = Color(0xFF19191D)
-private val TimeWheelCard = Color(0xFFF3E9D9)
+private val TimeWheelCard = Color(0xFFF4E5C9)
+private val TimeWheelSelected = Color(0xFFE9D9BA)
 private val TimeWheelHours = (1..12).map { it.toString() }
 private val TimeWheelMinutes = (0..59).map { it.toString().padStart(2, '0') }
 private val TimeWheelPeriods = listOf("AM", "PM")
@@ -199,25 +200,36 @@ internal fun Timewheel(
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text(
-                    text = "Choose time",
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    color = TimeWheelInk,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
-                    textAlign = TextAlign.Center
-                )
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    Text(
+                        text = "Set Time",
+                        color = TimeWheelInk,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = "Scroll up or down to set hour, minute, and AM/PM",
+                        color = TimeWheelInk.copy(alpha = 0.72f),
+                        fontSize = 12.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(192.dp)
-                        .background(TimeWheelCard.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                        .background(TimeWheelCard, RoundedCornerShape(16.dp))
                         .border(1.5.dp, TimeWheelInk, RoundedCornerShape(16.dp))
                         .padding(horizontal = 8.dp, vertical = 8.dp)
                 ) {
                     Row(
                         modifier = Modifier.align(Alignment.Center).fillMaxWidth().height(44.dp)
-                            .background(TimeWheelInk.copy(alpha = 0.05f), RoundedCornerShape(8.dp))
+                            .background(TimeWheelSelected, RoundedCornerShape(8.dp))
                             .border(1.dp, TimeWheelInk.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
                     ) {}
                     Row(
@@ -250,20 +262,24 @@ internal fun Timewheel(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(
                         onClick = { dialogOpen = false },
-                        modifier = Modifier.weight(1f)
-                    ) { Text("Cancel") }
+                        modifier = Modifier.weight(1f).height(44.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.2.dp, TimeWheelInk),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = TimeWheelInk)
+                    ) { Text("Cancel", fontSize = 15.sp) }
                     Button(
                         onClick = {
                             val (hour, minuteValue) = NativeTimeWheel.fromParts(selectedHour, selectedMinute, selectedPeriod)
                             onChange(hour, minuteValue)
                             dialogOpen = false
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).height(44.dp),
+                        shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = TimeWheelInk,
+                            containerColor = Color.Black,
                             contentColor = TimeWheelPaper
                         )
-                    ) { Text("Set Time") }
+                    ) { Text("Set Time", fontSize = 15.sp) }
                 }
             }
         }
