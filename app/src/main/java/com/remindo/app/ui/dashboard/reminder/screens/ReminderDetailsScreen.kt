@@ -146,36 +146,6 @@ internal fun ReminderDetailsScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = "REPEAT",
-                        color = DetailMuted,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = when (item.repeat) {
-                            "Daily" -> "Daily"
-                            "Weekly" -> "Weekly"
-                            else -> "Never"
-                        },
-                        color = DetailInk,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = "STATUS",
-                        color = DetailMuted,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = if (item.enabled) "Enabled" else "Disabled",
-                        color = DetailInk,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
             }
         }
 
