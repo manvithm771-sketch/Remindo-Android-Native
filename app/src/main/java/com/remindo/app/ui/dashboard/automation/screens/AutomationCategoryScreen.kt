@@ -69,7 +69,7 @@ internal fun AutomationCategoryScreen(
             IconButton(onClick = onBack) {
                 Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
-            Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Outfit)
+            Text(title, modifier = Modifier.weight(1f), color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             androidx.compose.material3.TextButton(onClick = onAdd) {
                 val addLabel = when (category) {
                     "tablets" -> "Add Tablet Reminder"
@@ -119,7 +119,7 @@ internal fun AutomationCategoryScreen(
                                         Text(detail, color = AutomationInk.copy(alpha = 0.68f), style = MaterialTheme.typography.bodySmall)
                                     }
                                     Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                        Text(formatAutomationTime(item.hour, item.minute), color = AutomationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                        Text(formatAutomationTime(item.hour, item.minute), color = AutomationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Outfit)
                                         Text(if (item.enabled) "Active" else "Paused", color = AutomationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.labelSmall)
                                     }
                                 }
