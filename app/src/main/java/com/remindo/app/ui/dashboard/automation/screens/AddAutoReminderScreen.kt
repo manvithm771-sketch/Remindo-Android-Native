@@ -48,7 +48,7 @@ fun AddAutoReminderScreen(item:AutomationItem?,onBack:()->Unit,onSave:(Automatio
     var pending by remember(item?.id){mutableStateOf<AutomationItem?>(null)}
     Column(Modifier.fillMaxSize().background(AutoAddBg).padding(20.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
         Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()){
-            IconButton(onClick=onBack){Text("←", color = AutoAddInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)}
+            IconButton(onClick=onBack){Text("←", color = AutoAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)}
             Text(if(item==null)"Add Auto Reminder" else "Edit Auto Reminder",color=AutoAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         }
         Text("Reminder Name",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
