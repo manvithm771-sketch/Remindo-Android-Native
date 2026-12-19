@@ -78,7 +78,7 @@ fun WeatherScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFCFF1D8))
+            .background(Color(0xFFFADFB6))
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
