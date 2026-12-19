@@ -182,7 +182,7 @@ internal fun TodoTaskCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .padding(horizontal = 12.dp, vertical = 9.dp)
             ) {
                 Canvas(modifier = Modifier.matchParentSize()) {
                     val palette = listOf(
@@ -210,7 +210,7 @@ internal fun TodoTaskCard(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 54.dp)
+                        .heightIn(min = 60.dp)
                         .padding(horizontal = 4.dp, vertical = 2.dp)
                 ) {
                     if (status == null) {
