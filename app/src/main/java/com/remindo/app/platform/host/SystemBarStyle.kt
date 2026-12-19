@@ -34,8 +34,10 @@ internal fun ApplySystemBarStyle(route: String?) {
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
             style.useDarkIcons
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawsBehindSystemBars) {
-            // Prevent Android 10+ from adding a contrast scrim over the page artwork.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            (drawsBehindSystemBars || route == RemindoDestination.OnboardingAccountSetup.route)
+        ) {
+            // Keep the onboarding blue system-bar surfaces exact, without Android contrast scrims.
             window.isStatusBarContrastEnforced = false
             window.isNavigationBarContrastEnforced = false
         }
