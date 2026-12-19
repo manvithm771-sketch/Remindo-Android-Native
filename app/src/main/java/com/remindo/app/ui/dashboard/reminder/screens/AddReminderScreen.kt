@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.DialogProperties
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.components.Timewheel
@@ -81,7 +83,9 @@ internal fun AddReminderScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = EditorInk) }
+            IconButton(onClick = onBack) {
+                Text("←", contentDescription = null, color = EditorInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp, fontWeight = FontWeight.Medium)
+            }
             Text(if (item == null) "Add Reminder" else "Edit Reminder", style = MaterialTheme.typography.headlineSmall, color = EditorInk)
         }
 
@@ -115,7 +119,7 @@ internal fun AddReminderScreen(
                     Text("Date", style = MaterialTheme.typography.labelSmall, color = EditorInk.copy(alpha = 0.7f))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.CalendarMonth, contentDescription = null)
-                        Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1)
+                        Text(dateLabel, modifier = Modifier.padding(start = 6.dp), maxLines = 1, fontFamily = RemindoFonts.Outfit, fontWeight = FontWeight.Medium)
                     }
                 }
             }
