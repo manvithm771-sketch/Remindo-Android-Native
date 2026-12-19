@@ -70,7 +70,7 @@ internal fun ReminderDetailsScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Text("←", color = DetailInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = DetailInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text(
                 text = "Reminder details",
