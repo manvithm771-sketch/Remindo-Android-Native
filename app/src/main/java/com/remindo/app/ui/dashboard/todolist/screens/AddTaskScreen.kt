@@ -16,16 +16,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -40,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import com.remindo.app.common.designsystem.components.CalendarPickerDialog
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.theme.RemindoFonts
@@ -257,43 +253,14 @@ internal fun AddTaskScreen(
     }
 
     if (showDatePicker) {
-        val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = if (selectedDateUtc == 0L) null else selectedDateUtc
+        CalendarPickerDialog(
+            selectedDateMillis = if (selectedDateUtc == 0L) null else selectedDateUtc,
+            onDismiss = { showDatePicker = false },
+            onDateSelected = { selectedUtcMillis ->
+                selectedDateUtc = selectedUtcMillis
+                dateError = false
+                showDatePicker = false
+            }
         )
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    selectedDateUtc = datePickerState.selectedDateMillis ?: 0L
-                    dateError = selectedDateUtc == 0L
-                    showDatePicker = false
-                }) { Text("Select", color = AddTaskInk) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) {
-                    Text("Cancel", color = AddTaskInk)
-                }
-            },
-            colors = DatePickerDefaults.colors(containerColor = AddTaskPaper)
-        ) {
-            DatePicker(
-                state = datePickerState,
-                title = { Text("Choose date", color = AddTaskInk) },
-                colors = DatePickerDefaults.colors(
-                    containerColor = AddTaskPaper,
-                    titleContentColor = AddTaskInk,
-                    headlineContentColor = AddTaskInk,
-                    weekdayContentColor = AddTaskInk,
-                    subheadContentColor = AddTaskInk,
-                    yearContentColor = AddTaskInk,
-                    currentYearContentColor = AddTaskInk,
-                    selectedYearContainerColor = AddTaskInk,
-                    selectedYearContentColor = AddTaskPaper,
-                    selectedDayContainerColor = AddTaskInk,
-                    selectedDayContentColor = AddTaskPaper,
-                    todayDateBorderColor = AddTaskInk
-                )
-            )
-        }
     }
 }
