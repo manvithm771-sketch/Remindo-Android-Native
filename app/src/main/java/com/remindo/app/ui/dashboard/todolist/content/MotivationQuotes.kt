@@ -19,7 +19,19 @@ object MotivationQuotes {
         "Work hard in silence, let your success make the noise." to "Frank Ocean",
         "Don't limit your challenges. Challenge your limits." to "Jerry Dunn",
         "Slow progress is still progress." to "Maya Angelou",
-        "The pain you feel today will be the strength you feel tomorrow." to "Arnold Schwarzenegger"
+        "The pain you feel today will be the strength you feel tomorrow." to "Arnold Schwarzenegger",
+        "Great things are done by a series of small things brought together." to "Vincent van Gogh",
+        "The only way to do great work is to love what you do." to "Steve Jobs",
+        "I have not failed. I've just found 10,000 ways that won't work." to "Thomas Edison",
+        "Genius is one percent inspiration and ninety-nine percent perspiration." to "Thomas Edison",
+        "If you can dream it, you can do it." to "Walt Disney",
+        "Stay hungry. Stay foolish." to "Steve Jobs",
+        "A person who never made a mistake never tried anything new." to "Albert Einstein",
+        "The journey of a thousand miles begins with one step." to "Lao Tzu",
+        "Nothing is impossible. The word itself says 'I'm possible!'" to "Audrey Hepburn",
+        "Don't count the days, make the days count." to "Muhammad Ali",
+        "If you're going through hell, keep going." to "Winston Churchill",
+        "Never give up on what you really want to do." to "Albert Einstein"
     )
 
     fun nextIndex(excludeIndex: Int): Int {
