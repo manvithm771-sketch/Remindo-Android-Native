@@ -39,7 +39,7 @@ internal fun TodoCalendarScreen(
             onClick = onBack,
             modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
         ) {
-            Text("←", color = Color.White, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+            Text("←", color = Color.White, fontFamily = RemindoFonts.App, fontSize = 28.sp)
         }
     }
 }
