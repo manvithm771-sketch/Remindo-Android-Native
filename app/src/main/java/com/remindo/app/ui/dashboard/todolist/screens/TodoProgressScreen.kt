@@ -57,7 +57,7 @@ internal fun TodoProgressScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Text("←", color = Color(0xFF19191D), fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = Color(0xFF19191D), fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text("Progress", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF19191D))
         }
