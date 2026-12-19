@@ -189,6 +189,7 @@ fun OnboardingPermissionsScreen(
                         step.title,
                         modifier = Modifier.fillMaxWidth(),
                         color = SetupInk,
+                        fontFamily = RemindoFonts.Fredoka,
                         fontSize = 20.sp,
                         lineHeight = 25.sp,
                         fontWeight = FontWeight.SemiBold,
