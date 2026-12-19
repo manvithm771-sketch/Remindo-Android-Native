@@ -1,5 +1,10 @@
 package com.remindo.app.features.todo.presentation
 
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.theme.RemindoFonts
@@ -44,12 +50,24 @@ private val AddTaskInk = Color(0xFF111111)
 private val AddTaskOrange = Color(0xFFFF7417)
 private val AddTaskFieldShape = RoundedCornerShape(14.dp)
 
+private fun vibrateAfterSave(context: Context) {
+    val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
+    if (!vibrator.hasVibrator()) return
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        vibrator.vibrate(VibrationEffect.createOneShot(1_000L, VibrationEffect.DEFAULT_AMPLITUDE))
+    } else {
+        @Suppress("DEPRECATION")
+        vibrator.vibrate(1_000L)
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AddTaskScreen(
     onBack: () -> Unit,
     onSave: (String, Long) -> Unit
 ) {
+    val context = LocalContext.current
     var title by remember { mutableStateOf("") }
     var selectedDateUtc by remember { mutableLongStateOf(0L) }
     var selectedHour by remember { mutableStateOf(9) }
@@ -229,7 +247,10 @@ internal fun AddTaskScreen(
                     }
                 },
                 onComplete = {
-                    pendingTask?.let { (taskTitle, taskDate) -> onSave(taskTitle, taskDate) }
+                    pendingTask?.let { (taskTitle, taskDate) ->
+                        vibrateAfterSave(context)
+                        onSave(taskTitle, taskDate)
+                    }
                 }
             )
         }
