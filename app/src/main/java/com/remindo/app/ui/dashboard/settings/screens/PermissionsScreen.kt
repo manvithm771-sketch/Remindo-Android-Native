@@ -1,5 +1,7 @@
 package com.remindo.app.ui.dashboard.settings.screens.permissions
 
+import com.remindo.app.common.designsystem.theme.RemindoFonts
+
 import android.app.Activity
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.BorderStroke
