@@ -3,9 +3,12 @@ package com.remindo.app.features.todo.presentation
 import androidx.lifecycle.viewModelScope
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.core.presentation.state.RemindoViewModel
+import com.remindo.app.core.common.MotivationQuotes
 import com.remindo.app.domain.todo.model.TodoItem
 import com.remindo.app.domain.todo.repository.TodoRepository
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Owns transient To-do screen state and coordinates repository operations.
@@ -14,6 +17,18 @@ import kotlinx.coroutines.launch
 class TodoViewModel(
     private val repository: TodoRepository
 ) : RemindoViewModel<TodoFeatureState, TodoFeatureEvent>(TodoFeatureState()) {
+
+    private var motivationQuoteIndex = -1
+    private val _motivationQuote = MutableStateFlow(MotivationQuotes.all.firstOrNull())
+    val motivationQuote = _motivationQuote.asStateFlow()
+
+    /** Advances once whenever the To-do List destination is entered. */
+    fun showNextMotivationQuote() {
+        val quotes = MotivationQuotes.all
+        if (quotes.isEmpty()) return
+        motivationQuoteIndex = (motivationQuoteIndex + 1) % quotes.size
+        _motivationQuote.value = quotes[motivationQuoteIndex]
+    }
 
     init {
         refresh()
