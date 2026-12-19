@@ -125,6 +125,10 @@ fun NavGraphBuilder.registerPlaceholderDestinations() {
                 it == RemindoDestination.Hydration ||
                 it == RemindoDestination.Profile ||
                 it == RemindoDestination.AccountSetup ||
+                it == RemindoDestination.SettingsFaq ||
+                it == RemindoDestination.SettingsPrivacy ||
+                it == RemindoDestination.SettingsFeatureRequest ||
+                it == RemindoDestination.SettingsPermissions ||
                 it == RemindoDestination.OnboardingGate ||
                 it == RemindoDestination.OnboardingAccountSetup ||
                 it == RemindoDestination.OnboardingPermissions
