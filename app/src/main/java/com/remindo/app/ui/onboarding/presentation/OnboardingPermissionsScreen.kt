@@ -219,6 +219,7 @@ fun OnboardingPermissionsScreen(
                         Text(
                             step.explanation,
                             color = Color(0xFF625E59),
+                            fontFamily = RemindoFonts.ComicNeue,
                             fontSize = 14.sp,
                             lineHeight = 23.sp
                         )
