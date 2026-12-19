@@ -119,7 +119,7 @@ internal fun AddTaskScreen(
             modifier = Modifier.padding(top = 20.dp, bottom = 7.dp),
             color = AddTaskInk,
             fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
             fontFamily = RemindoFonts.Sniglet,
         )
         OutlinedTextField(
@@ -145,7 +145,7 @@ internal fun AddTaskScreen(
             modifier = Modifier.padding(top = 24.dp, bottom = 7.dp),
             color = AddTaskInk,
             fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
             fontFamily = RemindoFonts.Sniglet,
         )
         Box(
@@ -177,7 +177,7 @@ internal fun AddTaskScreen(
             modifier = Modifier.padding(top = 18.dp, bottom = 7.dp),
             color = AddTaskInk,
             fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
             fontFamily = RemindoFonts.Sniglet,
         )
         Timewheel(
