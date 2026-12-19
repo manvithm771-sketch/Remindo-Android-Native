@@ -18,23 +18,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,7 +38,6 @@ import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.DateFormat
-import java.util.Date
 
 private val ReminderPaper = Color(0xFFFADFB6)
 private val ReminderInk = Color(0xFF19110D)
@@ -63,7 +53,6 @@ internal fun ReminderScreen(
     onEdit: (ReminderItem) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var pendingDelete by remember { mutableStateOf<ReminderItem?>(null) }
 
     Column(
         modifier = Modifier
@@ -155,8 +144,6 @@ internal fun ReminderScreen(
                                 item = item,
                                 index = index,
                                 onEdit = { onEdit(item) },
-                                onToggle = { viewModel.setEnabled(item.id, it) },
-                                onDelete = { pendingDelete = item }
                             )
                         }
                     }
@@ -165,82 +152,20 @@ internal fun ReminderScreen(
         }
     }
 
-    pendingDelete?.let { item ->
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete reminder?") },
-            text = { Text("“${item.title}” will be deleted and its scheduled alarm cancelled.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel.delete(item.id)
-                    pendingDelete = null
-                }) { Text("Delete", color = Color(0xFFB3261E)) }
-            },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("Cancel") } }
-        )
-    }
 }
 
 @Composable
 private fun ReminderCard(
     item: ReminderItem,
     index: Int,
-    onEdit: () -> Unit,
-    onToggle: (Boolean) -> Unit,
-    onDelete: () -> Unit
+    onEdit: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 5.dp)
-    ) {
-        BrushStrokeRow(
-            index = index,
-            title = item.title,
-            subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-                .format(Date(item.timeMillis)),
-            topRightLabel = if (item.enabled) null else "Paused",
-            onClick = onEdit,
-            titleFontFamily = RemindoFonts.Baloo2,
-            trailingContent = {
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit reminder", tint = ReminderBrown)
-                }
-            }
-        )
-        if (item.description.isNotBlank()) {
-            Text(
-                item.description,
-                color = ReminderInk.copy(alpha = 0.8f),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(start = 36.dp, top = 4.dp)
-            )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 36.dp, top = 5.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = if (item.repeat == "None") "One-time" else item.repeat,
-                modifier = Modifier.weight(1f),
-                color = ReminderInk.copy(alpha = 0.72f),
-                style = MaterialTheme.typography.labelMedium
-            )
-            Text(
-                if (item.enabled) "Active" else "Paused",
-                color = ReminderInk.copy(alpha = 0.72f),
-                style = MaterialTheme.typography.labelSmall
-            )
-            Switch(
-                checked = item.enabled,
-                onCheckedChange = onToggle,
-                modifier = Modifier.padding(start = 4.dp)
-            )
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.DeleteOutline, contentDescription = "Delete reminder", tint = ReminderBrown)
-            }
-        }
-    }
+    BrushStrokeRow(
+        index = index,
+        title = item.title,
+        subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+            .format(java.util.Date(item.timeMillis)),
+        onClick = onEdit,
+        titleFontFamily = RemindoFonts.Baloo2
+    )
 }
