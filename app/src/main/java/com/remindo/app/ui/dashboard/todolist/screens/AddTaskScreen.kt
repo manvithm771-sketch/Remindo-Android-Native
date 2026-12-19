@@ -36,6 +36,8 @@ import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.RemindoButton
 import com.remindo.app.common.designsystem.components.RemindoTextField
+import com.remindo.app.common.designsystem.components.Timewheel
+import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,6 +47,10 @@ internal fun AddTaskScreen(
 ) {
     var title by remember { mutableStateOf("") }
     var selectedDateUtc by remember { mutableLongStateOf(0L) }
+    var selectedHour by remember { mutableStateOf(9) }
+    var selectedMinute by remember { mutableStateOf(0) }
+    var hasTime by remember { mutableStateOf(false) }
+    var timeError by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
     var dateError by remember { mutableStateOf(false) }
     var titleError by remember { mutableStateOf(false) }
@@ -84,6 +90,23 @@ internal fun AddTaskScreen(
         if (dateError) {
             Text("Please select a date.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
         }
+        Text("Time", style = MaterialTheme.typography.labelLarge, color = Color(0xFF19191D))
+        Timewheel(
+            hour24 = selectedHour,
+            minute = selectedMinute,
+            isEmpty = !hasTime,
+            selectedDateMillis = if (selectedDateUtc == 0L) null else todoLocalNoonFromUtcDate(selectedDateUtc),
+            allowPastTime = true,
+            onChange = { hour, minute ->
+                selectedHour = hour
+                selectedMinute = minute
+                hasTime = true
+                timeError = false
+            }
+        )
+        if (timeError) {
+            Text("Please select a time.", color = Color(0xFFB91C1C), style = MaterialTheme.typography.bodySmall)
+        }
         SwipeActionButton(
             label = "Add Task",
             activeLabel = "Adding...",
@@ -104,8 +127,20 @@ internal fun AddTaskScreen(
                         pendingTask = null
                         false
                     }
+                    !hasTime -> {
+                        timeError = true
+                        pendingTask = null
+                        false
+                    }
                     else -> {
-                        pendingTask = title.trim() to todoLocalNoonFromUtcDate(selectedDateUtc)
+                        val dueAt = Calendar.getInstance().apply {
+                            timeInMillis = todoLocalNoonFromUtcDate(selectedDateUtc)
+                            set(Calendar.HOUR_OF_DAY, selectedHour)
+                            set(Calendar.MINUTE, selectedMinute)
+                            set(Calendar.SECOND, 0)
+                            set(Calendar.MILLISECOND, 0)
+                        }.timeInMillis
+                        pendingTask = title.trim() to dueAt
                         true
                     }
                 }
