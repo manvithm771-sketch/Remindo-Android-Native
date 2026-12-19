@@ -368,7 +368,7 @@ internal fun AutomationEditorScreen(
                     onClick = onBack,
                     modifier = Modifier.align(Alignment.CenterStart)
                 ) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AutomationInk)
+                    Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
                 }
                 Text(
                     pageTitle,
@@ -379,7 +379,7 @@ internal fun AutomationEditorScreen(
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = AutomationInk) }
+                IconButton(onClick = onBack) { Text("←", color = AutomationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp) }
                 Text(pageTitle, color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
         }
