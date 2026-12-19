@@ -8,6 +8,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
+import com.remindo.app.core.navigation.RemindoDestination
 
 /**
  * Applies the route-specific status-bar colour on the native Compose host.
@@ -22,7 +23,8 @@ internal fun ApplySystemBarStyle(route: String?) {
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
-        window.statusBarColor = style.color
+        WindowCompat.setDecorFitsSystemWindows(window, route != RemindoDestination.SettingsFaq.route)
+        window.statusBarColor = if (route == RemindoDestination.SettingsFaq.route) android.graphics.Color.TRANSPARENT else style.color
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
             style.useDarkIcons
     }
