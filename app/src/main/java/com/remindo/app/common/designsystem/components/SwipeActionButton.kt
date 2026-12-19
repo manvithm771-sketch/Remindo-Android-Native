@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalDensity
 import com.remindo.app.platform.audio.WheelTickPlayer
 import kotlinx.coroutines.delay
@@ -54,6 +55,7 @@ internal fun SwipeActionButton(
     knobContentColor: Color,
     delayMillis: Long,
     modifier: Modifier = Modifier,
+    labelFontFamily: FontFamily = FontFamily.Default,
     onBegin: () -> Boolean = { true },
     onComplete: () -> Unit
 ) {
@@ -91,7 +93,8 @@ internal fun SwipeActionButton(
                 SwipeActionStatus.Done -> doneLabel
             },
             color = Color.White,
-            fontSize = 15.sp
+            fontSize = 15.sp,
+            fontFamily = labelFontFamily
         )
 
         Box(
