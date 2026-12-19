@@ -1,5 +1,9 @@
 package com.remindo.app.features.reminders.presentation
 
+import androidx.compose.ui.unit.sp
+
+import com.remindo.app.common.designsystem.theme.RemindoFonts
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
