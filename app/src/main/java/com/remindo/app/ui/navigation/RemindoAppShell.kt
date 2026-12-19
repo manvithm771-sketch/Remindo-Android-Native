@@ -84,7 +84,7 @@ fun RemindoAppShell(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 16.dp, end = 16.dp, bottom = 74.dp),
+                            .padding(start = 16.dp, end = 16.dp, bottom = 68.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
                     ) {
