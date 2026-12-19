@@ -132,32 +132,6 @@ fun OnboardingPermissionsScreen(
             Spacer(Modifier.height(29.dp))
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(43.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFFFFF7ED))
-                    .padding(horizontal = 15.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    "Setup progress",
-                    color = SetupInk,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium
-                )
-                Text(
-                    "$completedCount of 4 complete",
-                    color = SetupInk,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-
-            Spacer(Modifier.height(18.dp))
-
-            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
