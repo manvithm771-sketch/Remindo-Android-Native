@@ -58,7 +58,7 @@ internal fun ReminderScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(ReminderPaper)
-            .padding(start = 20.dp, end = 18.dp, top = 16.dp, bottom = 8.dp)
+            .padding(start = 10.dp, end = 10.dp, top = 16.dp, bottom = 8.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().background(ReminderPaper),
