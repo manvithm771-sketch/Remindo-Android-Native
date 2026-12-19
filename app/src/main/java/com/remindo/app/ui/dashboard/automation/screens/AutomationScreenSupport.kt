@@ -27,7 +27,7 @@ internal val AutomationPaper = Color(0xFFFADFB6)
 internal val AutomationInk = Color(0xFF19110D)
 internal val AutomationGreen = Color(0xFF438568)
 internal val AutomationBrown = Color(0xFF351B0D)
-internal val AutomationCard = Color(0xFFFCEBCF)
+internal val AutomationCard = Color(0xFFE7E9D8)
 
 internal data class AutomationCategoryOption(
     val key: String,
