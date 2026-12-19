@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -93,10 +94,27 @@ fun WeatherScreen(
                 Text("←", color = Color(0xFF263B32), fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text("Weather", style = MaterialTheme.typography.headlineMedium, color = Color(0xFF263B32), fontFamily = RemindoFonts.Fredoka)
-            TextButton(
+            val isRefreshing = state.forecast is RemindoUiState.Loading ||
+                state.settings is RemindoUiState.Loading
+            IconButton(
                 onClick = viewModel::retryForecast,
+                enabled = !isRefreshing,
                 modifier = Modifier.align(Alignment.CenterEnd)
-            ) { Text("Refresh", color = Color(0xFF263B32)) }
+            ) {
+                if (isRefreshing) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.width(22.dp).height(22.dp),
+                        color = Color(0xFF263B32),
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = "Refresh current weather",
+                        tint = Color(0xFF263B32)
+                    )
+                }
+            }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
