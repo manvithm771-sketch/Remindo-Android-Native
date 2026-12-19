@@ -152,6 +152,8 @@ internal fun AddReminderScreen(
             selectedDateMillis = dateMillis,
             allowPastTime = false,
             emptyText = "",
+            fieldShape = FieldShape,
+            fieldBorderColor = EditorInk,
             onChange = { selectedHour, selectedMinute ->
                 hour = selectedHour
                 minute = selectedMinute
