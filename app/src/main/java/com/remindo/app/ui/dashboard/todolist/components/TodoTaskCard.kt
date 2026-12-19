@@ -117,6 +117,7 @@ internal fun TodoTaskCard(
                 text = if (isFuture) futureMessage else "Completed",
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge,
+                fontFamily = RemindoFonts.Sniglet,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 maxLines = 2,
                 softWrap = true,
@@ -126,6 +127,7 @@ internal fun TodoTaskCard(
                 text = if (isFuture) futureMessage else "Missed",
                 color = Color.White.copy(alpha = if (showRightReveal) 1f else 0f),
                 style = MaterialTheme.typography.labelLarge,
+                fontFamily = RemindoFonts.Sniglet,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
             )
         }
@@ -244,6 +246,11 @@ internal fun TodoTaskCard(
                                 Text(
                                     text = status.label,
                                     style = MaterialTheme.typography.labelSmall,
+                                    fontFamily = if (status == TodoCardStatus.Completed || status == TodoCardStatus.Missed) {
+                                        RemindoFonts.Sniglet
+                                    } else {
+                                        RemindoFonts.App
+                                    },
                                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                                     color = status.tint
                                 )
