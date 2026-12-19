@@ -47,7 +47,7 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
     Column(Modifier.fillMaxSize().background(TabletAddBg).padding(20.dp), verticalArrangement=Arrangement.spacedBy(16.dp)) {
         Box(modifier=Modifier.fillMaxWidth(), contentAlignment=Alignment.Center) {
             IconButton(onClick=onBack, modifier=Modifier.align(Alignment.CenterStart)){
-                Icon(Icons.Default.ArrowBack,null,tint=TabletAddInk)
+                Text("←", color = TabletAddInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text(if(item==null) "Add Tablet Reminder" else "Edit Tablet Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold)
         }
