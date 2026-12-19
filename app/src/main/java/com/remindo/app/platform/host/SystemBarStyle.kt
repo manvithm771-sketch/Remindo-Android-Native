@@ -3,6 +3,7 @@ package com.remindo.app.platform.host
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
@@ -11,24 +12,30 @@ import androidx.core.view.WindowCompat
 import com.remindo.app.core.navigation.RemindoDestination
 
 /**
- * Applies the route-specific status-bar colour on the native Compose host.
- * The policy is intentionally limited to the status bar; it does not alter
- * navigation-bar styling, edge-to-edge layout, or Activity ownership.
+ * Applies route-specific system-bar styling on the native Compose host.
+ * FAQ and Permissions draw their page background behind both Android system bars.
  */
 @Composable
 internal fun ApplySystemBarStyle(route: String?) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
     val style = SystemBarPolicy.forDestination(route)
+    val drawsBehindSystemBars = route == RemindoDestination.SettingsFaq.route ||
+        route == RemindoDestination.SettingsPermissions.route
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
-        val drawsBehindSystemBars = route == RemindoDestination.SettingsFaq.route ||
-            route == RemindoDestination.SettingsPermissions.route
         WindowCompat.setDecorFitsSystemWindows(window, !drawsBehindSystemBars)
-        window.statusBarColor = if (drawsBehindSystemBars) android.graphics.Color.TRANSPARENT else style.color
+        window.statusBarColor =
+            if (drawsBehindSystemBars) android.graphics.Color.TRANSPARENT else style.color
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
             style.useDarkIcons
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawsBehindSystemBars) {
+            // Prevent Android 10+ from adding a contrast scrim over the page artwork.
+            window.isStatusBarContrastEnforced = false
+            window.isNavigationBarContrastEnforced = false
+        }
     }
 }
 
@@ -37,12 +44,18 @@ internal fun ApplyNavigationBarStyle(route: String?) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
     val style = NavigationBarPolicy.forDestination(route)
+    val drawsBehindSystemBars = route == RemindoDestination.SettingsFaq.route ||
+        route == RemindoDestination.SettingsPermissions.route
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
-        window.navigationBarColor = style.color
+        window.navigationBarColor =
+            if (drawsBehindSystemBars) android.graphics.Color.TRANSPARENT else style.color
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars =
-            style.useDarkIcons
+            if (drawsBehindSystemBars) false else style.useDarkIcons
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawsBehindSystemBars) {
+            window.isNavigationBarContrastEnforced = false
+        }
     }
 }
 
