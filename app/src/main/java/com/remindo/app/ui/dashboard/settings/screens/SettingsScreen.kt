@@ -431,7 +431,7 @@ fun SettingsScreen(
                 SettingsMenuDivider()
                 SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
                 SettingsMenuDivider()
-                SettingsMenuRow("Permissions", Icons.Outlined.VerifiedUser, onOpenPermissions)
+                SettingsMenuRow(label = "Permissions", icon = Icons.Outlined.VerifiedUser, onClick = onOpenPermissions)
                 SettingsMenuDivider()
                 SettingsMenuRow("Feature Request & Issues", Icons.Outlined.AddComment) {
                     onOpenPage("feature-issue")
