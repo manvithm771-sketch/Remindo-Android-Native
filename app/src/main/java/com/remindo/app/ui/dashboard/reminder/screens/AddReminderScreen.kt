@@ -17,14 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -38,8 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalContext
+import com.remindo.app.common.designsystem.components.CalendarPickerDialog
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.theme.RemindoFonts
@@ -76,16 +72,6 @@ internal fun AddReminderScreen(
     val context = LocalContext.current
     var showDatePicker by remember { mutableStateOf(false) }
     var dateMillis by remember(item?.id) { mutableStateOf(item?.timeMillis) }
-    val initialDateUtc = remember(dateMillis) {
-        dateMillis?.let { millis ->
-            val local = Calendar.getInstance().apply { timeInMillis = millis }
-            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-                clear()
-                set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
-            }.timeInMillis
-        }
-    }
-    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialDateUtc)
     var title by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
     var description by remember(item?.id) { mutableStateOf(item?.description.orEmpty()) }
     var hour by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.HOUR_OF_DAY) } ?: 8) }
@@ -247,52 +233,32 @@ internal fun AddReminderScreen(
     }
 
     if (showDatePicker) {
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let { selectedUtcMillis ->
-                        val selectedUtc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { timeInMillis = selectedUtcMillis }
-                        dateMillis = Calendar.getInstance().apply {
-                            set(Calendar.YEAR, selectedUtc.get(Calendar.YEAR))
-                            set(Calendar.MONTH, selectedUtc.get(Calendar.MONTH))
-                            set(Calendar.DAY_OF_MONTH, selectedUtc.get(Calendar.DAY_OF_MONTH))
-                            set(Calendar.HOUR_OF_DAY, hour)
-                            set(Calendar.MINUTE, minute)
-                            set(Calendar.SECOND, 0)
-                            set(Calendar.MILLISECOND, 0)
-                        }.timeInMillis
-                        validationMessage = null
-                    }
-                    showDatePicker = false
-                }) { Text("Select", color = EditorInk) }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { showDatePicker = false }) {
-                    Text("Cancel", color = EditorInk)
-                }
-            },
-            colors = DatePickerDefaults.colors(containerColor = EditorPaper),
-            properties = DialogProperties(usePlatformDefaultWidth = true)
-        ) {
-            DatePicker(
-                state = datePickerState,
-                title = { Text("Choose date", color = EditorInk) },
-                colors = DatePickerDefaults.colors(
-                    containerColor = EditorPaper,
-                    titleContentColor = EditorInk,
-                    headlineContentColor = EditorInk,
-                    weekdayContentColor = EditorInk,
-                    subheadContentColor = EditorInk,
-                    yearContentColor = EditorInk,
-                    currentYearContentColor = EditorInk,
-                    selectedYearContainerColor = EditorInk,
-                    selectedYearContentColor = EditorPaper,
-                    selectedDayContainerColor = EditorInk,
-                    selectedDayContentColor = EditorPaper,
-                    todayDateBorderColor = EditorInk
-                )
-            )
+        val selectedUtcMillis = dateMillis?.let { millis ->
+            val local = Calendar.getInstance().apply { timeInMillis = millis }
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                clear()
+                set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
+            }.timeInMillis
         }
+        CalendarPickerDialog(
+            selectedDateMillis = selectedUtcMillis,
+            onDismiss = { showDatePicker = false },
+            onDateSelected = { selectedUtcMillis ->
+                val selectedUtc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                    timeInMillis = selectedUtcMillis
+                }
+                dateMillis = Calendar.getInstance().apply {
+                    set(Calendar.YEAR, selectedUtc.get(Calendar.YEAR))
+                    set(Calendar.MONTH, selectedUtc.get(Calendar.MONTH))
+                    set(Calendar.DAY_OF_MONTH, selectedUtc.get(Calendar.DAY_OF_MONTH))
+                    set(Calendar.HOUR_OF_DAY, hour)
+                    set(Calendar.MINUTE, minute)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+                validationMessage = null
+                showDatePicker = false
+            }
+        )
     }
 }
