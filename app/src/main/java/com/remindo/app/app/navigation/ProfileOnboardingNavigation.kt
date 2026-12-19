@@ -31,6 +31,10 @@ import com.remindo.app.features.profile.presentation.CityLocationRequest
 import com.remindo.app.platform.location.CityLocationPermissionHost
 import com.remindo.app.features.profile.presentation.SettingsScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
+import com.remindo.app.ui.dashboard.settings.screens.faq.FaqScreen
+import com.remindo.app.ui.dashboard.settings.screens.permissions.PermissionsScreen
+import com.remindo.app.ui.dashboard.settings.screens.feature_request.FeatureRequestAndIssueScreen
+import com.remindo.app.ui.dashboard.settings.screens.privacy.PrivacyPolicyScreen
 import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -196,7 +200,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
             SettingsScreen(
                 viewModel = profileViewModel,
                 onOpenAccountSetup = { navController.navigate(RemindoDestination.AccountSetup.route) },
-                onOpenPermissions = { navController.navigate(RemindoDestination.OnboardingPermissions.route) },
+                onOpenPermissions = { navController.navigate(RemindoDestination.SettingsPermissions.route) },
                 onOpenPage = { page ->
                     val destination = when (page) {
                         "faq" -> RemindoDestination.SettingsFaq
@@ -207,6 +211,23 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                     navController.navigate(destination.route)
                 }
             )
+        }
+
+        // Settings pages use their real native screens, not migration placeholders.
+        composable(RemindoDestination.SettingsFaq.route) {
+            FaqScreen()
+        }
+
+        composable(RemindoDestination.SettingsPrivacy.route) {
+            PrivacyPolicyScreen()
+        }
+
+        composable(RemindoDestination.SettingsFeatureRequest.route) {
+            FeatureRequestAndIssueScreen()
+        }
+
+        composable(RemindoDestination.SettingsPermissions.route) {
+            PermissionsScreen()
         }
 
         composable(RemindoDestination.AccountSetup.route) {
