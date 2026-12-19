@@ -27,7 +27,7 @@ import com.remindo.app.R
 @Composable
 fun PrivacyPolicyScreen() {
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-    val ink = Color(0xFF080807)
+    val ink = Color.White
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.universe_dust), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
@@ -37,7 +37,7 @@ fun PrivacyPolicyScreen() {
             }
             Column(
                 Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 28.dp).clip(RoundedCornerShape(30.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFFF443E), Color(0xFFFF3932), Color(0xFFFF4038))))
+                    .background(Brush.linearGradient(listOf(Color(0xD91B211E), Color(0xD9161B19), Color(0xD91B211E))))
                     .padding(horizontal = 24.dp, vertical = 30.dp),
                 verticalArrangement = Arrangement.spacedBy(22.dp)
             ) {
