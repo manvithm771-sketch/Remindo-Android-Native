@@ -70,7 +70,7 @@ private val permissionSteps = listOf(
         button = "Allow phone status access"
     ),
     PermissionStep(
-        title = "Enable reminder calls",
+        title = "Reminder Calls",
         description = "Remindo uses Android Calling Accounts to show scheduled reminders as incoming reminder calls.",
         explanation = "Enable Remindo in the Calling Accounts settings, then return to this page.",
         button = "Open calling accounts"
