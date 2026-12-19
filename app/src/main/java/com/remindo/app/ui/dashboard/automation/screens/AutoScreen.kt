@@ -49,7 +49,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
         ?.sortedWith(compareBy<AutomationItem> { it.hour }.thenBy { it.minute }).orEmpty()
     Column(Modifier.fillMaxSize().background(AutoBg).padding(18.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
-            IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp) }
+            IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.App, fontSize = 28.sp) }
             Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Text("Daily tasks that remind you automatically", color=AutoInk.copy(alpha=.7f), modifier=Modifier.padding(start=12.dp, bottom=16.dp))
@@ -71,7 +71,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
                                     Text(item.subtitle.ifBlank { "Repeats every day" }, color=AutoInk.copy(alpha=.7f), style=MaterialTheme.typography.bodySmall)
                                 }
                                 Column(horizontalAlignment=Alignment.End) {
-                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=AutoInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Outfit)
+                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=AutoInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.App)
                                     Text(if(item.enabled) "Active" else "Paused", color=AutoInk.copy(alpha=.65f), style=MaterialTheme.typography.labelSmall)
                                 }
                             }
