@@ -69,7 +69,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
                                     Text(item.subtitle.ifBlank { "Repeats every day" }, color=AutoInk.copy(alpha=.7f), style=MaterialTheme.typography.bodySmall)
                                 }
                                 Column(horizontalAlignment=Alignment.End) {
-                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=AutoInk, fontWeight=FontWeight.Bold)
+                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=AutoInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Outfit)
                                     Text(if(item.enabled) "Active" else "Paused", color=AutoInk.copy(alpha=.65f), style=MaterialTheme.typography.labelSmall)
                                 }
                             }
