@@ -56,6 +56,7 @@ fun FeatureRequestAndIssueScreen() {
                     modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() }
                 )
                 Text("Feedback & Issues", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.compose.ui.text.font.FontFamily.Default
+                )
             }
             Column(Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 FeedbackCard(
