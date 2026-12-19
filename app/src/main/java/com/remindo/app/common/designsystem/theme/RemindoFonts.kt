@@ -3,6 +3,7 @@ package com.remindo.app.common.designsystem.theme
 import com.remindo.app.R
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Central registry for app-wide font families.
@@ -21,6 +22,9 @@ object RemindoFonts {
 
     /** Baloo 2 variable font: playful typeface for To-do brush-card titles. */
     val Baloo2 = FontFamily(Font(R.font.baloo2, weight = androidx.compose.ui.text.font.FontWeight.Bold))
+
+    /** Outfit variable font: geometric numerals for the reminder date/time controls. */
+    val Outfit = FontFamily(Font(R.font.outfit, weight = FontWeight.Normal))
 
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
