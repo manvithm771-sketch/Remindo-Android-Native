@@ -3,7 +3,6 @@ package com.remindo.app.common.designsystem.theme
 import com.remindo.app.R
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Central registry for app-wide font families.
@@ -20,8 +19,6 @@ object RemindoFonts {
     /** Fredoka variable font: rounded display family. */
     val Fredoka = FontFamily(Font(R.font.fredoka))
 
-    /** Outfit variable font: geometric numerals for the reminder date/time controls. */
-    val Outfit = FontFamily(Font(R.font.outfit, weight = FontWeight.Normal))
 
     /** Current app-wide default. Keeps the existing appearance unchanged. */
     val App = FontFamily.Default
