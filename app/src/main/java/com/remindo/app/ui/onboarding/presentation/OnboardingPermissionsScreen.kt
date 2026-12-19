@@ -181,32 +181,6 @@ fun OnboardingPermissionsScreen(
                     .background(Color.White)
                     .padding(horizontal = 20.dp, vertical = 19.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(30.dp))
-                            .background(SetupPill)
-                            .padding(horizontal = 12.dp, vertical = 5.dp)
-                    ) {
-                        Text(
-                            "STEP ${stepIndex + 1} OF 4",
-                            color = SetupMuted,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Text(
-                        "Required",
-                        color = SetupGold,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-
                 Spacer(Modifier.height(18.dp))
 
                 Text(
