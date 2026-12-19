@@ -34,7 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -177,7 +177,7 @@ internal fun Timewheel(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f))
-                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute))
+                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = RemindoFonts.Outfit, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -359,7 +359,7 @@ private fun TimeWheelColumn(
                         else -> TimeWheelInk.copy(alpha = 0.45f)
                     },
                     fontSize = 20.sp,
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = RemindoFonts.Outfit,
                     fontWeight = if (index == safeIndex) FontWeight.Bold else FontWeight.Medium
                 )
             }
