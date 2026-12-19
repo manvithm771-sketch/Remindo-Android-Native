@@ -112,7 +112,7 @@ internal fun AddReminderScreen(
             )
         }
 
-        Text("Reminder Name", modifier = Modifier.padding(top = 20.dp, bottom = 7.dp, fontFamily = RemindoFonts.Sniglet), color = EditorInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text("Reminder Name", modifier = Modifier.padding(top = 20.dp, bottom = 7.dp), color = EditorInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(
             value = title,
             onValueChange = { title = it; validationMessage = null },
@@ -123,7 +123,7 @@ internal fun AddReminderScreen(
             colors = fieldColors
         )
 
-        Text("What Remind you", modifier = Modifier.padding(top = 20.dp, bottom = 7.dp, fontFamily = RemindoFonts.Sniglet), color = EditorInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text("What Remind you", modifier = Modifier.padding(top = 20.dp, bottom = 7.dp), color = EditorInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(
             value = description,
             onValueChange = { description = it; validationMessage = null },
@@ -134,7 +134,7 @@ internal fun AddReminderScreen(
             colors = fieldColors
         )
 
-        Text("Date", modifier = Modifier.padding(top = 24.dp, bottom = 7.dp, fontFamily = RemindoFonts.Sniglet), color = EditorInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text("Date", modifier = Modifier.padding(top = 24.dp, bottom = 7.dp), color = EditorInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         Box(
             modifier = Modifier.fillMaxWidth().height(48.dp)
                 .border(1.2.dp, EditorInk, FieldShape)
@@ -145,7 +145,7 @@ internal fun AddReminderScreen(
             if (dateLabel.isNotEmpty()) Text(dateLabel, color = EditorInk, fontSize = 15.sp)
         }
 
-        Text("Time", modifier = Modifier.padding(top = 18.dp, bottom = 7.dp, fontFamily = RemindoFonts.Sniglet), color = EditorInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text("Time", modifier = Modifier.padding(top = 18.dp, bottom = 7.dp), color = EditorInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         Timewheel(
             hour24 = hour,
             minute = minute,
