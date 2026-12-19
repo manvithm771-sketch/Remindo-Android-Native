@@ -63,7 +63,7 @@ fun BrushStrokeRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
-    titleFontFamily: FontFamily = FontFamily.Default
+    titleFontFamily: FontFamily = RemindoFonts.Fredoka
 ) {
     val assetIndex = ((index % BrushResources.size) + BrushResources.size) % BrushResources.size
 
