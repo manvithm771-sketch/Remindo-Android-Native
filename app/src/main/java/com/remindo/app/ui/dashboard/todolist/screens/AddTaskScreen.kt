@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import java.util.Calendar
 
 private val AddTaskPaper = Color(0xFFFADFB6)
@@ -79,6 +80,7 @@ internal fun AddTaskScreen(
         Box(modifier = Modifier.fillMaxWidth().height(58.dp), contentAlignment = Alignment.Center) {
             Text(
                 text = "Add Task",
+                fontFamily = RemindoFonts.Fredoka,
                 color = AddTaskInk,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
@@ -100,6 +102,7 @@ internal fun AddTaskScreen(
             color = AddTaskInk,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
+            fontFamily = RemindoFonts.Sniglet,
         )
         OutlinedTextField(
             value = title,
@@ -125,6 +128,7 @@ internal fun AddTaskScreen(
             color = AddTaskInk,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
+            fontFamily = RemindoFonts.Sniglet,
         )
         Box(
             modifier = Modifier.fillMaxWidth().height(48.dp)
@@ -156,6 +160,7 @@ internal fun AddTaskScreen(
             color = AddTaskInk,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
+            fontFamily = RemindoFonts.Sniglet,
         )
         Timewheel(
             hour24 = selectedHour,
@@ -186,6 +191,7 @@ internal fun AddTaskScreen(
         Box(modifier = Modifier.padding(top = 20.dp)) {
             SwipeActionButton(
                 label = "Add Task",
+                labelFontFamily = RemindoFonts.Sniglet,
                 activeLabel = "Adding...",
                 doneLabel = "Task added",
                 trackColor = AddTaskOrange,
