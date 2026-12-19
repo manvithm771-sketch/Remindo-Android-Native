@@ -66,7 +66,7 @@ fun PermissionsScreen() {
         ) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
                 Text("←", color = Color.White, fontFamily = RemindoFonts.App, fontSize = 28.sp, modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() })
-                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.compose.ui.text.font.FontFamily.Default)
+                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
             }
             Column(
                 Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 28.dp),
@@ -92,8 +92,8 @@ fun PermissionsScreen() {
                                 )
                             }
                         }
-                        Text(card.title, Modifier.padding(top = 12.dp), color = PermissionText, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
-                        Text("•  " + card.description, Modifier.padding(top = 8.dp), color = PermissionText, fontSize = 15.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium)
+                        Text(card.title, Modifier.padding(top = 12.dp), color = PermissionText, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Sniglet)
+                        Text("•  " + card.description, Modifier.padding(top = 8.dp), color = PermissionText, fontSize = 15.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium, fontFamily = RemindoFonts.ComicNeue)
                     }
                 }
             }
