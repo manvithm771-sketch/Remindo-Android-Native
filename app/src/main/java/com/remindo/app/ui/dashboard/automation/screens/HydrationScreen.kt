@@ -38,7 +38,7 @@ import com.remindo.app.features.automation.presentation.AutomationViewModel
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-private val HydrationPaper = Color(0xFFCFF1D8)
+private val HydrationPaper = Color(0xFFFADFB6)
 private val HydrationInk = Color(0xFF302216)
 private val HydrationCard = Color(0xFFFFF4E2)
 
