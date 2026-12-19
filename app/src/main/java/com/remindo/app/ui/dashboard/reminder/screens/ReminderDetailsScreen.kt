@@ -88,12 +88,6 @@ internal fun ReminderDetailsScreen(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = "REMINDER ${index + 1}",
-                color = DetailMuted,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
                 text = item.title,
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
@@ -146,6 +140,16 @@ internal fun ReminderDetailsScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
+
+        SwipeActionButton(
+            label = "Edit Reminder",
+            activeLabel = "Opening...",
+            doneLabel = "Opening...",
+            trackColor = Color(0xFFF97316),
+            knobContentColor = Color(0xFFF97316),
+            delayMillis = 150L,
+            onComplete = { onEdit(item) }
+        )
             }
         }
 
