@@ -23,8 +23,10 @@ internal fun ApplySystemBarStyle(route: String?) {
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
-        WindowCompat.setDecorFitsSystemWindows(window, route != RemindoDestination.SettingsFaq.route)
-        window.statusBarColor = if (route == RemindoDestination.SettingsFaq.route) android.graphics.Color.TRANSPARENT else style.color
+        val drawsBehindSystemBars = route == RemindoDestination.SettingsFaq.route ||
+            route == RemindoDestination.SettingsPermissions.route
+        WindowCompat.setDecorFitsSystemWindows(window, !drawsBehindSystemBars)
+        window.statusBarColor = if (drawsBehindSystemBars) android.graphics.Color.TRANSPARENT else style.color
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
             style.useDarkIcons
     }
