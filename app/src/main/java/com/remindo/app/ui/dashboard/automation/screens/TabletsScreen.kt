@@ -49,7 +49,7 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
     Column(Modifier.fillMaxSize().background(TabletBg).padding(18.dp)) {
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
-                Icon(Icons.Default.ArrowBack, null, tint = TabletInk)
+                Text("←", color = TabletInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text("Tablets Reminder", color = TabletInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, fontFamily = RemindoFonts.Fredoka)
         }
