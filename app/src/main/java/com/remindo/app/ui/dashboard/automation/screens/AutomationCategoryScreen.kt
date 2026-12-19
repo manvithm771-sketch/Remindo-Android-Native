@@ -63,7 +63,7 @@ internal fun AutomationCategoryScreen(
         .orEmpty()
 
     Column(
-        modifier = Modifier.fillMaxSize().background(AutomationMint).padding(horizontal = 18.dp, vertical = 14.dp)
+        modifier = Modifier.fillMaxSize().background(AutomationPaper).padding(horizontal = 18.dp, vertical = 14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = onBack) {
