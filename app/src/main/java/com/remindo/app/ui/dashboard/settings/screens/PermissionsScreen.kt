@@ -13,20 +13,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Alarm
-import androidx.compose.material.icons.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Phone
-import androidx.compose.material.icons.outlined.Smartphone
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -61,10 +53,10 @@ fun PermissionsScreen() {
     }
 
     val cards = listOf(
-        PermissionCardData(Icons.Outlined.Notifications, "Notifications", "Used to send reminder and To do notifications.", Color(0xFF183D29), status?.notifications == true) { permissionController?.requestNotifications() },
-        PermissionCardData(Icons.Outlined.Alarm, "Alarms & reminders", "Needed for accurate reminder scheduling time.", Color(0xFF292719), status?.exactAlarms == true) { permissionController?.openExactAlarmSettings() },
-        PermissionCardData(Icons.Outlined.Smartphone, "Phone status", "Used only for that calling-account availability check. Remindo does not use this permission to read your call history or contacts.", Color(0xFF572923), status?.phoneState == true) { permissionController?.requestPhoneState() },
-        PermissionCardData(Icons.Outlined.Phone, "Reminder calling account", "Required for Remindo's reminder-call. This is enabled from Android Calling Accounts.", Color(0xFF201F12), status?.callingAccount == true) { permissionController?.openCallingAccountSettings() }
+        PermissionCardData("Notifications", "Used to send reminder and To do notifications.", Color(0xFF183D29), status?.notifications == true) { permissionController?.requestNotifications() },
+        PermissionCardData("Alarms & reminders", "Needed for accurate reminder scheduling time.", Color(0xFF292719), status?.exactAlarms == true) { permissionController?.openExactAlarmSettings() },
+        PermissionCardData("Phone status", "Used only for that calling-account availability check. Remindo does not use this permission to read your call history or contacts.", Color(0xFF572923), status?.phoneState == true) { permissionController?.requestPhoneState() },
+        PermissionCardData("Reminder calling account", "Required for Remindo's reminder-call. This is enabled from Android Calling Accounts.", Color(0xFF201F12), status?.callingAccount == true) { permissionController?.openCallingAccountSettings() }
     )
 
     Box(Modifier.fillMaxSize()) {
@@ -88,21 +80,7 @@ fun PermissionsScreen() {
                             .border(BorderStroke(1.2.dp, PermissionBorder), RoundedCornerShape(22.dp))
                             .padding(horizontal = 22.dp, vertical = 22.dp)
                     ) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.SpaceBetween) {
-                            Box(
-                                Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
-                                    .background(Color(0x33201F18))
-                                    .border(BorderStroke(1.2.dp, PermissionBorder), RoundedCornerShape(13.dp)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Box(
-                                    Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp))
-                                        .background(card.background),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(card.icon, contentDescription = null, tint = PermissionText, modifier = Modifier.size(25.dp))
-                                }
-                            }
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
                             if (card.enabled) {
                                 Text("Enabled", Modifier.padding(top = 7.dp), color = PermissionStatus, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                             } else {
@@ -124,7 +102,6 @@ fun PermissionsScreen() {
 }
 
 private data class PermissionCardData(
-    val icon: ImageVector,
     val title: String,
     val description: String,
     val background: Color,
