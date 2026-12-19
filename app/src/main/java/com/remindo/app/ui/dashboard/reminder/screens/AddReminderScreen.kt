@@ -84,7 +84,7 @@ internal fun AddReminderScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Text("←", contentDescription = null, color = EditorInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp, fontWeight = FontWeight.Medium)
+                Text("←", color = EditorInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp, fontWeight = FontWeight.Medium)
             }
             Text(if (item == null) "Add Reminder" else "Edit Reminder", style = MaterialTheme.typography.headlineSmall, color = EditorInk)
         }
