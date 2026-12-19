@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 /** Request contract retained for navigation compatibility; city is entered in the form. */
 typealias CityLocationRequest = (
@@ -139,6 +140,7 @@ fun AccountSetupScreen(
                     withStyle(SpanStyle(color = AccountRed)) { append("O") }
                 },
                 fontSize = 51.sp,
+                fontFamily = RemindoFonts.Sniglet,
                 fontWeight = FontWeight.Black,
                 fontStyle = FontStyle.Italic,
                 letterSpacing = (-2.5).sp,
@@ -171,7 +173,8 @@ fun AccountSetupScreen(
                 text = if (isEditing) "Edit Account" else "Create An Account",
                 color = AccountInk,
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Normal
+                fontWeight = FontWeight.Normal,
+                fontFamily = RemindoFonts.Fredoka
             )
 
             Spacer(Modifier.height(26.dp))
@@ -255,7 +258,8 @@ fun AccountSetupScreen(
                     },
                     color = Color.White,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
+                    fontFamily = RemindoFonts.Fredoka
                 )
             }
 
@@ -265,6 +269,7 @@ fun AccountSetupScreen(
                     text = "Cancel",
                     color = AccountNavy,
                     fontSize = 14.sp,
+                    fontFamily = RemindoFonts.Fredoka,
                     modifier = Modifier.clickable(enabled = !state.isSaving, onClick = onBack).padding(8.dp)
                 )
             }
@@ -309,7 +314,8 @@ private fun AccountInputField(
             cursorBrush = SolidColor(AccountNavy),
             textStyle = androidx.compose.ui.text.TextStyle(
                 color = AccountInk,
-                fontSize = 16.sp
+                fontSize = 16.sp,
+                fontFamily = RemindoFonts.Fredoka
             ),
             decorationBox = { innerTextField ->
                 Box(contentAlignment = Alignment.CenterStart) {
@@ -317,7 +323,8 @@ private fun AccountInputField(
                         Text(
                             text = placeholder,
                             color = AccountInk,
-                            fontSize = 17.sp
+                            fontSize = 17.sp,
+                            fontFamily = RemindoFonts.Fredoka
                         )
                     }
                     innerTextField()
