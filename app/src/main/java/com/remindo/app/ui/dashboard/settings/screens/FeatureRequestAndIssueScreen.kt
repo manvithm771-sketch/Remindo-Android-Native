@@ -75,12 +75,13 @@ fun FeatureRequestAndIssueScreen() {
 
 @Composable
 private fun FeedbackCard(icon: ImageVector, title: String, background: Color, onClick: () -> Unit) {
-    Column(
+    Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
             .background(background)
             .border(BorderStroke(1.2.dp, FeedbackBorder), RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
-            .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 23.dp)
+            .padding(horizontal = 22.dp, vertical = 22.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             Modifier.size(47.dp).clip(RoundedCornerShape(13.dp))
@@ -92,6 +93,13 @@ private fun FeedbackCard(icon: ImageVector, title: String, background: Color, on
                 Icon(icon, contentDescription = null, tint = FeedbackText, modifier = Modifier.size(25.dp))
             }
         }
-        Text(title, Modifier.padding(top = 12.dp), color = FeedbackText, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
+        Text(
+            title,
+            Modifier.padding(start = 14.dp),
+            color = FeedbackText,
+            fontSize = 18.sp,
+            lineHeight = 23.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
