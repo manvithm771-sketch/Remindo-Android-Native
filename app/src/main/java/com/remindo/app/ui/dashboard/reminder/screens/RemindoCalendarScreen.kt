@@ -200,7 +200,7 @@ internal fun RemindoCalendarScreen(
                                             Text(
                                                 text = day.toString(),
                                                 color = if (selected) Color(0xFF18282A) else CalendarWhite,
-                                                fontFamily = RemindoFonts.Outfit,
+                                                fontFamily = RemindoFonts.App,
                                                 fontSize = 15.sp,
                                                 fontWeight = if (selected || isToday) FontWeight.Bold else FontWeight.Medium,
                                                 lineHeight = 17.sp
@@ -209,7 +209,7 @@ internal fun RemindoCalendarScreen(
                                                 Text(
                                                     text = count.toString(),
                                                     color = if (selected) Color(0xFF244C4A) else Color(0xFFB8C5FF),
-                                                    fontFamily = RemindoFonts.Outfit,
+                                                    fontFamily = RemindoFonts.App,
                                                     fontSize = 10.sp,
                                                     lineHeight = 11.sp
                                                 )
