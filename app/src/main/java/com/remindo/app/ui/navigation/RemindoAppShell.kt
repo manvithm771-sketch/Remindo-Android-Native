@@ -187,7 +187,9 @@ fun RemindoAppShell(
                 appContainer = appContainer,
                 modifier = if (currentRoute == RemindoDestination.Profile.route ||
                     currentRoute == RemindoDestination.SettingsFaq.route ||
-                    currentRoute == RemindoDestination.SettingsPermissions.route) {
+                    currentRoute == RemindoDestination.SettingsPermissions.route ||
+                    currentRoute == RemindoDestination.ReminderCalendar.route ||
+                    currentRoute == RemindoDestination.TodoCalendar.route) {
                     Modifier
                 } else if (currentRoute == RemindoDestination.Automation.route) {
                     Modifier.padding(top = innerPadding.calculateTopPadding())
