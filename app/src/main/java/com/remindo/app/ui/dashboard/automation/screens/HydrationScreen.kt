@@ -61,7 +61,7 @@ fun HydrationScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = HydrationInk)
+                Text("←", color = HydrationInk, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text(
                 "Hydration",
