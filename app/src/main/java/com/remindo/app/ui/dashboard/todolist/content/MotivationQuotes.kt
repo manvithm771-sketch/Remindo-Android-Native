@@ -38,7 +38,14 @@ object MotivationQuotes {
         "Consistency matters more than occasional brilliance." to "Cristiano Ronaldo",
         "Stay focused on your craft and keep improving." to "Lionel Messi",
         "Learn from failure and return with a better approach." to "Sundar Pichai",
-        "Create value before expecting rewards." to "Warren Buffett"
+        "Create value before expecting rewards." to "Warren Buffett",
+        "Keep questioning, because every answer can reveal a better question." to "Bill Gates",
+        "Great ideas need courage and consistent execution." to "Mark Zuckerberg",
+        "Stay humble enough to learn from every mistake." to "Sundar Pichai",
+        "Make your work meaningful, not merely impressive." to "Satya Nadella",
+        "Challenge yourself to make complicated things simpler." to "Tim Cook",
+        "Focus on what you can control and improve." to "James Clear",
+        "Keep building, keep learning, and keep moving forward." to "Ratan Tata"
     )
 
     fun nextIndex(excludeIndex: Int): Int {
