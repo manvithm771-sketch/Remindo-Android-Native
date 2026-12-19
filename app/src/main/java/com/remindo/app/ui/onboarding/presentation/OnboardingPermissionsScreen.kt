@@ -65,8 +65,8 @@ private val permissionSteps = listOf(
     ),
     PermissionStep(
         title = "Phone Status Access",
-        description = "Android requires this permission for Remindo to verify that its Calling Account is enabled.",
-        explanation = "Allow phone status access. Remindo uses it only to check the enabled state of its own reminder-calling account.",
+        description = "",
+        explanation = "Required for Remindo to check the status of its reminder-calling account.",
         button = "Allow phone status access"
     ),
     PermissionStep(
