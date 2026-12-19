@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +56,11 @@ internal fun TodoListScreen(
     onOpenTaskDetails: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val motivationQuote by viewModel.motivationQuote.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.showNextMotivationQuote()
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(TodoPaper)
@@ -102,7 +108,7 @@ internal fun TodoListScreen(
             modifier = Modifier.fillMaxWidth().background(TodoQuotePaper).padding(horizontal = 20.dp, vertical = 17.dp)
         ) {
             Text(
-                text = "“Do what is right, even when nobody is watching.”",
+                text = motivationQuote?.first?.let { "“$it”" }.orEmpty(),
                 color = Color(0xFF3B1A08),
                 fontFamily = RemindoFonts.Sniglet,
                 fontSize = 20.sp,
@@ -110,7 +116,7 @@ internal fun TodoListScreen(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "— Marcus Aurelius",
+                text = motivationQuote?.second?.let { "— $it" }.orEmpty(),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 color = Color(0xFF5B4938),
                 fontSize = 13.sp,
