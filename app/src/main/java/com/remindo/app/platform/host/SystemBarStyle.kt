@@ -22,7 +22,9 @@ internal fun ApplySystemBarStyle(route: String?) {
     val style = SystemBarPolicy.forDestination(route)
     val drawsBehindSystemBars = route == RemindoDestination.Profile.route ||
         route == RemindoDestination.SettingsFaq.route ||
-        route == RemindoDestination.SettingsPermissions.route
+        route == RemindoDestination.SettingsPermissions.route ||
+        route == RemindoDestination.ReminderCalendar.route ||
+        route == RemindoDestination.TodoCalendar.route
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
