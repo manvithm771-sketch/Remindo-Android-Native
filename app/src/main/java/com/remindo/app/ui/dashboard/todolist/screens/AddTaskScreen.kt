@@ -1,5 +1,7 @@
 package com.remindo.app.features.todo.presentation
 
+import androidx.compose.ui.unit.sp
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,7 +57,7 @@ internal fun AddTaskScreen(
     ) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Text("←", color = Color(0xFF19191D, fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
+                Text("←", color = Color(0xFF19191D), fontFamily = RemindoFonts.Outfit, fontSize = 28.sp)
             }
             Text("Add Task", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF19191D))
         }
