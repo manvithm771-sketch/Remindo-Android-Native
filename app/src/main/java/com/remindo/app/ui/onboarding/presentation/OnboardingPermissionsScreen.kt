@@ -1,5 +1,6 @@
 package com.remindo.app.features.onboarding.presentation
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,12 +24,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
+import com.remindo.app.R
 
 private val SetupPeach = Color(0xFFFADFB6)
 private val SetupInk = Color(0xFF171719)
@@ -95,15 +99,22 @@ fun OnboardingPermissionsScreen(
         if (status?.isComplete == true) onContinue()
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SetupPeach)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
-            .padding(top = 105.dp, bottom = 28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.universe_dust),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(top = 105.dp, bottom = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
         Box(
             modifier = Modifier
                 .size(54.dp)
@@ -280,6 +291,7 @@ fun OnboardingPermissionsScreen(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
             )
+        }
         }
     }
 }
