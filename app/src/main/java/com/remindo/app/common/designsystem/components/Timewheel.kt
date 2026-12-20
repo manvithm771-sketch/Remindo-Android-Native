@@ -185,8 +185,8 @@ internal fun Timewheel(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f))
-                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = RemindoFonts.App, fontWeight = FontWeight.Medium)
+                Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f), fontFamily = fieldFontFamily)
+                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = fieldFontFamily, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -211,13 +211,15 @@ internal fun Timewheel(
                         color = TimeWheelInk,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        fontFamily = fieldFontFamily
                     )
                     Text(
                         text = "Scroll up or down to set hour, minute, and AM/PM",
                         color = TimeWheelInk.copy(alpha = 0.72f),
                         fontSize = 12.sp,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        fontFamily = fieldFontFamily
                     )
                 }
                 Box(
@@ -242,21 +244,24 @@ internal fun Timewheel(
                             selectedIndex = selectedHour,
                             modifier = Modifier.weight(1f),
                             isItemEnabled = { index -> isWheelTimeSelectable(hourFromWheel(index, selectedPeriod), selectedMinute, selectedDateMillis, allowPastTime) },
-                            onSelect = { selectedHour = it }
+                            onSelect = { selectedHour = it },
+                            fontFamily = fieldFontFamily
                         )
                         TimeWheelColumn(
                             values = TimeWheelMinutes,
                             selectedIndex = selectedMinute,
                             modifier = Modifier.weight(1f),
                             isItemEnabled = { index -> isWheelTimeSelectable(hourFromWheel(selectedHour, selectedPeriod), index, selectedDateMillis, allowPastTime) },
-                            onSelect = { selectedMinute = it }
+                            onSelect = { selectedMinute = it },
+                            fontFamily = fieldFontFamily
                         )
                         TimeWheelColumn(
                             values = TimeWheelPeriods,
                             selectedIndex = selectedPeriod,
                             modifier = Modifier.weight(1f),
                             isItemEnabled = { index -> isWheelTimeSelectable(hourFromWheel(selectedHour, index), selectedMinute, selectedDateMillis, allowPastTime) },
-                            onSelect = { selectedPeriod = it }
+                            onSelect = { selectedPeriod = it },
+                            fontFamily = fieldFontFamily
                         )
                     }
                 }
@@ -267,7 +272,7 @@ internal fun Timewheel(
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.2.dp, TimeWheelInk),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TimeWheelInk)
-                    ) { Text("Cancel", fontSize = 15.sp) }
+                    ) { Text("Cancel", fontSize = 15.sp, fontFamily = fieldFontFamily) }
                     Button(
                         onClick = {
                             val (hour, minuteValue) = NativeTimeWheel.fromParts(selectedHour, selectedMinute, selectedPeriod)
@@ -280,7 +285,7 @@ internal fun Timewheel(
                             containerColor = Color.Black,
                             contentColor = TimeWheelPaper
                         )
-                    ) { Text("Set Time", fontSize = 15.sp) }
+                    ) { Text("Set Time", fontSize = 15.sp, fontFamily = fieldFontFamily) }
                 }
             }
         }
@@ -310,7 +315,8 @@ private fun TimeWheelColumn(
     selectedIndex: Int,
     modifier: Modifier = Modifier,
     isItemEnabled: (Int) -> Boolean = { true },
-    onSelect: (Int) -> Unit
+    onSelect: (Int) -> Unit,
+    fontFamily: androidx.compose.ui.text.font.FontFamily = RemindoFonts.App
 ) {
     val safeIndex = selectedIndex.coerceIn(0, values.lastIndex)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = safeIndex)
@@ -383,7 +389,7 @@ private fun TimeWheelColumn(
                         else -> TimeWheelInk.copy(alpha = 0.45f)
                     },
                     fontSize = 20.sp,
-                    fontFamily = RemindoFonts.App,
+                    fontFamily = fontFamily,
                     fontWeight = if (index == safeIndex) FontWeight.Bold else FontWeight.Medium
                 )
             }
