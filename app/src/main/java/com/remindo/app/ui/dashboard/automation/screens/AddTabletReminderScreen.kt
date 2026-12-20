@@ -53,7 +53,7 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
             IconButton(onClick=onBack, modifier=Modifier.align(Alignment.CenterStart)){
                 Text("←", color = TabletAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
-            Text(if(item==null) "Add Tablet Reminder" else "Edit Tablet Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold)
+            Text(if(item==null) "Add Tablet Reminder" else "Edit Tablet Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Sniglet)
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold)
         androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name")})
@@ -61,7 +61,7 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
         if(options.isNotEmpty()) TabletMealTimingSelector(options=options,selectedTiming=meal,onSelectionChanged={meal=it;error=null})
         error?.let{Text(it,color=Color(0xFFB3261E))}
-        SwipeActionButton(label=if(item==null)"Add Tablet Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,onBegin={
+        SwipeActionButton(label=if(item==null)"Add Tablet Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val now=Calendar.getInstance(); val chosen=(now.clone() as Calendar).apply{set(Calendar.HOUR_OF_DAY,hour);set(Calendar.MINUTE,minute);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}
             error=when {name.isBlank()->"Enter tablet name.";!hasTime->"Choose a reminder time.";options.isNotEmpty()&&meal !in options->"Choose before or after meal timing.";chosen.timeInMillis<now.timeInMillis->"Choose a future time." ;else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=name.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="tablets",mealTiming=meal);true}else false
