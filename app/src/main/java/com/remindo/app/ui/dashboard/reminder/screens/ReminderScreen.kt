@@ -131,6 +131,7 @@ internal fun ReminderScreen(
                             color = ReminderInk,
                             fontSize = 18.sp,
                             lineHeight = 24.sp,
+                            fontFamily = RemindoFonts.Fredoka,
                             fontWeight = FontWeight.Bold
                         )
                     }
