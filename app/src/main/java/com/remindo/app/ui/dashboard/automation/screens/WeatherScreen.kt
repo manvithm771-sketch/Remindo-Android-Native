@@ -123,7 +123,8 @@ fun WeatherScreen(
         ) {
             Text(
                 text = "Current city: ${settings?.city?.takeIf { it.isNotBlank() } ?: "Bengaluru"}",
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = RemindoFonts.Sniglet
             )
             TextButton(onClick = {
                 cityDialogInput = settings?.city.orEmpty()
@@ -145,7 +146,11 @@ fun WeatherScreen(
                 contentColor = Color.White
             )
         ) {
-            Text("Add Weather Report", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Add Weather Report",
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = RemindoFonts.Sniglet
+            )
         }
 
         if (scheduledReports.isNotEmpty()) {
