@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -427,6 +428,10 @@ fun SettingsScreen(
             ) {
                 SettingsMenuRow("Voice", Icons.Outlined.Mic) {
                     Toast.makeText(context, "Coming Soon", Toast.LENGTH_SHORT).show()
+                }
+                SettingsMenuDivider()
+                SettingsMenuRow("Unique Code", Icons.Outlined.Key) {
+                    onOpenPage("unique-code")
                 }
                 SettingsMenuDivider()
                 SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
