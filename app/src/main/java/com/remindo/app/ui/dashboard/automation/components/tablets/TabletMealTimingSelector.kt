@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.remindo.app.features.automation.presentation.AutomationInk
 import com.remindo.app.features.automation.presentation.AutomationPaper
@@ -20,6 +21,7 @@ import com.remindo.app.features.automation.presentation.AutomationPaper
 internal fun TabletMealTimingSelector(
     options: List<String>,
     selectedTiming: String,
+    fontFamily: FontFamily,
     onSelectionChanged: (String) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -27,7 +29,8 @@ internal fun TabletMealTimingSelector(
             "Meal Timing",
             color = AutomationInk,
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            fontFamily = fontFamily
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { option ->
@@ -40,7 +43,7 @@ internal fun TabletMealTimingSelector(
                         contentColor = if (selected) AutomationPaper else AutomationInk
                     )
                 ) {
-                    Text(option)
+                    Text(option, fontFamily = fontFamily)
                 }
             }
         }
