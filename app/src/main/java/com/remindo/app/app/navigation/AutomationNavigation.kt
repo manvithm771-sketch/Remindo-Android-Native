@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -36,12 +41,27 @@ import com.remindo.app.features.automation.presentation.screens.weather.add.AddW
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
+import com.remindo.app.domain.parentscare.model.DeviceIdentity
+import com.remindo.app.features.automation.presentation.ParentsCareScreen
 
 /** Registers weather and automation destinations, including their shared editor route. */
 fun NavGraphBuilder.registerAutomationDestinations(
     navController: NavHostController,
     appContainer: RemindoAppContainer
 ) {
+        composable(RemindoDestination.ParentsCare.route) {
+            var deviceIdentity by remember { mutableStateOf<DeviceIdentity?>(null) }
+            LaunchedEffect(appContainer) {
+                deviceIdentity = runCatching {
+                    appContainer.getOrCreateDeviceIdentity()
+                }.getOrNull()
+            }
+            ParentsCareScreen(
+                deviceIdentity = deviceIdentity,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
         composable(RemindoDestination.Weather.route) {
             val parentEntry = remember(navController) {
                 navController.getBackStackEntry(RemindoDestination.Automation.route)
@@ -82,6 +102,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration
+                    "parents-care" -> RemindoDestination.ParentsCare
                     else -> RemindoDestination.AutoReminder
                 }
                 navController.navigate(destination.route)
