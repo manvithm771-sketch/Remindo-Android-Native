@@ -140,7 +140,7 @@ fun AccountSetupScreen(
                     withStyle(SpanStyle(color = AccountRed)) { append("O") }
                 },
                 fontSize = 51.sp,
-                fontFamily = RemindoFonts.Sniglet,
+                fontFamily = RemindoFonts.App,
                 fontWeight = FontWeight.Black,
                 fontStyle = FontStyle.Italic,
                 letterSpacing = (-2.5).sp,
