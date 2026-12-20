@@ -158,6 +158,7 @@ internal fun Timewheel(
     emptyText: String = "Select time",
     fieldShape: Shape = RoundedCornerShape(50),
     fieldBorderColor: Color? = null,
+    fieldFontFamily: androidx.compose.ui.text.font.FontFamily = RemindoFonts.App,
     onChange: (Int, Int) -> Unit
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
@@ -178,7 +179,7 @@ internal fun Timewheel(
         border = fieldBorderColor?.let { BorderStroke(1.2.dp, it) }
     ) {
         if (label == null) {
-            Text(if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute))
+            Text(if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute), fontFamily = fieldFontFamily)
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
