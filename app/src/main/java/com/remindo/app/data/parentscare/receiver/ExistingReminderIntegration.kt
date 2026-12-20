@@ -7,11 +7,10 @@ import com.remindo.app.domain.parentscare.receiver.IncomingReminderResult
 import com.remindo.app.domain.parentscare.repository.ParentsCareRepository
 import com.remindo.app.domain.reminder.model.ReminderItem
 import com.remindo.app.domain.reminder.repository.ReminderRepository
-import java.util.UUID
 
 /**
- * Converts an accepted family transfer into a normal Remindo reminder.
- * ReminderRepository remains the single persistence/alarm scheduling path.
+ * Converts a validated family transfer into a normal Remindo reminder.
+ * The transfer message ID is reused as the reminder ID to make retries idempotent.
  */
 class ExistingReminderIntegration(
     private val parentsCareRepository: ParentsCareRepository,
@@ -36,23 +35,29 @@ class ExistingReminderIntegration(
         if (!approvedSender) {
             return IncomingReminderResult.Rejected("Sender is not an approved family device.")
         }
-        if (parentsCareRepository.getTransfers().any { it.messageId == transfer.messageId }) {
+        val existingTransfers = parentsCareRepository.getTransfers()
+        if (existingTransfers.any { it.messageId == transfer.messageId }) {
             return IncomingReminderResult.Duplicate
         }
 
-        val accepted = transfer.copy(status = ReminderTransferStatus.ACCEPTED)
-        parentsCareRepository.saveTransfer(accepted)
-        reminderRepository.save(
-            ReminderItem(
-                id = UUID.randomUUID().toString(),
-                title = transfer.title.trim(),
-                timeMillis = transfer.scheduledAtMillis,
-                language = defaultLanguage(),
-                repeat = transfer.repeatRule,
-                enabled = true,
-                description = transfer.description
+        // Recover safely if the reminder save succeeded but recording the transfer did not.
+        val existingReminder = reminderRepository.getAll()
+            .any { it.id == transfer.messageId }
+        if (!existingReminder) {
+            reminderRepository.save(
+                ReminderItem(
+                    id = transfer.messageId,
+                    title = transfer.title.trim(),
+                    timeMillis = transfer.scheduledAtMillis,
+                    language = defaultLanguage(),
+                    repeat = transfer.repeatRule,
+                    enabled = true,
+                    description = transfer.description
+                )
             )
-        )
-        return IncomingReminderResult.Accepted
+        }
+        parentsCareRepository.saveTransfer(transfer.copy(status = ReminderTransferStatus.ACCEPTED))
+        return if (existingReminder) IncomingReminderResult.Duplicate
+        else IncomingReminderResult.Accepted
     }
 }
