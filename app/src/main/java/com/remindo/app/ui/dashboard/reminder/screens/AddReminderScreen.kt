@@ -121,7 +121,8 @@ internal fun AddReminderScreen(
             value = title,
             onValueChange = { title = it; validationMessage = null },
             modifier = Modifier.fillMaxWidth().height(54.dp),
-            placeholder = { Text("e.g. Electricity bill", fontSize = 16.sp) },
+            textStyle = androidx.compose.ui.text.TextStyle(fontFamily = RemindoFonts.Sniglet, fontSize = 16.sp),
+            placeholder = { Text("e.g. Electricity bill", fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet) },
             singleLine = true,
             shape = FieldShape,
             colors = fieldColors
@@ -132,7 +133,8 @@ internal fun AddReminderScreen(
             value = description,
             onValueChange = { description = it; validationMessage = null },
             modifier = Modifier.fillMaxWidth().height(104.dp),
-            placeholder = { Text("Write what you want to be reminded about", fontSize = 16.sp) },
+            textStyle = androidx.compose.ui.text.TextStyle(fontFamily = RemindoFonts.Sniglet, fontSize = 16.sp),
+            placeholder = { Text("Write what you want to be reminded about", fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet) },
             minLines = 3,
             shape = FieldShape,
             colors = fieldColors
@@ -146,7 +148,7 @@ internal fun AddReminderScreen(
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.CenterStart
         ) {
-            if (dateLabel.isNotEmpty()) Text(dateLabel, color = EditorInk, fontSize = 15.sp)
+            if (dateLabel.isNotEmpty()) Text(dateLabel, color = EditorInk, fontSize = 15.sp, fontFamily = RemindoFonts.Sniglet)
         }
 
         Text("Time", modifier = Modifier.padding(top = 18.dp, bottom = 7.dp), color = EditorInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
@@ -159,6 +161,7 @@ internal fun AddReminderScreen(
             allowPastTime = false,
             emptyText = "",
             fieldShape = FieldShape,
+            fieldFontFamily = RemindoFonts.Sniglet,
             fieldBorderColor = EditorInk,
             onChange = { selectedHour, selectedMinute ->
                 hour = selectedHour
