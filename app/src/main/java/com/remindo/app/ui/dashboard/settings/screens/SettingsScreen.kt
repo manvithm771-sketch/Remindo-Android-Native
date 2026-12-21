@@ -427,7 +427,7 @@ fun SettingsScreen(
                     .border(1.dp, SettingsLine, RoundedCornerShape(30.dp))
             ) {
                 SettingsMenuRow("Voice", Icons.Outlined.Mic) {
-                    Toast.makeText(context, "Coming Soon", Toast.LENGTH_SHORT).show()
+                    onOpenPage("voice")
                 }
                 SettingsMenuDivider()
                 SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
