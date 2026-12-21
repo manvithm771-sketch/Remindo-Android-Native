@@ -303,27 +303,7 @@ internal fun AutomationScreen(
             }
         }
 
-        Card(
-            modifier = Modifier.fillMaxWidth().height(88.dp).automationDimensionalShadow(18.dp)
-                .clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("parents-care") },
-            shape = RoundedCornerShape(21.dp),
-            colors = CardDefaults.cardColors(containerColor = AutomationCard),
-            border = BorderStroke(1.5.dp, AutomationBrown),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text("Parents Care", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka)
-                Text(
-                    "Create reminders for your family",
-                    color = Color(0xFF514943),
-                    fontSize = 12.sp,
-                    fontFamily = RemindoFonts.ComicNeue
-                )
-            }
-        }
+
     }
 }
 
