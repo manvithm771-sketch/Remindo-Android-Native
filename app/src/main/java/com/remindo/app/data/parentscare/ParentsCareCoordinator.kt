@@ -1,0 +1,239 @@
+package com.remindo.app.features.parentscare.data
+
+import android.content.Context
+import com.remindo.app.domain.parentscare.model.DeviceIdentity
+import com.remindo.app.domain.parentscare.model.FamilyDeviceRole
+import com.remindo.app.domain.parentscare.model.FamilyMember
+import com.remindo.app.domain.parentscare.model.FamilyReminderTransfer
+import com.remindo.app.domain.parentscare.model.ReminderTransferStatus
+import com.remindo.app.domain.parentscare.pairing.PairingManager
+import com.remindo.app.domain.parentscare.pairing.PairingRequest
+import com.remindo.app.domain.parentscare.receiver.IncomingReminderHandler
+import com.remindo.app.domain.parentscare.receiver.IncomingReminderResult
+import com.remindo.app.domain.parentscare.repository.ParentsCareRepository
+import com.remindo.app.domain.reminder.repository.ReminderRepository
+import com.remindo.app.features.parentscare.data.communication.NearbyParentsCarePeer
+import com.remindo.app.features.parentscare.data.communication.NearbyConnectionPrompt
+import com.remindo.app.features.parentscare.data.communication.NearbyParentsCareTransport
+import com.remindo.app.features.parentscare.data.receiver.ExistingReminderIntegration
+import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+
+data class PendingFamilyPairing(
+    val endpointId: String,
+    val request: PairingRequest
+)
+
+/**
+ * Coordinates nearby discovery, explicit parent approval, durable family links,
+ * and reminder delivery through Remindo's existing reminder repository.
+ */
+class ParentsCareCoordinator(
+    context: Context,
+    private val identity: DeviceIdentity,
+    profileName: String,
+    private val parentsRepository: ParentsCareRepository,
+    reminderRepository: ReminderRepository,
+    private val defaultLanguage: () -> String = { "en" }
+) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val transport = NearbyParentsCareTransport(context, identity, profileName)
+    private val pairingManager = PairingManager(parentsRepository)
+    private val reminderHandler: IncomingReminderHandler = ExistingReminderIntegration(
+        parentsCareRepository = parentsRepository,
+        reminderRepository = reminderRepository,
+        localDeviceId = { identity.deviceId },
+        defaultLanguage = defaultLanguage
+    )
+
+    private val _familyMembers = MutableStateFlow<List<FamilyMember>>(emptyList())
+    val familyMembers = _familyMembers.asStateFlow()
+    private val _pendingPairing = MutableStateFlow<PendingFamilyPairing?>(null)
+    val pendingPairing = _pendingPairing.asStateFlow()
+    private val _peers = transport.peers
+    val peers = _peers
+    private val _connectionPrompt = transport.connectionPrompt
+    val connectionPrompt = _connectionPrompt
+    private val _status = transport.status
+    val status = _status
+
+    init {
+        scope.launch {
+            _familyMembers.value = parentsRepository.getFamilyMembers()
+        }
+        scope.launch {
+            transport.incomingMessages.collect { (endpointId, message) ->
+                handleMessage(endpointId, message)
+            }
+        }
+    }
+
+    fun startNearby() = transport.start()
+
+    fun stopNearby() = transport.stop()
+
+    fun requestPairing(code: String) = transport.requestConnection(code)
+
+    fun acceptConnection(endpointId: String) = transport.acceptConnection(endpointId)
+
+    fun rejectConnection(endpointId: String) = transport.rejectConnection(endpointId)
+
+    fun approvePairing() {
+        val pending = _pendingPairing.value ?: return
+        scope.launch {
+            runCatching {
+                pairingManager.approve(pending.request, FamilyDeviceRole.PARENT)
+                transport.sendMessage(
+                    pending.endpointId,
+                    JSONObject()
+                        .put("type", "PAIR_APPROVED")
+                        .put("parentDeviceId", identity.deviceId)
+                        .put("parentDisplayName", currentProfileName())
+                        .put("approvedAtMillis", System.currentTimeMillis())
+                )
+                _familyMembers.value = parentsRepository.getFamilyMembers()
+                _pendingPairing.value = null
+            }.onFailure {
+                _status.value = "Could not approve pairing: ${it.localizedMessage ?: "unknown error"}"
+            }
+        }
+    }
+
+    fun rejectPairing() {
+        val pending = _pendingPairing.value ?: return
+        transport.sendMessage(
+            pending.endpointId,
+            JSONObject().put("type", "PAIR_REJECTED")
+        )
+        _pendingPairing.value = null
+    }
+
+    fun sendReminder(recipientDeviceId: String, title: String, scheduledAtMillis: Long, description: String = "") {
+        val member = _familyMembers.value.firstOrNull { it.deviceId == recipientDeviceId } ?: run {
+            _status.value = "Choose an approved family device"
+            return
+        }
+        val endpointId = transport.endpointIdForDevice(recipientDeviceId) ?: run {
+            _status.value = "Reconnect to ${member.displayName} before sending a reminder"
+            return
+        }
+        if (title.isBlank() || scheduledAtMillis <= System.currentTimeMillis()) {
+            _status.value = "Enter a title and a future reminder time"
+            return
+        }
+        val transfer = FamilyReminderTransfer(
+            messageId = UUID.randomUUID().toString(),
+            senderDeviceId = identity.deviceId,
+            recipientDeviceId = recipientDeviceId,
+            title = title.trim(),
+            scheduledAtMillis = scheduledAtMillis,
+            description = description.trim(),
+            createdAtMillis = System.currentTimeMillis(),
+            status = ReminderTransferStatus.SENT
+        )
+        scope.launch {
+            parentsRepository.saveTransfer(transfer)
+            transport.sendMessage(endpointId, transfer.toJson())
+        }
+    }
+
+    fun close() {
+        transport.stop()
+        scope.cancel()
+    }
+
+    private suspend fun handleMessage(endpointId: String, message: JSONObject) {
+        when (message.optString("type")) {
+            "PAIR_REQUEST" -> {
+                val request = PairingRequest(
+                    requestId = message.optString("requestId"),
+                    requesterDeviceId = message.optString("requesterDeviceId"),
+                    requesterPairingCode = message.optString("requesterPairingCode"),
+                    requesterDisplayName = message.optString("requesterDisplayName"),
+                    requestedRole = message.optString("requestedRole", "CHILD"),
+                    createdAtMillis = message.optLong("createdAtMillis")
+                )
+                if (message.optString("targetDeviceId") != identity.deviceId ||
+                    request.requesterDeviceId.isBlank() ||
+                    request.requesterDeviceId == identity.deviceId ||
+                    request.requesterPairingCode.length != 7 ||
+                    request.requesterDisplayName.isBlank()
+                ) return
+                _pendingPairing.value = PendingFamilyPairing(endpointId, request)
+            }
+            "PAIR_APPROVED" -> {
+                val parentId = message.optString("parentDeviceId")
+                val parentName = message.optString("parentDisplayName")
+                if (parentId.isBlank() || parentName.isBlank() || parentId == identity.deviceId) return
+                parentsRepository.saveFamilyMember(
+                    FamilyMember(
+                        deviceId = parentId,
+                        displayName = parentName,
+                        role = FamilyDeviceRole.PARENT,
+                        pairedAtMillis = message.optLong("approvedAtMillis", System.currentTimeMillis())
+                    )
+                )
+                _familyMembers.value = parentsRepository.getFamilyMembers()
+            }
+            "PAIR_REJECTED" -> {
+                _status.value = "The other device declined the pairing request"
+            }
+            "REMINDER_TRANSFER" -> {
+                val transfer = message.toTransfer() ?: return
+                when (val result = reminderHandler.handle(transfer)) {
+                    IncomingReminderResult.Accepted -> transport.sendMessage(
+                        endpointId,
+                        JSONObject().put("type", "REMINDER_ACK").put("messageId", transfer.messageId).put("status", "ACCEPTED")
+                    )
+                    IncomingReminderResult.Duplicate -> transport.sendMessage(
+                        endpointId,
+                        JSONObject().put("type", "REMINDER_ACK").put("messageId", transfer.messageId).put("status", "DUPLICATE")
+                    )
+                    is IncomingReminderResult.Rejected -> transport.sendMessage(
+                        endpointId,
+                        JSONObject().put("type", "REMINDER_ACK").put("messageId", transfer.messageId).put("status", "REJECTED").put("reason", result.reason)
+                    )
+                }
+            }
+            "REMINDER_ACK" -> {
+                _status.value = "Reminder delivery: ${message.optString("status", "UNKNOWN")}"
+            }
+        }
+    }
+
+    private fun currentProfileName(): String =
+        // The advertising name is also the profile name displayed to nearby devices.
+        _peers.value.firstOrNull { it.deviceId == identity.deviceId }?.displayName ?: "Remindo user"
+
+    private fun FamilyReminderTransfer.toJson() = JSONObject()
+        .put("type", "REMINDER_TRANSFER")
+        .put("messageId", messageId)
+        .put("senderDeviceId", senderDeviceId)
+        .put("recipientDeviceId", recipientDeviceId)
+        .put("title", title)
+        .put("scheduledAtMillis", scheduledAtMillis)
+        .put("repeatRule", repeatRule)
+        .put("description", description)
+        .put("createdAtMillis", createdAtMillis)
+
+    private fun JSONObject.toTransfer(): FamilyReminderTransfer? = runCatching {
+        FamilyReminderTransfer(
+            messageId = getString("messageId"),
+            senderDeviceId = getString("senderDeviceId"),
+            recipientDeviceId = getString("recipientDeviceId"),
+            title = getString("title"),
+            scheduledAtMillis = getLong("scheduledAtMillis"),
+            repeatRule = optString("repeatRule", "NEVER"),
+            description = optString("description"),
+            createdAtMillis = getLong("createdAtMillis"),
+            status = ReminderTransferStatus.SENT
+        )
+    }.getOrNull()
+}
