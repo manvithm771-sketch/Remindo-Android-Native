@@ -81,7 +81,7 @@ class ReminderConnectionService : ConnectionService() {
                 speechController.prepare {
                     if (connectionEnded) return@prepare
                     reminderTtsReady = true
-                    Log.i(TAG, "Android TTS engine ready for this reminder connection")
+                    Log.i(TAG, "Reminder speech is ready; Kokoro is preferred when installed, Android TTS is the fallback")
                     startReminderSpeechIfReady()
                 }
             }
@@ -94,11 +94,11 @@ class ReminderConnectionService : ConnectionService() {
                     customSpokenMessage = customSpokenMessage
                 )
                 if (spokenText.isBlank()) {
-                    Log.e(TAG, "Android TextToSpeech received an empty reminder message")
+                    Log.e(TAG, "Reminder speech received an empty reminder message")
                     return
                 }
                 if (!speechController.speak(spokenText)) {
-                    Log.e(TAG, "Android TextToSpeech could not queue reminder announcement")
+                    Log.e(TAG, "Could not queue reminder announcement")
                 }
             }
 
