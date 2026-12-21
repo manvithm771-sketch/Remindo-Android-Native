@@ -37,8 +37,6 @@ import com.remindo.app.ui.dashboard.settings.screens.faq.FaqScreen
 import com.remindo.app.ui.dashboard.settings.screens.permissions.PermissionsScreen
 import com.remindo.app.ui.dashboard.settings.screens.feature_request.FeatureRequestAndIssueScreen
 import com.remindo.app.ui.dashboard.settings.screens.privacy.PrivacyPolicyScreen
-import com.remindo.app.ui.dashboard.settings.screens.uniquecode.UniqueCodeScreen
-import com.remindo.app.domain.parentscare.model.DeviceIdentity
 import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -215,7 +213,6 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                         "faq" -> RemindoDestination.SettingsFaq
                         "privacy" -> RemindoDestination.SettingsPrivacy
                         "voice" -> RemindoDestination.SettingsVoice
-                        "unique-code" -> RemindoDestination.SettingsUniqueCode
                         else -> RemindoDestination.SettingsFeatureRequest
                     }
                     navController.navigate(destination.route)
@@ -224,19 +221,6 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
         }
 
         // Settings pages use their real native screens, not migration placeholders.
-        composable(RemindoDestination.SettingsUniqueCode.route) {
-            var deviceIdentity by remember { mutableStateOf<DeviceIdentity?>(null) }
-            LaunchedEffect(appContainer) {
-                deviceIdentity = runCatching {
-                    appContainer.getOrCreateDeviceIdentity()
-                }.getOrNull()
-            }
-            UniqueCodeScreen(
-                deviceIdentity = deviceIdentity,
-                onBack = { navController.popBackStack() }
-            )
-        }
-
         composable(RemindoDestination.SettingsFaq.route) {
             FaqScreen()
         }
