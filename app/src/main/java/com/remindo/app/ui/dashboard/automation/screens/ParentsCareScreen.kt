@@ -45,11 +45,14 @@ private val ParentsCareAccent = Color(0xFFE58B35)
 @Composable
 internal fun ParentsCareScreen(
     deviceIdentity: DeviceIdentity?,
+    profileName: String,
+    onReloadCode: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val clipboard = LocalClipboardManager.current
     var enteredCode by remember { mutableStateOf("") }
+    var lookupMessage by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier.fillMaxSize().background(ParentsCarePaper)
@@ -98,11 +101,26 @@ internal fun ParentsCareScreen(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 5.sp
                     )
+                    Text(
+                        profileName.ifBlank { "Profile name not set" },
+                        color = ParentsCareInk,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 15.sp
+                    )
                     Button(
                         onClick = { clipboard.setText(AnnotatedString(deviceIdentity.pairingCode)) },
                         colors = ButtonDefaults.buttonColors(containerColor = ParentsCareAccent)
                     ) {
                         Text("Copy Code", fontFamily = RemindoFonts.Fredoka, color = Color.White)
+                    }
+                    Button(
+                        onClick = {
+                            lookupMessage = null
+                            onReloadCode()
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = ParentsCareInk)
+                    ) {
+                        Text("Reload Code", fontFamily = RemindoFonts.Fredoka, color = Color.White)
                     }
                 }
                 Text(
@@ -134,8 +152,31 @@ internal fun ParentsCareScreen(
                     label = { Text("Enter their 7-character code", fontFamily = RemindoFonts.Sniglet) },
                     placeholder = { Text("Example: A2BC3D4", fontFamily = RemindoFonts.Sniglet) }
                 )
+                Button(
+                    onClick = {
+                        lookupMessage = when {
+                            enteredCode.length != 7 -> "Enter all 7 characters first."
+                            enteredCode.equals(deviceIdentity?.pairingCode, ignoreCase = true) ->
+                                if (profileName.isBlank()) "This device has no saved profile name yet."
+                                else "This code belongs to $profileName."
+                            else -> "This code cannot be looked up yet. Cross-device code lookup needs a shared connection or server."
+                        }
+                    },
+                    enabled = enteredCode.length == 7,
+                    colors = ButtonDefaults.buttonColors(containerColor = ParentsCareAccent)
+                ) {
+                    Text("Find Name", fontFamily = RemindoFonts.Fredoka, color = Color.White)
+                }
+                lookupMessage?.let { message ->
+                    Text(
+                        message,
+                        color = ParentsCareInk,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 13.sp
+                    )
+                }
                 Text(
-                    "Pairing is not active yet. The next step is authenticated local-device discovery and parent approval. Entering a code here does not connect devices.",
+                    "Name lookup currently works only for this device's own code. Finding another device's profile requires cross-device communication; no fake match is shown.",
                     color = ParentsCareInk.copy(alpha = 0.82f),
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 12.sp
