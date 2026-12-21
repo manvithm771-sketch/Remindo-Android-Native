@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.theme.RemindoTheme
 import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.di.RemindoAppContainer
@@ -144,7 +145,8 @@ fun RemindoAppShell(
                                         text = destination.navigationLabel,
                                         color = if (selected) BottomBrown else BottomText,
                                         fontSize = 11.5.sp,
-                                        lineHeight = 14.sp
+                                        lineHeight = 14.sp,
+                                        fontFamily = RemindoFonts.Sniglet
                                     )
                                 }
                             }
