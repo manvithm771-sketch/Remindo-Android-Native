@@ -74,12 +74,14 @@ internal fun ParentsCareScreen(
     val peersFlow = remember(coordinator) { coordinator?.peers ?: MutableStateFlow(emptyList<NearbyParentsCarePeer>()) }
     val promptFlow = remember(coordinator) { coordinator?.connectionPrompt ?: MutableStateFlow<NearbyConnectionPrompt?>(null) }
     val pendingFlow = remember(coordinator) { coordinator?.pendingPairing ?: MutableStateFlow<PendingFamilyPairing?>(null) }
+    val foundProfileFlow = remember(coordinator) { coordinator?.foundProfile ?: MutableStateFlow<NearbyParentsCarePeer?>(null) }
     val membersFlow = remember(coordinator) { coordinator?.familyMembers ?: MutableStateFlow(emptyList<FamilyMember>()) }
     val statusFlow = remember(coordinator) { coordinator?.status ?: MutableStateFlow("Pairing is not ready") }
 
     val peers by peersFlow.collectAsStateWithLifecycle()
     val connectionPrompt by promptFlow.collectAsStateWithLifecycle()
     val pendingPairing by pendingFlow.collectAsStateWithLifecycle()
+    val foundProfile by foundProfileFlow.collectAsStateWithLifecycle()
     val familyMembers by membersFlow.collectAsStateWithLifecycle()
     val status by statusFlow.collectAsStateWithLifecycle()
 
@@ -250,7 +252,10 @@ internal fun ParentsCareScreen(
                             enteredCode.equals(deviceIdentity?.pairingCode, ignoreCase = true) ->
                                 "This is your own device: ${profileName.ifBlank { "profile name not set" }}."
                             matchingPeers.size > 1 -> "More than one nearby device has this code. Ask the owners to reload their codes, then try again."
-                            matchingPeer != null -> "Found: ${matchingPeer.displayName}"
+                            matchingPeer != null -> {
+                                coordinator?.requestPairing(enteredCode)
+                                "Connecting securely. Compare the authentication digits on both phones."
+                            }
                             else -> "No nearby device is advertising this code. Ask them to open Parents Care and start discovery."
                         }
                     },
@@ -264,17 +269,40 @@ internal fun ParentsCareScreen(
                 }
                 if (matchingPeer != null) {
                     Text(
-                        "Remindo profile: ${matchingPeer.displayName}",
+                        "A nearby device is advertising this code. Its profile name will be shown after the encrypted connection is verified.",
+                        color = ParentsCareInk,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 12.sp
+                    )
+                }
+            }
+        }
+
+        foundProfile?.let { found ->
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8EC))
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("PROFILE FOUND", color = ParentsCareInk, fontFamily = RemindoFonts.Fredoka)
+                    Text(
+                        found.displayName,
                         color = ParentsCareInk,
                         fontFamily = RemindoFonts.Fredoka,
-                        fontSize = 16.sp
+                        fontSize = 21.sp
+                    )
+                    Text(
+                        "Is this the person you want to connect with?",
+                        color = ParentsCareInk,
+                        fontFamily = RemindoFonts.Sniglet
                     )
                     Button(
-                        onClick = { coordinator?.requestPairing(enteredCode) },
+                        onClick = { coordinator?.confirmPairing() },
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = ParentsCareInk)
+                        colors = ButtonDefaults.buttonColors(containerColor = ParentsCareAccent)
                     ) {
-                        Text("Request Pairing", fontFamily = RemindoFonts.Fredoka, color = Color.White)
+                        Text("Confirm Name & Send Pairing Request", color = Color.White, fontFamily = RemindoFonts.Fredoka)
                     }
                 }
             }
