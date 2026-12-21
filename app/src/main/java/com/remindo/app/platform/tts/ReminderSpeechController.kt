@@ -33,8 +33,8 @@ class ReminderSpeechController(context: Context) {
         ReminderTtsPreloader.prepare(
             appContext,
             onReady = { engine -> attachReminderTts(engine) },
-            onFailure = { error ->
-                Log.e(TAG, "Shared Android TTS initialization failed", error)
+            onFailure = {
+                Log.e(TAG, "Shared Android TTS initialization failed")
             }
         )
     }
