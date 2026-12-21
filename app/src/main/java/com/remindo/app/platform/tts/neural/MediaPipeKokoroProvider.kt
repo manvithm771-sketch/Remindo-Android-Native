@@ -7,6 +7,8 @@ import com.google.mediapipe.tasks.audio.texttospeech.TextToSpeechOptions
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /**
@@ -20,10 +22,10 @@ class MediaPipeKokoroProvider(
     private val appContext = context.applicationContext
     @Volatile private var engine: TextToSpeech? = null
 
-    override suspend fun initialize(): NaturalVoiceModelState {
-        if (engine != null) return readyState()
+    override suspend fun initialize(): NaturalVoiceModelState = withContext(Dispatchers.Default) {
+        if (engine != null) return@withContext readyState()
         val model = modelStore.findInstalledModel(FileNaturalVoiceModelStore.KOKORO_82M_CPU)
-            ?: return NaturalVoiceModelState.NotInstalled
+            ?: return@withContext NaturalVoiceModelState.NotInstalled
 
         return try {
             val options = TextToSpeechOptions(
@@ -63,7 +65,7 @@ class MediaPipeKokoroProvider(
     override suspend fun synthesize(
         text: String,
         config: NaturalVoiceConfig
-    ): NaturalVoiceAudio {
+    ): NaturalVoiceAudio = withContext(Dispatchers.Default) {
         require(text.isNotBlank()) { "Speech text must not be blank" }
         require(text.length <= MAX_TEXT_LENGTH) { "Speech text is too long" }
         val activeEngine = checkNotNull(engine) { "Natural voice engine is not initialized" }
@@ -75,7 +77,7 @@ class MediaPipeKokoroProvider(
                 speakingRate = config.speakingRate
             )
         )
-        return NaturalVoiceAudio(
+        NaturalVoiceAudio(
             samples = result.samples,
             mimeType = PCM_MIME_TYPE,
             sampleRateHz = result.sampleRateHz
