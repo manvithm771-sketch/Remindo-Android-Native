@@ -69,6 +69,9 @@ android {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
+
+    // Offline neural text-to-speech runtime (Kokoro model is installed separately).
+    implementation("com.google.mediapipe:tasks-audio:1.4.0")
     implementation("androidx.room:room-runtime:2.7.2")
     implementation("androidx.room:room-ktx:2.7.2")
     implementation("androidx.sqlite:sqlite:2.4.0")
