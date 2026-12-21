@@ -42,54 +42,12 @@ import com.remindo.app.features.automation.presentation.screens.weather.add.AddW
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
-import com.remindo.app.domain.parentscare.model.DeviceIdentity
-import com.remindo.app.features.automation.presentation.ParentsCareScreen
-import com.remindo.app.features.parentscare.data.ParentsCareCoordinator
 
 /** Registers weather and automation destinations, including their shared editor route. */
 fun NavGraphBuilder.registerAutomationDestinations(
     navController: NavHostController,
     appContainer: RemindoAppContainer
 ) {
-        composable(RemindoDestination.ParentsCare.route) {
-            var deviceIdentity by remember { mutableStateOf<DeviceIdentity?>(null) }
-            val profileViewModel: ProfileViewModel = viewModel(factory = appContainer.profileViewModelFactory)
-            val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
-            val profileName = (profileState.profile as? RemindoUiState.Success)?.data?.name.orEmpty()
-            val scope = rememberCoroutineScope()
-            val context = LocalContext.current
-            LaunchedEffect(appContainer) {
-                deviceIdentity = runCatching {
-                    appContainer.getOrCreateDeviceIdentity()
-                }.getOrNull()
-            }
-            val parentsCareCoordinator = remember(deviceIdentity, profileName, appContainer) {
-                deviceIdentity?.takeIf { profileName.isNotBlank() }?.let { identity ->
-                    ParentsCareCoordinator(
-                        context = context,
-                        identity = identity,
-                        profileName = profileName,
-                        parentsRepository = appContainer.parentsCareRepository,
-                        reminderRepository = appContainer.reminderRepository
-                    )
-                }
-            }
-            ParentsCareScreen(
-                deviceIdentity = deviceIdentity,
-                profileName = profileName,
-                coordinator = parentsCareCoordinator,
-                onReloadCode = {
-                    scope.launch {
-                        runCatching { appContainer.refreshPairingCode() }
-                            .onSuccess { code ->
-                                deviceIdentity = deviceIdentity?.copy(pairingCode = code)
-                            }
-                    }
-                },
-                onBack = { navController.popBackStack() }
-            )
-        }
-
         composable(RemindoDestination.Weather.route) {
             val parentEntry = remember(navController) {
                 navController.getBackStackEntry(RemindoDestination.Automation.route)
@@ -130,7 +88,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration
-                    "parents-care" -> RemindoDestination.ParentsCare
                     else -> RemindoDestination.AutoReminder
                 }
                 navController.navigate(destination.route)
