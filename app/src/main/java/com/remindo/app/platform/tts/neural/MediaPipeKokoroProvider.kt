@@ -73,8 +73,7 @@ class MediaPipeKokoroProvider(
             text,
             SynthesisOptions(
                 voiceId = config.voiceId ?: DEFAULT_VOICE_ID,
-                locale = config.languageTag,
-                speakingRate = config.speakingRate
+                locale = config.languageTag
             )
         )
         NaturalVoiceAudio(
