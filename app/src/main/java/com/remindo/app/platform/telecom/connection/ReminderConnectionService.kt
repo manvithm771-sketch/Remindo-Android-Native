@@ -81,7 +81,7 @@ class ReminderConnectionService : ConnectionService() {
                 speechController.prepare {
                     if (connectionEnded) return@prepare
                     reminderTtsReady = true
-                    Log.i(TAG, "Reminder speech is ready; Kokoro is preferred when installed, Android TTS is the fallback")
+                    Log.i(TAG, "Android TTS reminder speech is ready")
                     startReminderSpeechIfReady()
                 }
             }
