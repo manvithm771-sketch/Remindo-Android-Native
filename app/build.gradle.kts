@@ -36,7 +36,9 @@ android {
 
     defaultConfig {
         applicationId = "com.remindo.app"
-        minSdk = 26
+        // MediaPipe Tasks Audio 1.4.0 requires Android API 28 or newer.
+        // This is needed for the on-device Kokoro neural voice runtime.
+        minSdk = 28
         targetSdk = 35
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         versionCode = 1
