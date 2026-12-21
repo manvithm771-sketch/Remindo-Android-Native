@@ -70,7 +70,7 @@ internal fun ReminderScreen(
                 color = ReminderInk,
                 fontSize = 38.sp,
                 lineHeight = 44.sp,
-                fontFamily = RemindoFonts.Sniglet,
+                fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-1.1).sp
             )
@@ -131,7 +131,7 @@ internal fun ReminderScreen(
                             color = ReminderInk,
                             fontSize = 18.sp,
                             lineHeight = 24.sp,
-                            fontFamily = RemindoFonts.Fredoka,
+                            fontFamily = RemindoFonts.Sniglet,
                             fontWeight = FontWeight.Bold
                         )
                     }
