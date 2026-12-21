@@ -119,7 +119,8 @@ internal fun ParentsCareScreen(
         else permissionLauncher.launch(missing.toTypedArray())
     }
 
-    val matchingPeer = peers.firstOrNull { it.pairingCode.equals(enteredCode, ignoreCase = true) }
+    val matchingPeers = peers.filter { it.pairingCode.equals(enteredCode, ignoreCase = true) }
+    val matchingPeer = matchingPeers.singleOrNull()
 
     Column(
         modifier = modifier.fillMaxSize().background(ParentsCarePaper)
@@ -248,6 +249,7 @@ internal fun ParentsCareScreen(
                             enteredCode.length != 7 -> "Enter all 7 characters."
                             enteredCode.equals(deviceIdentity?.pairingCode, ignoreCase = true) ->
                                 "This is your own device: ${profileName.ifBlank { "profile name not set" }}."
+                            matchingPeers.size > 1 -> "More than one nearby device has this code. Ask the owners to reload their codes, then try again."
                             matchingPeer != null -> "Found: ${matchingPeer.displayName}"
                             else -> "No nearby device is advertising this code. Ask them to open Parents Care and start discovery."
                         }
@@ -397,7 +399,7 @@ internal fun ParentsCareScreen(
                     )
                     OutlinedTextField(
                         value = minutesAhead,
-                        onValueChange = { minutesAhead = it.filter(Char::isDigit).take(4) },
+                        onValueChange = { minutesAhead = it.filter { character -> character.isDigit() }.take(4) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         label = { Text("Remind in how many minutes?", fontFamily = RemindoFonts.Sniglet) }
