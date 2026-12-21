@@ -167,7 +167,20 @@ class ParentsCareCoordinator(
                     request.requesterPairingCode.length != 7 ||
                     request.requesterDisplayName.isBlank()
                 ) return
-                _pendingPairing.value = PendingFamilyPairing(endpointId, request)
+                val alreadyApproved = parentsRepository.getFamilyMembers()
+                    .any { it.deviceId == request.requesterDeviceId }
+                if (alreadyApproved) {
+                    transport.sendMessage(
+                        endpointId,
+                        JSONObject()
+                            .put("type", "PAIR_APPROVED")
+                            .put("parentDeviceId", identity.deviceId)
+                            .put("parentDisplayName", currentProfileName())
+                            .put("approvedAtMillis", System.currentTimeMillis())
+                    )
+                } else {
+                    _pendingPairing.value = PendingFamilyPairing(endpointId, request)
+                }
             }
             "PAIR_APPROVED" -> {
                 val parentId = message.optString("parentDeviceId")
@@ -204,7 +217,18 @@ class ParentsCareCoordinator(
                 }
             }
             "REMINDER_ACK" -> {
-                _status.value = "Reminder delivery: ${message.optString("status", "UNKNOWN")}"
+                val messageId = message.optString("messageId")
+                val status = message.optString("status", "UNKNOWN")
+                val previous = parentsRepository.getTransfers().firstOrNull { it.messageId == messageId }
+                if (previous != null) {
+                    val updatedStatus = when (status) {
+                        "ACCEPTED" -> ReminderTransferStatus.DELIVERED
+                        "DUPLICATE" -> ReminderTransferStatus.ACCEPTED
+                        else -> ReminderTransferStatus.FAILED
+                    }
+                    parentsRepository.saveTransfer(previous.copy(status = updatedStatus))
+                }
+                _status.value = "Reminder delivery: $status"
             }
         }
     }
