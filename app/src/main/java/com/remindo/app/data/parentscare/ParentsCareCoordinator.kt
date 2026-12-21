@@ -38,7 +38,7 @@ data class PendingFamilyPairing(
 class ParentsCareCoordinator(
     context: Context,
     private val identity: DeviceIdentity,
-    profileName: String,
+    private val profileName: String,
     private val parentsRepository: ParentsCareRepository,
     reminderRepository: ReminderRepository,
     private val defaultLanguage: () -> String = { "en" }
@@ -61,10 +61,11 @@ class ParentsCareCoordinator(
     val peers = _peers
     private val _connectionPrompt = transport.connectionPrompt
     val connectionPrompt = _connectionPrompt
-    private val _status = transport.status
-    val status = _status
+    private val _status = MutableStateFlow("Ready")
+    val status = _status.asStateFlow()
 
     init {
+        scope.launch { transport.status.collect { value -> _status.value = value } }
         scope.launch {
             _familyMembers.value = parentsRepository.getFamilyMembers()
         }
@@ -208,9 +209,7 @@ class ParentsCareCoordinator(
         }
     }
 
-    private fun currentProfileName(): String =
-        // The advertising name is also the profile name displayed to nearby devices.
-        _peers.value.firstOrNull { it.deviceId == identity.deviceId }?.displayName ?: "Remindo user"
+    private fun currentProfileName(): String = profileName.trim().ifBlank { "Remindo user" }
 
     private fun FamilyReminderTransfer.toJson() = JSONObject()
         .put("type", "REMINDER_TRANSFER")
