@@ -4,21 +4,14 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
-import android.os.Handler
-import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import java.util.Locale
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
 
 /**
- * Uses the downloaded Kokoro neural model for reminder announcements.
- * Android TTS remains initialized as a fallback if Kokoro is unavailable.
+ * Speaks reminder announcements using Android's installed text-to-speech engine.
+ * No neural model or additional voice download is required by Remindo.
  */
 class ReminderSpeechController(context: Context) {
     companion object {
@@ -27,14 +20,8 @@ class ReminderSpeechController(context: Context) {
 
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(AudioManager::class.java)
-    private val mainHandler = Handler(Looper.getMainLooper())
-    private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
     private var reminderTts: TextToSpeech? = null
-    private var fallbackTtsEngine: TextToSpeech? = null
-    private var reminderTtsReady = false
-    @Volatile private var neuralVoiceReady = false
-    @Volatile private var neuralInitializationFinished = false
+    @Volatile private var reminderTtsReady = false
     @Volatile private var released = false
     private var preparationCallback: (() -> Unit)? = null
     private var previousAnnouncementVolume: Int? = null
@@ -43,144 +30,54 @@ class ReminderSpeechController(context: Context) {
     fun prepare(onReady: () -> Unit) {
         if (released) return
         preparationCallback = onReady
-
-        // Keep Android TTS ready as a fallback even when Kokoro is installed.
         ReminderTtsPreloader.prepare(
             appContext,
             onReady = { engine -> attachReminderTts(engine) },
-            onFailure = {
-                Log.e(TAG, "Shared Android TTS initialization failed; creating a connection-local fallback")
-                initializeFallbackReminderTts()
+            onFailure = { error ->
+                Log.e(TAG, "Shared Android TTS initialization failed", error)
             }
         )
-
-        // Initialize only an installed model. Reminder delivery never downloads 295 MB.
-        speechScope.launch(Dispatchers.IO) {
-            neuralVoiceReady = try {
-                ReminderNaturalVoice.initialize(appContext)
-            } catch (error: Exception) {
-                Log.w(TAG, "Kokoro unavailable; Android TTS will be used", error)
-                false
-            }
-            neuralInitializationFinished = true
-            Log.i(TAG, "Kokoro initialization finished; ready=$neuralVoiceReady")
-            completePreparationIfReady()
-        }
-    }
-
-    private fun completePreparationIfReady() {
-        if (released || !neuralInitializationFinished || (!neuralVoiceReady && !reminderTtsReady)) return
-        mainHandler.post {
-            if (released || (!neuralVoiceReady && !reminderTtsReady)) return@post
-            val callback = preparationCallback ?: return@post
-            preparationCallback = null
-            callback()
-        }
-    }
-
-    private fun initializeFallbackReminderTts() {
-        if (released) return
-        try {
-            TextToSpeech(appContext) { status ->
-                if (released) return@TextToSpeech
-                if (status != TextToSpeech.SUCCESS) {
-                    Log.e(TAG, "Connection-local Android TTS fallback failed: status=$status")
-                    return@TextToSpeech
-                }
-                val fallback = fallbackTtsEngine ?: run {
-                    Log.e(TAG, "Connection-local Android TTS fallback was not retained")
-                    return@TextToSpeech
-                }
-                try {
-                    fallback.setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                            .setLegacyStreamType(AudioManager.STREAM_MUSIC)
-                            .build()
-                    )
-                    val languageResult = fallback.setLanguage(Locale("en", "IN"))
-                    if (languageResult == TextToSpeech.LANG_MISSING_DATA ||
-                        languageResult == TextToSpeech.LANG_NOT_SUPPORTED
-                    ) fallback.setLanguage(Locale.ENGLISH)
-                    fallback.setPitch(0.88f)
-                    fallback.setSpeechRate(0.96f)
-                    attachReminderTts(fallback)
-                    Log.i(TAG, "Connection-local Android TTS fallback is ready")
-                } catch (error: Exception) {
-                    Log.e(TAG, "Could not configure Android TTS fallback", error)
-                }
-            }.also { fallbackTtsEngine = it }
-        } catch (error: Exception) {
-            Log.e(TAG, "Could not create Android TTS fallback", error)
-        }
     }
 
     private fun attachReminderTts(engine: TextToSpeech) {
-        if (released) {
-            if (engine === fallbackTtsEngine) engine.shutdown()
-            return
-        }
+        if (released) return
         reminderTts = engine
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {
-                Log.i(TAG, "Android TTS fallback playback started")
+                Log.i(TAG, "Android TTS reminder playback started")
             }
+
             override fun onDone(utteranceId: String?) {
-                Log.i(TAG, "Android TTS fallback playback completed")
+                Log.i(TAG, "Android TTS reminder playback completed")
                 restoreCallVolume()
             }
+
             override fun onStop(utteranceId: String?, interrupted: Boolean) {
-                Log.w(TAG, "Android TTS fallback playback stopped; interrupted=$interrupted")
+                Log.w(TAG, "Android TTS reminder playback stopped; interrupted=$interrupted")
                 restoreCallVolume()
             }
+
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
-                Log.e(TAG, "Android TTS fallback playback failed")
+                Log.e(TAG, "Android TTS reminder playback failed")
                 restoreCallVolume()
             }
+
             override fun onError(utteranceId: String?, errorCode: Int) {
-                Log.e(TAG, "Android TTS fallback playback failed: error=$errorCode")
+                Log.e(TAG, "Android TTS reminder playback failed: error=$errorCode")
                 restoreCallVolume()
             }
         })
         reminderTtsReady = true
-        completePreparationIfReady()
+        val callback = preparationCallback
+        preparationCallback = null
+        callback?.invoke()
     }
 
     fun speak(spokenText: String): Boolean {
-        if (released || (!neuralVoiceReady && !reminderTtsReady) || spokenText.isBlank()) return false
-        raiseCallVolumeForAnnouncement()
-
-        if (!neuralVoiceReady) {
-            return speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true)
-        }
-
-        Log.i(TAG, "Generating Kokoro reminder speech; textLength=${spokenText.length}")
-        speechScope.launch(Dispatchers.IO) {
-            try {
-                val audio = ReminderNaturalVoice.synthesize(spokenText)
-                if (released) return@launch
-                ReminderNaturalVoice.play(
-                    audio = audio,
-                    onCompleted = { restoreCallVolume() },
-                    onError = { error ->
-                        Log.e(TAG, "Kokoro playback failed; using Android TTS fallback", error)
-                        if (!released) mainHandler.post { speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true) }
-                    }
-                )
-            } catch (error: Exception) {
-                Log.e(TAG, "Kokoro synthesis failed; using Android TTS fallback", error)
-                if (!released) mainHandler.post { speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true) }
-            }
-        }
-        return true
-    }
-
-    private fun speakWithAndroidFallback(spokenText: String, volumeAlreadyRaised: Boolean): Boolean {
         if (released || !reminderTtsReady || spokenText.isBlank()) return false
         val engine = reminderTts ?: return false
-        if (!volumeAlreadyRaised) raiseCallVolumeForAnnouncement()
+        raiseCallVolumeForAnnouncement()
         val result = engine.speak(
             spokenText,
             TextToSpeech.QUEUE_FLUSH,
@@ -188,7 +85,7 @@ class ReminderSpeechController(context: Context) {
             "remindo-reminder-${System.currentTimeMillis()}"
         )
         if (result == TextToSpeech.ERROR) {
-            Log.e(TAG, "Android TTS fallback rejected reminder announcement")
+            Log.e(TAG, "Android TTS rejected reminder announcement")
             restoreCallVolume()
             return false
         }
@@ -239,13 +136,8 @@ class ReminderSpeechController(context: Context) {
     fun release() {
         if (released) return
         released = true
-        speechScope.cancel()
-        mainHandler.removeCallbacksAndMessages(null)
-        ReminderNaturalVoice.stop()
         reminderTts?.stop()
         reminderTts = null
-        fallbackTtsEngine?.shutdown()
-        fallbackTtsEngine = null
         reminderTtsReady = false
         preparationCallback = null
         restoreCallVolume()
