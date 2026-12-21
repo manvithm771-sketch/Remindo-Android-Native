@@ -4,6 +4,8 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
@@ -25,6 +27,7 @@ class ReminderSpeechController(context: Context) {
 
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(AudioManager::class.java)
+    private val mainHandler = Handler(Looper.getMainLooper())
     private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private var reminderTts: TextToSpeech? = null
@@ -66,10 +69,13 @@ class ReminderSpeechController(context: Context) {
     }
 
     private fun completePreparationIfReady() {
-        if (released || !neuralInitializationFinished || !reminderTtsReady) return
-        val callback = preparationCallback ?: return
-        preparationCallback = null
-        callback()
+        if (released || !neuralInitializationFinished || (!neuralVoiceReady && !reminderTtsReady)) return
+        mainHandler.post {
+            if (released || (!neuralVoiceReady && !reminderTtsReady)) return@post
+            val callback = preparationCallback ?: return@post
+            preparationCallback = null
+            callback()
+        }
     }
 
     private fun initializeFallbackReminderTts() {
@@ -143,7 +149,7 @@ class ReminderSpeechController(context: Context) {
     }
 
     fun speak(spokenText: String): Boolean {
-        if (released || !reminderTtsReady || spokenText.isBlank()) return false
+        if (released || (!neuralVoiceReady && !reminderTtsReady) || spokenText.isBlank()) return false
         raiseCallVolumeForAnnouncement()
 
         if (!neuralVoiceReady) {
@@ -160,12 +166,12 @@ class ReminderSpeechController(context: Context) {
                     onCompleted = { restoreCallVolume() },
                     onError = { error ->
                         Log.e(TAG, "Kokoro playback failed; using Android TTS fallback", error)
-                        if (!released) speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true)
+                        if (!released) mainHandler.post { speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true) }
                     }
                 )
             } catch (error: Exception) {
                 Log.e(TAG, "Kokoro synthesis failed; using Android TTS fallback", error)
-                if (!released) speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true)
+                if (!released) mainHandler.post { speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true) }
             }
         }
         return true
@@ -234,6 +240,7 @@ class ReminderSpeechController(context: Context) {
         if (released) return
         released = true
         speechScope.cancel()
+        mainHandler.removeCallbacksAndMessages(null)
         ReminderNaturalVoice.stop()
         reminderTts?.stop()
         reminderTts = null
