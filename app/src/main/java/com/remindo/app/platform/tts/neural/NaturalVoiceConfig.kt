@@ -7,7 +7,7 @@ package com.remindo.app.platform.tts.neural
  * without changing reminder features or persisted settings.
  */
 data class NaturalVoiceConfig(
-    val languageTag: String = "en-IN",
+    val languageTag: String = "en-US",
     val voiceId: String? = null,
     val speakingRate: Float = 1.0f
 ) {
