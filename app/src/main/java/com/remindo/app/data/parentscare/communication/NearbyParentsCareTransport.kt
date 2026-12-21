@@ -53,7 +53,9 @@ class NearbyParentsCareTransport(
     private val appContext = context.applicationContext
     private val client: ConnectionsClient = Nearby.getConnectionsClient(appContext)
     private val serviceId = "${appContext.packageName}.parentscare"
-    private val localEndpointName = encodeEndpointName(identity, profileName)
+    private val localDisplayName = profileName.trim().ifBlank { "Remindo user" }.take(28)
+    private val localEndpointName = encodeEndpointName(identity, localDisplayName)
+    private val endpointDeviceIds = ConcurrentHashMap<String, String>()
     private val outgoingEndpoints = ConcurrentHashMap.newKeySet<String>()
     private val connectedEndpoints = ConcurrentHashMap.newKeySet<String>()
 
@@ -91,9 +93,10 @@ class NearbyParentsCareTransport(
 
     private val lifecycleCallback = object : ConnectionLifecycleCallback() {
         override fun onConnectionInitiated(endpointId: String, info: ConnectionInfo) {
+            decodeEndpointName(endpointId, info.endpointName)?.let { endpointDeviceIds[endpointId] = it.deviceId }
             _connectionPrompt.value = NearbyConnectionPrompt(
                 endpointId = endpointId,
-                remoteName = info.endpointName,
+                remoteName = decodeEndpointName(endpointId, info.endpointName)?.displayName ?: info.endpointName,
                 authenticationDigits = info.authenticationDigits
             )
         }
@@ -103,6 +106,18 @@ class NearbyParentsCareTransport(
                 connectedEndpoints += endpointId
                 _connectedEndpointIds.value = connectedEndpoints.toSet()
                 _status.value = "Nearby device connected"
+                if (outgoingEndpoints.contains(endpointId)) {
+                    val remoteDeviceId = endpointDeviceIds[endpointId].orEmpty()
+                    sendMessage(endpointId, JSONObject()
+                        .put("type", "PAIR_REQUEST")
+                        .put("requestId", java.util.UUID.randomUUID().toString())
+                        .put("requesterDeviceId", identity.deviceId)
+                        .put("requesterPairingCode", identity.pairingCode)
+                        .put("requesterDisplayName", localDisplayName)
+                        .put("requestedRole", "CHILD")
+                        .put("createdAtMillis", System.currentTimeMillis())
+                        .put("targetDeviceId", remoteDeviceId))
+                }
             } else {
                 outgoingEndpoints.remove(endpointId)
                 _status.value = "Connection was not established"
@@ -123,6 +138,7 @@ class NearbyParentsCareTransport(
     private val discoveryCallback = object : EndpointDiscoveryCallback() {
         override fun onEndpointFound(endpointId: String, info: DiscoveredEndpointInfo) {
             val peer = decodeEndpointName(endpointId, info.endpointName) ?: return
+            endpointDeviceIds[endpointId] = peer.deviceId
             _peers.value = (_peers.value.filterNot { it.endpointId == endpointId } + peer)
         }
 
@@ -192,6 +208,9 @@ class NearbyParentsCareTransport(
         }
     }
 
+    fun endpointIdForDevice(deviceId: String): String? = endpointDeviceIds.entries
+        .firstOrNull { it.value == deviceId && it.key in connectedEndpoints }?.key
+
     fun sendMessage(endpointId: String, message: JSONObject) {
         if (endpointId !in connectedEndpoints) {
             _status.value = "That family device is not currently connected"
@@ -211,6 +230,7 @@ class NearbyParentsCareTransport(
         client.stopAllEndpoints()
         connectedEndpoints.clear()
         outgoingEndpoints.clear()
+        endpointDeviceIds.clear()
         _connectedEndpointIds.value = emptySet()
         _connectionPrompt.value = null
         _peers.value = emptyList()
