@@ -19,6 +19,6 @@ class SecurePairingCodeGenerator(
 
     private companion object {
         const val CODE_LENGTH = 7
-        const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
     }
 }
