@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,6 +44,7 @@ import com.remindo.app.features.weather.presentation.WeatherScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 import com.remindo.app.domain.parentscare.model.DeviceIdentity
 import com.remindo.app.features.automation.presentation.ParentsCareScreen
+import com.remindo.app.features.parentscare.data.ParentsCareCoordinator
 
 /** Registers weather and automation destinations, including their shared editor route. */
 fun NavGraphBuilder.registerAutomationDestinations(
@@ -55,14 +57,27 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
             val profileName = (profileState.profile as? RemindoUiState.Success)?.data?.name.orEmpty()
             val scope = rememberCoroutineScope()
+            val context = LocalContext.current
             LaunchedEffect(appContainer) {
                 deviceIdentity = runCatching {
                     appContainer.getOrCreateDeviceIdentity()
                 }.getOrNull()
             }
+            val parentsCareCoordinator = remember(deviceIdentity, profileName, appContainer) {
+                deviceIdentity?.takeIf { profileName.isNotBlank() }?.let { identity ->
+                    ParentsCareCoordinator(
+                        context = context,
+                        identity = identity,
+                        profileName = profileName,
+                        parentsRepository = appContainer.parentsCareRepository,
+                        reminderRepository = appContainer.reminderRepository
+                    )
+                }
+            }
             ParentsCareScreen(
                 deviceIdentity = deviceIdentity,
                 profileName = profileName,
+                coordinator = parentsCareCoordinator,
                 onReloadCode = {
                     scope.launch {
                         runCatching { appContainer.refreshPairingCode() }
