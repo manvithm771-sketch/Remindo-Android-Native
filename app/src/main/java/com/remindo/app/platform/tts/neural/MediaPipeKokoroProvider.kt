@@ -7,9 +7,9 @@ import com.google.mediapipe.tasks.audio.texttospeech.TextToSpeechOptions
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
 import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 /**
  * MediaPipe adapter for the Kokoro 82M CPU/GPU-compatible LiteRT model.
@@ -27,7 +27,7 @@ class MediaPipeKokoroProvider(
         val model = modelStore.findInstalledModel(FileNaturalVoiceModelStore.KOKORO_82M_CPU)
             ?: return@withContext NaturalVoiceModelState.NotInstalled
 
-        return try {
+        try {
             val options = TextToSpeechOptions(
                 baseOptions = BaseOptions.builder()
                     .setModelAssetPath(model.absolutePath)
