@@ -54,7 +54,8 @@ class NearbyParentsCareTransport(
     private val client: ConnectionsClient = Nearby.getConnectionsClient(appContext)
     private val serviceId = "${appContext.packageName}.parentscare"
     private val localDisplayName = profileName.trim().ifBlank { "Remindo user" }.take(28)
-    private val localEndpointName = encodeEndpointName(identity, localDisplayName)
+    private val localEndpointName = encodeEndpointName(identity)
+    private val requestedPairingCodes = ConcurrentHashMap<String, String>()
     private val endpointDeviceIds = ConcurrentHashMap<String, String>()
     private val outgoingEndpoints = ConcurrentHashMap.newKeySet<String>()
     private val connectedEndpoints = ConcurrentHashMap.newKeySet<String>()
@@ -107,16 +108,10 @@ class NearbyParentsCareTransport(
                 _connectedEndpointIds.value = connectedEndpoints.toSet()
                 _status.value = "Nearby device connected"
                 if (outgoingEndpoints.contains(endpointId)) {
-                    val remoteDeviceId = endpointDeviceIds[endpointId].orEmpty()
                     sendMessage(endpointId, JSONObject()
-                        .put("type", "PAIR_REQUEST")
-                        .put("requestId", java.util.UUID.randomUUID().toString())
+                        .put("type", "PROFILE_LOOKUP")
                         .put("requesterDeviceId", identity.deviceId)
-                        .put("requesterPairingCode", identity.pairingCode)
-                        .put("requesterDisplayName", localDisplayName)
-                        .put("requestedRole", "CHILD")
-                        .put("createdAtMillis", System.currentTimeMillis())
-                        .put("targetDeviceId", remoteDeviceId))
+                        .put("targetCode", requestedPairingCodes[endpointId].orEmpty()))
                 }
             } else {
                 outgoingEndpoints.remove(endpointId)
@@ -183,6 +178,7 @@ class NearbyParentsCareTransport(
             return
         }
         outgoingEndpoints += peer.endpointId
+        requestedPairingCodes[peer.endpointId] = pairingCode.trim().uppercase()
         client.requestConnection(localEndpointName, peer.endpointId, lifecycleCallback)
             .addOnFailureListener {
                 outgoingEndpoints.remove(peer.endpointId)
@@ -232,6 +228,7 @@ class NearbyParentsCareTransport(
         client.stopAllEndpoints()
         connectedEndpoints.clear()
         outgoingEndpoints.clear()
+        requestedPairingCodes.clear()
         endpointDeviceIds.clear()
         _connectedEndpointIds.value = emptySet()
         _connectionPrompt.value = null
@@ -239,19 +236,16 @@ class NearbyParentsCareTransport(
         _status.value = "Not connected"
     }
 
-    private fun encodeEndpointName(identity: DeviceIdentity, name: String): String {
-        val safeName = name.trim().replace("|", " ").take(28).ifBlank { "Remindo user" }
-        return "RMD|${identity.pairingCode}|${identity.deviceId}|$safeName"
-    }
+    private fun encodeEndpointName(identity: DeviceIdentity): String =
+        "RMD|${identity.pairingCode}|${identity.deviceId}"
 
     private fun decodeEndpointName(endpointId: String, value: String): NearbyParentsCarePeer? {
-        val parts = value.split("|", limit = 4)
-        if (parts.size != 4 || parts[0] != "RMD") return null
+        val parts = value.split("|", limit = 3)
+        if (parts.size != 3 || parts[0] != "RMD") return null
         val code = parts[1]
         val deviceId = parts[2]
-        val name = parts[3]
-        if (code.length != 7 || deviceId.isBlank() || name.isBlank()) return null
+        if (code.length != 7 || deviceId.isBlank()) return null
         if (!code.all { it in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" }) return null
-        return NearbyParentsCarePeer(endpointId, deviceId, code, name)
+        return NearbyParentsCarePeer(endpointId, deviceId, code, "Remindo device")
     }
 }
