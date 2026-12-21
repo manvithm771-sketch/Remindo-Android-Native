@@ -36,7 +36,7 @@ android {
 
     defaultConfig {
         applicationId = "com.remindo.app"
-        minSdk = 23
+        minSdk = 26
         targetSdk = 35
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         versionCode = 1
