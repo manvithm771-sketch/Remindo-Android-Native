@@ -156,7 +156,7 @@ internal fun RemindoCalendarScreen(
                         Text(
                             text = monthTitle,
                             color = CalendarWhite,
-                            fontFamily = RemindoFonts.Fredoka,
+                            fontFamily = RemindoFonts.Sniglet,
                             fontSize = 21.sp,
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
@@ -182,7 +182,7 @@ internal fun RemindoCalendarScreen(
                                 text = day,
                                 modifier = Modifier.weight(1f),
                                 color = CalendarMuted,
-                                fontFamily = RemindoFonts.Fredoka,
+                                fontFamily = RemindoFonts.Sniglet,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 textAlign = TextAlign.Center
@@ -224,7 +224,7 @@ internal fun RemindoCalendarScreen(
                                             Text(
                                                 text = day.toString(),
                                                 color = if (selected) Color(0xFF18282A) else CalendarWhite,
-                                                fontFamily = RemindoFonts.Fredoka,
+                                                fontFamily = RemindoFonts.Sniglet,
                                                 fontSize = 15.sp,
                                                 fontWeight = if (selected || isToday) {
                                                     FontWeight.Bold
