@@ -156,7 +156,7 @@ class ReminderSpeechController(context: Context) {
             return speakWithAndroidFallback(spokenText, volumeAlreadyRaised = true)
         }
 
-        Log.i(TAG, "Generating Kokoro reminder speech; textLength=\${spokenText.length}")
+        Log.i(TAG, "Generating Kokoro reminder speech; textLength=${spokenText.length}")
         speechScope.launch(Dispatchers.IO) {
             try {
                 val audio = ReminderNaturalVoice.synthesize(spokenText)
@@ -185,7 +185,7 @@ class ReminderSpeechController(context: Context) {
             spokenText,
             TextToSpeech.QUEUE_FLUSH,
             null,
-            "remindo-reminder-\${System.currentTimeMillis()}"
+            "remindo-reminder-${System.currentTimeMillis()}"
         )
         if (result == TextToSpeech.ERROR) {
             Log.e(TAG, "Android TTS fallback rejected reminder announcement")
@@ -216,7 +216,7 @@ class ReminderSpeechController(context: Context) {
             }
             val maximum = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
             audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, maximum, 0)
-            Log.i(TAG, "Telecom audio mode=\${audioManager.mode}; raised media volume to $maximum")
+            Log.i(TAG, "Telecom audio mode=${audioManager.mode}; raised media volume to $maximum")
         } catch (error: Exception) {
             Log.w(TAG, "Could not raise in-call volume; using current phone volume", error)
         }
