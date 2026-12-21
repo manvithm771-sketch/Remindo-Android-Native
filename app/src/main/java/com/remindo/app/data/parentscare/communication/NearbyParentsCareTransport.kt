@@ -170,13 +170,18 @@ class NearbyParentsCareTransport(
 
     /** Connect to the nearby device whose currently advertised code matches the entry. */
     fun requestConnection(pairingCode: String) {
-        val peer = _peers.value.firstOrNull {
+        val matches = _peers.value.filter {
             it.pairingCode.equals(pairingCode.trim(), ignoreCase = true)
         }
-        if (peer == null) {
-            _status.value = "No nearby Remindo device is advertising that code"
+        if (matches.size != 1) {
+            _status.value = if (matches.isEmpty()) {
+                "No nearby Remindo device is advertising that code"
+            } else {
+                "Multiple nearby devices share that code. Ask one device to reload its code."
+            }
             return
         }
+        val peer = matches.single()
         outgoingEndpoints += peer.endpointId
         requestedPairingCodes[peer.endpointId] = pairingCode.trim().uppercase()
         client.requestConnection(localEndpointName, peer.endpointId, lifecycleCallback)
