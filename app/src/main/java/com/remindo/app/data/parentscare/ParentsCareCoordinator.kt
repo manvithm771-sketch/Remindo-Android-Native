@@ -58,6 +58,9 @@ class ParentsCareCoordinator(
     val familyMembers = _familyMembers.asStateFlow()
     private val _pendingPairing = MutableStateFlow<PendingFamilyPairing?>(null)
     val pendingPairing = _pendingPairing.asStateFlow()
+    private val _foundProfile = MutableStateFlow<NearbyParentsCarePeer?>(null)
+    val foundProfile = _foundProfile.asStateFlow()
+    private var requestedCode: String = ""
     private val _peers = transport.peers
     val peers = _peers
     private val _connectionPrompt = transport.connectionPrompt
@@ -81,7 +84,30 @@ class ParentsCareCoordinator(
 
     fun stopNearby() = transport.stop()
 
-    fun requestPairing(code: String) = transport.requestConnection(code)
+    fun requestPairing(code: String) {
+        requestedCode = code.trim().uppercase()
+        _foundProfile.value = null
+        transport.requestConnection(requestedCode)
+    }
+
+    /** Sends the pairing proposal only after the user confirms the securely returned profile name. */
+    fun confirmPairing() {
+        val peer = _foundProfile.value ?: return
+        transport.sendMessage(
+            peer.endpointId,
+            JSONObject()
+                .put("type", "PAIR_REQUEST")
+                .put("requestId", UUID.randomUUID().toString())
+                .put("requesterDeviceId", identity.deviceId)
+                .put("requesterPairingCode", identity.pairingCode)
+                .put("requesterDisplayName", profileName.trim().ifBlank { "Remindo user" })
+                .put("requestedRole", "CHILD")
+                .put("createdAtMillis", System.currentTimeMillis())
+                .put("targetDeviceId", peer.deviceId)
+        )
+        _status.value = "Pairing request sent to ${peer.displayName}"
+        _foundProfile.value = null
+    }
 
     fun acceptConnection(endpointId: String) = transport.acceptConnection(endpointId)
 
@@ -153,6 +179,34 @@ class ParentsCareCoordinator(
 
     private suspend fun handleMessage(endpointId: String, message: JSONObject) {
         when (message.optString("type")) {
+            "PROFILE_LOOKUP" -> {
+                val requesterId = message.optString("requesterDeviceId")
+                val targetCode = message.optString("targetCode")
+                if (requesterId.isBlank() || transport.remoteDeviceId(endpointId) != requesterId ||
+                    targetCode != identity.pairingCode) return
+                transport.sendMessage(
+                    endpointId,
+                    JSONObject()
+                        .put("type", "PROFILE_LOOKUP_RESULT")
+                        .put("deviceId", identity.deviceId)
+                        .put("pairingCode", identity.pairingCode)
+                        .put("profileName", currentProfileName())
+                )
+            }
+            "PROFILE_LOOKUP_RESULT" -> {
+                val deviceId = message.optString("deviceId")
+                val code = message.optString("pairingCode")
+                val name = message.optString("profileName").trim()
+                if (deviceId.isBlank() || name.isBlank() || code != requestedCode ||
+                    transport.remoteDeviceId(endpointId) != deviceId) return
+                _foundProfile.value = NearbyParentsCarePeer(
+                    endpointId = endpointId,
+                    deviceId = deviceId,
+                    pairingCode = code,
+                    displayName = name
+                )
+                _status.value = "Profile name verified over encrypted nearby connection"
+            }
             "PAIR_REQUEST" -> {
                 val request = PairingRequest(
                     requestId = message.optString("requestId"),
