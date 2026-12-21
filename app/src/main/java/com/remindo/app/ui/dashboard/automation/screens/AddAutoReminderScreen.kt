@@ -49,20 +49,20 @@ fun AddAutoReminderScreen(item:AutomationItem?,onBack:()->Unit,onSave:(Automatio
     Column(Modifier.fillMaxSize().background(AutoAddBg).padding(20.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
         Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()){
             IconButton(onClick=onBack){Text("←", color = AutoAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)}
-            Text(if(item==null)"Add Auto Reminder" else "Edit Auto Reminder",color=AutoAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+            Text(if(item==null)"Add Auto Reminder" else "Edit Auto Reminder",color=AutoAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka)
         }
-        Text("Reminder Name",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
-        OutlinedTextField(value=title,onValueChange={title=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("e.g. Morning walk")})
-        Text("Description",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
-        OutlinedTextField(value=details,onValueChange={details=it;error=null},modifier=Modifier.fillMaxWidth(),minLines=3,placeholder={Text("What should Remindo remind you about?")})
-        Text("Reminder Time",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
-        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
-        error?.let{Text(it,color=Color(0xFFB3261E))}
-        SwipeActionButton(label=if(item==null)"Add Auto Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFF23865C),knobContentColor=Color(0xFF23865C),delayMillis=1000L,onBegin={
+        Text("Reminder Name",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        OutlinedTextField(value=title,onValueChange={title=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("e.g. Morning walk",fontFamily=RemindoFonts.Sniglet)},textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
+        Text("Description",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        OutlinedTextField(value=details,onValueChange={details=it;error=null},modifier=Modifier.fillMaxWidth(),minLines=3,placeholder={Text("What should Remindo remind you about?",fontFamily=RemindoFonts.Sniglet)},textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
+        Text("Reminder Time",color=AutoAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
+        error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
+        SwipeActionButton(label=if(item==null)"Add Auto Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFF23865C),knobContentColor=Color(0xFF23865C),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val now=Calendar.getInstance();val chosen=(now.clone() as Calendar).apply{set(Calendar.HOUR_OF_DAY,hour);set(Calendar.MINUTE,minute);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}
             error=when{title.isBlank()->"Enter a reminder name.";details.isBlank()->"Enter a short description.";!hasTime->"Choose a reminder time.";chosen.timeInMillis<now.timeInMillis->"Choose a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=title.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="auto",subtitle=details.trim());true}else false
         },onComplete={pending?.let(onSave)})
-        if(item!=null) SwipeActionButton(label="Delete Auto Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,onComplete={onDelete(item.id)})
+        if(item!=null) SwipeActionButton(label="Delete Auto Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
     }
 }
