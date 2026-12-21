@@ -18,6 +18,7 @@ import com.remindo.app.features.weather.data.repository.WeatherRepositoryImpl
 import com.remindo.app.features.parentscare.data.repository.ParentsCareLocalRepository
 import com.remindo.app.features.parentscare.data.identity.SecurePairingCodeGenerator
 import com.remindo.app.domain.parentscare.usecase.GetOrCreateDeviceIdentity
+import com.remindo.app.domain.parentscare.usecase.RefreshPairingCode
 
 /** Single application composition root for the Room-backed native app. */
 class RemindoAppContainer(context: Context) {
@@ -34,9 +35,14 @@ class RemindoAppContainer(context: Context) {
     val weatherRepository = WeatherRepositoryImpl(database, weatherAlarmController)
     val profileRepository = ProfileRepositoryImpl(database)
     val parentsCareRepository = ParentsCareLocalRepository(appContext)
+    private val pairingCodeGenerator = SecurePairingCodeGenerator()
     val getOrCreateDeviceIdentity = GetOrCreateDeviceIdentity(
         repository = parentsCareRepository,
-        pairingCodeGenerator = SecurePairingCodeGenerator()
+        pairingCodeGenerator = pairingCodeGenerator
+    )
+    val refreshPairingCode = RefreshPairingCode(
+        repository = parentsCareRepository,
+        pairingCodeGenerator = pairingCodeGenerator
     )
 
     val reminderViewModelFactory = ReminderViewModelFactory(reminderRepository)
