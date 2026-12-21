@@ -1,6 +1,6 @@
 package com.remindo.app.platform.tts.neural
 
-/** Runtime/model availability; downloading is intentionally not part of this offline contract. */
+/** Runtime and local model availability for the offline neural voice feature. */
 sealed interface NaturalVoiceModelState {
     data object NotInstalled : NaturalVoiceModelState
     data object Checking : NaturalVoiceModelState
