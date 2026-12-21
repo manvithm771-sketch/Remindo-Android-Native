@@ -465,6 +465,7 @@ internal fun AutomationEditorScreen(
             TabletMealTimingSelector(
                 options = mealOptions,
                 selectedTiming = mealTiming,
+                fontFamily = RemindoFonts.Sniglet,
                 onSelectionChanged = { selected ->
                     mealTiming = selected
                     validation = null
