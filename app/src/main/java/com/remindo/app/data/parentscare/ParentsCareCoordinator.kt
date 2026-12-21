@@ -23,6 +23,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -162,6 +163,7 @@ class ParentsCareCoordinator(
                     createdAtMillis = message.optLong("createdAtMillis")
                 )
                 if (message.optString("targetDeviceId") != identity.deviceId ||
+                    transport.remoteDeviceId(endpointId) != request.requesterDeviceId ||
                     request.requesterDeviceId.isBlank() ||
                     request.requesterDeviceId == identity.deviceId ||
                     request.requesterPairingCode.length != 7 ||
@@ -185,7 +187,8 @@ class ParentsCareCoordinator(
             "PAIR_APPROVED" -> {
                 val parentId = message.optString("parentDeviceId")
                 val parentName = message.optString("parentDisplayName")
-                if (parentId.isBlank() || parentName.isBlank() || parentId == identity.deviceId) return
+                if (parentId.isBlank() || parentName.isBlank() || parentId == identity.deviceId ||
+                    transport.remoteDeviceId(endpointId) != parentId) return
                 parentsRepository.saveFamilyMember(
                     FamilyMember(
                         deviceId = parentId,
@@ -201,6 +204,7 @@ class ParentsCareCoordinator(
             }
             "REMINDER_TRANSFER" -> {
                 val transfer = message.toTransfer() ?: return
+                if (transport.remoteDeviceId(endpointId) != transfer.senderDeviceId) return
                 when (val result = reminderHandler.handle(transfer)) {
                     IncomingReminderResult.Accepted -> transport.sendMessage(
                         endpointId,
