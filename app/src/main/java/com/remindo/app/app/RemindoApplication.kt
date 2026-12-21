@@ -2,10 +2,6 @@ package com.remindo.app.app
 
 import android.app.Application
 import com.remindo.app.di.RemindoAppContainer
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Process-level application root.
@@ -21,10 +17,5 @@ class RemindoApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Create and persist this installation's identity on first app launch.
-        // The use case returns the existing identity on every later launch.
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            runCatching { appContainer.getOrCreateDeviceIdentity() }
-        }
     }
 }
