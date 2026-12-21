@@ -428,7 +428,7 @@ internal fun ParentsCareScreen(
 
         Spacer(Modifier.height(4.dp))
         Text(
-            "Nearby peer-to-peer • No Remindo server required • Both devices must be online to each other locally",
+            "Nearby peer-to-peer • No Remindo server or internet required • Keep both phones nearby",
             modifier = Modifier.fillMaxWidth(),
             color = ParentsCareInk.copy(alpha = 0.7f),
             fontFamily = RemindoFonts.Sniglet,
