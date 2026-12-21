@@ -208,6 +208,8 @@ class NearbyParentsCareTransport(
         }
     }
 
+    fun remoteDeviceId(endpointId: String): String? = endpointDeviceIds[endpointId]
+
     fun endpointIdForDevice(deviceId: String): String? = endpointDeviceIds.entries
         .firstOrNull { it.value == deviceId && it.key in connectedEndpoints }?.key
 
