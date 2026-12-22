@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
@@ -75,19 +76,14 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
                 }
             } else {
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                    items(entries, key={it.id}) { item ->
-                        Card(Modifier.fillMaxWidth().clickable { onEdit(item) }, shape=RoundedCornerShape(18.dp), colors=CardDefaults.cardColors(containerColor=Color(0xFFFFF4E2))) {
-                            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment=Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f), verticalArrangement=Arrangement.spacedBy(5.dp)) {
-                                    Text(item.title, color=TabletInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.Bold)
-                                    Text(item.mealTiming.ifBlank { "Every day" }, color=TabletInk.copy(alpha=.7f), style=MaterialTheme.typography.bodySmall)
-                                }
-                                Column(horizontalAlignment=Alignment.End) {
-                                    Text(String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute), color=TabletInk, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.App)
-                                    Text(if(item.enabled) "Active" else "Paused", color=TabletInk.copy(alpha=.65f), style=MaterialTheme.typography.labelSmall)
-                                }
-                            }
-                        }
+                    itemsIndexed(entries, key={_, item -> item.id}) { index, item ->
+                        BrushStrokeRow(
+                            index = index,
+                            title = item.title,
+                            subtitle = "${item.mealTiming.ifBlank { "Every day" }}\n${String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute)} · ${if (item.enabled) "Active" else "Paused"}",
+                            showSerialNumber = false,
+                            onClick = { onEdit(item) }
+                        )
                     }
                 }
             }
