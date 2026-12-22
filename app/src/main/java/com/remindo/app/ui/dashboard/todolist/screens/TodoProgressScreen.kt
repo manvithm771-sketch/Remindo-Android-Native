@@ -166,17 +166,14 @@ internal fun TodoProgressScreen(
 
             Spacer(Modifier.height(18.dp))
             Text(
-                "Weekly and Monthly Overview",
+                "Monthly Overview",
                 color = ProgressWhite,
                 fontFamily = RemindoFonts.Fredoka,
                 fontSize = 21.sp,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                ProgressPeriodCard("This Week", weekItems, Modifier.weight(1f))
-                ProgressPeriodCard("This Month", monthItems, Modifier.weight(1f))
-            }
+            ProgressPeriodCard("This Month", monthItems, Modifier.fillMaxWidth())
 
             Spacer(Modifier.height(20.dp))
             Text(
@@ -250,6 +247,7 @@ private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: M
             verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             Text(title, color = ProgressWhite, fontFamily = RemindoFonts.Sniglet, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            ProgressCount("Total Tasks", items.size, ProgressMint)
             ProgressCount("Completed", completed, ProgressGreen)
             ProgressCount("Missed", missed, ProgressRed)
             ProgressCount("Pending", pending, ProgressAmber)
