@@ -46,9 +46,9 @@ private val TodoBrushResources = intArrayOf(
     com.remindo.app.R.drawable.brush_3, // Dusty blue
     com.remindo.app.R.drawable.brush_1, // Golden yellow
     com.remindo.app.R.drawable.brush_4, // Sage green
-    com.remindo.app.R.drawable.brush_6, // Golden yellow
-    com.remindo.app.R.drawable.brush_7, // Coral
-    com.remindo.app.R.drawable.brush_8  // Dusty blue
+    com.remindo.app.R.drawable.brush_5, // Golden yellow
+    com.remindo.app.R.drawable.brush_6, // Coral
+    com.remindo.app.R.drawable.brush_7  // Dusty blue
 )
 
 internal enum class TodoCardStatus(val label: String, val tint: Color) {

@@ -35,9 +35,9 @@ private val BrushResources = intArrayOf(
     R.drawable.brush_3, // Dusty blue
     R.drawable.brush_1, // Golden yellow
     R.drawable.brush_4, // Sage green
-    R.drawable.brush_6, // Golden yellow
-    R.drawable.brush_7, // Coral
-    R.drawable.brush_8, // Dusty blue
+    R.drawable.brush_5, // Golden yellow
+    R.drawable.brush_6, // Coral
+    R.drawable.brush_7, // Dusty blue
 )
 
 private val CircleResources = intArrayOf(
