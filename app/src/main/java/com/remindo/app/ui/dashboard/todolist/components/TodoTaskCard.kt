@@ -232,7 +232,7 @@ internal fun TodoTaskCard(
                             text = item.title,
                             modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.titleMedium,
-                            fontFamily = RemindoFonts.Fredoka,
+                            fontFamily = RemindoFonts.Sniglet,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             color = Color(0xFF1E1916),
                             textDecoration = if (strikeThrough) androidx.compose.ui.text.style.TextDecoration.LineThrough else androidx.compose.ui.text.style.TextDecoration.None
@@ -263,7 +263,7 @@ internal fun TodoTaskCard(
                                     Text(
                                         text = SimpleDateFormat("h:mm a", Locale.US).format(Date(displayTimestamp)),
                                         style = MaterialTheme.typography.labelSmall,
-                                        fontFamily = RemindoFonts.App,
+                                        fontFamily = RemindoFonts.Sniglet,
                                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                                         color = Color(0xFF1E1916)
                                     )
