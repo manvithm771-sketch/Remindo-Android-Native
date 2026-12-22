@@ -73,7 +73,7 @@ internal fun ReminderDetailsScreen(
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                fontFamily = RemindoFonts.Fredoka
+                fontFamily = RemindoFonts.Sniglet
             )
             IconButton(
                 onClick = onBack,
@@ -100,13 +100,13 @@ internal fun ReminderDetailsScreen(
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                fontFamily = RemindoFonts.Fredoka
+                fontFamily = RemindoFonts.Sniglet
             )
             Text(
                 text = timeLabel,
                 color = DetailInk,
                 style = MaterialTheme.typography.titleMedium,
-                fontFamily = RemindoFonts.Fredoka
+                fontFamily = RemindoFonts.Sniglet
             )
         }
 
@@ -126,13 +126,13 @@ internal fun ReminderDetailsScreen(
                         color = DetailMuted,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = RemindoFonts.Fredoka
+                        fontFamily = RemindoFonts.Sniglet
                     )
                     Text(
                         text = item.description.ifBlank { "No description added." },
                         color = DetailInk,
                         style = MaterialTheme.typography.bodyLarge,
-                        fontFamily = RemindoFonts.Fredoka
+                        fontFamily = RemindoFonts.Sniglet
                     )
                 }
                 Spacer(
@@ -163,7 +163,7 @@ internal fun ReminderDetailsScreen(
                     trackColor = Color(0xFFF97316),
                     knobContentColor = Color(0xFFF97316),
                     delayMillis = 150L,
-                    labelFontFamily = RemindoFonts.Fredoka,
+                    labelFontFamily = RemindoFonts.Sniglet,
                     onComplete = { onEdit(item) }
                 )
             }
@@ -176,7 +176,7 @@ internal fun ReminderDetailsScreen(
             trackColor = DetailDanger,
             knobContentColor = DetailDanger,
             delayMillis = 2_000L,
-            labelFontFamily = RemindoFonts.Fredoka,
+            labelFontFamily = RemindoFonts.Sniglet,
             onComplete = { onDelete(item.id) }
         )
     }
@@ -194,14 +194,14 @@ private fun DetailValue(
             color = DetailMuted,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            fontFamily = RemindoFonts.Fredoka
+            fontFamily = RemindoFonts.Sniglet
         )
         Text(
             text = value,
             color = DetailInk,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium,
-            fontFamily = RemindoFonts.Fredoka
+            fontFamily = RemindoFonts.Sniglet
         )
     }
 }
