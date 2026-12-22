@@ -35,10 +35,10 @@ import java.util.Date
 import java.util.Locale
 
 private val DetailPaper = Color(0xFFFADFB6)
-private val DetailInk = Color(0xFF19191D)
-private val DetailMuted = Color(0xFF7E7E86)
-private val DetailCard = Color(0xFFF3E9D9)
-private val DetailBorder = Color(0xFFE5E4EA)
+private val DetailInk = Color(0xFFEEE9D8)
+private val DetailMuted = Color(0xFFB7DDBB)
+private val DetailCard = Color(0xFF183D29)
+private val DetailBorder = Color(0xFFB8B19A)
 private val DetailDanger = Color(0xFFDC2626)
 
 @Composable
@@ -112,12 +112,12 @@ internal fun ReminderDetailsScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = DetailCard),
             border = BorderStroke(1.dp, DetailBorder)
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 22.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
