@@ -53,7 +53,7 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
             IconButton(onClick=onBack, modifier=Modifier.align(Alignment.CenterStart)){
                 Text("←", color = TabletAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
-            Text(if(item==null) "Add Tablet Reminder" else "Edit Tablet Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Sniglet)
+            Text("Tablets", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Sniglet)
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name", fontFamily=RemindoFonts.Sniglet)}, textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
