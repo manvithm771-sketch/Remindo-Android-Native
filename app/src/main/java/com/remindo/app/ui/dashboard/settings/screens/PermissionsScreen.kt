@@ -69,7 +69,7 @@ fun PermissionsScreen() {
         ) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
                 Text("←", color = Color.White, fontFamily = RemindoFonts.App, fontSize = 28.sp, modifier = Modifier.align(Alignment.CenterStart).size(28.dp).clickable { backDispatcher?.onBackPressed() })
-                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
+                Text("Permissions", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Fredoka)
             }
             Column(
                 Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 28.dp),
