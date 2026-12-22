@@ -13,13 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -73,20 +69,7 @@ fun HydrationScreen(
                 fontWeight = FontWeight.Bold,
                 fontFamily = RemindoFonts.Fredoka
             )
-            Text(
-                "DAILY",
-                color = HydrationInk.copy(alpha = 0.65f),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold
-            )
         }
-
-        Text(
-            "Your daily water reminders",
-            color = HydrationInk.copy(alpha = 0.72f),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(start = 12.dp, top = 4.dp, bottom = 16.dp)
-        )
 
         when (val result = state.automations) {
             RemindoUiState.Loading -> Text("Loading hydration reminders…", color = HydrationInk)
@@ -99,15 +82,6 @@ fun HydrationScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text("No hydration reminders", color = HydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            "Add a quantity and time to create your first daily water reminder.",
-                            color = HydrationInk.copy(alpha = 0.7f),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(top = 8.dp, bottom = 18.dp)
-                        )
-                        androidx.compose.material3.Button(onClick = onAddHydrationReminder) {
-                            Text("Add Hydration Reminder")
-                        }
                     }
                 } else {
                     LazyColumn(
@@ -150,15 +124,6 @@ fun HydrationScreen(
                     }
                 }
             }
-        }
-
-        FloatingActionButton(
-            onClick = onAddHydrationReminder,
-            modifier = Modifier.align(Alignment.End).padding(top = 12.dp),
-            containerColor = HydrationInk,
-            contentColor = HydrationPaper
-        ) {
-            Icon(Icons.Default.Add, contentDescription = "Add hydration reminder")
         }
     }
 }
