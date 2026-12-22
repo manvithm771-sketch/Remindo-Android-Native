@@ -190,10 +190,10 @@ internal fun AutomationScreen(
                     ) {
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
+                        val tabletImage = ImageBitmap.imageResource(R.drawable.tablet_icon)
                         Canvas(
                             modifier = Modifier.size(width = 105.dp, height = 76.dp)
                         ) {
-                            val tabletImage = ImageBitmap.imageResource(R.drawable.tablet_icon)
                             drawImage(
                                 image = tabletImage,
                                 dstSize = IntSize(size.width.toInt(), size.height.toInt()),
