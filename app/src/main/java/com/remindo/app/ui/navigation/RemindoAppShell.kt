@@ -144,9 +144,12 @@ fun RemindoAppShell(
                                     Text(
                                         text = destination.navigationLabel,
                                         color = if (selected) BottomBrown else BottomText,
-                                        fontSize = 11.5.sp,
-                                        lineHeight = 14.sp,
-                                        fontFamily = RemindoFonts.Sniglet
+                                        style = androidx.compose.ui.text.TextStyle(
+                                            fontFamily = RemindoFonts.Sniglet,
+                                            fontWeight = androidx.compose.ui.text.font.FontWeight.Normal,
+                                            fontSize = 11.5.sp,
+                                            lineHeight = 14.sp
+                                        )
                                     )
                                 }
                             }
