@@ -115,17 +115,11 @@ fun AddHydrationReminderScreen(
                     set(Calendar.SECOND, 0)
                     set(Calendar.MILLISECOND, 0)
                 }
-                val selected = (now.clone() as Calendar).apply {
-                    set(Calendar.HOUR_OF_DAY, hour)
-                    set(Calendar.MINUTE, minute)
-                    set(Calendar.SECOND, 0)
-                    set(Calendar.MILLISECOND, 0)
-                }
+                val selectedMillis = combineCalendarDateAndTime(selectedDate, hour, minute)
                 validation = when {
                     quantity.isBlank() -> "Choose a water quantity."
                     !hasTime -> "Choose a reminder time."
-                    selected.timeInMillis >= currentMinute.timeInMillis &&
-                        selected.timeInMillis < currentMinute.timeInMillis + 60_000L ->
+                    selectedMillis < currentMinute.timeInMillis + 60_000L ->
                         "Choose a time in the next minute or later."
                     else -> null
                 }
