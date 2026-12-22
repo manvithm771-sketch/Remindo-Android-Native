@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.common.designsystem.theme.RemindoFonts
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import java.text.SimpleDateFormat
@@ -102,38 +103,20 @@ fun HydrationScreen(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(records, key = { it.id }) { item ->
-                            Card(
-                                modifier = Modifier.fillMaxWidth().clickable { onEditHydrationReminder(item) },
-                                shape = RoundedCornerShape(18.dp),
-                                colors = CardDefaults.cardColors(containerColor = HydrationCard),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 17.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(item.title, color = HydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                        Text("Every day", color = HydrationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.bodySmall)
-                                    }
-                                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                        Text(
-                                            SimpleDateFormat("hh:mm a", Locale.getDefault()).format(
-                                                java.util.Calendar.getInstance().apply {
-                                                    set(java.util.Calendar.HOUR_OF_DAY, item.hour)
-                                                    set(java.util.Calendar.MINUTE, item.minute)
-                                                }.time
-                                            ),
-                                            color = HydrationInk,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            fontFamily = RemindoFonts.App
-                                        )
-                                        Text(if (item.enabled) "Active" else "Paused", color = HydrationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.labelSmall)
-                                    }
-                                }
-                            }
+                        itemsIndexed(records, key = { _, item -> item.id }) { index, item ->
+                            val timeLabel = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(
+                                java.util.Calendar.getInstance().apply {
+                                    set(java.util.Calendar.HOUR_OF_DAY, item.hour)
+                                    set(java.util.Calendar.MINUTE, item.minute)
+                                }.time
+                            )
+                            BrushStrokeRow(
+                                index = index,
+                                title = item.title,
+                                subtitle = "Every day\n$timeLabel · ${if (item.enabled) "Active" else "Paused"}",
+                                showSerialNumber = false,
+                                onClick = { onEditHydrationReminder(item) }
+                            )
                         }
                     }
                 }
