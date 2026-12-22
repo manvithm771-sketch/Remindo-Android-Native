@@ -27,13 +27,16 @@ object AutomationAlarmScheduler {
         )
 
         val now = Calendar.getInstance()
-        val next = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, item.hour)
-            set(Calendar.MINUTE, item.minute)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-            if (!after(now)) add(Calendar.DAY_OF_YEAR, 1)
-        }
+        val next = item.startAt
+            ?.takeIf { it > now.timeInMillis }
+            ?.let { startAt -> Calendar.getInstance().apply { timeInMillis = startAt } }
+            ?: Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, item.hour)
+                set(Calendar.MINUTE, item.minute)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+                if (!after(now)) add(Calendar.DAY_OF_YEAR, 1)
+            }
         try {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&
                 alarmManager.canScheduleExactAlarms()
