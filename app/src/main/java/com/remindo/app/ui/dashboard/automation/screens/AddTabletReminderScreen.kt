@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.remindo.app.common.designsystem.components.CalendarDateField
+import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
@@ -41,6 +43,7 @@ private val TabletAddInk=Color(0xFF302216)
 @Composable
 fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(AutomationItem)->Unit, onDelete:(String)->Unit) {
     var name by remember(item?.id){ mutableStateOf(item?.title.orEmpty()) }
+    var selectedDate by remember(item?.id){ mutableStateOf(item?.startAt ?: System.currentTimeMillis()) }
     var hour by remember(item?.id){ mutableStateOf(item?.hour ?: 7) }
     var minute by remember(item?.id){ mutableStateOf(item?.minute ?: 0) }
     var hasTime by remember(item?.id){ mutableStateOf(item!=null) }
@@ -57,14 +60,16 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name", fontFamily=RemindoFonts.Sniglet)}, textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
+        Text("Date", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
+        CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Reminder Time", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
-        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
+        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
         if(options.isNotEmpty()) TabletMealTimingSelector(options=options,selectedTiming=meal,fontFamily=RemindoFonts.Sniglet,onSelectionChanged={meal=it;error=null})
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Tablet Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
-            val now=Calendar.getInstance(); val chosen=(now.clone() as Calendar).apply{set(Calendar.HOUR_OF_DAY,hour);set(Calendar.MINUTE,minute);set(Calendar.SECOND,0);set(Calendar.MILLISECOND,0)}
-            error=when {name.isBlank()->"Enter tablet name.";!hasTime->"Choose a reminder time.";options.isNotEmpty()&&meal !in options->"Choose before or after meal timing.";chosen.timeInMillis<now.timeInMillis->"Choose a future time." ;else->null}
-            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=name.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="tablets",mealTiming=meal);true}else false
+            val now=Calendar.getInstance(); val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
+            error=when {name.isBlank()->"Enter tablet name.";!hasTime->"Choose a reminder time.";options.isNotEmpty()&&meal !in options->"Choose before or after meal timing.";chosenMillis<now.timeInMillis->"Choose a future time." ;else->null}
+            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=name.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="tablets",mealTiming=meal,startAt=chosenMillis);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Tablet Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
     }
