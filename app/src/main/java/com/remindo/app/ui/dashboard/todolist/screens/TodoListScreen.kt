@@ -77,7 +77,7 @@ internal fun TodoListScreen(
                 color = TodoInk,
                 fontSize = 32.sp,
                 lineHeight = 38.sp,
-                fontFamily = RemindoFonts.Sniglet,
+                fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.8).sp
             )
