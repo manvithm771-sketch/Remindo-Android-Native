@@ -73,7 +73,7 @@ internal fun ReminderDetailsScreen(
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                fontFamily = RemindoFonts.Sniglet
+                fontFamily = RemindoFonts.Fredoka
             )
             IconButton(
                 onClick = onBack,
