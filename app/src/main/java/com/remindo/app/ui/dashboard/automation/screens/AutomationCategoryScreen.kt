@@ -3,6 +3,7 @@ package com.remindo.app.features.automation.presentation
 import androidx.compose.ui.unit.sp
 
 import com.remindo.app.common.designsystem.theme.RemindoFonts
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -99,31 +100,19 @@ internal fun AutomationCategoryScreen(
                         modifier = Modifier.fillMaxSize().weight(1f).padding(top = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(records, key = { it.id }) { item ->
-                            Card(
-                                modifier = Modifier.fillMaxWidth().clickable { onEdit(item) },
-                                shape = RoundedCornerShape(16.dp),
-                                colors = CardDefaults.cardColors(containerColor = Color(0xFFF7FBF9))
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 15.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(item.title, color = AutomationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                        val detail = when {
-                                            category == "tablets" && item.mealTiming.isNotBlank() -> item.mealTiming
-                                            category == "auto" && item.subtitle.isNotBlank() -> item.subtitle
-                                            else -> "Every day"
-                                        }
-                                        Text(detail, color = AutomationInk.copy(alpha = 0.68f), style = MaterialTheme.typography.bodySmall)
-                                    }
-                                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                        Text(formatAutomationTime(item.hour, item.minute), color = AutomationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.App)
-                                        Text(if (item.enabled) "Active" else "Paused", color = AutomationInk.copy(alpha = 0.65f), style = MaterialTheme.typography.labelSmall)
-                                    }
-                                }
+                        itemsIndexed(records, key = { _, item -> item.id }) { index, item ->
+                            val detail = when {
+                                category == "tablets" && item.mealTiming.isNotBlank() -> item.mealTiming
+                                category == "auto" && item.subtitle.isNotBlank() -> item.subtitle
+                                else -> "Every day"
                             }
+                            BrushStrokeRow(
+                                index = index,
+                                title = item.title,
+                                subtitle = "$detail\n${formatAutomationTime(item.hour, item.minute)} · ${if (item.enabled) "Active" else "Paused"}",
+                                showSerialNumber = false,
+                                onClick = { onEdit(item) }
+                            )
                         }
                     }
                 }
