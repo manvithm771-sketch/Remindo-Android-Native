@@ -73,7 +73,7 @@ internal fun ReminderDetailsScreen(
                 color = DetailInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                fontFamily = RemindoFonts.Sniglet
+                fontFamily = RemindoFonts.Fredoka
             )
             IconButton(
                 onClick = onBack,
@@ -156,18 +156,19 @@ internal fun ReminderDetailsScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                SwipeActionButton(
-                    label = "Edit Reminder",
-                    activeLabel = "Opening...",
-                    doneLabel = "Opening...",
-                    trackColor = Color(0xFFF97316),
-                    knobContentColor = Color(0xFFF97316),
-                    delayMillis = 150L,
-                    labelFontFamily = RemindoFonts.Sniglet,
-                    onComplete = { onEdit(item) }
-                )
             }
         }
+
+        SwipeActionButton(
+            label = "Edit Reminder",
+            activeLabel = "Opening...",
+            doneLabel = "Opening...",
+            trackColor = Color(0xFFF97316),
+            knobContentColor = Color(0xFFF97316),
+            delayMillis = 150L,
+            labelFontFamily = RemindoFonts.Sniglet,
+            onComplete = { onEdit(item) }
+        )
 
         SwipeActionButton(
             label = "Delete Reminder",
