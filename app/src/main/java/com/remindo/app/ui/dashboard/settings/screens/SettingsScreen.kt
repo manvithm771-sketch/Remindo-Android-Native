@@ -352,7 +352,7 @@ fun SettingsScreen(
                 color = Color.White,
                 fontSize = 30.sp,
                 lineHeight = 38.sp,
-                fontFamily = RemindoFonts.Sniglet,
+                fontFamily = RemindoFonts.Fredoka,
                 modifier = Modifier.padding(top = 10.dp, bottom = 48.dp)
             )
 
