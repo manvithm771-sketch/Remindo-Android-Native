@@ -100,7 +100,7 @@ private fun FeedbackCard(icon: ImageVector, title: String, background: Color, on
             fontSize = 18.sp,
             lineHeight = 23.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = RemindoFonts.Fredoka
+            fontFamily = RemindoFonts.Sniglet
         )
     }
 }
