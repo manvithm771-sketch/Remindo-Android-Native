@@ -30,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.remindo.app.common.designsystem.components.CalendarDateField
+import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
@@ -49,6 +51,7 @@ fun AddHydrationReminderScreen(
     var quantity by remember(item?.id) {
         mutableStateOf(item?.title.orEmpty().ifBlank { item?.subtitle.orEmpty() })
     }
+    var selectedDate by remember(item?.id) { mutableStateOf(item?.startAt ?: System.currentTimeMillis()) }
     var hour by remember(item?.id) { mutableStateOf(item?.hour ?: 7) }
     var minute by remember(item?.id) { mutableStateOf(item?.minute ?: 0) }
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
@@ -74,11 +77,16 @@ fun AddHydrationReminderScreen(
         Text("Water Quantity", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         HydrationQuantityField(value = quantity, onChange = { quantity = it; validation = null })
 
+        Text("Date", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        CalendarDateField(selectedDateMillis = selectedDate, onDateSelected = { selectedDate = it; validation = null })
+
         Text("Reminder Time", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Timewheel(
             hour24 = hour,
             minute = minute,
             isEmpty = !hasTime,
+            selectedDateMillis = selectedDate,
+            allowPastTime = false,
             onChange = { h, m ->
                 hour = h
                 minute = m
@@ -135,7 +143,7 @@ fun AddHydrationReminderScreen(
                         subtitle = "",
                         mealTiming = "",
                         days = emptyList(),
-                        startAt = item?.startAt
+                        startAt = selectedMillis
                     )
                     true
                 } else {
