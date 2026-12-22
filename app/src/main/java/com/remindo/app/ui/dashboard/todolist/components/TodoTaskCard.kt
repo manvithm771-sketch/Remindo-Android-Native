@@ -134,7 +134,6 @@ internal fun TodoTaskCard(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .offset { IntOffset(cardOffsetPx.roundToInt(), 0) }
                 .then(
                     if (enableSwipe) {
                         Modifier.pointerInput(item.id, isFuture, futureSwipeDirection) {
@@ -175,12 +174,14 @@ internal fun TodoTaskCard(
                     } else Modifier
                 ),
             shape = cardShape,
-            color = baseColor,
+            color = Color.Transparent,
             border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF471700))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .offset { IntOffset(cardOffsetPx.roundToInt(), 0) }
+                    .background(baseColor, cardShape)
                     .padding(horizontal = 12.dp, vertical = 9.dp)
             ) {
                 Canvas(modifier = Modifier.matchParentSize()) {
