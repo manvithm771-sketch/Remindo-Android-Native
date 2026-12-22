@@ -3,6 +3,7 @@ package com.remindo.app.app.navigation
 import com.remindo.app.core.navigation.RemindoDestination
 
 import android.content.Context
+import android.widget.Toast
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.material3.Text
@@ -209,12 +210,16 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                     }
                 },
                 onOpenPage = { page ->
-                    val destination = when (page) {
-                        "faq" -> RemindoDestination.SettingsFaq
-                        "privacy" -> RemindoDestination.SettingsPrivacy
-                        else -> RemindoDestination.SettingsFeatureRequest
+                    if (page == "voice") {
+                        Toast.makeText(context, "Coming soon", Toast.LENGTH_SHORT).show()
+                    } else {
+                        val destination = when (page) {
+                            "faq" -> RemindoDestination.SettingsFaq
+                            "privacy" -> RemindoDestination.SettingsPrivacy
+                            else -> RemindoDestination.SettingsFeatureRequest
+                        }
+                        navController.navigate(destination.route)
                     }
-                    navController.navigate(destination.route)
                 }
             )
         }
