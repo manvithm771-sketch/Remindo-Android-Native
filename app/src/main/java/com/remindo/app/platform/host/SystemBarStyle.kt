@@ -54,22 +54,24 @@ internal fun ApplyNavigationBarStyle(route: String?) {
         route == RemindoDestination.SettingsPermissions.route ||
         route == RemindoDestination.ReminderCalendar.route ||
         route == RemindoDestination.TodoCalendar.route
-    val drawsBehindReminderNavigationBar = route == RemindoDestination.Reminders.route
+    val drawsBehindDashboardNavigationBar =
+        route == RemindoDestination.Reminders.route ||
+            route == RemindoDestination.Todo.route
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
-        if (drawsBehindReminderNavigationBar) {
+        if (drawsBehindDashboardNavigationBar) {
             // Let the Reminder page paper continue beneath the Android navigation area.
             WindowCompat.setDecorFitsSystemWindows(window, false)
         }
         window.navigationBarColor =
-            if (drawsBehindSystemBars || drawsBehindReminderNavigationBar) {
+            if (drawsBehindSystemBars || drawsBehindDashboardNavigationBar) {
                 android.graphics.Color.TRANSPARENT
             } else style.color
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars =
             if (drawsBehindSystemBars) false else style.useDarkIcons
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            (drawsBehindSystemBars || drawsBehindReminderNavigationBar)
+            (drawsBehindSystemBars || drawsBehindDashboardNavigationBar)
         ) {
             window.isNavigationBarContrastEnforced = false
         }
