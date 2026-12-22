@@ -157,8 +157,9 @@ internal fun TodoProgressScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
-                        ProgressCount("Completed", completed.size, ProgressGreen)
+                        ProgressCount("Total Tasks", all.size, ProgressMint)
                         ProgressCount("Missed", missed.size, ProgressRed)
+                        ProgressCount("Completed", completed.size, ProgressGreen)
                     }
                 }
             }
