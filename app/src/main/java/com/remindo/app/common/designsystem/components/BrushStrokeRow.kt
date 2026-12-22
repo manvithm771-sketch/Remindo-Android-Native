@@ -62,7 +62,7 @@ fun BrushStrokeRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
-    titleFontFamily: FontFamily = RemindoFonts.Fredoka
+    titleFontFamily: FontFamily = RemindoFonts.Sniglet
 ) {
     val assetIndex = ((index % BrushResources.size) + BrushResources.size) % BrushResources.size
 
@@ -91,7 +91,7 @@ fun BrushStrokeRow(
                         Text(
                             text = (index + 1).toString(),
                             color = BrushRowInk,
-                            fontFamily = RemindoFonts.App,
+                            fontFamily = RemindoFonts.Sniglet,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -129,7 +129,7 @@ fun BrushStrokeRow(
                     Text(
                         text = subtitle,
                         color = BrushRowInk.copy(alpha = 0.85f),
-                        fontFamily = RemindoFonts.App,
+                        fontFamily = RemindoFonts.Sniglet,
                         fontSize = 13.5.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.Medium,
@@ -149,6 +149,7 @@ fun BrushStrokeRow(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                         color = Color(0xFF6A4A2A),
                         fontSize = 11.sp,
+                        fontFamily = RemindoFonts.Sniglet,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
