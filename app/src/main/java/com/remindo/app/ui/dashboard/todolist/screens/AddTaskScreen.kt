@@ -122,7 +122,8 @@ internal fun AddTaskScreen(
             value = title,
             onValueChange = { title = it; titleError = false },
             modifier = Modifier.fillMaxWidth().height(104.dp),
-            placeholder = { Text("e.g. Buy groceries", fontSize = 16.sp) },
+            placeholder = { Text("e.g. Buy groceries", fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet) },
+            textStyle = androidx.compose.ui.text.TextStyle(fontFamily = RemindoFonts.Sniglet),
             minLines = 3,
             shape = AddTaskFieldShape,
             colors = fieldColors
@@ -155,7 +156,8 @@ internal fun AddTaskScreen(
                 Text(
                     todoDisplayDate(todoLocalNoonFromUtcDate(selectedDateUtc)),
                     color = AddTaskInk,
-                    fontSize = 15.sp
+                    fontSize = 15.sp,
+                    fontFamily = RemindoFonts.Sniglet
                 )
             }
         }
@@ -186,6 +188,7 @@ internal fun AddTaskScreen(
             emptyText = "",
             fieldShape = AddTaskFieldShape,
             fieldBorderColor = AddTaskInk,
+            fieldFontFamily = RemindoFonts.Sniglet,
             onChange = { hour, minute ->
                 selectedHour = hour
                 selectedMinute = minute
