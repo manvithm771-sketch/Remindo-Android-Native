@@ -152,6 +152,7 @@ internal fun TodoListScreen(
                             color = TodoInk,
                             fontSize = 18.sp,
                             lineHeight = 24.sp,
+                            fontFamily = RemindoFonts.Sniglet,
                             fontWeight = FontWeight.Bold
                         )
                     } else {
