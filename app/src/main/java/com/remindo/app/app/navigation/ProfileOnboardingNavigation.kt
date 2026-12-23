@@ -119,14 +119,22 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                 is RemindoUiState.Success -> RemindoUiState.Success(Unit)
             }
             when (val loadedProfile = profileState.profile) {
+                // Never render the Create Account form while the saved profile is
+                // still loading. Showing it during this brief window caused the
+                // form to flash on every cold app launch for existing users.
+                RemindoUiState.Loading -> OnboardingGateScreen(
+                    accountLoadState = RemindoUiState.Loading,
+                    permissionCheckAvailable = permissionHost != null,
+                    onRetry = profileViewModel::loadProfile
+                )
                 is RemindoUiState.Error -> OnboardingGateScreen(
                     accountLoadState = accountLoadState,
                     permissionCheckAvailable = permissionHost != null,
                     onRetry = profileViewModel::loadProfile
                 )
-                else -> {
-                    val profile = (loadedProfile as? RemindoUiState.Success)?.data
-                    if (loadedProfile is RemindoUiState.Loading || profile == null || profile.city.isBlank()) {
+                is RemindoUiState.Success -> {
+                    val profile = loadedProfile.data
+                    if (profile == null || profile.city.isBlank()) {
                         AccountSetupScreen(
                             viewModel = profileViewModel,
                             isEditing = profile != null,
