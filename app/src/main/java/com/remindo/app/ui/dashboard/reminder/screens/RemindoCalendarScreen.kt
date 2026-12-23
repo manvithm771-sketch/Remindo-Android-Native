@@ -150,7 +150,7 @@ internal fun RemindoCalendarScreen(
                         },
                         onDragCancel = { totalDrag = 0f }
                     )
-                } },
+                },
                 shape = RoundedCornerShape(32.dp),
                 color = CalendarPanel,
                 tonalElevation = 0.dp,
