@@ -437,8 +437,6 @@ fun SettingsScreen(
                 SettingsMenuRow("Feature Request & Issues", Icons.Outlined.AddComment) {
                     onOpenPage("feature-issue")
                 }
-                SettingsMenuDivider()
-                SettingsMenuRow("Privacy Policy", Icons.Outlined.Lock) { onOpenPage("privacy") }
             }
             Spacer(Modifier.height(22.dp))
         }
