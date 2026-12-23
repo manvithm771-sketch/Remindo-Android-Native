@@ -73,9 +73,9 @@ fun RemindoAppShell(
         Scaffold(
             containerColor = when {
                 currentRoute == RemindoDestination.ReminderEditor.route -> DashboardPaper
-                selectedDashboard == RemindoDestination.Profile -> Color.Transparent
-                selectedDashboard == RemindoDestination.Reminders ||
-                    selectedDashboard == RemindoDestination.Automation ||
+                selectedDashboard == RemindoDestination.Profile ||
+                    selectedDashboard == RemindoDestination.Reminders -> Color.Transparent
+                selectedDashboard == RemindoDestination.Automation ||
                     selectedDashboard == RemindoDestination.Todo -> DashboardPaper
                 else -> Color.Transparent
             },
@@ -190,7 +190,8 @@ fun RemindoAppShell(
             RemindoNavHost(
                 navController = navController,
                 appContainer = appContainer,
-                modifier = if (currentRoute == RemindoDestination.Profile.route ||
+                modifier = if (currentRoute == RemindoDestination.Reminders.route ||
+                    currentRoute == RemindoDestination.Profile.route ||
                     currentRoute == RemindoDestination.SettingsFaq.route ||
                     currentRoute == RemindoDestination.SettingsPermissions.route ||
                     currentRoute == RemindoDestination.SettingsFeatureRequest.route ||
