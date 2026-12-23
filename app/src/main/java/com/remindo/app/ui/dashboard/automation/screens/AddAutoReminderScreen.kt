@@ -64,8 +64,9 @@ fun AddAutoReminderScreen(item:AutomationItem?,onBack:()->Unit,onSave:(Automatio
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Auto Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFF23865C),knobContentColor=Color(0xFF23865C),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
-            val now=Calendar.getInstance();val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
-            error=when{title.isBlank()->"Enter a reminder name.";details.isBlank()->"Enter a short description.";!hasTime->"Choose a reminder time.";chosenMillis<now.timeInMillis->"Choose a future time.";else->null}
+            val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
+            val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
+            error=when{title.isBlank()->"Enter a reminder name.";details.isBlank()->"Enter a short description.";!hasTime->"Choose a reminder time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=title.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="auto",subtitle=details.trim(),startAt=chosenMillis);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Auto Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
