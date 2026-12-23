@@ -3,6 +3,7 @@ package com.remindo.app.features.todo.presentation
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -129,7 +130,25 @@ internal fun TodoCalendarScreen(
             Spacer(Modifier.height(8.dp))
 
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().pointerInput(displayedMonth) {
+                    var totalDrag = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { change, dragAmount ->
+                            change.consume()
+                            totalDrag += dragAmount
+                        },
+                        onDragEnd = {
+                            if (totalDrag > 60f || totalDrag < -60f) {
+                                displayedMonth = Calendar.getInstance().apply {
+                                    timeInMillis = displayedMonth
+                                    add(Calendar.MONTH, if (totalDrag > 0f) -1 else 1)
+                                }.timeInMillis
+                            }
+                            totalDrag = 0f
+                        },
+                        onDragCancel = { totalDrag = 0f }
+                    )
+                },
                 shape = RoundedCornerShape(32.dp),
                 color = TodoCalendarPanel,
                 tonalElevation = 0.dp,
@@ -141,38 +160,14 @@ internal fun TodoCalendarScreen(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TodoMonthArrow(
-                            icon = Icons.Default.ChevronLeft,
-                            description = "Previous month",
-                            onClick = {
-                                displayedMonth = Calendar.getInstance().apply {
-                                    timeInMillis = displayedMonth
-                                    add(Calendar.MONTH, -1)
-                                }.timeInMillis
-                            }
-                        )
                         Text(
                             text = monthTitle,
                             color = TodoCalendarWhite,
                             fontFamily = RemindoFonts.Fredoka,
                             fontSize = 21.sp,
                             fontWeight = FontWeight.SemiBold,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp)
+                            textAlign = TextAlign.Center
                         )
-                        TodoMonthArrow(
-                            icon = Icons.Default.ChevronRight,
-                            description = "Next month",
-                            onClick = {
-                                displayedMonth = Calendar.getInstance().apply {
-                                    timeInMillis = displayedMonth
-                                    add(Calendar.MONTH, 1)
-                                }.timeInMillis
-                            }
-                        )
-                    }
-
-                    Spacer(Modifier.height(22.dp))
 
                     Row(modifier = Modifier.fillMaxWidth()) {
                         listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach { day ->
@@ -279,24 +274,6 @@ internal fun TodoCalendarScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun TodoMonthArrow(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit
-) {
-    Surface(
-        modifier = Modifier.size(42.dp).clickable(onClick = onClick),
-        shape = CircleShape,
-        color = Color(0xFF25262B),
-        shadowElevation = 2.dp
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = description, tint = TodoCalendarWhite, modifier = Modifier.size(25.dp))
         }
     }
 }
