@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.R
 import com.remindo.app.common.designsystem.theme.RemindoFonts
-import com.remindo.app.common.designsystem.theme.RemindoTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Short cold-start brand intro. The logo is the same drawable used as the
@@ -93,7 +93,7 @@ fun RemindoBrandIntro(
             maxLines = 1,
             softWrap = false,
             modifier = Modifier
-                .offset(x = 76.dp)
+                .offset(x = 0.dp)
                 .alpha(taglineAlpha.value)
                 .graphicsLayer {
                     translationX = taglineShift.value * density
