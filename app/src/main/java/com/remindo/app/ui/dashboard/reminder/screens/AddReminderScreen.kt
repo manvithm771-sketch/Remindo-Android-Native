@@ -81,6 +81,21 @@ internal fun AddReminderScreen(
     var pendingSave by remember(item?.id) { mutableStateOf<ReminderItem?>(null) }
 
     val dateLabel = dateMillis?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) }.orEmpty()
+    val todayStartMillis = remember {
+        Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+    val todayUtcStartMillis = remember(todayStartMillis) {
+        val today = Calendar.getInstance().apply { timeInMillis = todayStartMillis }
+        Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH))
+        }.timeInMillis
+    }
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = EditorInk,
         unfocusedBorderColor = EditorInk,
@@ -203,8 +218,12 @@ internal fun AddReminderScreen(
                             set(Calendar.MILLISECOND, 0)
                         }.timeInMillis
                     }
-                    if (validationMessage == null && scheduled != null && scheduled < System.currentTimeMillis() + 60_000L) {
-                        validationMessage = "Choose a time in the next minute or later."
+                    val currentMinuteStart = Calendar.getInstance().apply {
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }.timeInMillis
+                    if (validationMessage == null && scheduled != null && scheduled < currentMinuteStart) {
+                        validationMessage = "Choose the current time or a future time."
                     }
                     if (validationMessage == null && scheduled != null) {
                         pendingSave = ReminderItem(
@@ -245,6 +264,7 @@ internal fun AddReminderScreen(
         }
         CalendarPickerDialog(
             selectedDateMillis = selectedUtcMillis,
+            minimumDateMillis = todayUtcStartMillis,
             onDismiss = { showDatePicker = false },
             onDateSelected = { selectedUtcMillis ->
                 val selectedUtc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
