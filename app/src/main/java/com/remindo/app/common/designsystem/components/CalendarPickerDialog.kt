@@ -41,6 +41,7 @@ private val CalendarOutline = Color(0xFF8E7B63)
 @Composable
 internal fun CalendarPickerDialog(
     selectedDateMillis: Long?,
+    minimumDateMillis: Long? = null,
     onDismiss: () -> Unit,
     onDateSelected: (Long) -> Unit
 ) {
@@ -53,6 +54,16 @@ internal fun CalendarPickerDialog(
             }
         )
     }
+    val minimumDate = minimumDateMillis?.let { millis ->
+        Calendar.getInstance(utc).apply { timeInMillis = millis }
+    }
+    val minimumMonthStart = minimumDate?.let {
+        (it.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, 1) }
+    }
+    val canGoToPreviousMonth = minimumMonthStart == null ||
+        displayedMonth.get(Calendar.YEAR) > minimumMonthStart.get(Calendar.YEAR) ||
+        (displayedMonth.get(Calendar.YEAR) == minimumMonthStart.get(Calendar.YEAR) &&
+            displayedMonth.get(Calendar.MONTH) > minimumMonthStart.get(Calendar.MONTH))
     val monthTitle = remember(displayedMonth.timeInMillis) {
         SimpleDateFormat("MMMM yyyy", Locale.getDefault()).apply { timeZone = utc }
             .format(displayedMonth.time)
@@ -83,9 +94,11 @@ internal fun CalendarPickerDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                MonthArrow("‹") {
-                    displayedMonth = (displayedMonth.clone() as Calendar).apply {
-                        add(Calendar.MONTH, -1)
+                MonthArrow("‹", enabled = canGoToPreviousMonth) {
+                    if (canGoToPreviousMonth) {
+                        displayedMonth = (displayedMonth.clone() as Calendar).apply {
+                            add(Calendar.MONTH, -1)
+                        }
                     }
                 }
                 Text(
@@ -122,6 +135,14 @@ internal fun CalendarPickerDialog(
                         ) {
                             if (day in 1..daysInMonth) {
                                 val isSelected = day == selectedDay
+                                val isBeforeMinimum = minimumDate?.let { minimum ->
+                                    val candidate = (displayedMonth.clone() as Calendar).apply {
+                                        set(Calendar.DAY_OF_MONTH, day)
+                                    }
+                                    candidate.get(Calendar.YEAR) < minimum.get(Calendar.YEAR) ||
+                                        (candidate.get(Calendar.YEAR) == minimum.get(Calendar.YEAR) &&
+                                            (candidate.get(Calendar.DAY_OF_YEAR) < minimum.get(Calendar.DAY_OF_YEAR)))
+                                } ?: false
                                 Box(
                                     modifier = Modifier
                                         .size(36.dp)
@@ -129,7 +150,7 @@ internal fun CalendarPickerDialog(
                                             if (isSelected) CalendarInk else Color.Transparent,
                                             RoundedCornerShape(50)
                                         )
-                                        .clickable {
+                                        .clickable(enabled = !isBeforeMinimum) {
                                             val chosen = (displayedMonth.clone() as Calendar).apply {
                                                 set(Calendar.DAY_OF_MONTH, day)
                                                 set(Calendar.HOUR_OF_DAY, 0)
@@ -143,7 +164,11 @@ internal fun CalendarPickerDialog(
                                 ) {
                                     Text(
                                         day.toString(),
-                                        color = if (isSelected) CalendarPaper else CalendarInk,
+                                        color = when {
+                                            isSelected -> CalendarPaper
+                                            isBeforeMinimum -> CalendarInk.copy(alpha = 0.22f)
+                                            else -> CalendarInk
+                                        },
                                         fontSize = 15.sp,
                                         fontFamily = RemindoFonts.App,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
@@ -170,13 +195,13 @@ internal fun CalendarPickerDialog(
 }
 
 @Composable
-private fun MonthArrow(symbol: String, onClick: () -> Unit) {
+private fun MonthArrow(symbol: String, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         modifier = Modifier.size(38.dp)
             .border(1.dp, CalendarOutline, RoundedCornerShape(9.dp))
-            .clickable(onClick = onClick),
+            .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(symbol, color = CalendarInk, fontSize = 27.sp, fontWeight = FontWeight.Normal)
+        Text(symbol, color = CalendarInk.copy(alpha = if (enabled) 1f else 0.25f), fontSize = 27.sp, fontWeight = FontWeight.Normal)
     }
 }
