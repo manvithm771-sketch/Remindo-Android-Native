@@ -17,6 +17,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +50,21 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
         Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
             IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.App, fontSize = 28.sp) }
             Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
+        }
+        Button(
+            onClick = onAdd,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF23865C),
+                contentColor = Color.White
+            )
+        ) {
+            Text(
+                "Add Auto Reminder",
+                fontFamily = RemindoFonts.Sniglet,
+                fontWeight = FontWeight.SemiBold
+            )
         }
         when(val result=state.automations) {
             RemindoUiState.Loading -> Text("Loading auto reminders…", color=AutoInk)
