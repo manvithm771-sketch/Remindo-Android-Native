@@ -56,7 +56,7 @@ internal fun TodoListScreen(
     onOpenAddTodo: () -> Unit,
     onOpenCalendar: () -> Unit,
     onOpenProgress: () -> Unit,
-    onOpenTaskDetails: () -> Unit
+    onOpenTaskDetails: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val motivationQuote by viewModel.motivationQuote.collectAsStateWithLifecycle()
@@ -175,6 +175,7 @@ internal fun TodoListScreen(
                                     item = item,
                                     index = index,
                                     enableSwipe = true,
+                                    onClick = { onOpenTaskDetails(item.id) },
                                     onCompleteTodo = viewModel::markCompleted,
                                     onMarkMissed = viewModel::markMissed
                                 )
