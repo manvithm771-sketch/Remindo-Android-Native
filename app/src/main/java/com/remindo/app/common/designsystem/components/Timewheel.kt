@@ -176,17 +176,27 @@ internal fun Timewheel(
         },
         modifier = modifier.fillMaxWidth(),
         shape = fieldShape,
-        border = fieldBorderColor?.let { BorderStroke(1.2.dp, it) }
+        border = fieldBorderColor?.let { BorderStroke(1.2.dp, it) },
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = TimeWheelInk)
     ) {
         if (label == null) {
-            Text(if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute), fontFamily = fieldFontFamily)
+            Text(
+                text = if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute),
+                fontFamily = fieldFontFamily,
+                color = TimeWheelInk
+            )
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(label, fontSize = 11.sp, color = TimeWheelInk.copy(alpha = 0.7f), fontFamily = fieldFontFamily)
-                Text(if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute), fontFamily = fieldFontFamily, fontWeight = FontWeight.Medium)
+                Text(
+                    text = if (isEmpty) "Select time" else formatNativeWheelTime(hour24, minute),
+                    fontFamily = fieldFontFamily,
+                    fontWeight = FontWeight.Medium,
+                    color = TimeWheelInk
+                )
             }
         }
     }
