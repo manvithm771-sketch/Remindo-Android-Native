@@ -105,7 +105,7 @@ internal object NativeTimeSelectionPolicy {
             if (selectedDayStart > todayStart) return true
         }
         if (allowPastTime && candidate.timeInMillis < currentMinute.timeInMillis) return true
-        return candidate.timeInMillis >= currentMinute.timeInMillis + 60_000L
+        return candidate.timeInMillis >= currentMinute.timeInMillis
     }
 }
 
