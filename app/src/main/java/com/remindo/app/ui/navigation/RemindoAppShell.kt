@@ -194,6 +194,7 @@ fun RemindoAppShell(
                     currentRoute == RemindoDestination.SettingsFaq.route ||
                     currentRoute == RemindoDestination.SettingsPermissions.route ||
                     currentRoute == RemindoDestination.SettingsFeatureRequest.route ||
+                    currentRoute == RemindoDestination.TodoProgress.route ||
                     currentRoute == RemindoDestination.ReminderCalendar.route ||
                     currentRoute == RemindoDestination.TodoCalendar.route) {
                     Modifier
