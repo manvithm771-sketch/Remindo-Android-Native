@@ -148,7 +148,7 @@ internal fun TodoCalendarScreen(
                         },
                         onDragCancel = { totalDrag = 0f }
                     )
-                } },
+                },
                 shape = RoundedCornerShape(32.dp),
                 color = TodoCalendarPanel,
                 tonalElevation = 0.dp,
