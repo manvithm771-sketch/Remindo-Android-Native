@@ -37,7 +37,6 @@ import com.remindo.app.features.profile.presentation.ProfileViewModel
 import com.remindo.app.ui.dashboard.settings.screens.faq.FaqScreen
 import com.remindo.app.ui.dashboard.settings.screens.permissions.PermissionsScreen
 import com.remindo.app.ui.dashboard.settings.screens.feature_request.FeatureRequestAndIssueScreen
-import com.remindo.app.ui.dashboard.settings.screens.privacy.PrivacyPolicyScreen
 import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -223,7 +222,6 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                     } else {
                         val destination = when (page) {
                             "faq" -> RemindoDestination.SettingsFaq
-                            "privacy" -> RemindoDestination.SettingsPrivacy
                             else -> RemindoDestination.SettingsFeatureRequest
                         }
                         navController.navigate(destination.route)
@@ -235,10 +233,6 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
         // Settings pages use their real native screens, not migration placeholders.
         composable(RemindoDestination.SettingsFaq.route) {
             FaqScreen()
-        }
-
-        composable(RemindoDestination.SettingsPrivacy.route) {
-            PrivacyPolicyScreen()
         }
 
         composable(RemindoDestination.SettingsFeatureRequest.route) {
