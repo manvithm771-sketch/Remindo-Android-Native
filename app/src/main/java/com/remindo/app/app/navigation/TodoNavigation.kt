@@ -13,6 +13,7 @@ import com.remindo.app.features.todo.presentation.TodoCalendarScreen
 import com.remindo.app.features.todo.presentation.AddTaskScreen
 import com.remindo.app.features.todo.presentation.TodoListScreen
 import com.remindo.app.features.todo.presentation.TodoProgressScreen
+import com.remindo.app.features.todo.presentation.TaskDetailsScreen
 import com.remindo.app.features.todo.presentation.TodoViewModel
 
 /** Registers To-do destinations and preserves the list-scoped ViewModel shared by child screens. */
@@ -28,7 +29,10 @@ fun NavGraphBuilder.registerTodoDestinations(
                 onOpenAddTodo = { navController.navigate(RemindoDestination.TodoEditor.route) },
                 onOpenCalendar = { navController.navigate(RemindoDestination.TodoCalendar.route) },
                 onOpenProgress = { navController.navigate(RemindoDestination.TodoProgress.route) },
-                onOpenTaskDetails = { navController.navigate(RemindoDestination.TodoTaskDetails.route) }
+                onOpenTaskDetails = { taskId ->
+                    todoViewModel.selectTask(taskId)
+                    navController.navigate(RemindoDestination.TodoTaskDetails.route)
+                }
             )
         }
 
@@ -54,6 +58,27 @@ fun NavGraphBuilder.registerTodoDestinations(
             val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
             TodoEventEffect(todoViewModel)
             TodoCalendarScreen(todoViewModel, onBack = { navController.popBackStack() })
+        }
+
+
+        composable(RemindoDestination.TodoTaskDetails.route) {
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Todo.route)
+            }
+            val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
+            TodoEventEffect(todoViewModel)
+            val item = todoViewModel.selectedTask()
+            if (item != null) {
+                TaskDetailsScreen(
+                    item = item,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { id, title -> todoViewModel.updateTitle(id, title) },
+                    onDelete = {
+                        todoViewModel.deleteTask(it)
+                        navController.popBackStack()
+                    }
+                )
+            }
         }
 
         composable(RemindoDestination.TodoProgress.route) {
