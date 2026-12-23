@@ -1,6 +1,9 @@
 package com.remindo.app.features.todo.presentation
 
 import androidx.lifecycle.viewModelScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.core.presentation.state.RemindoViewModel
 import com.remindo.app.core.common.MotivationQuotes
@@ -17,6 +20,14 @@ import kotlinx.coroutines.flow.asStateFlow
 class TodoViewModel(
     private val repository: TodoRepository
 ) : RemindoViewModel<TodoFeatureState, TodoFeatureEvent>(TodoFeatureState()) {
+
+    var selectedTaskId by mutableStateOf<String?>(null)
+        private set
+
+    fun selectTask(id: String) { selectedTaskId = id }
+
+    fun selectedTask(): TodoItem? =
+        (uiState.value.todos as? RemindoUiState.Success)?.data?.firstOrNull { it.id == selectedTaskId }
 
     private var motivationQuoteIndex = -1
     private val _motivationQuote = MutableStateFlow(MotivationQuotes.all.firstOrNull())
