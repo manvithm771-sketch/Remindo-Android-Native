@@ -14,11 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,14 +49,12 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
             IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.App, fontSize = 28.sp) }
             Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
-        Text("Daily tasks that remind you automatically", color=AutoInk.copy(alpha=.7f), modifier=Modifier.padding(start=12.dp, bottom=16.dp))
         when(val result=state.automations) {
             RemindoUiState.Loading -> Text("Loading auto reminders…", color=AutoInk)
             is RemindoUiState.Error -> Text(result.message, color=AutoInk)
             is RemindoUiState.Success -> if(entries.isEmpty()) {
                 Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment=Alignment.CenterHorizontally, verticalArrangement=Arrangement.Center) {
                     Text("No auto reminders yet", color=AutoInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.Bold)
-                    Text("Create a daily task reminder to get started.", color=AutoInk.copy(alpha=.7f), modifier=Modifier.padding(top=6.dp))
                 }
             } else {
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -75,9 +69,6 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
                     }
                 }
             }
-        }
-        FloatingActionButton(onClick=onAdd, modifier=Modifier.align(Alignment.End).padding(top=12.dp), containerColor=AutoInk, contentColor=AutoBg) {
-            Icon(Icons.Default.Add, contentDescription="Add auto reminder")
         }
     }
 }
