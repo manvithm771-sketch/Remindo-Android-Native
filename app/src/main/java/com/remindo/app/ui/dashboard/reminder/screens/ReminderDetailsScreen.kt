@@ -36,6 +36,7 @@ import java.util.Locale
 
 private val DetailPaper = Color(0xFFFADFB6)
 private val DetailInk = Color(0xFFEEE9D8)
+private val DetailPaperInk = Color(0xFF382315)
 private val DetailMuted = Color(0xFFB7DDBB)
 private val DetailCard = Color(0xFF183D29)
 private val DetailBorder = Color(0xFFB8B19A)
@@ -70,7 +71,7 @@ internal fun ReminderDetailsScreen(
         ) {
             Text(
                 text = "Reminder Details",
-                color = DetailInk,
+                color = DetailPaperInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 fontFamily = RemindoFonts.Fredoka
@@ -81,7 +82,7 @@ internal fun ReminderDetailsScreen(
             ) {
                 Text(
                     "←",
-                    color = DetailInk,
+                    color = DetailPaperInk,
                     fontFamily = RemindoFonts.App,
                     fontSize = 28.sp
                 )
@@ -97,14 +98,14 @@ internal fun ReminderDetailsScreen(
         ) {
             Text(
                 text = item.title,
-                color = DetailInk,
+                color = DetailPaperInk,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 fontFamily = RemindoFonts.Sniglet
             )
             Text(
                 text = timeLabel,
-                color = DetailInk,
+                color = DetailPaperInk,
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = RemindoFonts.Sniglet
             )
