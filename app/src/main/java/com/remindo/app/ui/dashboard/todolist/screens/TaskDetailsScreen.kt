@@ -2,6 +2,7 @@ package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -81,7 +82,7 @@ internal fun TaskDetailsScreen(
                 text = "‹",
                 modifier = Modifier.align(Alignment.CenterStart)
                     .padding(start = 1.dp, end = 16.dp)
-                    .then(Modifier),
+                    .clickable(onClick = onBack),
                 color = Color(0xFF19110D),
                 fontSize = 42.sp,
                 fontWeight = FontWeight.Normal
