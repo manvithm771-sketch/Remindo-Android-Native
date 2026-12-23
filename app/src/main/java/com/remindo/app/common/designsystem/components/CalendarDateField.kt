@@ -59,8 +59,14 @@ fun CalendarDateField(
                 set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
             }.timeInMillis
         }
+        val today = Calendar.getInstance()
+        val minimumUtcMillis = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH))
+        }.timeInMillis
         CalendarPickerDialog(
             selectedDateMillis = selectedUtcMillis,
+            minimumDateMillis = minimumUtcMillis,
             onDismiss = { showPicker = false },
             onDateSelected = { utcMillis ->
                 val utc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { timeInMillis = utcMillis }
