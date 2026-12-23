@@ -170,6 +170,7 @@ internal fun RemindoCalendarScreen(
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center
                         )
+                    }
 
                     Row(modifier = Modifier.fillMaxWidth()) {
                         listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach { day ->
