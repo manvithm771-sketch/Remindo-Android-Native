@@ -8,6 +8,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.features.todo.presentation.TodoCalendarScreen
 import com.remindo.app.features.todo.presentation.AddTaskScreen
@@ -31,7 +35,7 @@ fun NavGraphBuilder.registerTodoDestinations(
                 onOpenProgress = { navController.navigate(RemindoDestination.TodoProgress.route) },
                 onOpenTaskDetails = { taskId ->
                     todoViewModel.selectTask(taskId)
-                    navController.navigate(RemindoDestination.TodoTaskDetails.route)
+                    navController.navigate(RemindoDestination.TodoTaskDetails.route + "?id=" + taskId)
                 }
             )
         }
@@ -61,20 +65,26 @@ fun NavGraphBuilder.registerTodoDestinations(
         }
 
 
-        composable(RemindoDestination.TodoTaskDetails.route) {
+        composable(
+            route = RemindoDestination.TodoTaskDetails.route + "?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { entry ->
             val parentEntry = remember(navController) {
                 navController.getBackStackEntry(RemindoDestination.Todo.route)
             }
             val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
             TodoEventEffect(todoViewModel)
-            val item = todoViewModel.selectedTask()
-            if (item != null) {
+            val todoState by todoViewModel.uiState.collectAsStateWithLifecycle()
+            val id = entry.arguments?.getString("id")
+            val items = (todoState.todos as? RemindoUiState.Success)?.data
+            val selected = items?.firstOrNull { it.id == id }
+            if (selected != null) {
                 TaskDetailsScreen(
-                    item = item,
+                    item = selected,
                     onBack = { navController.popBackStack() },
-                    onEdit = { id, title -> todoViewModel.updateTitle(id, title) },
-                    onDelete = {
-                        todoViewModel.deleteTask(it)
+                    onEdit = { taskId, title -> todoViewModel.updateTitle(taskId, title) },
+                    onDelete = { taskId ->
+                        todoViewModel.deleteTask(taskId)
                         navController.popBackStack()
                     }
                 )
