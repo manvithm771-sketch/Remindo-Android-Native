@@ -193,6 +193,7 @@ fun RemindoAppShell(
                 modifier = if (currentRoute == RemindoDestination.Profile.route ||
                     currentRoute == RemindoDestination.SettingsFaq.route ||
                     currentRoute == RemindoDestination.SettingsPermissions.route ||
+                    currentRoute == RemindoDestination.SettingsFeatureRequest.route ||
                     currentRoute == RemindoDestination.ReminderCalendar.route ||
                     currentRoute == RemindoDestination.TodoCalendar.route) {
                     Modifier
