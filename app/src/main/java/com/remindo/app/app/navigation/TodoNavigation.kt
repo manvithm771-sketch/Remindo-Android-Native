@@ -10,8 +10,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.features.todo.presentation.TodoCalendarScreen
 import com.remindo.app.features.todo.presentation.AddTaskScreen
@@ -74,10 +72,8 @@ fun NavGraphBuilder.registerTodoDestinations(
             }
             val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
             TodoEventEffect(todoViewModel)
-            val todoState by todoViewModel.uiState.collectAsStateWithLifecycle()
             val id = entry.arguments?.getString("id")
-            val items = (todoState.todos as? RemindoUiState.Success)?.data
-            val selected = items?.firstOrNull { it.id == id }
+            val selected = todoViewModel.selectedTask()?.takeIf { it.id == id }
             if (selected != null) {
                 TaskDetailsScreen(
                     item = selected,
