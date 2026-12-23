@@ -2,6 +2,7 @@ package com.remindo.app.features.todo.presentation
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,6 +68,7 @@ internal fun TodoTaskCard(
     status: TodoCardStatus? = null,
     strikeThrough: Boolean = false,
     enableSwipe: Boolean = false,
+    onClick: (() -> Unit)? = null,
     onCompleteTodo: ((String) -> Unit)? = null,
     onMarkMissed: ((String) -> Unit)? = null
 ) {
@@ -134,6 +136,7 @@ internal fun TodoTaskCard(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
                 .then(
                     if (enableSwipe) {
                         Modifier.pointerInput(item.id, isFuture, futureSwipeDirection) {
