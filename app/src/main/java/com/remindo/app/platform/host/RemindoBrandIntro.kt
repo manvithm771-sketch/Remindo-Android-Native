@@ -44,13 +44,11 @@ fun RemindoBrandIntro(
 
     LaunchedEffect(Unit) {
         delay(650)
+        logoShift.animateTo(
+            targetValue = -88f,
+            animationSpec = tween(650, easing = FastOutSlowInEasing)
+        )
         kotlinx.coroutines.coroutineScope {
-            launch {
-                logoShift.animateTo(
-                    targetValue = -88f,
-                    animationSpec = tween(650, easing = FastOutSlowInEasing)
-                )
-            }
             launch {
                 taglineAlpha.animateTo(
                     targetValue = 1f,
@@ -93,7 +91,7 @@ fun RemindoBrandIntro(
             maxLines = 1,
             softWrap = false,
             modifier = Modifier
-                .offset(x = 0.dp)
+                .offset(x = 76.dp)
                 .alpha(taglineAlpha.value)
                 .graphicsLayer {
                     translationX = taglineShift.value * density
