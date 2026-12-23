@@ -78,7 +78,7 @@ internal fun TodoListScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 9.dp, bottom = 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
