@@ -344,7 +344,7 @@ fun SettingsScreen(
         }
 
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(top = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
