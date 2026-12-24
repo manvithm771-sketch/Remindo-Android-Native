@@ -106,7 +106,12 @@ fun AccountSetupScreen(
                     FirebaseAuth.getInstance().signInWithCredential(credential)
                         .addOnCompleteListener { task ->
                             if (task.isSuccessful) {
-                                Toast.makeText(context, "Google account connected: ${task.result.user?.email.orEmpty()}", Toast.LENGTH_LONG).show()
+                                val authenticatedEmail = task.result.user?.email ?: account.email
+                                if (authenticatedEmail.isNullOrBlank()) {
+                                    Toast.makeText(context, "Google authentication succeeded, but no email was returned.", Toast.LENGTH_LONG).show()
+                                } else {
+                                    viewModel.saveProfileWithGoogleEmail(authenticatedEmail)
+                                }
                             } else {
                                 Log.e("RemindoGoogleSignIn", "Firebase authentication failed", task.exception)
                                 Toast.makeText(context, task.exception?.localizedMessage ?: "Google sign-in failed.", Toast.LENGTH_LONG).show()
@@ -275,7 +280,20 @@ fun AccountSetupScreen(
                     .background(AccountWhite)
                     .border(0.8.dp, Color(0xFFF0F0F3), CircleShape)
                     .clickable(enabled = formEnabled) {
-                        if (onContinueWithGoogle != null) {
+                        when {
+                            state.name.isBlank() -> Toast.makeText(context, "Enter your name first.", Toast.LENGTH_SHORT).show()
+                            !state.phoneNumber.matches(Regex("^[0-9]{10}$")) -> Toast.makeText(context, "Enter a valid 10-digit phone number.", Toast.LENGTH_SHORT).show()
+                            state.city.isBlank() -> Toast.makeText(context, "Enter your city first.", Toast.LENGTH_SHORT).show()
+                            onContinueWithGoogle != null -> onContinueWithGoogle()
+                            else -> {
+                                if (googleSignInClient == null) {
+                                    Toast.makeText(context, "Firebase Google configuration is missing. Replace google-services.json with the file containing a Web OAuth client ID.", Toast.LENGTH_LONG).show()
+                                } else {
+                                    googleSignInLauncher.launch(googleSignInClient.signInIntent)
+                                }
+                            }
+                        }
+                        /*if (onContinueWithGoogle != null) {
                             onContinueWithGoogle()
                         } else {
                             if (googleSignInClient == null) {
@@ -287,7 +305,7 @@ fun AccountSetupScreen(
                             } else {
                                 googleSignInLauncher.launch(googleSignInClient.signInIntent)
                             }
-                        }
+                        }*/
                     }
                     .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
