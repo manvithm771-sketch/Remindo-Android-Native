@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 class RemindoRoomConverters {
@@ -26,7 +27,7 @@ class RemindoRoomConverters {
         WeatherSettingsEntity::class,
         StorageMetadataEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(RemindoRoomConverters::class)
@@ -39,6 +40,12 @@ abstract class RemindoDatabase : RoomDatabase() {
 }
 
 object RemindoDatabaseProvider {
+    private val MIGRATION_1_2 = object : Migration(1, 2) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE reminders ADD COLUMN followUpMinutes TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
     @Volatile
     private var instance: RemindoDatabase? = null
 
@@ -60,6 +67,7 @@ object RemindoDatabaseProvider {
             RemindoDatabase::class.java,
             "remindo-local.db"
         )
+            .addMigrations(MIGRATION_1_2)
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             .addCallback(object : RoomDatabase.Callback() {
                 override fun onOpen(db: SupportSQLiteDatabase) {
