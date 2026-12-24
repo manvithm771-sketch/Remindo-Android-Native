@@ -257,17 +257,17 @@ internal fun AutomationScreen(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Auto Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
+                        Text("Bill Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
                         Spacer(Modifier.height(12.dp))
                         Image(
                             painter = painterResource(id = R.drawable.auto_icon),
-                            contentDescription = "Auto reminder icon",
+                            contentDescription = "Bill reminder icon",
                             modifier = Modifier.size(width = 105.dp, height = 84.dp),
                             contentScale = ContentScale.Fit
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "Set daily task Reminder Once,\nIt's auto remind you every day.",
+                            "Keep track of upcoming bills,\namounts and payment reminders.",
                             color = Color(0xFF514943),
                             fontSize = 12.sp,
                             fontFamily = RemindoFonts.ComicNeue,
@@ -363,8 +363,8 @@ internal fun AutomationEditorScreen(
         isHydration -> "Add Hydration Reminder"
         isWeather && item != null -> "Edit Weather Report"
         isWeather -> "Add Weather Report"
-        item != null -> "Edit Auto Reminder"
-        else -> "Add Auto Reminder"
+        item != null -> "Edit Bill Reminder"
+        else -> "Add Bill Reminder"
     }
 
     Column(
@@ -414,7 +414,7 @@ internal fun AutomationEditorScreen(
                 onValueChange = { title = it; validation = null },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text(if (isTablets) "e.g. Tablet name" else "e.g. Morning meditation") }
+                placeholder = { Text(if (isTablets) "e.g. Tablet name" else "e.g. Electricity bill") }
             )
         }
 
