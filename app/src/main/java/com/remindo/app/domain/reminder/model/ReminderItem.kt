@@ -11,5 +11,7 @@ data class ReminderItem(
     val description: String = "",
     val completedOccurrenceAt: Long? = null,
     val hiddenFromHome: Boolean = false,
-    val startAt: Long? = null
+    val startAt: Long? = null,
+    /** Follow-up offsets in minutes after the main reminder (only 5-minute steps, max 30). */
+    val followUpMinutes: List<Int> = emptyList()
 )
