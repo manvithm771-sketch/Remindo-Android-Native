@@ -24,7 +24,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
@@ -40,6 +39,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -75,6 +75,7 @@ fun AccountSetupScreen(
     isEditing: Boolean,
     onBack: () -> Unit,
     onSaved: () -> Unit,
+    onContinueWithGoogle: (() -> Unit)? = null,
     showCancel: Boolean = true,
     onRequestCityLocation: CityLocationRequest? = null
 ) {
@@ -82,11 +83,6 @@ fun AccountSetupScreen(
     val context = LocalContext.current
     val isLoading = state.profile is RemindoUiState.Loading
     val formEnabled = !state.isSaving && !isLoading
-    val normalizedName = state.name.trim()
-    val validName = normalizedName.length in 4..15 && normalizedName.all(Char::isLetter)
-    val validPhone = state.phoneNumber.length == 10 &&
-        state.phoneNumber.all(Char::isDigit) &&
-        state.phoneNumber.firstOrNull() in listOf('6', '7', '8', '9')
 
     LaunchedEffect(viewModel) {
         viewModel.uiEvents.collect { event ->
@@ -209,16 +205,6 @@ fun AccountSetupScreen(
             Spacer(Modifier.height(20.dp))
 
             AccountInputField(
-                value = state.email,
-                onValueChange = viewModel::updateEmail,
-                placeholder = "Email",
-                icon = { Icon(Icons.Filled.Email, contentDescription = "Email", tint = AccountNavy, modifier = Modifier.size(18.dp)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                enabled = formEnabled
-            )
-            Spacer(Modifier.height(20.dp))
-
-            AccountInputField(
                 value = state.city,
                 onValueChange = viewModel::updateCity,
                 placeholder = "Your City",
@@ -229,34 +215,35 @@ fun AccountSetupScreen(
 
             Spacer(Modifier.height(24.dp))
 
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 32.dp)
-                    .height(50.dp)
+                    .height(58.dp)
                     .shadow(7.dp, CircleShape)
                     .clip(CircleShape)
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(Color(0xFF171D65), Color(0xFF202A7B), Color(0xFF171D65))
-                        )
-                    )
+                    .background(AccountWhite)
+                    .border(0.8.dp, Color(0xFFF0F0F3), CircleShape)
                     .clickable(enabled = formEnabled) {
-                        when {
-                            !validName -> Toast.makeText(context, "Name must contain 4–15 letters only.", Toast.LENGTH_SHORT).show()
-                            !validPhone -> Toast.makeText(context, "Enter a 10-digit phone number starting with 6, 7, 8, or 9.", Toast.LENGTH_SHORT).show()
-                            else -> viewModel.saveProfile()
+                        if (onContinueWithGoogle != null) {
+                            onContinueWithGoogle()
+                        } else {
+                            Toast.makeText(
+                                context,
+                                "Google sign-in needs to be configured in Firebase first.",
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
-                    },
-                contentAlignment = Alignment.Center
+                    }
+                    .padding(horizontal = 20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
             ) {
+                GoogleMark(modifier = Modifier.size(28.dp))
+                Spacer(Modifier.size(12.dp))
                 Text(
-                    text = when {
-                        state.isSaving -> "Creating..."
-                        isEditing -> "Save changes"
-                        else -> "Create"
-                    },
-                    color = Color.White,
+                    text = "Continue with Google",
+                    color = AccountNavy,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = RemindoFonts.Fredoka
@@ -274,6 +261,28 @@ fun AccountSetupScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun GoogleMark(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val stroke = Stroke(width = size.minDimension * 0.19f)
+        val inset = size.minDimension * 0.12f
+        val diameter = size.minDimension - inset * 2
+        val topLeft = Offset(inset, inset)
+        val arcSize = androidx.compose.ui.geometry.Size(diameter, diameter)
+        drawArc(Color(0xFF4285F4), -45f, 105f, false, topLeft, arcSize, style = stroke)
+        drawArc(Color(0xFF34A853), 60f, 95f, false, topLeft, arcSize, style = stroke)
+        drawArc(Color(0xFFFBBC05), 155f, 105f, false, topLeft, arcSize, style = stroke)
+        drawArc(Color(0xFFEA4335), 260f, 55f, false, topLeft, arcSize, style = stroke)
+        drawLine(
+            color = Color(0xFF4285F4),
+            start = Offset(size.width * 0.52f, size.height * 0.5f),
+            end = Offset(size.width * 0.94f, size.height * 0.5f),
+            strokeWidth = stroke.width,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
+        )
     }
 }
 
