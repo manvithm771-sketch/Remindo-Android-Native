@@ -49,7 +49,7 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
     Column(Modifier.fillMaxSize().background(AutoBg).padding(18.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically, modifier=Modifier.fillMaxWidth()) {
             IconButton(onClick=onBack) { Text("←", color = AutoInk, fontFamily = RemindoFonts.App, fontSize = 28.sp) }
-            Text("Auto Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
+            Text("Bill Reminder", Modifier.weight(1f), color=AutoInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Button(
             onClick = onAdd,
@@ -61,17 +61,17 @@ fun AutoScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> 
             )
         ) {
             Text(
-                "Add Auto Reminder",
+                "Add Bill Reminder",
                 fontFamily = RemindoFonts.Sniglet,
                 fontWeight = FontWeight.SemiBold
             )
         }
         when(val result=state.automations) {
-            RemindoUiState.Loading -> Text("Loading auto reminders…", color=AutoInk)
+            RemindoUiState.Loading -> Text("Loading bill reminders…", color=AutoInk)
             is RemindoUiState.Error -> Text(result.message, color=AutoInk)
             is RemindoUiState.Success -> if(entries.isEmpty()) {
                 Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment=Alignment.CenterHorizontally, verticalArrangement=Arrangement.Center) {
-                    Text("No auto reminders yet", color=AutoInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.Bold)
+                    Text("No bill reminders yet", color=AutoInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.Bold)
                 }
             } else {
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(12.dp)) {
