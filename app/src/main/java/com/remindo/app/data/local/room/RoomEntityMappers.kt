@@ -8,12 +8,12 @@ import com.remindo.app.domain.weather.model.WeatherSettings
 
 internal fun ReminderEntity.toDomain() = ReminderItem(
     id, title, timeMillis, language, repeat, enabled, description,
-    completedOccurrenceAt, hiddenFromHome, startAt
+    completedOccurrenceAt, hiddenFromHome, startAt, followUpMinutes
 )
 
 internal fun ReminderItem.toEntity() = ReminderEntity(
     id, title, timeMillis, language, repeat, enabled, description,
-    completedOccurrenceAt, hiddenFromHome, startAt
+    completedOccurrenceAt, hiddenFromHome, startAt, followUpMinutes
 )
 
 internal fun AutomationEntity.toDomain() = AutomationItem(
