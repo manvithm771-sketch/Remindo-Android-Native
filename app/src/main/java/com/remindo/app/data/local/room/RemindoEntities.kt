@@ -15,7 +15,8 @@ data class ReminderEntity(
     val description: String,
     val completedOccurrenceAt: Long?,
     val hiddenFromHome: Boolean,
-    val startAt: Long?
+    val startAt: Long?,
+    val followUpMinutes: List<Int> = emptyList()
 )
 
 @Entity(tableName = "automations", indices = [Index("enabled"), Index("type")])
