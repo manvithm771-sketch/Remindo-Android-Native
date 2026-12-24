@@ -159,6 +159,7 @@ internal fun Timewheel(
     fieldShape: Shape = RoundedCornerShape(50),
     fieldBorderColor: Color? = null,
     fieldFontFamily: androidx.compose.ui.text.font.FontFamily = RemindoFonts.App,
+    alignFieldTextStart: Boolean = false,
     onChange: (Int, Int) -> Unit
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
@@ -182,8 +183,10 @@ internal fun Timewheel(
         if (label == null) {
             Text(
                 text = if (isEmpty) emptyText else formatNativeWheelTime(hour24, minute),
+                modifier = Modifier.fillMaxWidth().padding(start = if (alignFieldTextStart) 10.dp else 0.dp),
                 fontFamily = fieldFontFamily,
-                color = TimeWheelInk
+                color = TimeWheelInk,
+                textAlign = if (alignFieldTextStart) TextAlign.Start else TextAlign.Center
             )
         } else {
             Column(
