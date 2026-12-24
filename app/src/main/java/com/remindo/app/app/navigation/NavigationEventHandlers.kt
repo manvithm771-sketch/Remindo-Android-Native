@@ -127,6 +127,7 @@ fun NavGraphBuilder.registerPlaceholderDestinations() {
                 it == RemindoDestination.AccountSetup ||
                 it == RemindoDestination.SettingsFaq ||
                 it == RemindoDestination.SettingsVoice ||
+                it == RemindoDestination.SettingsUniqueCode ||
                 it == RemindoDestination.SettingsFeatureRequest ||
                 it == RemindoDestination.SettingsPermissions ||
                 it == RemindoDestination.OnboardingGate ||
