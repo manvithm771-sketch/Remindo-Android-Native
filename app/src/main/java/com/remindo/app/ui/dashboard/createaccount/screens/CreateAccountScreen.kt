@@ -3,6 +3,14 @@ package com.remindo.app.features.profile.presentation
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.remember
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -83,6 +91,43 @@ fun AccountSetupScreen(
     val context = LocalContext.current
     val isLoading = state.profile is RemindoUiState.Loading
     val formEnabled = !state.isSaving && !isLoading
+    val googleSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            try {
+                val account = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+                    .getResult(ApiException::class.java)
+                val idToken = account.idToken
+                if (idToken.isNullOrBlank()) {
+                    Toast.makeText(context, "Google did not return an ID token. Check Firebase's Web client configuration.", Toast.LENGTH_LONG).show()
+                } else {
+                    val credential = GoogleAuthProvider.getCredential(idToken, null)
+                    FirebaseAuth.getInstance().signInWithCredential(credential)
+                        .addOnCompleteListener { task ->
+                            if (task.isSuccessful) {
+                                Toast.makeText(context, "Google account connected: ${task.result.user?.email.orEmpty()}", Toast.LENGTH_LONG).show()
+                            } else {
+                                Log.e("RemindoGoogleSignIn", "Firebase authentication failed", task.exception)
+                                Toast.makeText(context, task.exception?.localizedMessage ?: "Google sign-in failed.", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                }
+            } catch (error: ApiException) {
+                Log.e("RemindoGoogleSignIn", "Google account selection failed", error)
+                Toast.makeText(context, "Google sign-in failed (code ${error.statusCode}).", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    val googleSignInClient = remember(context) {
+        val options = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(context.getString(
+                context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            ))
+            .requestEmail()
+            .build()
+        GoogleSignIn.getClient(context, options)
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.uiEvents.collect { event ->
@@ -228,11 +273,18 @@ fun AccountSetupScreen(
                         if (onContinueWithGoogle != null) {
                             onContinueWithGoogle()
                         } else {
-                            Toast.makeText(
-                                context,
-                                "Google sign-in needs to be configured in Firebase first.",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            val webClientIdId = context.resources.getIdentifier(
+                                "default_web_client_id", "string", context.packageName
+                            )
+                            if (webClientIdId == 0) {
+                                Toast.makeText(
+                                    context,
+                                    "Firebase Google configuration is missing. Replace google-services.json with the file containing a Web OAuth client ID.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            } else {
+                                googleSignInLauncher.launch(googleSignInClient.signInIntent)
+                            }
                         }
                     }
                     .padding(horizontal = 20.dp),
