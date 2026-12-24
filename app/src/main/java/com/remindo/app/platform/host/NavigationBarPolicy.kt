@@ -15,6 +15,7 @@ internal object NavigationBarPolicy {
 
     fun forDestination(route: String?): Style = when (route) {
         RemindoDestination.SettingsFaq.route,
+        RemindoDestination.SettingsUniqueCode.route,
         RemindoDestination.SettingsPermissions.route,
         RemindoDestination.Profile.route,
         RemindoDestination.Reminders.route -> Style(0x00000000, useDarkIcons = true)
