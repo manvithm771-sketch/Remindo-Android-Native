@@ -131,7 +131,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
             BillReminderCategoryScreen(vm, category = "credit_card", onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&id=&city=")
+                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
             }, onEdit = { item ->
                 navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&id=" + Uri.encode(item.id) + "&city=")
             })
@@ -141,7 +141,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
             BillReminderCategoryScreen(vm, category = "bill", onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=bill&id=&city=")
+                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=bill&city=")
             }, onEdit = { item ->
                 navController.navigate(RemindoDestination.AutomationEditor.route + "?category=bill&id=" + Uri.encode(item.id) + "&city=")
             })
@@ -151,7 +151,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
             BillReminderCategoryScreen(vm, category = "emi", onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=emi&id=&city=")
+                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=emi&city=")
             }, onEdit = { item ->
                 navController.navigate(RemindoDestination.AutomationEditor.route + "?category=emi&id=" + Uri.encode(item.id) + "&city=")
             })
