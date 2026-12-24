@@ -5,9 +5,14 @@ import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.components.CalendarDateField
@@ -33,6 +39,8 @@ import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
+import java.text.DateFormat
+import java.util.Date
 import java.util.Calendar
 import java.util.UUID
 
@@ -46,6 +54,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
     var hour by remember(item?.id){mutableStateOf(item?.hour?:7)}
     var minute by remember(item?.id){mutableStateOf(item?.minute?:0)}
     var hasTime by remember(item?.id){mutableStateOf(item!=null)}
+    var selectedFollowUps by remember(item?.id){mutableStateOf(item?.followUpMinutes.orEmpty().filter { it in 5..30 && it % 5 == 0 }.distinct().sorted())}
     var error by remember(item?.id){mutableStateOf<String?>(null)}
     var pending by remember(item?.id){mutableStateOf<AutomationItem?>(null)}
     Column(Modifier.fillMaxSize().background(WeatherAddBg).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
@@ -59,12 +68,37 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Daily report time",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
+        Text("If you missed the Reminder, Remind again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
+        val followUpLabels = (1..6).map { step ->
+            val followUpCalendar = Calendar.getInstance().apply {
+                timeInMillis = followUpBaseMillis
+                add(Calendar.MINUTE, step * 5)
+            }
+            step * 5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(followUpCalendar.timeInMillis))
+        }
+        followUpLabels.chunked(3).forEach { rowItems ->
+            Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                rowItems.forEach { (offset,label) ->
+                    val selected = offset in selectedFollowUps
+                    Box(
+                        modifier=Modifier.weight(1f).height(42.dp)
+                            .background(if(selected) Color(0x1FF28C28) else Color.Transparent,RoundedCornerShape(10.dp))
+                            .border(if(selected) 2.dp else 1.dp,if(selected) Color(0xFFF28C28) else WeatherAddInk.copy(alpha=0.65f),RoundedCornerShape(10.dp))
+                            .clickable { selectedFollowUps = if(selected) selectedFollowUps - offset else (selectedFollowUps + offset).distinct().sorted() },
+                        contentAlignment=Alignment.Center
+                    ) {
+                        Text(label,color=WeatherAddInk,fontSize=14.sp,fontFamily=RemindoFonts.Sniglet,fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium,textAlign=TextAlign.Center)
+                    }
+                }
+            }
+        }
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
             error=when{city.isBlank()->"Enter a city.";!hasTime->"Choose a report time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
-            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis);true}else false
+            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Weather Report",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
     }
