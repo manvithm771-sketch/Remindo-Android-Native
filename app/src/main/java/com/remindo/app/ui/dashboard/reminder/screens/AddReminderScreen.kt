@@ -77,6 +77,9 @@ internal fun AddReminderScreen(
     var hour by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.HOUR_OF_DAY) } ?: 8) }
     var minute by remember(item?.id) { mutableIntStateOf(item?.let { Calendar.getInstance().apply { timeInMillis = it.timeMillis }.get(Calendar.MINUTE) } ?: 0) }
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
+    var selectedFollowUps by remember(item?.id) {
+        mutableStateOf(item?.followUpMinutes.orEmpty().filter { it in 5..30 && it % 5 == 0 }.distinct().sorted())
+    }
     var validationMessage by remember { mutableStateOf<String?>(null) }
     var pendingSave by remember(item?.id) { mutableStateOf<ReminderItem?>(null) }
 
@@ -187,6 +190,64 @@ internal fun AddReminderScreen(
             }
         )
 
+        Text(
+            "If you missed the Reminder, Remind again",
+            modifier = Modifier.padding(top = 16.dp, bottom = 9.dp),
+            color = EditorInk,
+            fontSize = 15.sp,
+            fontFamily = RemindoFonts.Sniglet,
+            fontWeight = FontWeight.SemiBold
+        )
+        val followUpLabels = (1..6).map { step ->
+            val followUpCalendar = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hour)
+                set(Calendar.MINUTE, minute)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+                add(Calendar.MINUTE, step * 5)
+            }
+            step * 5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(followUpCalendar.time)
+        }
+        followUpLabels.chunked(3).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                rowItems.forEach { (offset, label) ->
+                    val selected = offset in selectedFollowUps
+                    Box(
+                        modifier = Modifier.weight(1f).height(40.dp)
+                            .background(
+                                if (selected) EditorOrange.copy(alpha = 0.16f) else Color.Transparent,
+                                RoundedCornerShape(10.dp)
+                            )
+                            .border(
+                                width = if (selected) 2.dp else 1.dp,
+                                color = if (selected) EditorOrange else EditorInk.copy(alpha = 0.65f),
+                                shape = RoundedCornerShape(10.dp)
+                            )
+                            .clickable {
+                                selectedFollowUps = if (selected) {
+                                    selectedFollowUps - offset
+                                } else {
+                                    (selectedFollowUps + offset).distinct().sorted()
+                                }
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            label,
+                            color = EditorInk,
+                            fontSize = 14.sp,
+                            fontFamily = RemindoFonts.Sniglet,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        )
+                    }
+                }
+                repeat(3 - rowItems.size) { Box(Modifier.weight(1f)) }
+            }
+        }
+
         validationMessage?.let {
             Text(it, modifier = Modifier.padding(top = 8.dp), color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall)
         }
@@ -237,7 +298,8 @@ internal fun AddReminderScreen(
                             description = trimmedDescription,
                             completedOccurrenceAt = item?.completedOccurrenceAt,
                             hiddenFromHome = item?.hiddenFromHome ?: false,
-                            startAt = item?.startAt ?: scheduled
+                            startAt = item?.startAt ?: scheduled,
+                            followUpMinutes = selectedFollowUps
                         )
                         true
                     } else {
