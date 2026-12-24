@@ -293,19 +293,6 @@ fun AccountSetupScreen(
                                 }
                             }
                         }
-                        /*if (onContinueWithGoogle != null) {
-                            onContinueWithGoogle()
-                        } else {
-                            if (googleSignInClient == null) {
-                                Toast.makeText(
-                                    context,
-                                    "Firebase Google configuration is missing. Replace google-services.json with the file containing a Web OAuth client ID.",
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            } else {
-                                googleSignInLauncher.launch(googleSignInClient.signInIntent)
-                            }
-                        }*/
                     }
                     .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
