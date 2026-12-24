@@ -44,7 +44,13 @@ internal object AutomationJsonCodec {
             subtitle = json.optString("subtitle", ""),
             mealTiming = json.optString("mealTiming", ""),
             days = days,
-            startAt = json.optionalLong("startAt")
+            startAt = json.optionalLong("startAt"),
+            followUpMinutes = json.optJSONArray("followUpMinutes")?.let { values ->
+                buildList { for (index in 0 until values.length()) {
+                    val offset = values.optInt(index, -1)
+                    if (offset in 5..30 && offset % 5 == 0 && offset !in this) add(offset)
+                } }.sorted()
+            } ?: emptyList()
         )
     }
 
@@ -62,6 +68,7 @@ internal object AutomationJsonCodec {
         put("mealTiming", item.mealTiming)
         put("days", JSONArray(item.days))
         if (item.startAt != null) put("startAt", item.startAt)
+        put("followUpMinutes", JSONArray(item.followUpMinutes.filter { it in 5..30 && it % 5 == 0 }.distinct().sorted()))
     }
 
     fun encodeArray(items: List<AutomationItem>): String =
