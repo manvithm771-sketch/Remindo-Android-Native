@@ -1,5 +1,6 @@
 package com.remindo.app.features.automation.presentation.screens.auto
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,7 +46,8 @@ fun AutoScreen(
     viewModel: AutomationViewModel,
     onBack: () -> Unit,
     onAdd: () -> Unit,
-    onEdit: (AutomationItem) -> Unit
+    onEdit: (AutomationItem) -> Unit,
+    onOpenCategory: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val entries = (state.automations as? RemindoUiState.Success)?.data
@@ -76,9 +78,9 @@ fun AutoScreen(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item { CreditCardCategoryCard() }
-            item { BillCategoryCard() }
-            item { EmiCategoryCard() }
+            item { CreditCardCategoryCard(onClick = { onOpenCategory("credit_card") }) }
+            item { BillCategoryCard(onClick = { onOpenCategory("bill") }) }
+            item { EmiCategoryCard(onClick = { onOpenCategory("emi") }) }
 
             when (val result = state.automations) {
                 RemindoUiState.Loading -> item {
@@ -116,9 +118,9 @@ fun AutoScreen(
 }
 
 @Composable
-private fun CreditCardCategoryCard() {
+private fun CreditCardCategoryCard(onClick: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -143,7 +145,7 @@ private fun CreditCardCategoryCard() {
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(Modifier.weight(1f))
-                    Text("REMiNDO", color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, fontFamily = RemindoFonts.Sniglet)
+                    Text("PLATINUM", color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, fontFamily = RemindoFonts.Sniglet)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -158,12 +160,12 @@ private fun CreditCardCategoryCard() {
                         }
                     }
                     Spacer(Modifier.width(12.dp))
-                    Text("••••  ••••  ••••  4821", color = Color.White, fontSize = 16.sp, letterSpacing = 1.sp)
+                    Text("••••  ••••  ••••  0000", color = Color.White, fontSize = 16.sp, letterSpacing = 1.sp)
                 }
                 Row(verticalAlignment = Alignment.Bottom) {
                     Column {
-                        Text("CARD HOLDER", color = Color.White.copy(alpha = 0.65f), fontSize = 8.sp)
-                        Text("YOUR NAME", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        Text("CARDHOLDER", color = Color.White.copy(alpha = 0.65f), fontSize = 8.sp)
+                        Text("CARDHOLDER NAME", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     }
                     Spacer(Modifier.weight(1f))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -185,7 +187,7 @@ private fun CreditCardCategoryCard() {
 }
 
 @Composable
-private fun BillCategoryCard() {
+private fun BillCategoryCard(onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
@@ -193,7 +195,7 @@ private fun BillCategoryCard() {
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Row(
-            Modifier.fillMaxWidth().height(112.dp).padding(horizontal = 18.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().height(112.dp).clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -213,7 +215,7 @@ private fun BillCategoryCard() {
 }
 
 @Composable
-private fun EmiCategoryCard() {
+private fun EmiCategoryCard(onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
