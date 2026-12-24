@@ -22,6 +22,7 @@ internal fun ApplySystemBarStyle(route: String?) {
     val style = SystemBarPolicy.forDestination(route)
     val drawsBehindSystemBars = route == RemindoDestination.Profile.route ||
         route == RemindoDestination.SettingsFaq.route ||
+        route == RemindoDestination.SettingsUniqueCode.route ||
         route == RemindoDestination.SettingsPermissions.route ||
         route == RemindoDestination.SettingsFeatureRequest.route ||
         route == RemindoDestination.TodoProgress.route ||
@@ -53,6 +54,7 @@ internal fun ApplyNavigationBarStyle(route: String?) {
     val style = NavigationBarPolicy.forDestination(route)
     val drawsBehindSystemBars = route == RemindoDestination.Profile.route ||
         route == RemindoDestination.SettingsFaq.route ||
+        route == RemindoDestination.SettingsUniqueCode.route ||
         route == RemindoDestination.SettingsPermissions.route ||
         route == RemindoDestination.TodoProgress.route ||
         route == RemindoDestination.ReminderCalendar.route ||
