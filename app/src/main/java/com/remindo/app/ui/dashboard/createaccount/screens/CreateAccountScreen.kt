@@ -119,14 +119,19 @@ fun AccountSetupScreen(
             }
         }
     }
-    val googleSignInClient = remember(context) {
-        val options = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(context.getString(
-                context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-            ))
-            .requestEmail()
-            .build()
-        GoogleSignIn.getClient(context, options)
+    val webClientIdResourceId = remember(context) {
+        context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+    }
+    val googleSignInClient = remember(context, webClientIdResourceId) {
+        if (webClientIdResourceId == 0) {
+            null
+        } else {
+            val options = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(context.getString(webClientIdResourceId))
+                .requestEmail()
+                .build()
+            GoogleSignIn.getClient(context, options)
+        }
     }
 
     LaunchedEffect(viewModel) {
@@ -273,10 +278,7 @@ fun AccountSetupScreen(
                         if (onContinueWithGoogle != null) {
                             onContinueWithGoogle()
                         } else {
-                            val webClientIdId = context.resources.getIdentifier(
-                                "default_web_client_id", "string", context.packageName
-                            )
-                            if (webClientIdId == 0) {
+                            if (googleSignInClient == null) {
                                 Toast.makeText(
                                     context,
                                     "Firebase Google configuration is missing. Replace google-services.json with the file containing a Web OAuth client ID.",
