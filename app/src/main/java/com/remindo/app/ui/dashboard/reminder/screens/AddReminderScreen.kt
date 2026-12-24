@@ -178,6 +178,7 @@ internal fun AddReminderScreen(
             fieldShape = FieldShape,
             fieldFontFamily = RemindoFonts.Sniglet,
             fieldBorderColor = EditorInk,
+            alignFieldTextStart = true,
             onChange = { selectedHour, selectedMinute ->
                 hour = selectedHour
                 minute = selectedMinute
