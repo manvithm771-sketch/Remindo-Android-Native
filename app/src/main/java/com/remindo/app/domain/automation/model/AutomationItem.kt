@@ -14,5 +14,6 @@ data class AutomationItem(
     val subtitle: String = "",
     val mealTiming: String = "",
     val days: List<Int> = emptyList(),
-    val startAt: Long? = null
+    val startAt: Long? = null,
+    val followUpMinutes: List<Int> = emptyList()
 )
