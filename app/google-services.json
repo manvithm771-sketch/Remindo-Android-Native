@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025824242579",
+    "project_id": "remindo-c2128",
+    "storage_bucket": "remindo-c2128.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025824242579:android:c440bebab87ae1a2590666",
+        "android_client_info": {
+          "package_name": "com.remindo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa9jm5c4w1q70PNQ9aWSAkQpWykka-5aE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
