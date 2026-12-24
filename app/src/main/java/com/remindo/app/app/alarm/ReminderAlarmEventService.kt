@@ -24,6 +24,12 @@ object ReminderAlarmEventService {
         runBlocking { repository(context).rescheduleRecurringReminder(reminderId) }
     }
 
+    fun isOccurrenceCompleted(context: Context, reminderId: String, occurrenceTimeMillis: Long): Boolean =
+        runBlocking {
+            repository(context).getAll().firstOrNull { it.id == reminderId }
+                ?.completedOccurrenceAt?.let { it >= occurrenceTimeMillis } ?: false
+        }
+
     fun markOccurrenceCompleted(context: Context, reminderId: String, occurrenceTimeMillis: Long) {
         runBlocking {
             repository(context).markOccurrenceCompleted(reminderId, occurrenceTimeMillis)
