@@ -38,6 +38,7 @@ sealed class RemindoDestination(
     data object AccountSetup : RemindoDestination("settings/account", "Create Account", "Account", "C")
     data object SettingsFaq : RemindoDestination("settings/faq", "FAQ", "", "")
     data object SettingsVoice : RemindoDestination("settings/voice", "Voice", "", "")
+    data object SettingsUniqueCode : RemindoDestination("settings/unique-code", "Unique Code", "", "")
     data object SettingsFeatureRequest : RemindoDestination("settings/feature-request", "Feature Request and Issue", "", "")
     data object SettingsPermissions : RemindoDestination("settings/permissions", "Permissions", "", "")
 
@@ -52,7 +53,7 @@ sealed class RemindoDestination(
                 Automation, AutomationEditor, Weather, WeatherAdd, Tablets, TabletsAdd,
                 AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, EmiReminders, Hydration, HydrationAdd,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
-                Profile, AccountSetup, SettingsFaq, SettingsVoice,
+                Profile, AccountSetup, SettingsFaq, SettingsVoice, SettingsUniqueCode,
                 SettingsFeatureRequest, SettingsPermissions,
                 OnboardingGate, OnboardingAccountSetup, OnboardingPermissions
             )
