@@ -22,6 +22,9 @@ sealed class RemindoDestination(
     data object TabletsAdd : RemindoDestination("automation/tablets/add", "Add Tablet Reminder", "", "")
     data object AutoReminder : RemindoDestination("auto-reminder", "Auto", "", "")
     data object AutoReminderAdd : RemindoDestination("automation/auto/add", "Add Auto Reminder", "", "")
+    data object CreditCardReminders : RemindoDestination("automation/bills/credit-card", "Credit Card", "", "")
+    data object BillReminders : RemindoDestination("automation/bills/bill", "Bill", "", "")
+    data object EmiReminders : RemindoDestination("automation/bills/emi", "EMI", "", "")
     data object Hydration : RemindoDestination("hydration", "Hydration", "", "")
     data object HydrationAdd : RemindoDestination("automation/hydration/add", "Add Hydration Reminder", "", "")
 
@@ -47,7 +50,7 @@ sealed class RemindoDestination(
             get() = listOf(
                 Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
                 Automation, AutomationEditor, Weather, WeatherAdd, Tablets, TabletsAdd,
-                AutoReminder, AutoReminderAdd, Hydration, HydrationAdd,
+                AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, EmiReminders, Hydration, HydrationAdd,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
                 Profile, AccountSetup, SettingsFaq, SettingsVoice,
                 SettingsFeatureRequest, SettingsPermissions,
