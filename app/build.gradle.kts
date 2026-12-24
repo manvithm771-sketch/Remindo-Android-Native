@@ -77,6 +77,7 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-functions")
 
     // Room 2.8.5 with KSP avoids KAPT's Kotlin metadata compatibility limit.
     implementation("androidx.room:room-runtime:2.8.5")
