@@ -38,7 +38,7 @@ internal data class AutomationCategoryOption(
 internal val automationCategories = listOf(
     AutomationCategoryOption("weather", "Weather", "View forecasts and manage scheduled weather reports."),
     AutomationCategoryOption("tablets", "Tablets", "Schedule tablet reminders with meal timing."),
-    AutomationCategoryOption("auto", "Auto", "Create a daily auto reminder with a title and note."),
+    AutomationCategoryOption("auto", "Bill Reminder", "Track bills and get reminders before payment due dates."),
     AutomationCategoryOption("hydration", "Hydration", "Set a daily water quantity reminder.")
 )
 
