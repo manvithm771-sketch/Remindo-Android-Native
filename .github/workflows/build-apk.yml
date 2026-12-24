@@ -72,21 +72,30 @@ jobs:
           gradle wrapper --gradle-version 8.9 --distribution-type bin --gradle-distribution-sha256-sum d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab
           echo "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
 
-      # Create a temporary Android debug key so signingReport can print real fingerprints.
-      - name: Create temporary debug signing key
+      # AGP resolves the debug key under this runner's configured user home.
+      - name: Create debug signing key and print SHA fingerprints
+        shell: bash
         run: |
-          ANDROID_USER_HOME="${ANDROID_USER_HOME:-$HOME/.android}"
-          mkdir -p "$ANDROID_USER_HOME"
-          if [ ! -f "$ANDROID_USER_HOME/debug.keystore" ]; then
-            keytool -genkeypair -v -keystore "$ANDROID_USER_HOME/debug.keystore" -storepass android -alias AndroidDebugKey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          set -euo pipefail
+          KEYSTORE="$HOME/.config/.android/debug.keystore"
+          mkdir -p "$(dirname "$KEYSTORE")" "$HOME/.android"
+          if [ ! -f "$KEYSTORE" ]; then
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -storepass android \
+              -alias AndroidDebugKey \
+              -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA -keysize 2048 -validity 10000
           fi
+          # Keep the standard Android debug-key location aligned as well.
+          cp "$KEYSTORE" "$HOME/.android/debug.keystore"
+          echo "Debug certificate fingerprints:"
+          keytool -list -v -keystore "$KEYSTORE" -storepass android -alias AndroidDebugKey | grep -E "SHA1:|SHA256:"
 
-      # Print the certificate fingerprints used by this runner's debug build.
-      - name: Generate SHA-1 and SHA-256 fingerprints
+      - name: Verify Gradle signing configuration
         run: ./gradlew --no-daemon :app:signingReport
 
-      # Debug builds use Android's automatically generated debug signing key.
-      # No private release keystore or GitHub signing secrets are required.
       - name: Build debug APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
 
