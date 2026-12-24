@@ -12,7 +12,20 @@
           "package_name": "com.remindo.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1025824242579-7pqqf2chn678utei6eevoc7d8933a4ng.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.remindo.app",
+            "certificate_hash": "a399396a863dce9c14b6ad777c209b6ddad97aef"
+          }
+        },
+        {
+          "client_id": "1025824242579-091sosqpj1e0klgsfbr9rgs8oa5j8ld4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDa9jm5c4w1q70PNQ9aWSAkQpWykka-5aE"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1025824242579-091sosqpj1e0klgsfbr9rgs8oa5j8ld4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
