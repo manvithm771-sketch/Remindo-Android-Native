@@ -61,6 +61,38 @@ class ProfileViewModel(
         }
     }
 
+    /** Saves the entered profile using the email returned by Firebase Google authentication. */
+    fun saveProfileWithGoogleEmail(googleEmail: String) {
+        val current = uiState.value
+        if (current.isSaving) return
+
+        val name = current.name.trim()
+        val phoneNumber = current.phoneNumber.trim()
+        val email = googleEmail.trim()
+        val city = current.city.trim()
+
+        when {
+            name.isBlank() -> emitMessage("Enter your name before continuing.")
+            !phoneNumber.matches(Regex("^[0-9]{10}$")) ->
+                emitMessage("Enter a valid 10-digit phone number before continuing.")
+            !EMAIL_PATTERN.matches(email) ->
+                emitMessage("The selected Google account did not provide a valid email address.")
+            city.isBlank() -> emitMessage("Enter your city before continuing.")
+            else -> persistProfile(
+                UserProfile(
+                    name = name,
+                    phoneNumber = phoneNumber,
+                    email = email,
+                    city = city,
+                    createdAt = (current.profile as? RemindoUiState.Success)
+                        ?.data
+                        ?.createdAt
+                        ?: 0L
+                )
+            )
+        }
+    }
+
     fun saveProfile() {
         Log.i("RemindoOnboarding", "SAVE_TAPPED")
         com.remindo.app.app.navigation.OnboardingNavigationTrace.record("SAVE tapped")
