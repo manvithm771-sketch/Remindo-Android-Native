@@ -430,6 +430,10 @@ fun SettingsScreen(
                     onOpenPage("voice")
                 }
                 SettingsMenuDivider()
+                SettingsMenuRow("Unique Code", Icons.Outlined.Key) {
+                    onOpenPage("unique-code")
+                }
+                SettingsMenuDivider()
                 SettingsMenuRow("FAQ", Icons.Outlined.HelpOutline) { onOpenPage("faq") }
                 SettingsMenuDivider()
                 SettingsMenuRow(label = "Permissions", icon = Icons.Outlined.VerifiedUser, onClick = onOpenPermissions)
