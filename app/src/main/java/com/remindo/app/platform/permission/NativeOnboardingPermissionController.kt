@@ -47,6 +47,7 @@ internal class NativeOnboardingPermissionController(
         // list is protected by READ_PHONE_STATE and reflects the user's setting.
         // isIncomingCallPermitted() is not an account-enabled check and can throw
         // MANAGE_OWN_CALLS SecurityException on devices that enforce that permission.
+        val overlayEnabled = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(activity)
         val callingAccountEnabled = phoneStateGranted && runCatching {
             telecom?.callCapablePhoneAccounts?.contains(accountHandle) == true
         }.getOrDefault(false)
@@ -55,7 +56,8 @@ internal class NativeOnboardingPermissionController(
             notifications = notificationsGranted,
             exactAlarms = exactAlarmsGranted,
             phoneState = phoneStateGranted,
-            callingAccount = callingAccountEnabled
+            callingAccount = callingAccountEnabled,
+            overlay = overlayEnabled
         )
     }
 
@@ -87,6 +89,16 @@ internal class NativeOnboardingPermissionController(
 
     fun openCallingAccountSettings() {
         telecomCoordinator.registerAccount(openSettings = true)
+    }
+
+    fun openOverlaySettings() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(activity)) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${activity.packageName}")
+            )
+            activity.startActivity(intent)
+        }
     }
 
     private companion object {
