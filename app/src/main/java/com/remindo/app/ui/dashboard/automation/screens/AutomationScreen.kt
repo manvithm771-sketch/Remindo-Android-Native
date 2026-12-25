@@ -281,6 +281,33 @@ internal fun AutomationScreen(
         }
 
         Card(
+            modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
+            shape = RoundedCornerShape(21.dp),
+            colors = CardDefaults.cardColors(containerColor = AutomationCard),
+            border = BorderStroke(1.5.dp, AutomationBrown),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("👨‍👩‍👧‍👦", fontSize = 39.sp)
+                Spacer(Modifier.width(18.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Family Care", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka, fontWeight = FontWeight.Medium)
+                    Text(
+                        "Stay connected with family,\\nshare reminders and photos.",
+                        color = Color(0xFF514943),
+                        fontSize = 12.sp,
+                        fontFamily = RemindoFonts.ComicNeue,
+                        fontWeight = FontWeight.Normal,
+                        lineHeight = 16.sp
+                    )
+                }
+            }
+        }
+
+        Card(
             modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
