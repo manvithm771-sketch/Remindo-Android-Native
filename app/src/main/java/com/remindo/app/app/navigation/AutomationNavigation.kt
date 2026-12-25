@@ -38,6 +38,7 @@ import com.remindo.app.features.automation.presentation.screens.tablets.TabletsS
 import com.remindo.app.features.automation.presentation.screens.tablets.AddTabletReminderScreen
 import com.remindo.app.features.automation.presentation.screens.auto.AutoScreen
 import com.remindo.app.features.automation.presentation.screens.auto.BillReminderCategoryScreen
+import com.remindo.app.features.automation.presentation.screens.auto.AddCreditReminderScreen
 import com.remindo.app.features.automation.presentation.screens.auto.AddAutoReminderScreen
 import com.remindo.app.features.automation.presentation.screens.weather.add.AddWeatherReportScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
@@ -246,6 +247,18 @@ fun NavGraphBuilder.registerAutomationDestinations(
                         Text("This automation could not be found.", color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
+                category == "credit_card" -> AddCreditReminderScreen(
+                    item = selected,
+                    onBack = { navController.popBackStack() },
+                    onSave = { item ->
+                        automationViewModel.save(item)
+                        navController.popBackStack()
+                    },
+                    onDelete = { itemId ->
+                        automationViewModel.delete(itemId)
+                        navController.popBackStack()
+                    }
+                )
                 else -> AutomationEditorScreen(
                     category = category,
                     item = selected,
