@@ -94,34 +94,44 @@ fun AccountSetupScreen(
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode == android.app.Activity.RESULT_OK) {
-            try {
-                val account = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-                    .getResult(ApiException::class.java)
-                val idToken = account.idToken
-                if (idToken.isNullOrBlank()) {
-                    Toast.makeText(context, "Google did not return an ID token. Check Firebase's Web client configuration.", Toast.LENGTH_LONG).show()
-                } else {
-                    val credential = GoogleAuthProvider.getCredential(idToken, null)
-                    FirebaseAuth.getInstance().signInWithCredential(credential)
-                        .addOnCompleteListener { task ->
-                            if (task.isSuccessful) {
-                                val authenticatedEmail = task.result.user?.email ?: account.email
-                                if (authenticatedEmail.isNullOrBlank()) {
-                                    Toast.makeText(context, "Google authentication succeeded, but no email was returned.", Toast.LENGTH_LONG).show()
-                                } else {
-                                    viewModel.saveProfileWithGoogleEmail(authenticatedEmail)
-                                }
+        // Always inspect the returned intent. Google can return RESULT_CANCELED
+        // together with an ApiException status; silently ignoring it hides the
+        // actual reason the account selection did not complete.
+        Log.i("RemindoGoogleSignIn", "ACCOUNT_PICKER_RESULT resultCode=${result.resultCode} dataPresent=${result.data != null}")
+        try {
+            val completedTask = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+            val account = completedTask.getResult(ApiException::class.java)
+            Log.i("RemindoGoogleSignIn", "GOOGLE_ACCOUNT_RECEIVED emailPresent=${!account.email.isNullOrBlank()} idTokenPresent=${!account.idToken.isNullOrBlank()}")
+            val idToken = account.idToken
+            if (idToken.isNullOrBlank()) {
+                Log.e("RemindoGoogleSignIn", "GOOGLE_ID_TOKEN_MISSING")
+                Toast.makeText(context, "Google account selected, but no ID token was returned. Verify the Web OAuth client and Android SHA-1 in Firebase.", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(context, "Google account received. Signing in…", Toast.LENGTH_SHORT).show()
+                val credential = GoogleAuthProvider.getCredential(idToken, null)
+                FirebaseAuth.getInstance().signInWithCredential(credential)
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            Log.i("RemindoGoogleSignIn", "FIREBASE_AUTH_SUCCESS")
+                            val authenticatedEmail = task.result.user?.email ?: account.email
+                            if (authenticatedEmail.isNullOrBlank()) {
+                                Log.e("RemindoGoogleSignIn", "FIREBASE_EMAIL_MISSING")
+                                Toast.makeText(context, "Google authentication succeeded, but no email was returned.", Toast.LENGTH_LONG).show()
                             } else {
-                                Log.e("RemindoGoogleSignIn", "Firebase authentication failed", task.exception)
-                                Toast.makeText(context, task.exception?.localizedMessage ?: "Google sign-in failed.", Toast.LENGTH_LONG).show()
+                                viewModel.saveProfileWithGoogleEmail(authenticatedEmail)
                             }
+                        } else {
+                            Log.e("RemindoGoogleSignIn", "FIREBASE_AUTH_FAILED", task.exception)
+                            Toast.makeText(context, "Firebase sign-in failed: ${task.exception?.localizedMessage ?: "unknown error"}", Toast.LENGTH_LONG).show()
                         }
-                }
-            } catch (error: ApiException) {
-                Log.e("RemindoGoogleSignIn", "Google account selection failed", error)
-                Toast.makeText(context, "Google sign-in failed (code ${error.statusCode}).", Toast.LENGTH_LONG).show()
+                    }
             }
+        } catch (error: ApiException) {
+            Log.e("RemindoGoogleSignIn", "GOOGLE_ACCOUNT_PICKER_FAILED statusCode=${error.statusCode}", error)
+            Toast.makeText(context, "Google sign-in did not complete. Error code: ${error.statusCode}. Please share this code.", Toast.LENGTH_LONG).show()
+        } catch (error: Exception) {
+            Log.e("RemindoGoogleSignIn", "GOOGLE_SIGN_IN_UNEXPECTED_FAILURE", error)
+            Toast.makeText(context, "Google sign-in error: ${error.localizedMessage ?: error.javaClass.simpleName}", Toast.LENGTH_LONG).show()
         }
     }
     val webClientIdResourceId = remember(context) {
