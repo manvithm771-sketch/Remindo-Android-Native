@@ -3,6 +3,8 @@ package com.remindo.app.app.navigation
 import com.remindo.app.core.navigation.RemindoDestination
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.remindo.app.ads.RemindoAds
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
@@ -44,11 +46,14 @@ fun NavGraphBuilder.registerTodoDestinations(
             }
             val todoViewModel: TodoViewModel = viewModel(parentEntry, factory = appContainer.todoViewModelFactory)
             TodoEventEffect(todoViewModel)
+            val adContext = LocalContext.current
             AddTaskScreen(
                 onBack = { navController.popBackStack() },
                 onSave = { title, dueAt ->
-                    todoViewModel.addTask(title, dueAt)
-                    navController.popBackStack()
+                    todoViewModel.addTask(title, dueAt) {
+                        RemindoAds.showInterstitial(adContext)
+                        navController.popBackStack()
+                    }
                 }
             )
         }
