@@ -170,6 +170,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                             viewModel = profileViewModel,
                             isEditing = profile != null,
                             onBack = {},
+                            onContinueWithGoogle = { beginGoogleSignIn(context, profileViewModel, sessionScope) },
                             onSaved = {
                                 if (navController.currentDestination?.route != RemindoDestination.OnboardingPermissions.route) {
                                     navController.navigate(RemindoDestination.OnboardingPermissions.route) {
