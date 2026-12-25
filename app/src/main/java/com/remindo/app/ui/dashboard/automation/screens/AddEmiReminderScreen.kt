@@ -50,7 +50,7 @@ fun AddEmiReminderScreen(
     var pending by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
 
     Column(
-        modifier = Modifier.fillMaxSize().background(BillFormPaper)
+        modifier = Modifier.fillMaxSize().background(EmiFormPaper)
             .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
@@ -70,8 +70,8 @@ fun AddEmiReminderScreen(
         Text("EMI Name", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         androidx.compose.material3.OutlinedTextField(
-            value = billName,
-            onValueChange = { billName = it; validation = null },
+            value = emiName,
+            onValueChange = { emiName = it; validation = null },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             placeholder = { Text("Enter EMI name", fontFamily = RemindoFonts.Sniglet) },
@@ -100,7 +100,7 @@ fun AddEmiReminderScreen(
         validation?.let { Text(it, color = Color(0xFFB3261E), fontFamily = RemindoFonts.ComicNeue) }
 
         SwipeActionButton(
-            label = if (item == null) "Add Bill Reminder" else "Save Changes",
+            label = if (item == null) "Add EMI Reminder" else "Save Changes",
             activeLabel = if (item == null) "Adding..." else "Saving...",
             doneLabel = if (item == null) "EMI reminder added" else "EMI reminder updated",
             trackColor = Color(0xFFF28C28),
@@ -114,7 +114,7 @@ fun AddEmiReminderScreen(
                 }.timeInMillis
                 val dueAt = combineCalendarDateAndTime(selectedDate, hour, minute)
                 validation = when {
-                    billName.isBlank() -> "Enter the bill name."
+                    emiName.isBlank() -> "Enter the bill name."
                     !hasTime -> "Choose a reminder time."
                     dueAt < now -> "Choose the current time or a future time."
                     else -> null
@@ -123,7 +123,7 @@ fun AddEmiReminderScreen(
                     pending = AutomationItem(
                         id = item?.id ?: UUID.randomUUID().toString(),
                         type = "REMINDER",
-                        title = billName.trim(),
+                        title = emiName.trim(),
                         city = "",
                         hour = hour,
                         minute = minute,
