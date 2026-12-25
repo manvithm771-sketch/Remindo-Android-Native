@@ -51,6 +51,7 @@ class TodoViewModel(
             try {
                 val items = repository.getAll()
                 updateUiState { it.copy(todos = RemindoUiState.Success(items)) }
+                onSuccess()
             } catch (_: Exception) {
                 updateUiState {
                     it.copy(todos = RemindoUiState.Error("Unable to load tasks."))
@@ -60,13 +61,13 @@ class TodoViewModel(
         }
     }
 
-    fun addTask(title: String, dueAt: Long?) {
+    fun addTask(title: String, dueAt: Long?, onSaved: () -> Unit = {}) {
         val trimmed = title.trim()
         if (trimmed.isBlank()) {
             emitMessage("Enter a task first.")
             return
         }
-        mutate("Unable to add task.") { repository.add(trimmed, dueAt) }
+        mutate("Unable to add task.", onSuccess = onSaved) { repository.add(trimmed, dueAt) }
     }
 
     fun markCompleted(id: String) {
@@ -110,6 +111,7 @@ class TodoViewModel(
 
     private fun mutate(
         errorMessage: String,
+        onSuccess: () -> Unit = {},
         operation: suspend () -> Unit
     ) {
         viewModelScope.launch {
