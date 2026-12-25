@@ -51,7 +51,6 @@ class TodoViewModel(
             try {
                 val items = repository.getAll()
                 updateUiState { it.copy(todos = RemindoUiState.Success(items)) }
-                onSuccess()
             } catch (_: Exception) {
                 updateUiState {
                     it.copy(todos = RemindoUiState.Error("Unable to load tasks."))
@@ -119,6 +118,7 @@ class TodoViewModel(
                 operation()
                 val items = repository.getAll()
                 updateUiState { it.copy(todos = RemindoUiState.Success(items)) }
+                onSuccess()
             } catch (_: Exception) {
                 sendUiEvent(TodoFeatureEvent.ShowMessage(errorMessage))
                 refresh()
