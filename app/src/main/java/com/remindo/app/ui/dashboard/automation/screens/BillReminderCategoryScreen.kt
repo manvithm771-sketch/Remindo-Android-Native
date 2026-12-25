@@ -91,25 +91,41 @@ private fun RealisticCreditCard(cardholderName: String) {
     var isBack by remember { mutableStateOf(false) }
     val rotation by animateFloatAsState(
         targetValue = if (isBack) 180f else 0f,
-        animationSpec = tween(650),
+        animationSpec = tween(720),
         label = "cardFlip"
     )
-    val frontVisible = rotation <= 90f
-    Card(
-        modifier = Modifier.fillMaxWidth().height(218.dp)
-            .graphicsLayer { rotationY = rotation; cameraDistance = 18f * density }
-            .clickable { isBack = !isBack },
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
+    val frontVisible = rotation < 90f
+    Box(
+        Modifier.fillMaxWidth().height(226.dp)
+            .graphicsLayer {
+                rotationY = rotation
+                cameraDistance = 10f * density
+                shadowElevation = 20.dp.toPx()
+                shape = RoundedCornerShape(23.dp)
+                clip = true
+            }
+            .clip(RoundedCornerShape(23.dp))
+            .background(Brush.linearGradient(
+                listOf(Color(0xFFFFF0C7), Color(0xFF9C8A68), Color(0xFFE6D7B7), Color(0xFF5C5142))
+            ))
+            .padding(1.5.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .clickable { isBack = !isBack }
     ) {
         if (frontVisible) CreditCardFront(cardholderName)
         else CreditCardBack(Modifier.graphicsLayer { rotationY = 180f })
+        // Fine reflective edge and soft moving-looking specular bands.
+        Box(Modifier.fillMaxSize().background(
+            Brush.linearGradient(listOf(
+                Color.White.copy(alpha = 0.17f), Color.Transparent,
+                Color.White.copy(alpha = 0.045f), Color.Transparent
+            ))
+        ))
     }
     Text(if (isBack) "Tap the card to see the front" else "Tap the card to turn it over",
         color = CategoryInk.copy(alpha = 0.72f), fontFamily = RemindoFonts.ComicNeue,
         fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 5.dp))
-    Text("Illustrative Remindo card. Number and chip are decorative—not bank credentials.",
+    Text("Illustrative Remindo card. Chip and number are decorative—not bank credentials.",
         color = CategoryInk.copy(alpha = 0.75f), fontFamily = RemindoFonts.ComicNeue, fontSize = 11.sp)
 }
 
@@ -126,10 +142,10 @@ private fun CreditCardFront(cardholderName: String) {
                 Column {
                     Text("REMiNDO", color = Color.White, fontFamily = RemindoFonts.Fredoka,
                         fontSize = 19.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
-                    Text("PAYMENT REMINDER", color = Color(0xFFB9C8DC), fontSize = 7.sp, letterSpacing = 2.sp)
+                    Text("PRIVATE • PREMIUM", color = Color(0xFFB9C8DC), fontSize = 7.sp, letterSpacing = 2.sp)
                 }
                 Spacer(Modifier.weight(1f))
-                Text("DEMO", color = Color(0xFFB9C8DC), fontSize = 8.sp, letterSpacing = 2.sp)
+                Column(horizontalAlignment = Alignment.End) {\n                    Text("CONTACTLESS", color = Color(0xFFB9C8DC), fontSize = 6.sp, letterSpacing = 1.sp)\n                    Text("DEMO", color = Color(0xFFE4D3A2), fontSize = 8.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)\n                }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MetallicChip()
@@ -171,7 +187,7 @@ private fun CreditCardFront(cardholderName: String) {
 @Composable
 private fun MetallicChip() {
     Box(
-        Modifier.size(width = 45.dp, height = 35.dp).clip(RoundedCornerShape(7.dp))
+        Modifier.size(width = 47.dp, height = 37.dp).clip(RoundedCornerShape(7.dp))
             .background(Brush.linearGradient(listOf(Color(0xFFFFF7D9), Color(0xFFB99B5B),
                 Color(0xFFF7E8B8), Color(0xFF80683B), Color(0xFFEAD69D))))
             .padding(3.dp).clip(RoundedCornerShape(5.dp))
@@ -217,7 +233,7 @@ private fun CreditCardBack(modifier: Modifier = Modifier) {
                 }
             }
             Spacer(Modifier.height(7.dp))
-            Text("ILLUSTRATIVE SECURITY CODE", modifier = Modifier.padding(start = 18.dp),
+            Text("SIGNATURE / AUTHORIZED SIGNATURE", modifier = Modifier.padding(start = 18.dp),
                 color = Color(0xFF8796AA), fontSize = 6.sp, letterSpacing = 1.sp)
             Spacer(Modifier.weight(1f))
             Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.Bottom) {
