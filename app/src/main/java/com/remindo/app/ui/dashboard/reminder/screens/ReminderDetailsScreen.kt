@@ -136,6 +136,31 @@ internal fun ReminderDetailsScreen(
                         fontFamily = RemindoFonts.Sniglet
                     )
                 }
+                if (item.followUpMinutes.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = "IF YOU MISSED THE REMINDER, REMIND AGAIN",
+                            color = DetailMuted,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = RemindoFonts.Sniglet
+                        )
+                        val followUpTimes = item.followUpMinutes
+                            .filter { it in 5..30 && it % 5 == 0 }
+                            .distinct()
+                            .sorted()
+                            .map { offset ->
+                                SimpleDateFormat("h:mm a", Locale.US)
+                                    .format(Date(item.timeMillis + offset * 60_000L))
+                            }
+                        Text(
+                            text = followUpTimes.joinToString("  •  "),
+                            color = DetailInk,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontFamily = RemindoFonts.Sniglet
+                        )
+                    }
+                }
                 Spacer(
                     modifier = Modifier
                         .fillMaxWidth()
