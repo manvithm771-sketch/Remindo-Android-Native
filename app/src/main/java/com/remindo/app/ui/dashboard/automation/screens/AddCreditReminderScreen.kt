@@ -59,6 +59,7 @@ fun AddCreditReminderScreen(
     var minute by remember(item?.id) { mutableStateOf(item?.minute ?: 0) }
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
     var validation by remember(item?.id) { mutableStateOf<String?>(null) }
+    var pendingSave by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
 
     Column(
         Modifier.fillMaxSize().background(CreditPaper).verticalScroll(rememberScrollState())
@@ -126,7 +127,7 @@ fun AddCreditReminderScreen(
                         if (minimumDue.isNotBlank()) append("\nMinimum amount due: ₹").append(minimumDue.trim())
                         if (note.isNotBlank()) append("\nNote: ").append(note.trim())
                     }
-                    pendingCreditSave = AutomationItem(
+                    pendingSave = AutomationItem(
                         id = item?.id ?: UUID.randomUUID().toString(),
                         type = "REMINDER", title = cardName.trim(), city = "",
                         hour = hour, minute = minute, language = item?.language ?: "en",
@@ -136,11 +137,11 @@ fun AddCreditReminderScreen(
                     )
                     true
                 } else {
-                    pendingCreditSave = null
+                    pendingSave = null
                     false
                 }
             },
-            onComplete = { pendingCreditSave?.let(onSave) }
+            onComplete = { pendingSave?.let(onSave) }
         )
         if (item != null) {
             SwipeActionButton(
