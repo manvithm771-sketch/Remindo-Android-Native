@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -59,7 +61,7 @@ fun AddHydrationReminderScreen(
     var pending by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
 
     Column(
-        modifier = Modifier.fillMaxSize().background(AddHydrationPaper).padding(horizontal = 20.dp, vertical = 14.dp),
+        modifier = Modifier.fillMaxSize().background(AddHydrationPaper).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -106,8 +108,8 @@ fun AddHydrationReminderScreen(
             label = if (item == null) "Add Hydration Reminder" else "Save Changes",
             activeLabel = if (item == null) "Adding..." else "Saving...",
             doneLabel = if (item == null) "Reminder added" else "Reminder updated",
-            trackColor = Color(0xFF23865C),
-            knobContentColor = Color(0xFF23865C),
+            trackColor = Color(0xFFF28C28),
+            knobContentColor = Color(0xFFF28C28),
             delayMillis = 1_000L,
             onBegin = {
                 val currentMinute = Calendar.getInstance().apply {
