@@ -33,7 +33,11 @@ private val FamilyCard = Color(0xFFFFEBD0)
 private val FamilyInk = Color(0xFF514943)
 
 @Composable
-internal fun FamilyCareScreen(\n    onBack: () -> Unit,\n    onOpenTablets: () -> Unit,\n    onOpenReminders: () -> Unit\n) {
+internal fun FamilyCareScreen(
+    onBack: () -> Unit,
+    onOpenTablets: () -> Unit,
+    onOpenReminders: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
