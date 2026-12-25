@@ -21,7 +21,24 @@ android {
         releaseKeyPassword
     ).all { !it.isNullOrBlank() }
 
+    val remindoStorePath = providers.environmentVariable("REMINDO_STORE_FILE").orNull
+    val remindoStorePassword = providers.environmentVariable("REMINDO_STORE_PASSWORD").orNull
+    val remindoKeyAlias = providers.environmentVariable("REMINDO_KEY_ALIAS").orNull
+    val remindoKeyPassword = providers.environmentVariable("REMINDO_KEY_PASSWORD").orNull
+    val remindoDebugSigningConfigured = listOf(
+        remindoStorePath, remindoStorePassword, remindoKeyAlias, remindoKeyPassword
+    ).all { !it.isNullOrBlank() }
+
     signingConfigs {
+        if (remindoDebugSigningConfigured) {
+            create("remindoDebug") {
+                storeFile = file(requireNotNull(remindoStorePath))
+                storePassword = requireNotNull(remindoStorePassword)
+                keyAlias = requireNotNull(remindoKeyAlias)
+                keyPassword = requireNotNull(remindoKeyPassword)
+            }
+        }
+
         create("release") {
             if (releaseSigningConfigured) {
                 storeFile = file(requireNotNull(releaseStorePath))
@@ -55,6 +72,12 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            if (remindoDebugSigningConfigured) {
+                signingConfig = signingConfigs.getByName("remindoDebug")
+            }
+        }
+
         getByName("release") {
             if (releaseSigningConfigured) {
                 signingConfig = signingConfigs.getByName("release")
