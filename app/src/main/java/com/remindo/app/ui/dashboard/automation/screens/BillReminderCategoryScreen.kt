@@ -152,6 +152,19 @@ private fun CreditCardFront(cardholderName: String) {
                 }
             }
         }
+        // A restrained diagonal specular highlight gives the dark metallic face a reflective finish.
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.13f),
+                        Color.Transparent,
+                        Color.White.copy(alpha = 0.035f),
+                        Color.Transparent
+                    )
+                )
+            )
+        )
     }
 }
 
