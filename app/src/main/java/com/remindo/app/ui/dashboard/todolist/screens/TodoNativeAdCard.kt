@@ -82,7 +82,7 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
     val adView = NativeAdView(context)
     adView.background = GradientDrawable().apply {
         setColor(AndroidColor.rgb(255, 247, 231))
-        cornerRadius = 18f * context.resources.displayMetrics.density
+        cornerRadius = 22f * context.resources.displayMetrics.density
         setStroke(
             (1f * context.resources.displayMetrics.density).toInt().coerceAtLeast(1),
             AndroidColor.rgb(192, 157, 113)
@@ -91,6 +91,7 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
 
     val density = context.resources.displayMetrics.density
     fun dp(value: Int) = (value * density).toInt()
+    adView.clipToOutline = true
     fun textView(size: Float, color: Int, bold: Boolean = false) = TextView(context).apply {
         textSize = size
         setTextColor(color)
@@ -100,7 +101,7 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
 
     val content = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        setPadding(dp(22), dp(16), dp(22), dp(16))
     }
 
     val attribution = textView(11f, AndroidColor.rgb(94, 76, 56), true).apply {
@@ -125,7 +126,7 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
             scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "Advertiser icon"
         }
-        content.addView(icon, LinearLayout.LayoutParams(dp(44), dp(44)).apply {
+        content.addView(icon, LinearLayout.LayoutParams(dp(52), dp(52)).apply {
             topMargin = dp(6)
         })
         adView.iconView = icon
@@ -143,6 +144,9 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
         text = ad.callToAction.orEmpty()
         isAllCaps = false
         gravity = Gravity.CENTER
+        minHeight = dp(44)
+        setTextColor(AndroidColor.rgb(35, 30, 24))
+        setBackgroundColor(AndroidColor.rgb(216, 218, 218))
         visibility = if (ad.callToAction.isNullOrBlank()) View.GONE else View.VISIBLE
     }
     content.addView(callToAction, LinearLayout.LayoutParams(-1, -2).apply {
