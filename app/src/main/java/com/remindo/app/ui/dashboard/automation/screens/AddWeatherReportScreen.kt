@@ -69,7 +69,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Time",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         WeatherTimeField(hour=hour,minute=minute,hasTime=hasTime,onTimeSelected={h,m->hour=h;minute=m;hasTime=true;error=null})
-        Text("If you missed the Reminder, Remind again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        Text("If you missed the report, report again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
         val followUpLabels = (1..6).map { step ->
             val followUpCalendar = Calendar.getInstance().apply {
