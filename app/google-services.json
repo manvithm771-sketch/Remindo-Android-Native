@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1025824242579",
+    "project_id": "remindo-c2128",
+    "storage_bucket": "remindo-c2128.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025824242579:android:c440bebab87ae1a2590666",
+        "android_client_info": {
+          "package_name": "com.remindo.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1025824242579-lbn56ane7tegj744s52h7qloivkla573.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.remindo.app",
+            "certificate_hash": "931467a474155fa805baeed1781e9c8e8805e362"
+          }
+        },
+        {
+          "client_id": "1025824242579-091sosqpj1e0klgsfbr9rgs8oa5j8ld4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa9jm5c4w1q70PNQ9aWSAkQpWykka-5aE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1025824242579-091sosqpj1e0klgsfbr9rgs8oa5j8ld4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
