@@ -194,19 +194,22 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 onBack = { navController.popBackStack() },
                 onAddHydrationReminder = { navController.navigate(RemindoDestination.HydrationAdd.route) },
                 onEditHydrationReminder = { item ->
-                    navController.navigate(RemindoDestination.AutomationEditor.route + "?category=hydration&id=" + Uri.encode(item.id))
+                    navController.navigate(RemindoDestination.HydrationAdd.route + "?id=" + Uri.encode(item.id))
                 }
             )
         }
 
-        composable(RemindoDestination.HydrationAdd.route) {
+        composable(
+            route = RemindoDestination.HydrationAdd.route + "?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })
+        ) { entry ->
             val parentEntry = remember(navController) {
                 navController.getBackStackEntry(RemindoDestination.Automation.route)
             }
             val automationViewModel: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(automationViewModel)
             val state by automationViewModel.uiState.collectAsStateWithLifecycle()
-            val id = navController.previousBackStackEntry?.arguments?.getString("id")
+            val id = entry.arguments?.getString("id")
             val selected = (state.automations as? RemindoUiState.Success)?.data?.firstOrNull {
                 it.id == id && it.category == "hydration"
             }
