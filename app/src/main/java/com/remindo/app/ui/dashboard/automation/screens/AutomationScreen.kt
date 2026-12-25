@@ -281,7 +281,7 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
+            modifier = Modifier.fillMaxWidth().height(149.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
