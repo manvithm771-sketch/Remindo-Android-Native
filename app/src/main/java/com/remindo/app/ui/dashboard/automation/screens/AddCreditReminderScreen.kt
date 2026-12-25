@@ -10,12 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,10 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.SwipeActionButton
-import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.SimpleDateFormat
@@ -45,95 +44,96 @@ fun AddCreditReminderScreen(
     onSave: (AutomationItem) -> Unit,
     onDelete: (String) -> Unit
 ) {
-    val existing = item?.subtitle.orEmpty()
-    fun savedValue(label: String): String = existing.lineSequence()
+    val oldDetails = item?.subtitle.orEmpty()
+    fun savedValue(label: String): String = oldDetails.lineSequence()
         .firstOrNull { it.startsWith("$label:") }?.substringAfter(":")?.trim().orEmpty()
 
-    var cardName by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
-    var amount by remember(item?.id) { mutableStateOf(savedValue("Amount").removePrefix("₹").trim()) }
-    var statementDate by remember(item?.id) { mutableStateOf(savedValue("Statement date")) }
-    var dueDate by remember(item?.id) { mutableStateOf(savedValue("Payment due date")) }
-    var minimumDue by remember(item?.id) { mutableStateOf(savedValue("Minimum amount due").removePrefix("₹").trim()) }
-    var note by remember(item?.id) { mutableStateOf(savedValue("Note")) }
-    var hour by remember(item?.id) { mutableStateOf(item?.hour ?: 9) }
-    var minute by remember(item?.id) { mutableStateOf(item?.minute ?: 0) }
-    var hasTime by remember(item?.id) { mutableStateOf(item != null) }
+    var spend by remember(item?.id) {
+        mutableStateOf(savedValue("Spend").removePrefix("₹").trim())
+    }
+    var spendDate by remember(item?.id) { mutableStateOf(savedValue("Date")) }
+    var reminderDate by remember(item?.id) { mutableStateOf(item?.startAt?.let { formatCreditDate(it) }.orEmpty()) }
+    var bank by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
     var validation by remember(item?.id) { mutableStateOf<String?>(null) }
     var pendingSave by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
 
     Column(
         Modifier.fillMaxSize().background(CreditPaper).verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(13.dp)
+        verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = onBack) {
-                Text("←", color = CreditInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
+                Text("←", color = CreditInk, fontFamily = RemindoFonts.Sniglet, fontSize = 28.sp)
             }
             Text(
                 if (item == null) "Add Credit Reminder" else "Edit Credit Reminder",
-                color = CreditInk, fontFamily = RemindoFonts.Fredoka,
-                style = MaterialTheme.typography.titleLarge
+                color = CreditInk,
+                fontFamily = RemindoFonts.Fredoka,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold
             )
         }
 
-        Text("CARD DETAILS", color = Color(0xFF806443), fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
-        CreditField("Card nickname", cardName, { cardName = it; validation = null }, "e.g. Platinum card")
-        CreditField("Total amount due (₹)", amount, { amount = it; validation = null }, "e.g. 24500", numeric = true)
-        CreditField("Minimum amount due (₹)", minimumDue, { minimumDue = it; validation = null }, "e.g. 1200", numeric = true)
+        CreditField("Spend (₹)", spend, { spend = it; validation = null }, "Enter spend amount", numeric = true)
+        CreditField("Date (DD/MM/YYYY)", spendDate, { spendDate = it; validation = null }, "Enter spend date")
+        CreditField("Reminder Date (DD/MM/YYYY)", reminderDate, { reminderDate = it; validation = null }, "Enter reminder date")
+        CreditField("Bank", bank, { bank = it; validation = null }, "Enter bank name")
 
-        Text("BILLING DATES", color = Color(0xFF806443), fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
-        CreditField("Statement date", statementDate, { statementDate = it; validation = null }, "DD/MM/YYYY")
-        CreditField("Payment due date", dueDate, { dueDate = it; validation = null }, "DD/MM/YYYY")
+        validation?.let {
+            Text(it, color = Color(0xFFB3261E), fontSize = 13.sp, fontFamily = RemindoFonts.Sniglet)
+        }
 
-        Text("REMINDER", color = Color(0xFF806443), fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
-        Text("Remind me at", color = CreditInk, fontFamily = RemindoFonts.Sniglet)
-        Timewheel(
-            hour24 = hour, minute = minute, isEmpty = !hasTime,
-            onChange = { h, m -> hour = h; minute = m; hasTime = true; validation = null }
-        )
-        CreditField("Additional note (optional)", note, { note = it }, "e.g. Pay before the due date")
-
-        validation?.let { Text(it, color = Color(0xFFB3261E), fontSize = 13.sp) }
         SwipeActionButton(
             label = if (item == null) "Save Credit Reminder" else "Update Credit Reminder",
-            activeLabel = "Saving...", doneLabel = "Reminder saved",
-            trackColor = Color(0xFF23865C), knobContentColor = Color(0xFF23865C),
+            activeLabel = "Saving...",
+            doneLabel = "Reminder saved",
+            trackColor = Color(0xFFF28C28),
+            knobContentColor = Color(0xFFF28C28),
             delayMillis = 700L,
             onBegin = {
-                val parsedDue = runCatching {
-                    SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply { isLenient = false }
-                        .parse(dueDate.trim())?.time
-                }.getOrNull()
-                val now = Calendar.getInstance().apply { set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
-                val chosen = (now.clone() as Calendar).apply {
-                    set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute)
+                val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply { isLenient = false }
+                val parsedSpendDate = runCatching { formatter.parse(spendDate.trim())?.time }.getOrNull()
+                val parsedReminderDate = runCatching { formatter.parse(reminderDate.trim())?.time }.getOrNull()
+                val today = Calendar.getInstance().apply {
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }
+                val reminderAtNine = parsedReminderDate?.let { millis ->
+                    Calendar.getInstance().apply {
+                        timeInMillis = millis
+                        set(Calendar.HOUR_OF_DAY, 9)
+                        set(Calendar.MINUTE, 0)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }.timeInMillis
                 }
                 validation = when {
-                    cardName.isBlank() -> "Enter a card nickname."
-                    amount.toDoubleOrNull() == null || amount.toDouble() <= 0 -> "Enter a valid total amount due."
-                    statementDate.isBlank() -> "Enter the statement date."
-                    parsedDue == null -> "Enter the payment due date as DD/MM/YYYY."
-                    parsedDue < now.timeInMillis -> "Payment due date cannot be in the past."
-                    !hasTime -> "Select a reminder time."
-                    chosen.timeInMillis <= now.timeInMillis -> "Choose a reminder time later than now."
+                    spend.toDoubleOrNull() == null || spend.toDouble() <= 0 ->
+                        "Enter a valid spend amount."
+                    parsedSpendDate == null -> "Enter the spend date as DD/MM/YYYY."
+                    parsedReminderDate == null -> "Enter the reminder date as DD/MM/YYYY."
+                    reminderAtNine!! < today.timeInMillis -> "Reminder date cannot be in the past."
+                    bank.isBlank() -> "Enter the bank name."
                     else -> null
                 }
                 if (validation == null) {
-                    val details = buildString {
-                        append("Amount: ₹").append(amount.trim())
-                        append("\nStatement date: ").append(statementDate.trim())
-                        append("\nPayment due date: ").append(dueDate.trim())
-                        if (minimumDue.isNotBlank()) append("\nMinimum amount due: ₹").append(minimumDue.trim())
-                        if (note.isNotBlank()) append("\nNote: ").append(note.trim())
-                    }
                     pendingSave = AutomationItem(
                         id = item?.id ?: UUID.randomUUID().toString(),
-                        type = "REMINDER", title = cardName.trim(), city = "",
-                        hour = hour, minute = minute, language = item?.language ?: "en",
-                        enabled = item?.enabled ?: true, category = "credit_card",
-                        subtitle = details, mealTiming = "", days = emptyList(),
-                        startAt = parsedDue
+                        type = "REMINDER",
+                        title = bank.trim(),
+                        city = "",
+                        hour = 9,
+                        minute = 0,
+                        language = item?.language ?: "en",
+                        enabled = item?.enabled ?: true,
+                        category = "credit_card",
+                        subtitle = "Spend: ₹${spend.trim()}\\nDate: ${spendDate.trim()}",
+                        mealTiming = "",
+                        days = emptyList(),
+                        startAt = reminderAtNine!!
                     )
                     true
                 } else {
@@ -143,17 +143,23 @@ fun AddCreditReminderScreen(
             },
             onComplete = { pendingSave?.let(onSave) }
         )
+
         if (item != null) {
             SwipeActionButton(
-                label = "Delete Credit Reminder", activeLabel = "Deleting...", doneLabel = "Deleted",
-                trackColor = Color(0xFFDC2626), knobContentColor = Color(0xFFDC2626),
-                delayMillis = 700L, onComplete = { onDelete(item.id) }
+                label = "Delete Credit Reminder",
+                activeLabel = "Deleting...",
+                doneLabel = "Deleted",
+                trackColor = Color(0xFFDC2626),
+                knobContentColor = Color(0xFFDC2626),
+                delayMillis = 700L,
+                onComplete = { onDelete(item.id) }
             )
         }
     }
 }
 
-private var pendingCreditSave: AutomationItem? = null
+private fun formatCreditDate(millis: Long): String =
+    SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(millis)
 
 @Composable
 private fun CreditField(
@@ -164,15 +170,15 @@ private fun CreditField(
     numeric: Boolean = false
 ) {
     OutlinedTextField(
-        value = value, onValueChange = onValueChange,
+        value = value,
+        onValueChange = onValueChange,
         modifier = Modifier.fillMaxWidth(),
         label = { Text(label, fontFamily = RemindoFonts.Sniglet) },
-        placeholder = { Text(placeholder, fontFamily = RemindoFonts.ComicNeue) },
+        placeholder = { Text(placeholder, fontFamily = RemindoFonts.Sniglet) },
         singleLine = true,
         shape = RoundedCornerShape(14.dp),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-            keyboardType = if (numeric) androidx.compose.ui.text.input.KeyboardType.Decimal
-            else androidx.compose.ui.text.input.KeyboardType.Text
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text
         )
     )
 }
