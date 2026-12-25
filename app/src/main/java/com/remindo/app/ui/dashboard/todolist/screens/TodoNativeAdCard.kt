@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -148,7 +149,7 @@ private fun createTodoNativeAdView(context: Context, ad: NativeAd): NativeAdView
         topMargin = dp(8)
     })
 
-    adView.addView(content, NativeAdView.LayoutParams(-1, -2))
+    adView.addView(content, ViewGroup.LayoutParams(-1, -2))
     adView.headlineView = headline
     adView.advertiserView = advertiser
     adView.bodyView = body
