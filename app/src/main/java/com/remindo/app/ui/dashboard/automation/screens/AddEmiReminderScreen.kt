@@ -56,18 +56,18 @@ fun AddEmiReminderScreen(
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Text("←", color = BillFormInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
+                Text("←", color = EmiFormInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
             Text(
                 text = if (item == null) "Add EMI Reminder" else "Edit EMI Reminder",
-                color = BillFormInk,
+                color = EmiFormInk,
                 fontFamily = RemindoFonts.Fredoka,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
         }
 
-        Text("EMI Name", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
+        Text("EMI Name", color = EmiFormInk, fontFamily = RemindoFonts.Fredoka,
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         androidx.compose.material3.OutlinedTextField(
             value = emiName,
@@ -78,7 +78,7 @@ fun AddEmiReminderScreen(
             shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
         )
 
-        Text("Reminder Time", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
+        Text("Reminder Time", color = EmiFormInk, fontFamily = RemindoFonts.Fredoka,
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Timewheel(
             hour24 = hour,
@@ -89,13 +89,13 @@ fun AddEmiReminderScreen(
             onChange = { h, m -> hour = h; minute = m; hasTime = true; validation = null }
         )
 
-        Text("Date", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
+        Text("Date", color = EmiFormInk, fontFamily = RemindoFonts.Fredoka,
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         CalendarDateField(selectedDateMillis = selectedDate,
             onDateSelected = { selectedDate = it; validation = null })
 
         Text("Choose when Remindo should remind you about this EMI.",
-            color = BillFormInk.copy(alpha = 0.72f), fontFamily = RemindoFonts.ComicNeue,
+            color = EmiFormInk.copy(alpha = 0.72f), fontFamily = RemindoFonts.ComicNeue,
             fontSize = 13.sp)
         validation?.let { Text(it, color = Color(0xFFB3261E), fontFamily = RemindoFonts.ComicNeue) }
 
@@ -114,7 +114,7 @@ fun AddEmiReminderScreen(
                 }.timeInMillis
                 val dueAt = combineCalendarDateAndTime(selectedDate, hour, minute)
                 validation = when {
-                    emiName.isBlank() -> "Enter the bill name."
+                    emiName.isBlank() -> "Enter the EMI name."
                     !hasTime -> "Choose a reminder time."
                     dueAt < now -> "Choose the current time or a future time."
                     else -> null
