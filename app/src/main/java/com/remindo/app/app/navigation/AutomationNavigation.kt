@@ -32,6 +32,7 @@ import com.remindo.app.di.RemindoAppContainer
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.features.automation.presentation.AutomationScreen
 import com.remindo.app.features.automation.presentation.AutomationEditorScreen
+import com.remindo.app.features.automation.presentation.familycare.FamilyCareScreen
 import com.remindo.app.features.automation.presentation.hydration.HydrationScreen
 import com.remindo.app.features.automation.presentation.hydration.AddHydrationReminderScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.TabletsScreen
@@ -90,6 +91,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration
+                    "family_care" -> RemindoDestination.FamilyCare
                     else -> RemindoDestination.AutoReminder
                 }
                 navController.navigate(destination.route)
@@ -169,6 +171,10 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val selected=(state.automations as? RemindoUiState.Success)?.data?.firstOrNull{it.id==entry.arguments?.getString("id") && it.category=="auto"}
             AddAutoReminderScreen(selected,onBack={navController.popBackStack()},onSave={vm.save(it);navController.popBackStack()},onDelete={vm.delete(it);navController.popBackStack()})
         }
+        composable(RemindoDestination.FamilyCare.route) {
+            FamilyCareScreen(onBack = { navController.popBackStack() })
+        }
+
         composable(RemindoDestination.Hydration.route) {
             val parentEntry = remember(navController) {
                 navController.getBackStackEntry(RemindoDestination.Automation.route)
