@@ -72,27 +72,47 @@ jobs:
           gradle wrapper --gradle-version 8.13 --distribution-type bin --gradle-distribution-sha256-sum 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78
           echo "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
 
-      # AGP resolves the debug key under this runner's configured user home.
-      - name: Create debug signing key and print SHA fingerprints
+      # Restore the permanent Remindo signing key from GitHub Actions Secrets.
+      # Pull requests use an ephemeral debug key because fork PRs cannot access secrets.
+      - name: Restore permanent Remindo signing key
+        if: ${{ github.event_name != 'pull_request' }}
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.REMiNDO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.REMiNDO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.REMiNDO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.REMiNDO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing GitHub Actions secret for ${name}. Check repository Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+
+          KEYSTORE="$RUNNER_TEMP/remindo-permanent-debug.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          keytool -list -keystore "$KEYSTORE" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "REMINDO_STORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "Debug certificate fingerprints:"
+          keytool -list -v -keystore "$KEYSTORE" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" | grep -E "SHA1:|SHA256:"
+
+      # External pull requests cannot read repository secrets; use a throwaway key for CI only.
+      - name: Create temporary debug signing key for pull requests
+        if: ${{ github.event_name == 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
-          KEYSTORE="$HOME/.config/.android/debug.keystore"
-          mkdir -p "$(dirname "$KEYSTORE")" "$HOME/.android"
-          if [ ! -f "$KEYSTORE" ]; then
-            keytool -genkeypair -v \
-              -keystore "$KEYSTORE" \
-              -storepass android \
-              -alias AndroidDebugKey \
-              -keypass android \
-              -dname "CN=Android Debug,O=Android,C=US" \
-              -keyalg RSA -keysize 2048 -validity 10000
-          fi
-          # Keep the standard Android debug-key location aligned as well.
-          cp "$KEYSTORE" "$HOME/.android/debug.keystore"
-          echo "Debug certificate fingerprints:"
-          keytool -list -v -keystore "$KEYSTORE" -storepass android -alias AndroidDebugKey | grep -E "SHA1:|SHA256:"
-
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias AndroidDebugKey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
       - name: Verify Gradle signing configuration
         run: ./gradlew --no-daemon :app:signingReport
 
