@@ -91,118 +91,156 @@ private fun RealisticCreditCard(cardholderName: String) {
     var isBack by remember { mutableStateOf(false) }
     val rotation by animateFloatAsState(
         targetValue = if (isBack) 180f else 0f,
-        animationSpec = tween(720),
-        label = "cardFlip"
+        animationSpec = tween(durationMillis = 1050, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "premiumCard3DFlip"
     )
     val frontVisible = rotation < 90f
-    Box(
-        Modifier.fillMaxWidth().height(226.dp)
-            .graphicsLayer {
-                rotationY = rotation
-                cameraDistance = 10f * density
-                shadowElevation = 20.dp.toPx()
-                shape = RoundedCornerShape(23.dp)
-                clip = true
-            }
-            .clip(RoundedCornerShape(23.dp))
-            .background(Brush.linearGradient(
-                listOf(Color(0xFFFFF0C7), Color(0xFF9C8A68), Color(0xFFE6D7B7), Color(0xFF5C5142))
+    Column(Modifier.fillMaxWidth()) {
+        Box(
+            Modifier.fillMaxWidth()
+                .height(232.dp)
+                .graphicsLayer {
+                    rotationY = rotation
+                    cameraDistance = 28f * density
+                    shadowElevation = 30.dp.toPx()
+                    shape = RoundedCornerShape(25.dp)
+                    clip = true
+                }
+                .clip(RoundedCornerShape(25.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(Color(0xFFFFF8E7), Color(0xFFB7A477), Color(0xFFF8E9C7), Color(0xFF76613C), Color(0xFFEAD9B1))
+                    )
+                )
+                .padding(1.6.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .clickable { isBack = !isBack }
+        ) {
+            if (frontVisible) CreditCardFront(cardholderName)
+            else CreditCardBack(Modifier.graphicsLayer { rotationY = 180f })
+
+            // Layered lacquer reflections and a narrow specular edge.
+            Box(Modifier.fillMaxSize().background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.19f),
+                        Color.Transparent,
+                        Color(0xFFB8D5F5).copy(alpha = 0.055f),
+                        Color.White.copy(alpha = 0.10f),
+                        Color.Transparent
+                    )
+                )
             ))
-            .padding(1.5.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .clickable { isBack = !isBack }
-    ) {
-        if (frontVisible) CreditCardFront(cardholderName)
-        else CreditCardBack(Modifier.graphicsLayer { rotationY = 180f })
-        // Fine reflective edge and soft moving-looking specular bands.
-        Box(Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(
-                Color.White.copy(alpha = 0.17f), Color.Transparent,
-                Color.White.copy(alpha = 0.045f), Color.Transparent
-            ))
-        ))
+        }
+        Text(
+            if (isBack) "Tap the card to return to the front" else "Tap the card to reveal the reverse side",
+            color = CategoryInk.copy(alpha = 0.78f),
+            fontFamily = RemindoFonts.Sniglet,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(start = 4.dp, top = 7.dp)
+        )
+        Text(
+            "Illustrative Remindo card. All card details are decorative, not payment credentials.",
+            color = CategoryInk.copy(alpha = 0.72f),
+            fontFamily = RemindoFonts.ComicNeue,
+            fontSize = 11.sp
+        )
     }
-    Text(if (isBack) "Tap the card to see the front" else "Tap the card to turn it over",
-        color = CategoryInk.copy(alpha = 0.72f), fontFamily = RemindoFonts.ComicNeue,
-        fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 5.dp))
-    Text("Illustrative Remindo card. Chip and number are decorative—not bank credentials.",
-        color = CategoryInk.copy(alpha = 0.75f), fontFamily = RemindoFonts.ComicNeue, fontSize = 11.sp)
 }
 
 @Composable
 private fun CreditCardFront(cardholderName: String) {
     Box(
         Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFF080E1B), Color(0xFF182A46),
-                Color(0xFF34445B), Color(0xFF101827), Color(0xFF070B14)))
-        ).padding(horizontal = 19.dp, vertical = 16.dp)
+            Brush.linearGradient(
+                colors = listOf(
+                    Color(0xFF050914), Color(0xFF14243D), Color(0xFF30445E),
+                    Color(0xFF17243A), Color(0xFF080D18)
+                )
+            )
+        ).padding(horizontal = 20.dp, vertical = 17.dp)
     ) {
+        // Subtle brushed-metal diagonal sheen.
+        Box(Modifier.fillMaxSize().background(
+            Brush.linearGradient(
+                colors = listOf(Color.White.copy(alpha = 0.10f), Color.Transparent,
+                    Color(0xFF9AB4D5).copy(alpha = 0.07f), Color.Transparent)
+            )
+        ))
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
             Row(verticalAlignment = Alignment.Top) {
                 Column {
-                    Text("REMiNDO", color = Color.White, fontFamily = RemindoFonts.Fredoka,
-                        fontSize = 19.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
-                    Text("PRIVATE • PREMIUM", color = Color(0xFFB9C8DC), fontSize = 7.sp, letterSpacing = 2.sp)
+                    Text("REMiNDO", color = Color(0xFFF7F3E9), fontFamily = RemindoFonts.Fredoka,
+                        fontSize = 20.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
+                    Text("PRIVATE • PREMIUM", color = Color(0xFFB7C6D9),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 7.sp, letterSpacing = 1.8.sp)
                 }
                 Spacer(Modifier.weight(1f))
-                Column(horizontalAlignment = Alignment.End) {\n                    Text("CONTACTLESS", color = Color(0xFFB9C8DC), fontSize = 6.sp, letterSpacing = 1.sp)\n                    Text("DEMO", color = Color(0xFFE4D3A2), fontSize = 8.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)\n                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(")))", color = Color(0xFFE6D7B2), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("CONTACTLESS", color = Color(0xFFB7C6D9),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 6.sp, letterSpacing = 1.sp)
+                }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MetallicChip()
                 Spacer(Modifier.width(14.dp))
-                Text("5264  ••••  ••••  2048", color = Color(0xFFF0F3F8),
-                    fontSize = 16.sp, letterSpacing = 1.1.sp, fontWeight = FontWeight.Medium)
+                Text("5264  ••••  ••••  2048", color = Color(0xFFF2F4F8),
+                    fontFamily = RemindoFonts.Sniglet, fontSize = 15.sp,
+                    letterSpacing = 1.0.sp, fontWeight = FontWeight.SemiBold)
             }
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    Text("CARDHOLDER", color = Color(0xFF9EADC2), fontSize = 7.sp, letterSpacing = 1.6.sp)
+                    Text("CARDHOLDER", color = Color(0xFF9EADC2),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 7.sp, letterSpacing = 1.5.sp)
                     Text(cardholderName.uppercase(Locale.getDefault()), color = Color.White,
                         fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        fontWeight = FontWeight.Bold, maxLines = 1)
                 }
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    Text("PLATINUM", color = Color(0xFFE4D3A2), fontSize = 9.sp,
+                    Text("PLATINUM", color = Color(0xFFE8D5A5),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 9.sp,
                         letterSpacing = 2.sp, fontWeight = FontWeight.Bold)
                     Text("REMiNDO", color = Color.White, fontFamily = RemindoFonts.Fredoka,
                         fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
-        // A restrained diagonal specular highlight gives the dark metallic face a reflective finish.
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.linearGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.13f),
-                        Color.Transparent,
-                        Color.White.copy(alpha = 0.035f),
-                        Color.Transparent
-                    )
-                )
-            )
-        )
     }
 }
 
 @Composable
 private fun MetallicChip() {
     Box(
-        Modifier.size(width = 47.dp, height = 37.dp).clip(RoundedCornerShape(7.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFFFF7D9), Color(0xFFB99B5B),
-                Color(0xFFF7E8B8), Color(0xFF80683B), Color(0xFFEAD69D))))
-            .padding(3.dp).clip(RoundedCornerShape(5.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFDCC58D), Color(0xFF9E824B))))
-            .padding(1.dp).background(Color(0xFF725B35)).padding(1.dp)
+        Modifier.size(width = 48.dp, height = 39.dp)
+            .clip(RoundedCornerShape(7.dp))
+            .background(Brush.linearGradient(
+                listOf(Color(0xFFFFF8DE), Color(0xFFB18C4B), Color(0xFFFFE8A9),
+                    Color(0xFF80643A), Color(0xFFF4D99B))
+            ))
+            .padding(2.dp)
+            .clip(RoundedCornerShape(5.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFFE8D19A), Color(0xFF8F7040), Color(0xFFDCC18A))))
+            .padding(1.5.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(Color(0xFF6F5733))
+            .padding(1.dp)
+            .background(Brush.linearGradient(listOf(Color(0xFFF3E0AD), Color(0xFFB18E52), Color(0xFFE8D19A))))
+            .padding(2.dp)
     ) {
-        Column(Modifier.fillMaxSize().clip(RoundedCornerShape(3.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFF0DDAA), Color(0xFFB69A60), Color(0xFFE8D19A))))
-            .padding(2.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceEvenly) {
             repeat(3) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    repeat(3) {
-                        Box(Modifier.weight(1f).height(8.dp).padding(horizontal = 1.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(Brush.linearGradient(listOf(Color(0xFFFFF0C2), Color(0xFF8D7446), Color(0xFFDCC58F)))))
+                    repeat(3) { index ->
+                        Box(
+                            Modifier.weight(1f).height(8.dp).padding(horizontal = 1.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(
+                                    Brush.linearGradient(
+                                        listOf(Color(0xFFFFF4CE), Color(0xFF9A7845), Color(0xFFE8D29C))
+                                    )
+                                )
+                        )
                     }
                 }
             }
@@ -212,41 +250,84 @@ private fun MetallicChip() {
 
 @Composable
 private fun CreditCardBack(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize().background(
-        Brush.linearGradient(listOf(Color(0xFF080D17), Color(0xFF1B2B43), Color(0xFF090E19)))
-    )) {
-        Column(Modifier.fillMaxSize().padding(vertical = 16.dp)) {
-            Box(Modifier.fillMaxWidth().height(43.dp).background(
-                Brush.verticalGradient(listOf(Color(0xFF05070C), Color(0xFF252B34), Color(0xFF05070C)))
-            ))
-            Spacer(Modifier.height(13.dp))
-            Row(Modifier.fillMaxWidth().padding(horizontal = 17.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).height(34.dp).clip(RoundedCornerShape(3.dp))
-                    .background(Brush.verticalGradient(listOf(Color(0xFFF3F0E8), Color(0xFFD5D1C8), Color(0xFFF3F0E8)))))
+    Box(
+        modifier.fillMaxSize().background(
+            Brush.linearGradient(
+                listOf(Color(0xFF070B14), Color(0xFF1C2B41), Color(0xFF101A2A), Color(0xFF060A12))
+            )
+        )
+    ) {
+        Column(Modifier.fillMaxSize().padding(vertical = 15.dp)) {
+            // Magnetic stripe with a subtle graphite edge.
+            Box(
+                Modifier.fillMaxWidth().height(46.dp).background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF03050A), Color(0xFF252B34), Color(0xFF090C12), Color(0xFF020408))
+                    )
+                )
+            )
+            Spacer(Modifier.height(15.dp))
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    Modifier.weight(1f).height(36.dp).clip(RoundedCornerShape(3.dp))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color(0xFFF8F5ED), Color(0xFFD0CCC3), Color(0xFFF1EEE6))
+                            )
+                        ),
+                    contentAlignment = Alignment.CenterEnd
+                ) {
+                    Text("////  ////  ////", color = Color(0xFF8C8982),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 8.sp,
+                        modifier = Modifier.padding(end = 8.dp))
+                }
                 Spacer(Modifier.width(9.dp))
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("CVV", color = Color(0xFFAAB8CB), fontSize = 7.sp, letterSpacing = 1.sp)
-                    Box(Modifier.width(43.dp).height(27.dp).clip(RoundedCornerShape(3.dp))
-                        .background(Color(0xFFF4F1E9)), contentAlignment = Alignment.Center) {
-                        Text("•••", color = Color(0xFF202733), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                    Text("CVV", color = Color(0xFFB6C2D2),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 7.sp, letterSpacing = 1.sp)
+                    Box(
+                        Modifier.width(43.dp).height(28.dp).clip(RoundedCornerShape(3.dp))
+                            .background(Color(0xFFF4F1E9)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("•••", color = Color(0xFF202733), fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
                     }
                 }
             }
-            Spacer(Modifier.height(7.dp))
-            Text("SIGNATURE / AUTHORIZED SIGNATURE", modifier = Modifier.padding(start = 18.dp),
-                color = Color(0xFF8796AA), fontSize = 6.sp, letterSpacing = 1.sp)
+            Text("SIGNATURE / AUTHORIZED SIGNATURE",
+                modifier = Modifier.padding(start = 18.dp, top = 7.dp),
+                color = Color(0xFF98A8BC), fontFamily = RemindoFonts.Sniglet,
+                fontSize = 6.sp, letterSpacing = 1.sp)
             Spacer(Modifier.weight(1f))
-            Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.Bottom) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
                 Column(Modifier.weight(1f)) {
                     Text("REMiNDO", color = Color.White, fontFamily = RemindoFonts.Fredoka,
                         fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("PLATINUM • ILLUSTRATIVE CARD", color = Color(0xFFAAB8CB),
-                        fontSize = 7.sp, letterSpacing = 1.2.sp)
+                    Text("PLATINUM • ILLUSTRATIVE CARD", color = Color(0xFFB5C2D2),
+                        fontFamily = RemindoFonts.Sniglet, fontSize = 7.sp, letterSpacing = 1.sp)
                 }
-                Text("NOT VALID FOR PAYMENT", color = Color(0xFFD5C49A),
-                    fontSize = 7.sp, letterSpacing = 1.sp)
+                Text("NOT VALID FOR PAYMENT", color = Color(0xFFE2D1A7),
+                    fontFamily = RemindoFonts.Sniglet, fontSize = 7.sp, letterSpacing = 0.7.sp)
             }
         }
+        // Holographic-style reflective patch on the reverse.
+        Box(
+            Modifier.align(Alignment.CenterEnd).padding(end = 18.dp, top = 13.dp)
+                .size(width = 24.dp, height = 19.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(Color(0xFF7EA9C8), Color(0xFFB8A6D7), Color(0xFFD6C58F), Color(0xFF78A99B))
+                    )
+                )
+        )
     }
 }
 
