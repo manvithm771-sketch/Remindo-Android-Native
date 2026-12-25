@@ -1,6 +1,8 @@
 package com.remindo.app.features.automation.presentation.screens.weather.add
 
 import androidx.compose.ui.unit.sp
+import android.app.TimePickerDialog
+import androidx.compose.ui.platform.LocalContext
 
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 
@@ -37,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.components.CalendarDateField
 import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
-import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.DateFormat
 import java.util.Date
@@ -67,7 +68,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         Text("Date",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Time",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;error=null})
+        WeatherTimeField(hour=hour,minute=minute,hasTime=hasTime,onTimeSelected={h,m->hour=h;minute=m;hasTime=true;error=null})
         Text("If you missed the Reminder, Remind again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
         val followUpLabels = (1..6).map { step ->
@@ -97,9 +98,42 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
-            error=when{city.trim().isBlank()->"Enter a city for the weather report.";!hasTime->"Choose a report time."chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
+            error=when{city.trim().isBlank()->"Enter a city for the weather report.";!hasTime->"Choose a report time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Weather Report",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
+    }
+}
+
+ 
+@Composable
+private fun WeatherTimeField(
+    hour: Int,
+    minute: Int,
+    hasTime: Boolean,
+    onTimeSelected: (Int, Int) -> Unit
+) {
+    val context = LocalContext.current
+    val label = if (hasTime) {
+        DateFormat.getTimeInstance(DateFormat.SHORT).format(
+            Date(Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hour)
+                set(Calendar.MINUTE, minute)
+            }.timeInMillis)
+        )
+    } else "Select time"
+
+    Box(
+        modifier = Modifier.fillMaxWidth().height(48.dp)
+            .border(1.2.dp, WeatherAddInk, RoundedCornerShape(14.dp))
+            .clickable {
+                TimePickerDialog(context, { _, selectedHour, selectedMinute ->
+                    onTimeSelected(selectedHour, selectedMinute)
+                }, hour, minute, false).show()
+            }
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(label, color = WeatherAddInk, fontSize = 15.sp, fontFamily = RemindoFonts.Sniglet)
     }
 }
