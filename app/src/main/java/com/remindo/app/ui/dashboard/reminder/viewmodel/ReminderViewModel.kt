@@ -33,7 +33,7 @@ class ReminderViewModel(
         }
     }
 
-    fun save(item: ReminderItem) {
+    fun save(item: ReminderItem, onSaved: () -> Unit = {}) {
         if (item.title.isBlank()) {
             emitMessage("Enter a reminder name.")
             return
@@ -46,7 +46,7 @@ class ReminderViewModel(
             emitMessage("Choose a time in the next minute or later.")
             return
         }
-        mutate("Unable to save reminder.") { repository.save(item) }
+        mutate("Unable to save reminder.", onSuccess = onSaved) { repository.save(item) }
     }
 
     fun setEnabled(id: String, enabled: Boolean) {
@@ -57,12 +57,13 @@ class ReminderViewModel(
         mutate("Unable to delete reminder.") { repository.delete(id) }
     }
 
-    private fun mutate(message: String, operation: suspend () -> Unit) {
+    private fun mutate(message: String, onSuccess: () -> Unit = {}, operation: suspend () -> Unit) {
         viewModelScope.launch {
             try {
                 operation()
                 val reminders = repository.getAll()
                 updateUiState { it.copy(reminders = RemindoUiState.Success(reminders)) }
+                onSuccess()
                 sendUiEvent(ReminderFeatureEvent.ShowMessage("Reminder updated."))
             } catch (_: Exception) {
                 sendUiEvent(ReminderFeatureEvent.ShowMessage(message))
