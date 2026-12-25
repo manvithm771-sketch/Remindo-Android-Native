@@ -66,23 +66,24 @@ fun AddHydrationReminderScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             IconButton(onClick = onBack) {
-                Text("←", color = AddHydrationInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
+                Text("←", color = AddHydrationInk, fontFamily = RemindoFonts.Sniglet, fontSize = 28.sp)
             }
             Text(
                 if (item == null) "Add Hydration Reminder" else "Edit Hydration Reminder",
                 color = AddHydrationInk,
-                style = MaterialTheme.typography.titleLarge,
+                fontSize = 25.sp,
+                fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Bold
             )
         }
 
-        Text("Water Quantity", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("Water Quantity", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         HydrationQuantityField(value = quantity, onChange = { quantity = it; validation = null })
 
-        Text("Date", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("Date", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         CalendarDateField(selectedDateMillis = selectedDate, onDateSelected = { selectedDate = it; validation = null })
 
-        Text("Reminder Time", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text("Reminder Time", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         Timewheel(
             hour24 = hour,
             minute = minute,
@@ -100,9 +101,10 @@ fun AddHydrationReminderScreen(
         Text(
             "This reminder repeats every day until you delete it.",
             color = AddHydrationInk.copy(alpha = 0.7f),
-            style = MaterialTheme.typography.bodySmall
+            style = MaterialTheme.typography.bodySmall,
+            fontFamily = RemindoFonts.Sniglet
         )
-        validation?.let { Text(it, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall) }
+        validation?.let { Text(it, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall, fontFamily = RemindoFonts.Sniglet) }
 
         SwipeActionButton(
             label = if (item == null) "Add Hydration Reminder" else "Save Changes",
@@ -154,7 +156,7 @@ fun AddHydrationReminderScreen(
                 onClick = { onDelete(item.id) },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFB3261E))
-            ) { Text("Delete Reminder") }
+            ) { Text("Delete Reminder", fontFamily = RemindoFonts.Sniglet) }
         }
     }
 }
