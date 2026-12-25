@@ -4,7 +4,6 @@ import androidx.compose.ui.unit.sp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -154,8 +153,6 @@ fun WeatherScreen(
         }
 
         if (scheduledReports.isNotEmpty()) {
-            Spacer(Modifier.height(4.dp))
-            Text("Scheduled Weather Reports", style = MaterialTheme.typography.titleLarge)
             scheduledReports.forEachIndexed { index, item ->
                 val time = Calendar.getInstance().apply {
                     set(Calendar.HOUR_OF_DAY, item.hour)
