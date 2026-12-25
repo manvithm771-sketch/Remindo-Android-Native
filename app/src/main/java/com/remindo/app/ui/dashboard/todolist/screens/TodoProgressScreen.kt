@@ -158,11 +158,12 @@ internal fun TodoProgressScreen(
                     Spacer(Modifier.height(16.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        ProgressCount("Total Tasks", all.size, ProgressMint)
-                        ProgressCount("Missed", missed.size, ProgressRed)
-                        ProgressCount("Completed", completed.size, ProgressGreen)
+                        ProgressSummaryTile("Total Tasks", all.size, ProgressMint, Modifier.weight(1f))
+                        ProgressSummaryTile("Missed", missed.size, ProgressRed, Modifier.weight(1f))
+                        ProgressSummaryTile("Completed", completed.size, ProgressGreen, Modifier.weight(1f))
                     }
                 }
             }
@@ -256,6 +257,40 @@ private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: M
             ProgressCount("Missed", missed, ProgressRed)
             ProgressCount("Pending", pending, ProgressAmber)
         }
+    }
+}
+
+@Composable
+private fun ProgressSummaryTile(
+    label: String,
+    count: Int,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .background(Color(0x332F3038), RoundedCornerShape(12.dp))
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(
+            count.toString(),
+            color = color,
+            fontFamily = RemindoFonts.Fredoka,
+            fontSize = 21.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            label,
+            color = ProgressMuted,
+            fontFamily = RemindoFonts.ComicNeue,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            maxLines = 1
+        )
     }
 }
 
