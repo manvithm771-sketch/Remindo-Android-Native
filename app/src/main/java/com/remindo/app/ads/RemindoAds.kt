@@ -6,10 +6,10 @@ import android.content.ContextWrapper
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdPreloader
-import com.google.android.libraries.ads.mobile.sdk.interstitial.PreloadConfiguration
 import com.remindo.app.BuildConfig
 import java.util.concurrent.atomic.AtomicBoolean
 
