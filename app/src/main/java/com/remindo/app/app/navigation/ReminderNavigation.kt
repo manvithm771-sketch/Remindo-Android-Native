@@ -15,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.remindo.app.ads.RemindoAds
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -115,12 +117,16 @@ fun NavGraphBuilder.registerReminderDestinations(
             val id = entry.arguments?.getString("id")
             val currentItems = (reminderViewModel.uiState.value.reminders as? RemindoUiState.Success)?.data.orEmpty()
             val selected = currentItems.firstOrNull { it.id == id }
+            val isNewReminder = selected == null
+            val adContext = LocalContext.current
             AddReminderScreen(
                 item = selected,
                 onBack = { navController.popBackStack() },
                 onSave = { item ->
-                    reminderViewModel.save(item)
-                    navController.popBackStack()
+                    reminderViewModel.save(item) {
+                        if (isNewReminder) RemindoAds.showInterstitial(adContext)
+                        navController.popBackStack()
+                    }
                 }
             )
         }
