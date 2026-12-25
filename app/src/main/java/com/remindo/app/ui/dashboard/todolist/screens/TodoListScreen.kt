@@ -136,6 +136,7 @@ internal fun TodoListScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.End
             )
         }
+        TodoNativeAdCard()
         TodoBrushDivider(topEdge = false)
 
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
