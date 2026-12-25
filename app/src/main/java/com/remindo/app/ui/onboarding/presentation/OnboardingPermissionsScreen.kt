@@ -71,6 +71,12 @@ private val permissionSteps = listOf(
         description = "",
         explanation = "Remindo uses Android Calling Accounts for incoming reminder calls.",
         button = "Open calling accounts"
+    ),
+    PermissionStep(
+        title = "Display over other apps",
+        description = "",
+        explanation = "Allows Remindo to show its 75% post-call promotion card over the current app after a phone call ends. Android asks you to enable this special access in Settings.",
+        button = "Enable display access"
     )
 )
 
@@ -87,7 +93,8 @@ fun OnboardingPermissionsScreen(
         status?.notifications == true,
         status?.exactAlarms == true,
         status?.phoneState == true,
-        status?.callingAccount == true
+        status?.callingAccount == true,
+        status?.overlay == true
     )
     val completedCount = granted.count { it }
     val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) 4 else it }
@@ -128,7 +135,7 @@ fun OnboardingPermissionsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                repeat(4) { index ->
+                repeat(5) { index ->
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -206,6 +213,7 @@ fun OnboardingPermissionsScreen(
                                     1 -> viewModel.request(OnboardingPermissionAction.OpenExactAlarmSettings)
                                     2 -> viewModel.request(OnboardingPermissionAction.RequestPhoneState)
                                     3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
+                                    4 -> viewModel.request(OnboardingPermissionAction.OpenOverlaySettings)
                                 }
                             },
                         contentAlignment = Alignment.Center
