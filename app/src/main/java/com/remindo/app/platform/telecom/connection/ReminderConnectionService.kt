@@ -118,24 +118,26 @@ class ReminderConnectionService : ConnectionService() {
                 speechController.release()
             }
 
+            private fun schedulePostCallPromotion() {
+                // Wait briefly for Android's in-call UI to close before showing the promotion.
+                mainHandler.postDelayed({
+                    PostCallPromotionOverlay.show(applicationContext)
+                }, 650L)
+            }
+
             override fun onReject() {
                 markReminderOccurrenceCompleted()
                 releaseSpeech()
                 setDisconnected(DisconnectCause(DisconnectCause.REJECTED))
+                schedulePostCallPromotion()
                 destroy()
             }
 
             override fun onDisconnect() {
-                val wasAnswered = answeredAtMs > 0L
-                if (wasAnswered) markReminderOccurrenceCompleted()
+                if (answeredAtMs > 0L) markReminderOccurrenceCompleted()
                 releaseSpeech()
                 setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
-                if (wasAnswered) {
-                    // Wait briefly for Android's in-call UI to close before showing the promotion.
-                    mainHandler.postDelayed({
-                        PostCallPromotionOverlay.show(applicationContext)
-                    }, 650L)
-                }
+                schedulePostCallPromotion()
                 destroy()
             }
 
