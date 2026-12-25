@@ -62,8 +62,6 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
             IconButton(onClick=onBack){Text("←", color = WeatherAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)}
             Text(if(item==null)"Add Weather Report" else "Edit Weather Report",color=WeatherAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka)
         }
-        Text("City",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        OutlinedTextField(value=city,onValueChange={city=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter city name",fontFamily=RemindoFonts.Sniglet)})
         Text("Date",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Daily report time",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
@@ -97,7 +95,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
         SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
-            error=when{city.isBlank()->"Enter a city.";!hasTime->"Choose a report time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
+            error=when{!hasTime->"Choose a report time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Weather Report",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
