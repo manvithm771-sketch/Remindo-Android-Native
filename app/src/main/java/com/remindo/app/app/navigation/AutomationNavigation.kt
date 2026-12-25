@@ -126,7 +126,11 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "bill" -> RemindoDestination.BillReminders
                     else -> RemindoDestination.EmiReminders
                 }
-                navController.navigate(destination.route)
+                if (category == "credit_card") {
+                    navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
+                } else {
+                    navController.navigate(destination.route)
+                }
             })
         }
         composable(RemindoDestination.CreditCardReminders.route) {
