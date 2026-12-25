@@ -296,7 +296,7 @@ internal fun AutomationScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Family Care", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka, fontWeight = FontWeight.Medium)
                     Text(
-                        "Stay connected with family,\\nshare reminders and photos.",
+                        "Stay connected with family,\nshare reminders and photos.",
                         color = Color(0xFF514943),
                         fontSize = 12.sp,
                         fontFamily = RemindoFonts.ComicNeue,
