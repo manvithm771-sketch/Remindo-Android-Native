@@ -32,6 +32,7 @@ import com.remindo.app.features.onboarding.presentation.OnboardingViewModel
 import com.remindo.app.features.profile.presentation.AccountSetupScreen
 import com.remindo.app.features.profile.presentation.CityLocationRequest
 import com.remindo.app.platform.location.CityLocationPermissionHost
+import com.remindo.app.platform.auth.GoogleFirebaseSignIn
 import com.remindo.app.features.profile.presentation.SettingsScreen
 import com.remindo.app.features.profile.presentation.ProfileViewModel
 import com.remindo.app.ui.dashboard.settings.screens.faq.FaqScreen
