@@ -63,6 +63,8 @@ open class ComposeHostActivity :
 
     override fun openCallingAccountSettings() = onboardingPermissionController.openCallingAccountSettings()
 
+    override fun openOverlaySettings() = onboardingPermissionController.openOverlaySettings()
+
     override fun speakText(text: String, rate: Float, pitch: Float, utteranceId: String): Boolean =
         nativeSpeechCoordinator.speakText(text, rate, pitch, utteranceId)
 
