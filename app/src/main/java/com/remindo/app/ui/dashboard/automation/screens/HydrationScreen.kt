@@ -79,7 +79,7 @@ fun HydrationScreen(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 12.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF23865C),
+                containerColor = Color(0xFFF28C28),
                 contentColor = Color.White
             )
         ) {
