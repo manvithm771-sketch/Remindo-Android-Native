@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdPreloader
 import com.google.android.libraries.ads.mobile.sdk.interstitial.PreloadConfiguration
@@ -44,7 +45,13 @@ object RemindoAds {
     fun showInterstitial(context: Context) {
         val activity = context.findActivity() ?: return
         val ad = InterstitialAdPreloader.pollAd(BuildConfig.ADMOB_INTERSTITIAL_UNIT_ID) ?: return
-        ad.adEventCallback = object : InterstitialAdEventCallback {}
+        ad.adEventCallback = object : InterstitialAdEventCallback {
+            override fun onAdShowedFullScreenContent() = Unit
+            override fun onAdDismissedFullScreenContent() = Unit
+            override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) = Unit
+            override fun onAdImpression() = Unit
+            override fun onAdClicked() = Unit
+        }
         ad.show(activity)
     }
 
