@@ -42,6 +42,10 @@ jobs:
   build:
     name: Build debug APK
     runs-on: ubuntu-24.04
+    env:
+      REMINDO_STORE_PASSWORD: ${{ secrets.REMiNDO_KEYSTORE_PASSWORD }}
+      REMINDO_KEY_ALIAS: ${{ secrets.REMiNDO_KEY_ALIAS }}
+      REMINDO_KEY_PASSWORD: ${{ secrets.REMiNDO_KEY_PASSWORD }}
     timeout-minutes: 45
 
     steps:
