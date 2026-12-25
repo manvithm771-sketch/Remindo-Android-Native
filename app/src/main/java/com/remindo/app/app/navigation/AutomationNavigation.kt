@@ -172,7 +172,11 @@ fun NavGraphBuilder.registerAutomationDestinations(
             AddAutoReminderScreen(selected,onBack={navController.popBackStack()},onSave={vm.save(it);navController.popBackStack()},onDelete={vm.delete(it);navController.popBackStack()})
         }
         composable(RemindoDestination.FamilyCare.route) {
-            FamilyCareScreen(onBack = { navController.popBackStack() })
+            FamilyCareScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTablets = { navController.navigate(RemindoDestination.Tablets.route) },
+                onOpenReminders = { navController.navigate(RemindoDestination.Reminders.route) }
+            )
         }
 
         composable(RemindoDestination.Hydration.route) {
