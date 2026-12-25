@@ -126,9 +126,16 @@ class ReminderConnectionService : ConnectionService() {
             }
 
             override fun onDisconnect() {
-                if (answeredAtMs > 0L) markReminderOccurrenceCompleted()
+                val wasAnswered = answeredAtMs > 0L
+                if (wasAnswered) markReminderOccurrenceCompleted()
                 releaseSpeech()
                 setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
+                if (wasAnswered) {
+                    // Wait briefly for Android's in-call UI to close before showing the promotion.
+                    mainHandler.postDelayed({
+                        PostCallPromotionOverlay.show(applicationContext)
+                    }, 650L)
+                }
                 destroy()
             }
 
