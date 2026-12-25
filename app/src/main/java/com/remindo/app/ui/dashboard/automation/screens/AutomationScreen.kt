@@ -260,7 +260,7 @@ internal fun AutomationScreen(
                         Text("Bill Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
                         Spacer(Modifier.height(12.dp))
                         Image(
-                            painter = painterResource(id = R.drawable.auto_icon),
+                            painter = painterResource(id = R.drawable.bill_icon),
                             contentDescription = "Bill reminder icon",
                             modifier = Modifier.size(width = 105.dp, height = 84.dp),
                             contentScale = ContentScale.Fit
