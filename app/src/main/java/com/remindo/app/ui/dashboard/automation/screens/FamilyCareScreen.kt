@@ -1,6 +1,7 @@
 package com.remindo.app.features.automation.presentation.familycare
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,7 @@ private val FamilyCard = Color(0xFFFFEBD0)
 private val FamilyInk = Color(0xFF514943)
 
 @Composable
-internal fun FamilyCareScreen(onBack: () -> Unit) {
+internal fun FamilyCareScreen(\n    onBack: () -> Unit,\n    onOpenTablets: () -> Unit,\n    onOpenReminders: () -> Unit\n) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -94,6 +95,46 @@ internal fun FamilyCareScreen(onBack: () -> Unit) {
             fontSize = 19.sp,
             fontWeight = FontWeight.Medium
         )
+
+        Card(
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenTablets),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = FamilyCard),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Text("💊", fontSize = 30.sp)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Tablets Reminder", color = FamilyBrown, fontFamily = RemindoFonts.Sniglet, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text("Open and manage shared tablet reminders.", color = FamilyInk, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp)
+                }
+                Text("›", color = FamilyBrown, fontSize = 28.sp)
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenReminders),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = FamilyCard),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Text("🔔", fontSize = 30.sp)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Normal Reminder", color = FamilyBrown, fontFamily = RemindoFonts.Sniglet, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text("Open and manage regular reminders.", color = FamilyInk, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp)
+                }
+                Text("›", color = FamilyBrown, fontSize = 28.sp)
+            }
+        }
 
         Card(
             modifier = Modifier.fillMaxWidth(),
