@@ -437,6 +437,10 @@ fun SettingsScreen(
                 SettingsMenuRow("Feature Request & Issues", Icons.Outlined.AddComment) {
                     onOpenPage("feature-issue")
                 }
+                SettingsMenuDivider()
+                SettingsMenuRow("Unique Code", Icons.Outlined.Key) {
+                    onOpenPage("unique-code")
+                }
             }
             Spacer(Modifier.height(22.dp))
         }
