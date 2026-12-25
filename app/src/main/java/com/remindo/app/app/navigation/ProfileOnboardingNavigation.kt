@@ -50,6 +50,38 @@ private fun CityLocationPermissionHost?.asCityLocationRequest(): CityLocationReq
         }
     }
 
+
+/** Starts Google Identity sign-in, exchanges the ID token with Firebase, then saves the profile. */
+private fun beginGoogleSignIn(
+    context: Context,
+    profileViewModel: ProfileViewModel,
+    scope: CoroutineScope
+) {
+    scope.launch {
+        try {
+            val firebaseUser = GoogleFirebaseSignIn.signIn(context)
+            val email = firebaseUser.email
+            if (email.isNullOrBlank()) {
+                Toast.makeText(context, "Google did not return an email address. Try another account.", Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            profileViewModel.updateEmail(email)
+            profileViewModel.saveProfile()
+        } catch (error: Exception) {
+            Log.e("RemindoGoogleAuth", "GOOGLE_FIREBASE_SIGN_IN_FAILED", error)
+            val message = when {
+                error is com.google.firebase.auth.FirebaseAuthException &&
+                    error.errorCode.contains("OPERATION_NOT_ALLOWED") ->
+                    "Google sign-in is disabled. Enable Google in Firebase Authentication > Sign-in method."
+                error is androidx.credentials.exceptions.GetCredentialException ->
+                    "Google account selection failed: ${error.message ?: error.javaClass.simpleName}"
+                else -> "Google sign-in failed: ${error.localizedMessage ?: error.javaClass.simpleName}"
+            }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
+}
+
 /** Registers account, profile and permission onboarding destinations. */
 fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
     navController: NavHostController,
@@ -179,6 +211,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                 isEditing = isEditing,
                 onRequestCityLocation = cityLocationHost.asCityLocationRequest(),
                 onBack = { navController.popBackStack() },
+                onContinueWithGoogle = { beginGoogleSignIn(context, profileViewModel, sessionScope) },
                 onSaved = {
                     Log.i("RemindoOnboarding", "ACCOUNT_ON_SAVED routeBefore=${navController.currentDestination?.route} previous=${navController.previousBackStackEntry?.destination?.route}")
                     OnboardingNavigationTrace.record("ACCOUNT onSaved route=${navController.currentDestination?.route}")
@@ -254,6 +287,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                 isEditing = isEditing,
                 onRequestCityLocation = cityLocationHost.asCityLocationRequest(),
                 onBack = { navController.popBackStack() },
+                onContinueWithGoogle = { beginGoogleSignIn(context, profileViewModel, sessionScope) },
                 onSaved = {
                     sessionScope.launch {
                         try {
