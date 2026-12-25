@@ -158,19 +158,22 @@ private fun CreditCardFront(cardholderName: String) {
 @Composable
 private fun MetallicChip() {
     Box(
-        Modifier.size(width = 43.dp, height = 33.dp).clip(RoundedCornerShape(6.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFFFF1C8), Color(0xFFC4A96A),
-                Color(0xFFF4E3B0), Color(0xFF8F7745))))
-            .padding(4.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFFB49A61))
-            .padding(1.dp).background(Color(0xFFD9C18A)).padding(3.dp)
+        Modifier.size(width = 45.dp, height = 35.dp).clip(RoundedCornerShape(7.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFFFFF7D9), Color(0xFFB99B5B),
+                Color(0xFFF7E8B8), Color(0xFF80683B), Color(0xFFEAD69D))))
+            .padding(3.dp).clip(RoundedCornerShape(5.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFFDCC58D), Color(0xFF9E824B))))
+            .padding(1.dp).background(Color(0xFF725B35)).padding(1.dp)
     ) {
-        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceEvenly) {
-            repeat(2) {
+        Column(Modifier.fillMaxSize().clip(RoundedCornerShape(3.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFFF0DDAA), Color(0xFFB69A60), Color(0xFFE8D19A))))
+            .padding(2.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+            repeat(3) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     repeat(3) {
-                        Box(Modifier.weight(1f).height(9.dp).padding(horizontal = 1.dp)
+                        Box(Modifier.weight(1f).height(8.dp).padding(horizontal = 1.dp)
                             .clip(RoundedCornerShape(2.dp))
-                            .background(Brush.linearGradient(listOf(Color(0xFFEFE0B7), Color(0xFF9C824B)))))
+                            .background(Brush.linearGradient(listOf(Color(0xFFFFF0C2), Color(0xFF8D7446), Color(0xFFDCC58F)))))
                     }
                 }
             }
@@ -189,11 +192,20 @@ private fun CreditCardBack(modifier: Modifier = Modifier) {
             ))
             Spacer(Modifier.height(13.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 17.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).height(31.dp).clip(RoundedCornerShape(3.dp))
-                    .background(Color(0xFFE8E5DC)))
-                Spacer(Modifier.width(10.dp))
-                Text("DEMO", color = Color(0xFFD7DCE5), fontSize = 8.sp, letterSpacing = 1.5.sp)
+                Box(Modifier.weight(1f).height(34.dp).clip(RoundedCornerShape(3.dp))
+                    .background(Brush.verticalGradient(listOf(Color(0xFFF3F0E8), Color(0xFFD5D1C8), Color(0xFFF3F0E8)))))
+                Spacer(Modifier.width(9.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    Text("CVV", color = Color(0xFFAAB8CB), fontSize = 7.sp, letterSpacing = 1.sp)
+                    Box(Modifier.width(43.dp).height(27.dp).clip(RoundedCornerShape(3.dp))
+                        .background(Color(0xFFF4F1E9)), contentAlignment = Alignment.Center) {
+                        Text("•••", color = Color(0xFF202733), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                    }
+                }
             }
+            Spacer(Modifier.height(7.dp))
+            Text("ILLUSTRATIVE SECURITY CODE", modifier = Modifier.padding(start = 18.dp),
+                color = Color(0xFF8796AA), fontSize = 6.sp, letterSpacing = 1.sp)
             Spacer(Modifier.weight(1f))
             Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
