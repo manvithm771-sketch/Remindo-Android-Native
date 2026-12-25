@@ -78,11 +78,6 @@ fun AddBillReminderScreen(
             shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
         )
 
-        Text("Date", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
-            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        CalendarDateField(selectedDateMillis = selectedDate,
-            onDateSelected = { selectedDate = it; validation = null })
-
         Text("Reminder Time", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
             style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Timewheel(
@@ -93,6 +88,11 @@ fun AddBillReminderScreen(
             allowPastTime = false,
             onChange = { h, m -> hour = h; minute = m; hasTime = true; validation = null }
         )
+
+        Text("Date", color = BillFormInk, fontFamily = RemindoFonts.Fredoka,
+            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        CalendarDateField(selectedDateMillis = selectedDate,
+            onDateSelected = { selectedDate = it; validation = null })
 
         Text("Choose when Remindo should remind you about this bill.",
             color = BillFormInk.copy(alpha = 0.72f), fontFamily = RemindoFonts.ComicNeue,
