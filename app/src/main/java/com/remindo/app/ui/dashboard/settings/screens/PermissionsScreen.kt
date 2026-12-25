@@ -59,7 +59,8 @@ fun PermissionsScreen() {
         PermissionCardData("Notifications", "Used to send reminder and To do notifications.", Color(0xFF183D29), status?.notifications == true) { permissionController?.requestNotifications() },
         PermissionCardData("Alarms & reminders", "Needed for accurate reminder scheduling time.", Color(0xFF292719), status?.exactAlarms == true) { permissionController?.openExactAlarmSettings() },
         PermissionCardData("Phone status", "Used only for that calling-account availability check. Remindo does not use this permission to read your call history or contacts.", Color(0xFF572923), status?.phoneState == true) { permissionController?.requestPhoneState() },
-        PermissionCardData("Reminder calling account", "Required for Remindo's reminder-call. This is enabled from Android Calling Accounts.", Color(0xFF201F12), status?.callingAccount == true) { permissionController?.openCallingAccountSettings() }
+        PermissionCardData("Reminder calling account", "Remindo uses Android Calling Accounts for incoming reminder calls. Enable the Remindo calling account in Android settings.", Color(0xFF201F12), status?.callingAccount == true) { permissionController?.openCallingAccountSettings() },
+        PermissionCardData("Display over other apps", "Allows Remindo to show its post-call promotion card over the current app after a phone call ends. Enable this special access in Android Settings.", Color(0xFF30213F), status?.overlay == true) { permissionController?.openOverlaySettings() }
     )
 
     Box(Modifier.fillMaxSize()) {
