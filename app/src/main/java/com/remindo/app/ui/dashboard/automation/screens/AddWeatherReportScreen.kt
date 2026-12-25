@@ -59,7 +59,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
     var pending by remember(item?.id){mutableStateOf<AutomationItem?>(null)}
     Column(Modifier.fillMaxSize().background(WeatherAddBg).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
         Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()){
-            IconButton(onClick=onBack){Text("←", color = WeatherAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)}
+            IconButton(onClick=onBack){Text("<", color = WeatherAddInk, fontFamily = RemindoFonts.App, fontSize = 32.sp)}
             Text(if(item==null)"Add Weather Report" else "Edit Weather Report",color=WeatherAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka)
         }
         Text("Date",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
