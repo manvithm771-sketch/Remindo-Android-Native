@@ -20,7 +20,9 @@ internal object NavigationBarPolicy {
         RemindoDestination.Reminders.route -> Style(0x00000000, useDarkIcons = true)
         RemindoDestination.ReminderCalendar.route,
         RemindoDestination.TodoCalendar.route -> Style(BLACK, useDarkIcons = false)
-        RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
+        RemindoDestination.OnboardingGate.route,
+        RemindoDestination.OnboardingAccountSetup.route,
+        RemindoDestination.AccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
         RemindoDestination.Weather.route,
         RemindoDestination.Tablets.route,
         RemindoDestination.AutoReminder.route,
