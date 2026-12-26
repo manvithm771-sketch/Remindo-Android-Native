@@ -121,7 +121,7 @@ fun OnboardingPermissionsScreen(
             Text(
                 text = "Required permissions",
                 color = SetupInk,
-                fontFamily = RemindoFonts.Sniglet,
+                fontFamily = RemindoFonts.Fredoka,
                 fontSize = 27.sp,
                 lineHeight = 33.sp,
                 fontWeight = FontWeight.SemiBold,
