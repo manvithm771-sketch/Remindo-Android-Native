@@ -80,32 +80,33 @@ internal object NativeTimeSelectionPolicy {
         nowMillis: Long = System.currentTimeMillis()
     ): Boolean {
         val now = Calendar.getInstance().apply { timeInMillis = nowMillis }
+        val selectedDay = Calendar.getInstance().apply {
+            timeInMillis = selectedDateMillis ?: nowMillis
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val today = (now.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+        // Any time is valid on a date after today. Past dates remain unavailable.
+        if (selectedDay.timeInMillis > today.timeInMillis) return true
+        if (selectedDay.timeInMillis < today.timeInMillis) return allowPastTime
+
+        val candidate = (selectedDay.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, hour24)
+            set(Calendar.MINUTE, minute)
+        }
         val currentMinute = (now.clone() as Calendar).apply {
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
-        val candidate = Calendar.getInstance().apply {
-            timeInMillis = selectedDateMillis ?: nowMillis
-            set(Calendar.HOUR_OF_DAY, hour24)
-            set(Calendar.MINUTE, minute)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        if (selectedDateMillis != null) {
-            val selectedDayStart = (candidate.clone() as Calendar).apply {
-                set(Calendar.HOUR_OF_DAY, 0)
-                set(Calendar.MINUTE, 0)
-            }.timeInMillis
-            val todayStart = (now.clone() as Calendar).apply {
-                set(Calendar.HOUR_OF_DAY, 0)
-                set(Calendar.MINUTE, 0)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
-            }.timeInMillis
-            if (selectedDayStart > todayStart) return true
-        }
-        if (allowPastTime && candidate.timeInMillis < currentMinute.timeInMillis) return true
-        return candidate.timeInMillis >= currentMinute.timeInMillis
+        return allowPastTime || candidate.timeInMillis >= currentMinute.timeInMillis
     }
 }
 
