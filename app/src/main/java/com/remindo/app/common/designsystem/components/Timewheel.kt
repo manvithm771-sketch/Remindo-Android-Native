@@ -102,11 +102,7 @@ internal object NativeTimeSelectionPolicy {
             set(Calendar.HOUR_OF_DAY, hour24)
             set(Calendar.MINUTE, minute)
         }
-        val currentMinute = (now.clone() as Calendar).apply {
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        return allowPastTime || candidate.timeInMillis >= currentMinute.timeInMillis
+        return allowPastTime || candidate.timeInMillis > now.timeInMillis
     }
 }
 
