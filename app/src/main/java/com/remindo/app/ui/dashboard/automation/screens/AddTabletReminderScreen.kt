@@ -71,29 +71,31 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
         androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name", fontFamily=RemindoFonts.Sniglet)}, textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
         Text("Date", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
-        Text("Reminder Time", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
+        Text("Time", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
-        Text("If you missed the Reminder, Remind again",color=TabletAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
-        val followUpLabels = (1..6).map { step ->
-            val followUpCalendar = Calendar.getInstance().apply {
-                timeInMillis = followUpBaseMillis
-                add(Calendar.MINUTE,step*5)
+        if (hasTime) {
+            Text("If you missed the Reminder, Remind again",color=TabletAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+            val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
+            val followUpLabels = (1..6).map { step ->
+                val followUpCalendar = Calendar.getInstance().apply {
+                    timeInMillis = followUpBaseMillis
+                    add(Calendar.MINUTE,step*5)
+                }
+                step*5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(followUpCalendar.timeInMillis))
             }
-            step*5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(followUpCalendar.timeInMillis))
-        }
-        followUpLabels.chunked(3).forEach { rowItems ->
-            Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                rowItems.forEach { (offset,label) ->
-                    val selected = offset in selectedFollowUps
-                    Box(
-                        modifier=Modifier.weight(1f).height(42.dp)
-                            .background(if(selected) Color(0x1FF28C28) else Color.Transparent,RoundedCornerShape(10.dp))
-                            .border(if(selected) 2.dp else 1.dp,if(selected) Color(0xFFF28C28) else TabletAddInk.copy(alpha=0.65f),RoundedCornerShape(10.dp))
-                            .clickable { selectedFollowUps = if(selected) selectedFollowUps-offset else (selectedFollowUps+offset).distinct().sorted() },
-                        contentAlignment=Alignment.Center
-                    ) {
-                        Text(label,color=TabletAddInk,fontSize=14.sp,fontFamily=RemindoFonts.Sniglet,fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium,textAlign=TextAlign.Center)
+            followUpLabels.chunked(3).forEach { rowItems ->
+                Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    rowItems.forEach { (offset,label) ->
+                        val selected = offset in selectedFollowUps
+                        Box(
+                            modifier=Modifier.weight(1f).height(42.dp)
+                                .background(if(selected) Color(0x1FF28C28) else Color.Transparent,RoundedCornerShape(10.dp))
+                                .border(if(selected) 2.dp else 1.dp,if(selected) Color(0xFFF28C28) else TabletAddInk.copy(alpha=0.65f),RoundedCornerShape(10.dp))
+                                .clickable { selectedFollowUps = if(selected) selectedFollowUps-offset else (selectedFollowUps+offset).distinct().sorted() },
+                            contentAlignment=Alignment.Center
+                        ) {
+                            Text(label,color=TabletAddInk,fontSize=14.sp,fontFamily=RemindoFonts.Sniglet,fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium,textAlign=TextAlign.Center)
+                        }
                     }
                 }
             }
@@ -101,9 +103,8 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
         if(options.isNotEmpty()) TabletMealTimingSelector(options=options,selectedTiming=meal,fontFamily=RemindoFonts.Sniglet,onSelectionChanged={meal=it;error=null})
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Tablet Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
-            val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
-            error=when {name.isBlank()->"Enter tablet name.";!hasTime->"Choose a reminder time.";options.isNotEmpty()&&meal !in options->"Choose before or after meal timing.";chosenMillis<currentMinute->"Choose the current time or a future time." ;else->null}
+            error=when {name.isBlank()->"Enter tablet name.";!hasTime->"Choose a reminder time.";options.isNotEmpty()&&meal !in options->"Choose before or after meal timing.";chosenMillis<=System.currentTimeMillis()->"Choose an upcoming time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="REMINDER",title=name.trim(),city="",hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="tablets",mealTiming=meal,startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Tablet Reminder",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
