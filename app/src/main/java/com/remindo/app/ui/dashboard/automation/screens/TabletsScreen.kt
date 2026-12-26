@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -58,14 +59,14 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
         }
         Button(
             onClick = onAdd,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).height(54.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF23865C),
                 contentColor = Color.White
             )
         ) {
-            Text("Add Tablet Reminder", style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Fredoka)
+            Text("Add Tablet Reminder", style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Sniglet)
         }
         when (val result = state.automations) {
             RemindoUiState.Loading -> Text("Loading tablet reminders…", color=TabletInk)
