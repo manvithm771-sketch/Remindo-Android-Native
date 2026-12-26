@@ -37,7 +37,10 @@ internal fun ApplySystemBarStyle(route: String?) {
             style.useDarkIcons
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            (drawsBehindSystemBars || route == RemindoDestination.OnboardingAccountSetup.route)
+            (drawsBehindSystemBars ||
+                route == RemindoDestination.OnboardingGate.route ||
+                route == RemindoDestination.OnboardingAccountSetup.route ||
+                route == RemindoDestination.AccountSetup.route)
         ) {
             // Keep the onboarding blue system-bar surfaces exact, without Android contrast scrims.
             window.isStatusBarContrastEnforced = false
