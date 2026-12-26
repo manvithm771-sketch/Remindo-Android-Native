@@ -283,12 +283,8 @@ internal fun AddReminderScreen(
                             set(Calendar.MILLISECOND, 0)
                         }.timeInMillis
                     }
-                    val currentMinuteStart = Calendar.getInstance().apply {
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }.timeInMillis
-                    if (validationMessage == null && scheduled != null && scheduled < currentMinuteStart) {
-                        validationMessage = "Choose the current time or a future time."
+                    if (validationMessage == null && scheduled != null && scheduled <= System.currentTimeMillis()) {
+                        validationMessage = "Choose an upcoming time."
                     }
                     if (validationMessage == null && scheduled != null) {
                         pendingSave = ReminderItem(
