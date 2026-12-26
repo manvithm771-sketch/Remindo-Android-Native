@@ -29,7 +29,9 @@ internal object SystemBarPolicy {
         RemindoDestination.Automation.route,
         RemindoDestination.Todo.route -> Style(TAN, useDarkIcons = true)
 
-        RemindoDestination.OnboardingAccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
+        RemindoDestination.OnboardingGate.route,
+        RemindoDestination.OnboardingAccountSetup.route,
+        RemindoDestination.AccountSetup.route -> Style(ACCOUNT_NAVY, useDarkIcons = false)
         RemindoDestination.SettingsPermissions.route -> Style(0x00000000, useDarkIcons = false)
         RemindoDestination.OnboardingPermissions.route -> Style(TAN, useDarkIcons = false)
         RemindoDestination.AutomationEditor.route -> Style(TAN, useDarkIcons = true)
