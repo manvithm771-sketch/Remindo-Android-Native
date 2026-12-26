@@ -1,8 +1,6 @@
 package com.remindo.app.features.automation.presentation.screens.weather.add
 
 import androidx.compose.ui.unit.sp
-import android.app.TimePickerDialog
-import androidx.compose.ui.platform.LocalContext
 
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 
@@ -23,7 +21,8 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.components.CalendarDateField
+import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.automation.model.AutomationItem
@@ -64,76 +64,71 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
             Text(if(item==null)"Add Weather Report" else "Edit Weather Report",color=WeatherAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka)
         }
         Text("City",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        OutlinedTextField(value=city,onValueChange={city=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter city name",fontFamily=RemindoFonts.Sniglet)})
+        Box(
+            modifier=Modifier.fillMaxWidth().height(48.dp)
+                .border(1.2.dp, WeatherAddInk, RoundedCornerShape(14.dp))
+                .padding(horizontal=14.dp),
+            contentAlignment=Alignment.CenterStart
+        ) {
+            BasicTextField(
+                value=city,
+                onValueChange={city=it;error=null},
+                modifier=Modifier.fillMaxWidth(),
+                singleLine=true,
+                textStyle=TextStyle(color=WeatherAddInk,fontSize=15.sp,fontFamily=RemindoFonts.Sniglet),
+                decorationBox={ innerTextField ->
+                    if(city.isEmpty()) Text("Enter city name",color=WeatherAddInk.copy(alpha=0.55f),fontSize=15.sp,fontFamily=RemindoFonts.Sniglet)
+                    innerTextField()
+                }
+            )
+        }
         Text("Date",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Time",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        WeatherTimeField(hour=hour,minute=minute,hasTime=hasTime,onTimeSelected={h,m->hour=h;minute=m;hasTime=true;error=null})
-        Text("If you missed the report, report again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
-        val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
-        val followUpLabels = (1..6).map { step ->
-            val followUpCalendar = Calendar.getInstance().apply {
-                timeInMillis = followUpBaseMillis
-                add(Calendar.MINUTE, step * 5)
+        Timewheel(
+            hour24=hour,
+            minute=minute,
+            isEmpty=!hasTime,
+            selectedDateMillis=selectedDate,
+            allowPastTime=false,
+            fieldFontFamily=RemindoFonts.Sniglet,
+            onChange={h,m->hour=h;minute=m;hasTime=true;error=null}
+        )
+        if(hasTime) {
+            Text("If you missed the report, report again",color=WeatherAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+            val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
+            val followUpLabels = (1..6).map { step ->
+                val followUpCalendar = Calendar.getInstance().apply {
+                    timeInMillis = followUpBaseMillis
+                    add(Calendar.MINUTE, step * 5)
+                }
+                step * 5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(followUpCalendar.timeInMillis))
             }
-            step * 5 to DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(followUpCalendar.timeInMillis))
-        }
-        followUpLabels.chunked(3).forEach { rowItems ->
-            Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                rowItems.forEach { (offset,label) ->
-                    val selected = offset in selectedFollowUps
-                    Box(
-                        modifier=Modifier.weight(1f).height(42.dp)
-                            .background(if(selected) Color(0x1FF28C28) else Color.Transparent,RoundedCornerShape(10.dp))
-                            .border(if(selected) 2.dp else 1.dp,if(selected) Color(0xFFF28C28) else WeatherAddInk.copy(alpha=0.65f),RoundedCornerShape(10.dp))
-                            .clickable { selectedFollowUps = if(selected) selectedFollowUps - offset else (selectedFollowUps + offset).distinct().sorted() },
-                        contentAlignment=Alignment.Center
-                    ) {
-                        Text(label,color=WeatherAddInk,fontSize=14.sp,fontFamily=RemindoFonts.Sniglet,fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium,textAlign=TextAlign.Center)
+            followUpLabels.chunked(3).forEach { rowItems ->
+                Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    rowItems.forEach { (offset,label) ->
+                        val selected = offset in selectedFollowUps
+                        Box(
+                            modifier=Modifier.weight(1f).height(42.dp)
+                                .background(if(selected) Color(0x1FF28C28) else Color.Transparent,RoundedCornerShape(10.dp))
+                                .border(if(selected) 2.dp else 1.dp,if(selected) Color(0xFFF28C28) else WeatherAddInk.copy(alpha=0.65f),RoundedCornerShape(10.dp))
+                                .clickable { selectedFollowUps = if(selected) selectedFollowUps - offset else (selectedFollowUps + offset).distinct().sorted() },
+                            contentAlignment=Alignment.Center
+                        ) {
+                            Text(label,color=WeatherAddInk,fontSize=14.sp,fontFamily=RemindoFonts.Sniglet,fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium,textAlign=TextAlign.Center)
+                        }
                     }
                 }
             }
-        }
+            }
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Weather Report" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
-            error=when{city.trim().isBlank()->"Enter a city for the weather report.";!hasTime->"Choose a report time.";chosenMillis<currentMinute->"Choose the current time or a future time.";else->null}
+            error=when{city.trim().isBlank()->"Enter a city for the weather report.";!hasTime->"Choose a report time.";chosenMillis<=System.currentTimeMillis()->"Choose an upcoming time.";else->null}
             if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Weather Report",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
     }
 }
 
- 
-@Composable
-private fun WeatherTimeField(
-    hour: Int,
-    minute: Int,
-    hasTime: Boolean,
-    onTimeSelected: (Int, Int) -> Unit
-) {
-    val context = LocalContext.current
-    val label = if (hasTime) {
-        DateFormat.getTimeInstance(DateFormat.SHORT).format(
-            Date(Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, hour)
-                set(Calendar.MINUTE, minute)
-            }.timeInMillis)
-        )
-    } else "Select time"
-
-    Box(
-        modifier = Modifier.fillMaxWidth().height(48.dp)
-            .border(1.2.dp, WeatherAddInk, RoundedCornerShape(14.dp))
-            .clickable {
-                TimePickerDialog(context, { _, selectedHour, selectedMinute ->
-                    onTimeSelected(selectedHour, selectedMinute)
-                }, hour, minute, false).show()
-            }
-            .padding(horizontal = 14.dp),
-        contentAlignment = Alignment.CenterStart
-    ) {
-        Text(label, color = WeatherAddInk, fontSize = 15.sp, fontFamily = RemindoFonts.Sniglet)
-    }
-}
