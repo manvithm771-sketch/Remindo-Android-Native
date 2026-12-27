@@ -37,7 +37,6 @@ import com.remindo.app.features.automation.presentation.hydration.HydrationScree
 import com.remindo.app.features.automation.presentation.hydration.AddHydrationReminderScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.TabletsScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.AddTabletReminderScreen
-import com.remindo.app.features.automation.presentation.screens.auto.AddAutoReminderScreen
 import com.remindo.app.features.automation.presentation.screens.weather.add.AddWeatherReportScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.features.weather.presentation.WeatherScreen
@@ -125,7 +124,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "hydration" -> RemindoDestination.Hydration
                     "digital_detox" -> RemindoDestination.DigitalDetox
                     "family_care" -> RemindoDestination.FamilyCare
-                    else -> RemindoDestination.AutoReminder
+                    else -> RemindoDestination.Automation
                 }
                 navController.navigate(destination.route)
             }
@@ -199,7 +198,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 onBack = { navController.popBackStack() },
                 onSave = { item ->
                     vm.save(item)
-                    if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
+                    if (!navController.popBackStack(RemindoDestination.Automation.route, false)) {
                         navController.popBackStack()
                     }
                 },
@@ -208,14 +207,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     navController.popBackStack(RemindoDestination.Tablets.route, false)
                 }
             )
-        }
-        composable(RemindoDestination.AutoReminderAdd.route + "?id={id}",arguments=listOf(navArgument("id"){type=NavType.StringType;nullable=true;defaultValue=null})){entry->
-            val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
-            val vm:AutomationViewModel=viewModel(parentEntry,factory=appContainer.automationViewModelFactory)
-            AutomationEventEffect(vm)
-            val state by vm.uiState.collectAsStateWithLifecycle()
-            val selected=(state.automations as? RemindoUiState.Success)?.data?.firstOrNull{it.id==entry.arguments?.getString("id") && it.category=="auto"}
-            AddAutoReminderScreen(selected,onBack={navController.popBackStack()},onSave={vm.save(it);navController.popBackStack()},onDelete={vm.delete(it);navController.popBackStack()})
         }
         composable(RemindoDestination.FamilyCare.route) {
             FamilyCareScreen(
