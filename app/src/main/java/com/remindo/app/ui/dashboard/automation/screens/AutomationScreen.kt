@@ -238,41 +238,7 @@ internal fun AutomationScreen(
                     }
                 }
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("auto") },
-                    shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
-                    border = BorderStroke(1.5.dp, AutomationBrown),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text("Bill Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
-                        Spacer(Modifier.height(12.dp))
-                        Image(
-                            painter = painterResource(id = R.drawable.bill_icon),
-                            contentDescription = "Bill reminder icon",
-                            modifier = Modifier.size(width = 105.dp, height = 84.dp),
-                            contentScale = ContentScale.Fit
-                        )
-                        Spacer(Modifier.weight(1f))
-                        Text(
-                            "Keep track of upcoming bills,\namounts and payment reminders.",
-                            color = Color(0xFF514943),
-                            fontSize = 12.sp,
-                            fontFamily = RemindoFonts.ComicNeue,
-                            fontWeight = FontWeight.Normal,
-                            lineHeight = 16.sp,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
-        }
-
-        Card(
-            modifier = Modifier.fillMaxWidth().height(149.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
+            modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
             border = BorderStroke(1.5.dp, AutomationBrown),
@@ -298,7 +264,7 @@ internal fun AutomationScreen(
             }
         }
 
-        Card(
+Card(
             modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
@@ -388,9 +354,6 @@ internal fun AutomationEditorScreen(
     val isTablets = category == "tablets"
     val isHydration = category == "hydration"
     val isWeather = category == "weather"
-    val isCreditCard = category == "credit_card"
-    val isBill = category == "bill"
-    val isEmi = category == "emi"
     var city by remember(item?.id, category, defaultCity) { mutableStateOf(item?.city?.takeIf { it.isNotBlank() } ?: defaultCity) }
     var title by remember(item?.id, category) { mutableStateOf(item?.title.orEmpty()) }
     var note by remember(item?.id, category) {
@@ -411,12 +374,6 @@ internal fun AutomationEditorScreen(
         isHydration -> "Add Hydration Reminder"
         isWeather && item != null -> "Edit Weather Report"
         isWeather -> "Add Weather Report"
-        isCreditCard && item != null -> "Edit Credit Card Reminder"
-        isCreditCard -> "Add Credit Card Reminder"
-        isEmi && item != null -> "Edit EMI Reminder"
-        isEmi -> "Add EMI Reminder"
-        isBill && item != null -> "Edit Bill Reminder"
-        isBill -> "Add Bill Reminder"
         item != null -> "Edit Reminder"
         else -> "Add Reminder"
     }
@@ -462,18 +419,18 @@ internal fun AutomationEditorScreen(
         }
 
         if (!isHydration && !isWeather) {
-            Text(if (isTablets) "Tablet Name" else if (isCreditCard) "Card nickname" else if (isEmi) "Loan name" else "Bill name", color = AutomationInk, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(if (isTablets) "Tablet Name" else "Reminder Name", color = AutomationInk, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it; validation = null },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                placeholder = { Text(when { isTablets -> "e.g. Tablet name"; isCreditCard -> "e.g. Travel card"; isEmi -> "e.g. Education loan"; else -> "e.g. Electricity bill" }) }
+                placeholder = { Text(if (isTablets) "e.g. Tablet name" else "e.g. Reminder name") }
             )
         }
 
         if (!isTablets && !isWeather) {
-            Text(if (isHydration) "Quantity" else if (isCreditCard) "Payment details" else if (isEmi) "Instalment details" else "Bill details", color = AutomationInk, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(if (isHydration) "Quantity" else "Reminder details", color = AutomationInk, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             if (isHydration) {
                 HydrationQuantityField(
                     value = note,
@@ -485,7 +442,7 @@ internal fun AutomationEditorScreen(
                     onValueChange = { note = it; validation = null },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 3,
-                    placeholder = { Text(when { isCreditCard -> "e.g. Statement generated; payment due on the 18th"; isEmi -> "e.g. Monthly instalment due"; else -> "e.g. Electricity bill due" }) }
+                    placeholder = { Text("What do you want to be reminded about?") }
                 )
             }
         }
