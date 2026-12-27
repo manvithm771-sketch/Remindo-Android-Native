@@ -128,6 +128,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     "weather" -> RemindoDestination.Weather
                     "tablets" -> RemindoDestination.Tablets
                     "hydration" -> RemindoDestination.Hydration
+                    "digital_detox" -> RemindoDestination.DigitalDetox
                     "family_care" -> RemindoDestination.FamilyCare
                     else -> RemindoDestination.AutoReminder
                 }
@@ -335,6 +336,12 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 onBack = { navController.popBackStack() },
                 onOpenTablets = { navController.navigate(RemindoDestination.Tablets.route) },
                 onOpenReminders = { navController.navigate(RemindoDestination.Reminders.route) }
+            )
+        }
+
+        composable(RemindoDestination.DigitalDetox.route) {
+            com.remindo.app.features.automation.presentation.digitaldetox.DigitalDetoxScreen(
+                onBack = { navController.popBackStack() }
             )
         }
 
