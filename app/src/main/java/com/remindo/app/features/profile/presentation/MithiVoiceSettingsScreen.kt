@@ -58,6 +58,9 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
     val scope = rememberCoroutineScope()
+    val readyPreviewIds = remember(previewCache.keys.toList(), language) {
+        previewCache.keys.filter { it.startsWith("$language:") }.map { it.substringAfter(":") }.toSet()
+    }
 
     val previewVoice: (MithiVoicePreferences.Voice) -> Unit = { item ->
         val key = "$language:${item.id}"
@@ -203,6 +206,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                     },
                     previewingVoice = previewingVoice,
                     previewEnabled = installed && engineReady && !checking && preparingVoice == null,
+                    readyPreviewIds = readyPreviewIds,
                     onPreview = previewVoice
                 )
                 VoiceGenderColumn(
@@ -284,6 +288,7 @@ private fun VoiceGenderColumn(
     modifier: Modifier = Modifier,
     previewingVoice: String?,
     previewEnabled: Boolean,
+    readyPreviewIds: Set<String>,
     onSelect: (MithiVoicePreferences.Voice) -> Unit,
     onPreview: (MithiVoicePreferences.Voice) -> Unit
 ) {
@@ -330,7 +335,7 @@ private fun VoiceGenderColumn(
                 )
                 Button(
                     onClick = { onPreview(item) },
-                    enabled = previewEnabled && previewingVoice == null,
+                    enabled = previewEnabled && previewingVoice == null && readyPreviewIds.contains(item.id),
                     contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
                     modifier = Modifier.height(30.dp),
                     colors = ButtonDefaults.buttonColors(
