@@ -4,12 +4,6 @@ import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import com.remindo.app.ui.navigation.RemindoAppShell
 import com.remindo.app.core.navigation.RemindoDestination
@@ -20,8 +14,6 @@ import com.remindo.app.platform.location.CityLocationPermissionHost
 import com.remindo.app.platform.notification.NativeNotificationRoute
 import com.remindo.app.platform.permission.NativeOnboardingPermissionController
 import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
-import com.remindo.app.platform.tts.NativeSpeechCoordinator
-import com.remindo.app.platform.tts.NativeSpeechHost
 
 /**
  * Production Compose application host.
@@ -37,8 +29,7 @@ import com.remindo.app.platform.tts.NativeSpeechHost
 open class ComposeHostActivity :
     ComponentActivity(),
     CityLocationPermissionHost,
-    NativeOnboardingPermissionHost,
-    NativeSpeechHost {
+    NativeOnboardingPermissionHost {
 
     private val cityLocationPermissionController by lazy {
         CityLocationPermissionController(this)
@@ -47,11 +38,6 @@ open class ComposeHostActivity :
     private val onboardingPermissionController by lazy {
         NativeOnboardingPermissionController(this)
     }
-
-    private val nativeSpeechCoordinatorDelegate = lazy {
-        NativeSpeechCoordinator(this, ::onNativeSpeechEvent)
-    }
-    private val nativeSpeechCoordinator by nativeSpeechCoordinatorDelegate
 
     override fun readPermissionStatus() = onboardingPermissionController.readStatus()
 
@@ -64,14 +50,6 @@ open class ComposeHostActivity :
     override fun openCallingAccountSettings() = onboardingPermissionController.openCallingAccountSettings()
 
     override fun openOverlaySettings() = onboardingPermissionController.openOverlaySettings()
-
-    override fun speakText(text: String, rate: Float, pitch: Float, utteranceId: String): Boolean =
-        nativeSpeechCoordinator.speakText(text, rate, pitch, utteranceId)
-
-    override fun stopSpeech() = nativeSpeechCoordinator.stopSpeech()
-
-    /** Subclasses may observe native utterance lifecycle without a WebView event bridge. */
-    protected open fun onNativeSpeechEvent(type: String, utteranceId: String) = Unit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -111,10 +89,5 @@ open class ComposeHostActivity :
     override fun onResume() {
         super.onResume()
         RemindoHostLifecycle.onHostResumed(this)
-    }
-
-    override fun onDestroy() {
-        if (nativeSpeechCoordinatorDelegate.isInitialized()) nativeSpeechCoordinator.release()
-        super.onDestroy()
     }
 }
