@@ -6,6 +6,9 @@ plugins {
     id("com.google.gms.google-services")
 }
 
+val weatherApiKey = providers.environmentVariable("WEATHER_API_KEY").orElse("").get()
+val escapedWeatherApiKey = weatherApiKey.replace("\\", "\\\\").replace("\"", "\\\"")
+
 android {
     // Gradle evaluates this file for utility tasks such as wrapper generation.
     // Configure signing only when the complete CI signing environment is present;
@@ -53,8 +56,6 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        val weatherApiKey = providers.environmentVariable("WEATHER_API_KEY").orElse("").get()
-        val escapedWeatherApiKey = weatherApiKey.replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", "WEATHER_API_KEY", "\"$escapedWeatherApiKey\"")
         applicationId = "com.remindo.app"
         minSdk = 26
