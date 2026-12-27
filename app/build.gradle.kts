@@ -37,7 +37,8 @@ val downloadMithiEdgeAssets by tasks.registering {
         val root = assetRoot.asFile
         val baseUrl = "https://huggingface.co/Oomni/mithi-v1-edge/resolve/7daa03162a35644293950c8db367d9690e9552ee/"
         for ((relativePath, expectedBytes, expectedSha) in mithiEdgeBuildAssets) {
-            val target = File(root, relativePath)
+            val assetPath = if (relativePath.endsWith(".gz")) relativePath.removeSuffix(".gz") + ".gzasset" else relativePath
+            val target = File(root, assetPath)
             target.parentFile?.mkdirs()
             val valid = target.isFile && target.length() == expectedBytes &&
                 target.inputStream().buffered().use { input ->
@@ -154,12 +155,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    androidResources {
-        // Preserve the compressed Mithi pack bytes and .gz asset names; the runtime verifies
-        // the pinned compressed SHA-256 values before expanding ONNX graphs into cache.
-        noCompress += "gz"
     }
 
     buildFeatures {
