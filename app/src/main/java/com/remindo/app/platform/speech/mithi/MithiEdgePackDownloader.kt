@@ -10,13 +10,40 @@ import java.security.MessageDigest
 
 /** Downloads model files to private storage; SHA-256 and byte length are checked before atomic install. */
 class MithiEdgePackDownloader(context: Context) {
-    private val root = File(context.filesDir, "speech/mithi-v1-edge")
+    private val app = context.applicationContext
+    private val root = File(app.filesDir, "speech/mithi-v1-edge")
     fun isInstalled(): Boolean = File(root, ".complete").isFile &&
         MithiEdgeCatalog.parts.all { part ->
             File(root, part.path).let { file ->
                 file.isFile && file.length() == part.bytes && runCatching { sha256(file) == part.sha256 }.getOrDefault(false)
             }
         }
+
+    /** Copies the build-verified model pack bundled in the APK into private app storage. */
+    suspend fun installBundledAssets() = withContext(Dispatchers.IO) {
+        if (isInstalled()) return@withContext true
+        root.mkdirs()
+        for (part in MithiEdgeCatalog.parts) {
+            val target = File(root, part.path)
+            target.parentFile?.mkdirs()
+            if (target.isFile && target.length() == part.bytes && sha256(target) == part.sha256) continue
+            val temporary = File(target.parentFile, target.name + ".part")
+            temporary.delete()
+            try {
+                app.assets.open("mithi-v1-edge/" + part.path).use { input ->
+                    temporary.outputStream().buffered().use { output -> input.copyTo(output) }
+                }
+                check(temporary.length() == part.bytes) { "Bundled Mithi asset length mismatch: " + part.path }
+                check(sha256(temporary) == part.sha256) { "Bundled Mithi asset SHA-256 mismatch: " + part.path }
+                check(temporary.renameTo(target)) { "Could not install bundled Mithi asset: " + part.path }
+            } finally {
+                temporary.delete()
+            }
+        }
+        File(root, ".complete").writeText("revision=" + MithiEdgeCatalog.REVISION + "\nbundled=true")
+        check(isInstalled()) { "Bundled Mithi voice pack did not pass final integrity verification." }
+        true
+    }
 
     suspend fun download(onProgress: (Long, Long) -> Unit = { _, _ -> }) = withContext(Dispatchers.IO) {
         root.mkdirs()
