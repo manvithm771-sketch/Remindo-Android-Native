@@ -191,7 +191,7 @@ class WeatherApiProvider(context: Context) : WeatherProvider {
         private const val BASE_URL = "https://api.weatherapi.com/v1"
         private const val CACHE_PREFERENCES = "remindo_weather_api_cache"
         private const val CACHE_TTL_MILLIS = 15 * 60 * 1000L
-        private const val STALE_CACHE_LIMIT_MILLIS = 6 * 60 * 60 * 1000L
+        private const val STALE_CACHE_LIMIT_MILLIS = 60 * 60 * 1000L
         private const val CONNECT_TIMEOUT_MILLIS = 10_000
         private const val READ_TIMEOUT_MILLIS = 12_000
         private const val MAX_HOURLY_SLOTS = 8
