@@ -1,21 +1,22 @@
 package com.remindo.app.features.weather.data.repository
 
+import android.content.Context
 import com.remindo.app.core.data.local.room.RemindoDatabase
 import com.remindo.app.core.data.local.room.RemindoDatabaseProvider
 import com.remindo.app.core.data.local.room.toDomain
 import com.remindo.app.core.data.local.room.toEntity
-import com.remindo.app.features.weather.data.mapper.SpokenWeatherReportMapper
-import android.content.Context
-import com.remindo.app.features.weather.data.remote.OpenMeteoWeatherDataSource
 import com.remindo.app.domain.weather.model.DetailedWeather
 import com.remindo.app.domain.weather.model.WeatherSettings
-import com.remindo.app.domain.weather.model.SpokenWeatherReportInput
 import com.remindo.app.domain.weather.repository.WeatherRepository
 import com.remindo.app.domain.weather.scheduling.WeatherAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Room-backed weather preferences with the existing forecast and alarm services. */
+/**
+ * Persists weather preferences and manages reminder scheduling.
+ * Forecast retrieval remains intentionally unconfigured until the replacement
+ * weather provider is selected and integrated.
+ */
 class WeatherRepositoryImpl(
     private val database: RemindoDatabase,
     private val alarmController: WeatherAlarmController
@@ -51,14 +52,7 @@ class WeatherRepositoryImpl(
         }
     }
 
-    override suspend fun getSpokenWeatherReportInput(city: String): SpokenWeatherReportInput =
-        withContext(Dispatchers.IO) {
-            val forecast = OpenMeteoWeatherDataSource.fetchForecast(
-                city, forecastDays = 1, includeHourly = false
-            )
-            SpokenWeatherReportMapper.map(forecast.city, forecast.forecast)
-        }
-
-    override suspend fun getDetailedWeather(city: String): DetailedWeather =
-        withContext(Dispatchers.IO) { OpenMeteoWeatherDataSource.fetchDetailedWeather(city) }
+    override suspend fun getDetailedWeather(city: String): DetailedWeather {
+        throw IllegalStateException("Weather provider is not configured.")
+    }
 }
