@@ -98,20 +98,26 @@ internal fun TodoProgressScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
-            Row(
+            Box(
                 modifier = Modifier.fillMaxWidth().height(46.dp),
-                verticalAlignment = Alignment.CenterVertically
+                contentAlignment = Alignment.Center
             ) {
-                IconButton(onClick = onBack, modifier = Modifier.size(42.dp)) {
-                    Text("←", color = ProgressWhite, fontFamily = RemindoFonts.Fredoka, fontSize = 30.sp)
-                }
                 Text(
                     "Progress",
                     color = ProgressWhite,
                     fontFamily = RemindoFonts.Fredoka,
                     fontSize = 27.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
                 )
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    IconButton(onClick = onBack, modifier = Modifier.size(42.dp)) {
+                        Text("←", color = ProgressWhite, fontFamily = RemindoFonts.Fredoka, fontSize = 30.sp)
+                    }
+                }
             }
 
             Spacer(Modifier.height(12.dp))
@@ -169,15 +175,7 @@ internal fun TodoProgressScreen(
             }
 
             Spacer(Modifier.height(18.dp))
-            Text(
-                "Monthly Overview",
-                color = ProgressWhite,
-                fontFamily = RemindoFonts.Fredoka,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-            Spacer(Modifier.height(10.dp))
-            ProgressPeriodCard("This Month", monthItems, Modifier.fillMaxWidth())
+            ProgressPeriodCard("Monthly Overview", monthItems, Modifier.fillMaxWidth())
 
             Spacer(Modifier.height(20.dp))
             Text(
@@ -251,7 +249,16 @@ private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: M
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
-            Text(title, color = ProgressWhite, fontFamily = RemindoFonts.Sniglet, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(
+                title,
+                modifier = Modifier.fillMaxWidth(),
+                color = ProgressWhite,
+                fontFamily = RemindoFonts.Fredoka,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center
+            )
+            Text("This Month", color = ProgressMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             ProgressCount("Total Tasks", items.size, ProgressMint)
             ProgressCount("Completed", completed, ProgressGreen)
             ProgressCount("Missed", missed, ProgressRed)
