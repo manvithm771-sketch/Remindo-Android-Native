@@ -124,6 +124,7 @@ fun NavGraphBuilder.registerPlaceholderDestinations() {
                 it == RemindoDestination.FamilyCare ||
                 it == RemindoDestination.AutoReminder ||
                 it == RemindoDestination.Hydration ||
+                it == RemindoDestination.DigitalDetox ||
                 it == RemindoDestination.Profile ||
                 it == RemindoDestination.AccountSetup ||
                 it == RemindoDestination.SettingsFaq ||
