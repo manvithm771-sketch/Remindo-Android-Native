@@ -12,7 +12,11 @@ import java.security.MessageDigest
 class MithiEdgePackDownloader(context: Context) {
     private val root = File(context.filesDir, "speech/mithi-v1-edge")
     fun isInstalled(): Boolean = File(root, ".complete").isFile &&
-        MithiEdgeCatalog.parts.all { File(root, it.path).let { f -> f.isFile && f.length() == MithiEdgeCatalog.parts.first { p -> p.path == it.path }.bytes } }
+        MithiEdgeCatalog.parts.all { part ->
+            File(root, part.path).let { file ->
+                file.isFile && file.length() == part.bytes && runCatching { sha256(file) == part.sha256 }.getOrDefault(false)
+            }
+        }
 
     suspend fun download(onProgress: (Long, Long) -> Unit = { _, _ -> }) = withContext(Dispatchers.IO) {
         root.mkdirs()
