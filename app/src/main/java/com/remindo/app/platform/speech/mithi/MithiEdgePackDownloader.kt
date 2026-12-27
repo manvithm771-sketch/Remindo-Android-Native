@@ -30,7 +30,12 @@ class MithiEdgePackDownloader(context: Context) {
             val temporary = File(target.parentFile, target.name + ".part")
             temporary.delete()
             try {
-                app.assets.open("mithi-v1-edge/" + part.path).use { input ->
+                val bundledPath = if (part.path.endsWith(".gz")) {
+                    "mithi-v1-edge/" + part.path.removeSuffix(".gz") + ".gzasset"
+                } else {
+                    "mithi-v1-edge/" + part.path
+                }
+                app.assets.open(bundledPath).use { input ->
                     temporary.outputStream().buffered().use { output -> input.copyTo(output) }
                 }
                 check(temporary.length() == part.bytes) { "Bundled Mithi asset length mismatch: " + part.path }
