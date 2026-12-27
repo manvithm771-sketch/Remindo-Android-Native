@@ -108,15 +108,12 @@ fun AddEmiReminderScreen(
             delayMillis = 1_000L,
             labelFontFamily = RemindoFonts.Sniglet,
             onBegin = {
-                val now = Calendar.getInstance().apply {
-                    set(Calendar.SECOND, 0)
-                    set(Calendar.MILLISECOND, 0)
-                }.timeInMillis
                 val dueAt = combineCalendarDateAndTime(selectedDate, hour, minute)
+                val now = System.currentTimeMillis()
                 validation = when {
                     emiName.isBlank() -> "Enter the EMI name."
                     !hasTime -> "Choose a reminder time."
-                    dueAt < now -> "Choose the current time or a future time."
+                    dueAt <= now -> "Choose a future date and time."
                     else -> null
                 }
                 if (validation == null) {
