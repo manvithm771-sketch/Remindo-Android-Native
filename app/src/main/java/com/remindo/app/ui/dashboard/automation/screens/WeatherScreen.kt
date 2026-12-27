@@ -58,7 +58,9 @@ data class WeatherScheduledReport(
     val hour: Int,
     val minute: Int,
     val days: List<String>,
-    val enabled: Boolean
+    val enabled: Boolean,
+    val startAt: Long?,
+    val followUpMinutes: List<Int>
 )
 
 @Composable
@@ -67,7 +69,7 @@ fun WeatherScreen(
     scheduledReports: List<WeatherScheduledReport>,
     onBack: () -> Unit,
     onAddWeatherReport: () -> Unit,
-    onEditWeatherReport: (String) -> Unit
+    onOpenWeatherReportDetails: (String) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val settings = (state.settings as? RemindoUiState.Success)?.data
@@ -162,7 +164,7 @@ fun WeatherScreen(
                     subtitle = "$dayLabel\n$timeLabel",
                     showSerialNumber = false,
                     topRightLabel = if (item.enabled) null else "Paused",
-                    onClick = { onEditWeatherReport(item.id) }
+                    onClick = { onOpenWeatherReportDetails(item.id) }
                 )
             }
         }
