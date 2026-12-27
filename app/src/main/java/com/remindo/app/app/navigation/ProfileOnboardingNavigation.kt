@@ -341,6 +341,7 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                                     OnboardingPermissionAction.OpenExactAlarmSettings -> permissionHost.openExactAlarmSettings()
                                     OnboardingPermissionAction.OpenCallingAccountSettings -> permissionHost.openCallingAccountSettings()
                                     OnboardingPermissionAction.OpenOverlaySettings -> permissionHost.openOverlaySettings()
+                                    OnboardingPermissionAction.OpenUsageAccessSettings -> permissionHost.openUsageAccessSettings()
                                 }
                             }
                         }
