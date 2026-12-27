@@ -28,7 +28,7 @@ class RemindoAppContainer(context: Context) {
     val reminderRepository = ReminderRepositoryImpl(database, reminderAlarmController)
     val todoRepository = TodoRepositoryImpl(database)
     val automationRepository = AutomationRepositoryImpl(database, automationAlarmController)
-    val weatherRepository = WeatherRepositoryImpl(database, weatherAlarmController)
+    val weatherRepository = WeatherRepositoryImpl(database, weatherAlarmController, appContext)
     val profileRepository = ProfileRepositoryImpl(database)
 
     val reminderViewModelFactory = ReminderViewModelFactory(reminderRepository)
