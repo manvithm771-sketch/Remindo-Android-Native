@@ -215,20 +215,26 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
             val vm: AutomationViewModel=viewModel(parentEntry,factory=appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
-            AutoScreen(vm,onBack={navController.popBackStack()},onAdd={navController.navigate(RemindoDestination.AutoReminderAdd.route)},onEdit={item ->
-                navController.navigate(RemindoDestination.AutoReminderAdd.route + "?id=" + Uri.encode(item.id))
-            }, onOpenCategory = { category ->
-                val destination = when (category) {
-                    "credit_card" -> RemindoDestination.CreditCardReminders
-                    "bill" -> RemindoDestination.BillReminders
-                    else -> RemindoDestination.EmiReminders
+            AutoScreen(
+                viewModel = vm,
+                onBack = { navController.popBackStack() },
+                onAdd = { navController.navigate(RemindoDestination.AutoReminderAdd.route) },
+                onEdit = { item ->
+                    when (item.category) {
+                        "bill" -> navController.navigate(RemindoDestination.BillReminderAdd.route + "?id=" + Uri.encode(item.id))
+                        "emi" -> navController.navigate(RemindoDestination.EmiReminderAdd.route + "?id=" + Uri.encode(item.id))
+                        "credit_card" -> navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&id=" + Uri.encode(item.id) + "&city=")
+                        else -> navController.navigate(RemindoDestination.AutoReminderAdd.route + "?id=" + Uri.encode(item.id))
+                    }
+                },
+                onOpenCategory = { category ->
+                    when (category) {
+                        "bill" -> navController.navigate(RemindoDestination.BillReminderAdd.route)
+                        "emi" -> navController.navigate(RemindoDestination.EmiReminderAdd.route)
+                        "credit_card" -> navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
+                    }
                 }
-                if (category == "credit_card") {
-                    navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
-                } else {
-                    navController.navigate(destination.route)
-                }
-            })
+            )
         }
         composable(RemindoDestination.CreditCardReminders.route) {
             val parentEntry = remember(navController) { navController.getBackStackEntry(RemindoDestination.Automation.route) }
