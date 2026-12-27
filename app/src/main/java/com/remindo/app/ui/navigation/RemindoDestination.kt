@@ -22,7 +22,6 @@ sealed class RemindoDestination(
     data object Tablets : RemindoDestination("tablets", "Tablets", "", "")
     data object TabletsAdd : RemindoDestination("automation/tablets/add", "Add Tablet Reminder", "", "")
     data object TabletsDetails : RemindoDestination("tablets/details", "Tablets Reminder Details", "", "")
-    data object AutoReminderAdd : RemindoDestination("automation/auto/add", "Add Auto Reminder", "", "")
     data object Hydration : RemindoDestination("hydration", "Hydration", "", "")
     data object DigitalDetox : RemindoDestination("digital-detox", "Digital Detox", "", "")
     data object DigitalDetoxAppOpening : RemindoDestination("digital-detox/app-opening", "App Opening", "", "")
@@ -53,6 +52,7 @@ sealed class RemindoDestination(
             get() = listOf(
                 Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
                 Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd, TabletsDetails,
+                Hydration, HydrationAdd, DigitalDetox, DigitalDetoxAppOpening, DigitalDetoxDoomScrolling, DigitalDetoxAppUsage, FamilyCare,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
                 Profile, AccountSetup, SettingsFaq, SettingsVoice,
                 SettingsFeatureRequest, SettingsPermissions,
