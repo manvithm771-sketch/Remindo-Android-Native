@@ -15,9 +15,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Persists weather preferences and manages reminder scheduling.
- * Forecast retrieval remains intentionally unconfigured until the replacement
- * weather provider is selected and integrated.
+ * Persists weather preferences, delegates forecast retrieval to the selected
+ * provider, and manages the existing Android weather-alarm settings.
  */
 class WeatherRepositoryImpl(
     private val database: RemindoDatabase,
