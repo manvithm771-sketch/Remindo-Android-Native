@@ -1,19 +1,27 @@
 package com.remindo.app.features.profile.presentation
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import com.remindo.app.R
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.platform.speech.mithi.MithiEdgePackDownloader
 import com.remindo.app.platform.speech.mithi.MithiVoicePreferences
@@ -21,8 +29,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+private val VoiceWhite = Color.White
+private val VoiceMuted = Color(0xFFD5D5D8)
+private val VoicePanel = Color(0xD91B1B23)
+private val VoiceSelected = Color(0xE52B583A)
+private val VoiceBorder = Color(0x665F626B)
+
 @Composable
-fun MithiVoiceSettingsScreen() {
+fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     val context = LocalContext.current
     val preferences = remember { MithiVoicePreferences(context) }
     val downloader = remember { MithiEdgePackDownloader(context) }
@@ -30,79 +44,236 @@ fun MithiVoiceSettingsScreen() {
     var checking by remember { mutableStateOf(true) }
     var downloading by remember { mutableStateOf(false) }
     var progress by remember { mutableFloatStateOf(0f) }
-    var status by remember { mutableStateOf(if (installed) "Verified and ready" else "Download the voice pack to use offline speech") }
+    var status by remember { mutableStateOf("Checking voice pack…") }
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
     val scope = rememberCoroutineScope()
+
     LaunchedEffect(downloader) {
         installed = withContext(Dispatchers.IO) { downloader.isInstalled() }
         checking = false
         status = if (installed) "Verified and ready" else "Download the voice pack to use offline speech"
     }
 
-    Column(Modifier.fillMaxSize().background(Color(0xFF09090B)).padding(horizontal = 20.dp, vertical = 18.dp)) {
-        Text("Voice", color = Color.White, fontSize = 27.sp, fontFamily = RemindoFonts.Fredoka)
-        Spacer(Modifier.height(6.dp))
-        Text("Mithi v1 Edge · On-device voice generation", color = Color(0xFFD5D5D5), fontFamily = RemindoFonts.Sniglet)
-        Spacer(Modifier.height(16.dp))
-        Column(Modifier.fillMaxWidth().background(Color(0xFF202023), RoundedCornerShape(20.dp)).padding(16.dp)) {
-            Text("Complete voice pack", color = Color.White, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
-            Text("About 37.6 MB · 10 voices · 11 languages · offline after download", color = Color(0xFFD0D0D0), fontFamily = RemindoFonts.Sniglet)
-            Spacer(Modifier.height(12.dp))
-            if (downloading) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-            Text(status, color = Color(0xFFBFE9C9), fontFamily = RemindoFonts.Sniglet)
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        Image(
+            painter = painterResource(R.drawable.universe_dust),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(Modifier.fillMaxWidth().height(54.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    "Voice",
+                    color = VoiceWhite,
+                    fontSize = 29.sp,
+                    fontFamily = RemindoFonts.Fredoka
+                )
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.align(Alignment.CenterStart).size(46.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        tint = VoiceWhite,
+                        modifier = Modifier.size(27.dp)
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Text(
+                "Language",
+                color = VoiceWhite,
+                fontSize = 21.sp,
+                fontFamily = RemindoFonts.Fredoka,
+                modifier = Modifier.fillMaxWidth()
+            )
             Spacer(Modifier.height(10.dp))
-            Button(
-                onClick = {
-                    scope.launch {
-                        downloading = true
-                        status = "Downloading and verifying model files…"
-                        try {
-                            downloader.download { done, total -> progress = done.toFloat() / total.toFloat() }
-                            installed = true
-                            status = "Installed and verified. Ready for offline use."
-                        } catch (error: Exception) {
-                            status = "Download failed: " + (error.localizedMessage ?: "Please retry")
-                        } finally { downloading = false }
+
+            MithiVoicePreferences.languages.chunked(3).forEach { rowItems ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowItems.forEach { item ->
+                        LanguageChoice(
+                            name = item.name,
+                            selected = language == item.code,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            language = item.code
+                            preferences.languageCode = item.code
+                        }
                     }
-                },
-                enabled = !checking && !downloading && !installed,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB9E8C5), contentColor = Color(0xFF173B25))
+                    repeat(3 - rowItems.size) { Spacer(Modifier.weight(1f)) }
+                }
+                Spacer(Modifier.height(8.dp))
+            }
+
+            Spacer(Modifier.height(12.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                VoiceGenderColumn(
+                    title = "Male voices",
+                    voices = MithiVoicePreferences.voices.filter { it.gender.equals("male", true) },
+                    selectedVoice = voice,
+                    modifier = Modifier.weight(1f),
+                    onSelect = { item ->
+                        voice = item.id
+                        preferences.voiceId = item.id
+                    }
+                )
+                VoiceGenderColumn(
+                    title = "Female voices",
+                    voices = MithiVoicePreferences.voices.filter { it.gender.equals("female", true) },
+                    selectedVoice = voice,
+                    modifier = Modifier.weight(1f),
+                    onSelect = { item ->
+                        voice = item.id
+                        preferences.voiceId = item.id
+                    }
+                )
+            }
+
+            Spacer(Modifier.height(18.dp))
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                    .background(VoicePanel).border(1.dp, VoiceBorder, RoundedCornerShape(20.dp))
+                    .padding(15.dp)
             ) {
-                Text(if (checking) "Checking voice pack…" else if (installed) "Voice pack installed" else if (downloading) "Downloading…" else "Download voice pack", fontFamily = RemindoFonts.Sniglet)
-            }
-        }
-        Spacer(Modifier.height(18.dp))
-        Text("Language", color = Color.White, fontSize = 19.sp, fontFamily = RemindoFonts.Fredoka)
-        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            items(MithiVoicePreferences.languages) { item ->
-                VoiceChoiceRow(item.name, language == item.code) {
-                    language = item.code
-                    preferences.languageCode = item.code
+                Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
+                Text(
+                    "About 37.6 MB · 10 voices · 11 languages · offline after download",
+                    color = VoiceMuted,
+                    fontFamily = RemindoFonts.Sniglet,
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(10.dp))
+                if (downloading) LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = Color(0xFFB9E8C5)
+                )
+                Text(status, color = Color(0xFFD4F0DB), fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp)
+                Spacer(Modifier.height(9.dp))
+                Button(
+                    onClick = {
+                        scope.launch {
+                            downloading = true
+                            status = "Downloading and verifying model files…"
+                            try {
+                                downloader.download { done, total -> progress = done.toFloat() / total.toFloat() }
+                                installed = true
+                                status = "Installed and verified. Ready for offline use."
+                            } catch (error: Exception) {
+                                status = "Download failed: " + (error.localizedMessage ?: "Please retry")
+                            } finally {
+                                downloading = false
+                            }
+                        }
+                    },
+                    enabled = !checking && !downloading && !installed,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFB9E8C5),
+                        contentColor = Color(0xFF173B25)
+                    )
+                ) {
+                    Text(
+                        if (checking) "Checking voice pack…" else if (installed) "Voice pack installed"
+                        else if (downloading) "Downloading…" else "Download voice pack",
+                        fontFamily = RemindoFonts.Sniglet
+                    )
                 }
             }
-            item { Spacer(Modifier.height(8.dp)); Text("Choose a voice", color = Color.White, fontSize = 19.sp, fontFamily = RemindoFonts.Fredoka) }
-            items(MithiVoicePreferences.voices) { item ->
-                VoiceChoiceRow(item.name + " · " + item.gender, voice == item.id) {
-                    voice = item.id
-                    preferences.voiceId = item.id
-                }
-            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Voice preview will appear when Mithi inference and audio playback are connected.",
+                color = VoiceMuted,
+                fontFamily = RemindoFonts.Sniglet,
+                fontSize = 12.sp
+            )
         }
-        Text("Preview will be enabled when the ONNX inference and phonemizer runtime is connected.", color = Color(0xFFBDBDC2), fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp)
     }
 }
 
 @Composable
-private fun VoiceChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth()
-            .background(if (selected) Color(0xFF244A31) else Color(0xFF1D1D20), RoundedCornerShape(13.dp))
-            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+private fun LanguageChoice(
+    name: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier.height(42.dp).clip(RoundedCornerShape(12.dp))
+            .background(if (selected) VoiceSelected else VoicePanel)
+            .border(1.dp, if (selected) Color(0xFFB9E8C5) else VoiceBorder, RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick).padding(horizontal = 3.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Text(label, color = Color.White, fontFamily = RemindoFonts.Sniglet, modifier = Modifier.weight(1f))
-        RadioButton(selected = selected, onClick = onClick)
+        Text(
+            name,
+            color = VoiceWhite,
+            fontFamily = RemindoFonts.Sniglet,
+            fontSize = 12.sp,
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun VoiceGenderColumn(
+    title: String,
+    voices: List<MithiVoicePreferences.Voice>,
+    selectedVoice: String,
+    modifier: Modifier = Modifier,
+    onSelect: (MithiVoicePreferences.Voice) -> Unit
+) {
+    Column(modifier) {
+        Text(
+            title,
+            color = VoiceWhite,
+            fontSize = 17.sp,
+            fontFamily = RemindoFonts.Fredoka,
+            maxLines = 1
+        )
+        Spacer(Modifier.height(8.dp))
+        voices.forEach { item ->
+            Row(
+                Modifier.fillMaxWidth().padding(bottom = 7.dp)
+                    .clip(RoundedCornerShape(13.dp))
+                    .background(if (selectedVoice == item.id) VoiceSelected else VoicePanel)
+                    .border(
+                        1.dp,
+                        if (selectedVoice == item.id) Color(0xFFB9E8C5) else VoiceBorder,
+                        RoundedCornerShape(13.dp)
+                    )
+                    .clickable { onSelect(item) }
+                    .padding(horizontal = 8.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = selectedVoice == item.id,
+                    onClick = { onSelect(item) },
+                    modifier = Modifier.size(24.dp),
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = Color(0xFFB9E8C5),
+                        unselectedColor = VoiceMuted
+                    )
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    item.name,
+                    color = VoiceWhite,
+                    fontFamily = RemindoFonts.Sniglet,
+                    fontSize = 13.sp,
+                    maxLines = 1
+                )
+            }
+        }
     }
 }
