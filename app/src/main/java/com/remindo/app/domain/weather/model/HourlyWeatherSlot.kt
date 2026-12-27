@@ -7,7 +7,6 @@ package com.remindo.app.domain.weather.model
 data class HourlyWeatherSlot(
     val timeLabel: String,
     val kind: String, // "weather", "sunrise", "sunset"
-    val weatherCode: Int,
     val temperatureC: Int?,
     val isNight: Boolean
 )
