@@ -6,8 +6,9 @@ data class OnboardingPermissionStatus(
     val exactAlarms: Boolean,
     val phoneState: Boolean,
     val callingAccount: Boolean,
-    val overlay: Boolean
+    val overlay: Boolean,
+    val usageAccess: Boolean
 ) {
     val isComplete: Boolean
-        get() = notifications && exactAlarms && phoneState && callingAccount && overlay
+        get() = notifications && exactAlarms && phoneState && callingAccount && overlay && usageAccess
 }
