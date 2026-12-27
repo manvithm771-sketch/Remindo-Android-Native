@@ -1,7 +1,7 @@
-import File
-import URL
-import HttpURLConnection
-import MessageDigest
+import java.io.File
+import java.net.URL
+import java.net.HttpURLConnection
+import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
