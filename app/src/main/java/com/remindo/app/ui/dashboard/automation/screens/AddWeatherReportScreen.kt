@@ -59,9 +59,9 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
     var error by remember(item?.id){mutableStateOf<String?>(null)}
     var pending by remember(item?.id){mutableStateOf<AutomationItem?>(null)}
     Column(Modifier.fillMaxSize().background(WeatherAddBg).padding(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-        Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()){
-            IconButton(onClick=onBack){Text("<", color = WeatherAddInk, fontFamily = RemindoFonts.App, fontSize = 32.sp)}
-            Text(if(item==null)"Add Weather Report" else "Edit Weather Report",color=WeatherAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka)
+        Box(modifier=Modifier.fillMaxWidth().height(56.dp),contentAlignment=Alignment.Center){
+            IconButton(onClick=onBack,modifier=Modifier.align(Alignment.CenterStart)){Text("<", color = WeatherAddInk, fontFamily = RemindoFonts.App, fontSize = 32.sp)}
+            Text(if(item==null)"Add Weather Report" else "Edit Weather Report",color=WeatherAddInk,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,fontFamily=RemindoFonts.Fredoka,textAlign=TextAlign.Center)
         }
         Text("City",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         Box(
@@ -89,9 +89,14 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
             hour24=hour,
             minute=minute,
             isEmpty=!hasTime,
+            modifier=Modifier.fillMaxWidth().height(48.dp),
             selectedDateMillis=selectedDate,
             allowPastTime=false,
+            emptyText="Select time",
+            fieldShape=RoundedCornerShape(14.dp),
             fieldFontFamily=RemindoFonts.Sniglet,
+            fieldBorderColor=WeatherAddInk,
+            alignFieldTextStart=true,
             onChange={h,m->hour=h;minute=m;hasTime=true;error=null}
         )
         if(hasTime) {
