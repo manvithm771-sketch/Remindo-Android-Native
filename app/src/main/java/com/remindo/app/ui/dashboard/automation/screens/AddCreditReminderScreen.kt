@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
@@ -75,9 +76,9 @@ fun AddCreditReminderScreen(
             )
         }
 
-        CreditField("Spend (₹)", spend, { spend = it; validation = null }, "Enter spend amount", numeric = true)
-        CreditField("Date (DD/MM/YYYY)", spendDate, { spendDate = it; validation = null }, "Enter spend date")
-        CreditField("Reminder Date (DD/MM/YYYY)", reminderDate, { reminderDate = it; validation = null }, "Enter reminder date")
+        CreditField("How much you spend", spend, { spend = it; validation = null }, "Enter spend amount", numeric = true)
+        CreditField("Spend date", spendDate, { spendDate = it; validation = null }, "Enter spend date")
+        CreditField("Reminder date", reminderDate, { reminderDate = it; validation = null }, "Enter reminder date")
         CreditField("Bank", bank, { bank = it; validation = null }, "Enter bank name")
 
         validation?.let {
@@ -169,16 +170,29 @@ private fun CreditField(
     placeholder: String,
     numeric: Boolean = false
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(label, fontFamily = RemindoFonts.Sniglet) },
-        placeholder = { Text(placeholder, fontFamily = RemindoFonts.Sniglet) },
-        singleLine = true,
-        shape = RoundedCornerShape(14.dp),
-        keyboardOptions = KeyboardOptions(
-            keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = label,
+            color = CreditInk,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = RemindoFonts.Sniglet
         )
-    )
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.fillMaxWidth(),
+            textStyle = TextStyle(
+                color = CreditInk,
+                fontSize = 16.sp,
+                fontFamily = RemindoFonts.Sniglet
+            ),
+            placeholder = { Text(placeholder, fontFamily = RemindoFonts.Sniglet) },
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text
+            )
+        )
+    }
 }
