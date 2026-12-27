@@ -21,6 +21,7 @@ sealed class RemindoDestination(
     data object WeatherDetails : RemindoDestination("weather/details", "Weather Report Details", "", "")
     data object Tablets : RemindoDestination("tablets", "Tablets", "", "")
     data object TabletsAdd : RemindoDestination("automation/tablets/add", "Add Tablet Reminder", "", "")
+    data object TabletsDetails : RemindoDestination("tablets/details", "Tablets Reminder Details", "", "")
     data object AutoReminder : RemindoDestination("auto-reminder", "Auto", "", "")
     data object AutoReminderAdd : RemindoDestination("automation/auto/add", "Add Auto Reminder", "", "")
     data object CreditCardReminders : RemindoDestination("automation/bills/credit-card", "Credit Card", "", "")
@@ -53,7 +54,7 @@ sealed class RemindoDestination(
         val all: List<RemindoDestination>
             get() = listOf(
                 Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
-                Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd,
+                Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd, TabletsDetails,
                 AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, BillReminderAdd, EmiReminders, EmiReminderAdd, Hydration, HydrationAdd, FamilyCare,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
                 Profile, AccountSetup, SettingsFaq, SettingsVoice,
