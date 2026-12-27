@@ -252,20 +252,21 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                     }
                 },
                 onOpenPage = { page ->
-                    if (page == "voice") {
-                        Toast.makeText(context, "Coming soon", Toast.LENGTH_SHORT).show()
-                    } else {
-                        val destination = when (page) {
-                            "faq" -> RemindoDestination.SettingsFaq
-                            else -> RemindoDestination.SettingsFeatureRequest
-                        }
-                        navController.navigate(destination.route)
+                    val destination = when (page) {
+                        "voice" -> RemindoDestination.SettingsVoice
+                        "faq" -> RemindoDestination.SettingsFaq
+                        else -> RemindoDestination.SettingsFeatureRequest
                     }
+                    navController.navigate(destination.route)
                 }
             )
         }
 
         // Settings pages use their real native screens, not migration placeholders.
+        composable(RemindoDestination.SettingsVoice.route) {
+            com.remindo.app.features.profile.presentation.MithiVoiceSettingsScreen()
+        }
+
         composable(RemindoDestination.SettingsFaq.route) {
             FaqScreen()
         }
