@@ -68,6 +68,8 @@ class MithiEdgeOnnxRuntime(context: Context) : AutoCloseable {
         }
     }
 
+    fun modelDataDirectory(): File = expanded
+
     fun session(name: String): OrtSession =
         sessions[name] ?: error("Mithi ONNX graph is not loaded: " + name)
 
