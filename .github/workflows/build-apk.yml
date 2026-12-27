@@ -46,6 +46,7 @@ jobs:
       REMINDO_STORE_PASSWORD: ${{ secrets.REMiNDO_KEYSTORE_PASSWORD }}
       REMINDO_KEY_ALIAS: ${{ secrets.REMiNDO_KEY_ALIAS }}
       REMINDO_KEY_PASSWORD: ${{ secrets.REMiNDO_KEY_PASSWORD }}
+      WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
     timeout-minutes: 45
 
     steps:
