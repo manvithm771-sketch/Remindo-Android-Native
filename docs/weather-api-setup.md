@@ -7,7 +7,7 @@ Remindo uses WeatherAPI directly from the Android app. No Firebase service, clou
 1. In the WeatherAPI dashboard, regenerate the key that was previously pasted into a chat. Treat that earlier key as compromised.
 2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
 3. Create a repository secret named `WEATHER_API_KEY` and paste the newly generated key into the secret value. Do not put the key in source files, issues, commits, screenshots, or chat messages.
-4. Run the **Build Remindo Debug APK** workflow, or push a subsequent source change. The workflow injects the secret into Gradle as a build-time value.
+4. Run the **Build Remindo Debug APK** workflow, or push a subsequent source change. The workflow checks that the secret exists and injects it into Gradle as a build-time value. The build intentionally stops if the secret is missing, rather than publishing an APK with a non-working weather feature.
 
 For a local Gradle build, provide `WEATHER_API_KEY` as an environment variable before running the build. Never commit a local properties file containing the key.
 
