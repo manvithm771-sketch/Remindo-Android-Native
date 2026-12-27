@@ -73,7 +73,7 @@ internal fun HydrationQuantityField(
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF17130F))
     ) {
         Text(
-            value.ifBlank { "Tap to set quantity (100 mL – 10 L)" },
+            value,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
             color = Color(0xFF17130F),
             fontSize = 15.sp,
