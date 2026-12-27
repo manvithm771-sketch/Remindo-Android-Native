@@ -107,7 +107,8 @@ internal fun AppOpeningScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) { apps = loadLaunchableApps(context) }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("App Opening", onBack)
-        UsageAccessNotice()\n        Text("Select any installed app. Remindo will use its existing call system when that app opens.",
+        UsageAccessNotice()
+        Text("Select any installed app. Remindo will use its existing call system when that app opens.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
         if (apps.isEmpty()) {
@@ -134,7 +135,8 @@ internal fun AppUsageScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) { apps = loadLaunchableApps(context) }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("App Usage", onBack)
-        UsageAccessNotice()\n        Text("Set a time limit separately for each app. If it remains in the foreground when the limit ends, Remindo requests the original call.",
+        UsageAccessNotice()
+        Text("Set a time limit separately for each app. If it remains in the foreground when the limit ends, Remindo requests the original call.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -170,7 +172,8 @@ internal fun DoomScrollingScreen(onBack: () -> Unit) {
     val targets = apps.filter { it.packageName == "com.instagram.android" || it.packageName == "com.google.android.youtube" }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("Doom Scrolling", onBack)
-        UsageAccessNotice()\n        Text("Choose a continuous-use threshold for Instagram and YouTube. When the app stays in the foreground until the threshold, Remindo requests its existing call.",
+        UsageAccessNotice()
+        Text("Choose a continuous-use threshold for Instagram and YouTube. When the app stays in the foreground until the threshold, Remindo requests its existing call.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
         Card(colors = CardDefaults.cardColors(containerColor = DetoxCard), shape = RoundedCornerShape(18.dp)) {
@@ -214,6 +217,30 @@ internal fun DoomScrollingScreen(onBack: () -> Unit) {
         Text("Android Usage Access can measure continuous foreground time, but it cannot reliably count individual Reels or Shorts swipes. This setting is a time-based awareness trigger, not a reel counter.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 13.sp, lineHeight = 18.sp,
             modifier = Modifier.padding(top = 12.dp))
+    }
+}
+
+@Composable
+private fun UsageAccessNotice() {
+    val context = LocalContext.current
+    val appOps = context.getSystemService(AppOpsManager::class.java)
+    val granted = appOps?.checkOpNoThrow(
+        AppOpsManager.OPSTR_GET_USAGE_STATS,
+        Process.myUid(),
+        context.packageName
+    ) == AppOpsManager.MODE_ALLOWED
+    if (!granted) {
+        Card(
+            modifier = Modifier.fillMaxWidth().clickable {
+                context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            },
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFE6B8)),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text("Enable Usage Access in Android Settings to activate Digital Detox monitoring. Tap here to open Settings.",
+                color = DetoxInk, fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp,
+                modifier = Modifier.padding(14.dp))
+        }
     }
 }
 
