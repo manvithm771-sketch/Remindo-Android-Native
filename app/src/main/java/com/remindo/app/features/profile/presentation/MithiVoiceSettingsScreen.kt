@@ -44,29 +44,35 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     val runtime = remember(context) { MithiEdgeOnnxRuntime(context) }
     val speechEngine = remember(context) { MithiEdgeSpeechEngine(context, runtime) }
     val previewPlayer = remember { MithiEdgePreviewPlayer() }
+    val previewCache = remember { mutableStateMapOf<String, FloatArray>() }
     var previewingVoice by remember { mutableStateOf<String?>(null) }
-    var previewStatus by remember { mutableStateOf("Choose a language, then tap Preview beside any voice.") }
+    var preparingVoice by remember { mutableStateOf<String?>(null) }
+    var previewStatus by remember { mutableStateOf("Loading the offline voice engine…") }
     DisposableEffect(runtime, previewPlayer) {
         onDispose { previewPlayer.stop(); runtime.close() }
     }
     var installed by remember { mutableStateOf(false) }
+    var engineReady by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf("Checking voice pack…") }
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
     val scope = rememberCoroutineScope()
+
     val previewVoice: (MithiVoicePreferences.Voice) -> Unit = { item ->
-        if (previewingVoice == null) {
+        val key = "$language:${item.id}"
+        if (previewingVoice == null && preparingVoice == null) {
             scope.launch {
                 previewingVoice = item.id
-                previewStatus = "Preparing " + item.name + " in " + MithiVoicePreferences.languages.first { it.code == language }.name + "…"
                 try {
-                    if (!runtime.isLoaded) runtime.load()
-                    speechEngine.initialize()
-                    val sample = previewSamples[language] ?: error("No preview phrase is configured for this language.")
-                    val audio = speechEngine.synthesizePreview(item.id, language, sample)
+                    val audio = previewCache[key] ?: speechEngine.synthesizePreview(
+                        item.id,
+                        language,
+                        previewSamples[language] ?: error("No preview phrase is configured for this language.")
+                    ).also { previewCache[key] = it }
+                    previewStatus = "Playing ${item.name}…"
                     previewPlayer.play(audio)
-                    previewStatus = item.name + " preview completed."
+                    previewStatus = "${item.name} preview completed."
                 } catch (error: Throwable) {
                     previewStatus = "Preview failed: " + (error.localizedMessage ?: "Mithi could not generate audio.")
                 } finally {
@@ -76,15 +82,51 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
         }
     }
 
-    LaunchedEffect(downloader) {
+    // Load the five ONNX sessions before the user presses Preview. Previously this
+    // expensive cold-start work happened inside the Preview click handler.
+    LaunchedEffect(downloader, runtime, speechEngine) {
         try {
             installed = downloader.installBundledAssets()
-            status = "Included in app, verified and ready for offline use."
+            status = "Voice pack verified. Starting the offline voice engine…"
+            runtime.load()
+            speechEngine.initialize()
+            engineReady = true
+            status = "Offline voice engine ready · 10 voices · 11 languages."
+            previewStatus = "Preparing the selected voice preview…"
         } catch (error: Exception) {
             installed = false
-            status = "Voice pack setup failed: " + (error.localizedMessage ?: "Please reinstall the app.")
+            engineReady = false
+            status = "Voice engine setup failed: " + (error.localizedMessage ?: "Please reinstall the app.")
+            previewStatus = status
         } finally {
             checking = false
+        }
+    }
+
+    // Warm the currently selected voice/language in the background. Changing either
+    // selection starts preparing its clip before the user taps Preview.
+    LaunchedEffect(engineReady, voice, language) {
+        if (!engineReady) return@LaunchedEffect
+        val key = "$language:$voice"
+        if (previewCache.containsKey(key)) {
+            preparingVoice = null
+            previewStatus = "Preview ready. Tap Preview to play instantly."
+            return@LaunchedEffect
+        }
+        preparingVoice = voice
+        previewStatus = "Preparing ${MithiVoicePreferences.voices.first { it.id == voice }.name} preview…"
+        try {
+            val audio = speechEngine.synthesizePreview(
+                voice,
+                language,
+                previewSamples[language] ?: error("No preview phrase is configured for this language.")
+            )
+            previewCache[key] = audio
+            previewStatus = "Preview ready. Tap Preview to play instantly."
+        } catch (error: Throwable) {
+            previewStatus = "Preview preparation failed: " + (error.localizedMessage ?: "Mithi could not generate audio.")
+        } finally {
+            preparingVoice = null
         }
     }
 
@@ -160,7 +202,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                         preferences.voiceId = item.id
                     },
                     previewingVoice = previewingVoice,
-                    previewEnabled = installed && !checking,
+                    previewEnabled = installed && engineReady && !checking && preparingVoice == null,
                     onPreview = previewVoice
                 )
                 VoiceGenderColumn(
@@ -173,7 +215,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                         preferences.voiceId = item.id
                     },
                     previewingVoice = previewingVoice,
-                    previewEnabled = installed && !checking,
+                    previewEnabled = installed && engineReady && !checking && preparingVoice == null,
                     onPreview = previewVoice
                 )
             }
@@ -201,7 +243,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             Spacer(Modifier.height(10.dp))
             Text(
                 previewStatus,
-                color = if (previewStatus.startsWith("Preview failed")) Color(0xFFFFB4AB) else VoiceMuted,
+                color = if (previewStatus.startsWith("Preview failed") || previewStatus.startsWith("Preview preparation failed")) Color(0xFFFFB4AB) else VoiceMuted,
                 fontFamily = RemindoFonts.Sniglet,
                 fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth()
@@ -299,7 +341,10 @@ private fun VoiceGenderColumn(
                     )
                 ) {
                     Text(
-                        if (previewingVoice == item.id) "Playing" else "Preview",
+                        when {
+                            previewingVoice == item.id -> "Playing"
+                            else -> "Preview"
+                        },
                         fontFamily = RemindoFonts.Sniglet,
                         fontSize = 10.sp,
                         maxLines = 1
