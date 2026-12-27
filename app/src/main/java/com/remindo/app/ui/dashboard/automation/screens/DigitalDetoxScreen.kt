@@ -97,12 +97,6 @@ internal fun DigitalDetoxScreen(
             title = "Doom Scrolling",
             description = "Set a continuous-use time limit and get an awareness call when that time is reached."
         )
-        DetoxSectionCard(
-            icon = "📊",
-            title = "App Usage",
-            description = "Review usage time for your selected apps and understand your usage patterns."
-        )
-
         Text(
             text = "Your app activity stays on this device. You control which apps are monitored.",
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
