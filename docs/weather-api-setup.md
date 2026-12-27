@@ -23,7 +23,7 @@ For a local Gradle build, provide `WEATHER_API_KEY` as an environment variable b
 
 ## Security and cost trade-off
 
-The API key is supplied through a GitHub Actions secret and is not stored in the repository. However, a key embedded in an Android APK can be extracted by a determined user. This direct-client design avoids backend hosting and Firebase costs, but it does **not** provide server-side secrecy. Monitor usage in the WeatherAPI dashboard and rotate the key if it is exposed.
+The API key is supplied through a GitHub Actions secret and is not stored in the repository. However, a key embedded in an Android APK can be extracted by a determined user. This direct-client design avoids backend hosting and Firebase costs, but it does **not** provide server-side secrecy. WeatherAPI\u2019s current terms require API keys to remain confidential and prohibit embedding them in client-side code without appropriate access controls. Therefore, this direct APK approach must be treated as a development / controlled-test configuration, not as a compliant public-release security design, unless WeatherAPI confirms an acceptable arrangement for this app. A backend proxy or provider-approved restriction is needed before distributing publicly. Monitor usage in the WeatherAPI dashboard and rotate the key if it is exposed.
 
 Each uncached request consumes a WeatherAPI call. The 15-minute cache is local to each installation; it does not deduplicate requests across different users or devices. Review the current WeatherAPI plan and terms before public release.
 
