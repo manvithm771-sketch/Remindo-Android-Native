@@ -139,17 +139,77 @@ fun NavGraphBuilder.registerAutomationDestinations(
             val parentEntry = remember(navController) { navController.getBackStackEntry(RemindoDestination.Automation.route) }
             val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
-            TabletsScreen(vm, onBack={navController.popBackStack()}, onAdd={navController.navigate(RemindoDestination.TabletsAdd.route)}, onEdit={item ->
-                navController.navigate(RemindoDestination.TabletsAdd.route + "?id=" + Uri.encode(item.id))
-            })
+            TabletsScreen(
+                vm,
+                onBack = { navController.popBackStack() },
+                onAdd = { navController.navigate(RemindoDestination.TabletsAdd.route) },
+                onOpenDetails = { item ->
+                    navController.navigate(RemindoDestination.TabletsDetails.route + "?id=" + Uri.encode(item.id))
+                }
+            )
         }
-        composable(RemindoDestination.TabletsAdd.route + "?id={id}", arguments=listOf(navArgument("id"){type=NavType.StringType;nullable=true;defaultValue=null})) { entry ->
-            val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
-            val vm: AutomationViewModel=viewModel(parentEntry,factory=appContainer.automationViewModelFactory)
+        composable(
+            route = RemindoDestination.TabletsDetails.route + "?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { entry ->
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Automation.route)
+            }
+            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
             AutomationEventEffect(vm)
             val state by vm.uiState.collectAsStateWithLifecycle()
-            val selected=(state.automations as? RemindoUiState.Success)?.data?.firstOrNull{it.id==entry.arguments?.getString("id") && it.category=="tablets"}
-            AddTabletReminderScreen(selected,onBack={navController.popBackStack()},onSave={vm.save(it);navController.popBackStack()},onDelete={vm.delete(it);navController.popBackStack()})
+            when (val result = state.automations) {
+                RemindoUiState.Loading -> Text("Loading tablet reminder…", modifier = Modifier.padding(24.dp))
+                is RemindoUiState.Error -> Text(result.message, modifier = Modifier.padding(24.dp))
+                is RemindoUiState.Success -> {
+                    val tabletItems = result.data
+                        .filter { it.type == "REMINDER" && it.category == "tablets" }
+                        .sortedWith(compareBy({ it.hour }, { it.minute }))
+                    val selected = tabletItems.firstOrNull { it.id == entry.arguments?.getString("id") }
+                    if (selected == null) {
+                        Text("This tablet reminder could not be found.", modifier = Modifier.padding(24.dp))
+                    } else {
+                        com.remindo.app.features.automation.presentation.screens.tablets.TabletsReminderDetailsScreen(
+                            item = selected,
+                            index = tabletItems.indexOf(selected),
+                            onBack = { navController.popBackStack() },
+                            onEdit = { item ->
+                                navController.navigate(RemindoDestination.TabletsAdd.route + "?id=" + Uri.encode(item.id))
+                            },
+                            onDelete = { itemId ->
+                                vm.delete(itemId)
+                                navController.popBackStack(RemindoDestination.Tablets.route, false)
+                            }
+                        )
+                    }
+                }
+            }
+        }
+        composable(
+            route = RemindoDestination.TabletsAdd.route + "?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })
+        ) { entry ->
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Automation.route)
+            }
+            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
+            AutomationEventEffect(vm)
+            val state by vm.uiState.collectAsStateWithLifecycle()
+            val selected = (state.automations as? RemindoUiState.Success)?.data?.firstOrNull {
+                it.id == entry.arguments?.getString("id") && it.category == "tablets"
+            }
+            AddTabletReminderScreen(
+                selected,
+                onBack = { navController.popBackStack() },
+                onSave = { item ->
+                    vm.save(item)
+                    navController.popBackStack()
+                },
+                onDelete = { itemId ->
+                    vm.delete(itemId)
+                    navController.popBackStack()
+                }
+            )
         }
         composable(RemindoDestination.AutoReminder.route) {
             val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
