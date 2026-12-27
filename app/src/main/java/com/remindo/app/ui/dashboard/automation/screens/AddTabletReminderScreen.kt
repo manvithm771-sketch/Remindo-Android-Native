@@ -65,7 +65,7 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
             IconButton(onClick=onBack, modifier=Modifier.align(Alignment.CenterStart)){
                 Text("←", color = TabletAddInk, fontFamily = RemindoFonts.App, fontSize = 28.sp)
             }
-            Text("Tablets", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Sniglet)
+            Text(if(item==null) "Add Tablets Reminder" else "Edit Tablets Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name", fontFamily=RemindoFonts.Sniglet)}, textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
@@ -73,7 +73,15 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Time", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
-        if (hasTime) {
+        if (hasTime && options.isNotEmpty()) {
+            TabletMealTimingSelector(
+                options=options,
+                selectedTiming=meal,
+                fontFamily=RemindoFonts.Sniglet,
+                onSelectionChanged={ meal=it; error=null }
+            )
+        }
+        if (hasTime && meal.isNotBlank()) {
             Text("If you missed the Reminder, Remind again",color=TabletAddInk,style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
             val followUpBaseMillis = combineCalendarDateAndTime(selectedDate,hour,minute)
             val followUpLabels = (1..6).map { step ->
@@ -100,7 +108,6 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
                 }
             }
         }
-        if(options.isNotEmpty()) TabletMealTimingSelector(options=options,selectedTiming=meal,fontFamily=RemindoFonts.Sniglet,onSelectionChanged={meal=it;error=null})
         error?.let{Text(it,color=Color(0xFFB3261E),fontFamily=RemindoFonts.Sniglet)}
         SwipeActionButton(label=if(item==null)"Add Tablet Reminder" else "Save Changes",activeLabel="Saving...",doneLabel="Saved",trackColor=Color(0xFFF28C28),knobContentColor=Color(0xFFF28C28),delayMillis=1000L,labelFontFamily=RemindoFonts.Sniglet,onBegin={
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
