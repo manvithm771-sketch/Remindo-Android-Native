@@ -77,6 +77,12 @@ private val permissionSteps = listOf(
         description = "",
         explanation = "Allows Remindo to show its 75% post-call promotion card over the current app after a phone call ends. Android asks you to enable this special access in Settings.",
         button = "Enable display access"
+    ),
+    PermissionStep(
+        title = "Usage Access",
+        description = "",
+        explanation = "Required for Digital Detox. It lets Remindo detect when you open selected apps and measure continuous foreground usage. App activity is processed on this device and is not uploaded to Firebase.",
+        button = "Enable usage access"
     )
 )
 
@@ -94,10 +100,11 @@ fun OnboardingPermissionsScreen(
         status?.exactAlarms == true,
         status?.phoneState == true,
         status?.callingAccount == true,
-        status?.overlay == true
+        status?.overlay == true,
+        status?.usageAccess == true
     )
     val completedCount = granted.count { it }
-    val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) 4 else it }
+    val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) permissionSteps.size else it }
 
     LaunchedEffect(status?.isComplete) {
         if (status?.isComplete == true) onContinue()
@@ -135,7 +142,7 @@ fun OnboardingPermissionsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                repeat(5) { index ->
+                repeat(permissionSteps.size) { index ->
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -214,6 +221,7 @@ fun OnboardingPermissionsScreen(
                                     2 -> viewModel.request(OnboardingPermissionAction.RequestPhoneState)
                                     3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
                                     4 -> viewModel.request(OnboardingPermissionAction.OpenOverlaySettings)
+                                    5 -> viewModel.request(OnboardingPermissionAction.OpenUsageAccessSettings)
                                 }
                             },
                         contentAlignment = Alignment.Center
