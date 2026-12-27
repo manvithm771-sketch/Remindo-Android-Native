@@ -9,6 +9,78 @@ plugins {
 val weatherApiKey = providers.environmentVariable("WEATHER_API_KEY").orElse("").get()
 val escapedWeatherApiKey = weatherApiKey.replace("\\", "\\\\").replace("\"", "\\\"")
 
+private val mithiEdgeBuildAssets = listOf(
+    Triple("config.json", 3787L, "7454ea366ab9e58a5d671a64f063df28657206199c493fc8c90c5d662ab90dcf"),
+    Triple("onnx/bert.onnx.gz", 10513200L, "163c4b569cfa1c28bcd04a6a1f97a03906292c2f1d7781936b4b9334f7d9f35c"),
+    Triple("onnx/decoder.onnx.gz", 17829547L, "d6639c04b9a9c960d5b8af1158987bf3899d08ab99614b65ec7db81496e8d7b8"),
+    Triple("onnx/depth.bin.gz", 1032156L, "64553d52166a79379f9f09f34f6536277bef0bbe9cf72607f7c699ce92a19a66"),
+    Triple("onnx/depth.json", 8616L, "c60daf21acbe9c3ba2f6fa6288d1aa763eaf82354e6dcec79a4a0f21afbee4ca"),
+    Triple("onnx/mithi.json", 832L, "912c4e690a6c85e68ac2ccc934e282e7162a373ee765707f6618cd39dd76f276"),
+    Triple("onnx/old2new.npy.gz", 247546L, "6f4f5b925eecd742de74571f608ff9a3390c89cae0af30aa378190b04d317855"),
+    Triple("onnx/reader.onnx.gz", 2474726L, "27d8b298d8cf781d1b408bcd92a124819d41b07be5d1b1aed7a730b8a022035a"),
+    Triple("onnx/spiece.model.gz", 2238533L, "9c56eb78e7e3e7a1a6e9158b201538adc01b8805ed8441b1abfe2943daa95081"),
+    Triple("onnx/voices.json", 26751L, "9511b76a336483848a0ea1964c8d02610f685805b3b0edf27eac398690812c08"),
+    Triple("onnx/writer_kv.onnx.gz", 2824544L, "224023d18da48907ab1198b827798de31d442da1a8e1d05db78c012a0fe6cb8f"),
+    Triple("onnx/writer_mem.onnx.gz", 384181L, "f293561b49c6fac73cdf08e83397fc4d6b00a8a05b1d84104a7dac00f8c5416d")
+)
+
+val downloadMithiEdgeAssets by tasks.registering {
+    val assetRoot = layout.projectDirectory.dir("src/main/assets/mithi-v1-edge")
+    outputs.dir(assetRoot)
+    outputs.upToDateWhen { false }
+    doLast {
+        val root = assetRoot.asFile
+        val baseUrl = "https://huggingface.co/Oomni/mithi-v1-edge/resolve/7daa03162a35644293950c8db367d9690e9552ee/"
+        for ((relativePath, expectedBytes, expectedSha) in mithiEdgeBuildAssets) {
+            val target = java.io.File(root, relativePath)
+            target.parentFile?.mkdirs()
+            val valid = target.isFile && target.length() == expectedBytes &&
+                target.inputStream().buffered().use { input ->
+                    val digest = java.security.MessageDigest.getInstance("SHA-256")
+                    val buffer = ByteArray(65536)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        digest.update(buffer, 0, count)
+                    }
+                    digest.digest().joinToString("") { "%02x".format(it) } == expectedSha
+                }
+            if (valid) continue
+            val temporary = java.io.File(target.parentFile, target.name + ".part")
+            temporary.delete()
+            val connection = java.net.URL(baseUrl + relativePath).openConnection().apply {
+                connectTimeout = 30000
+                readTimeout = 120000
+            }
+            try {
+                connection.getInputStream().use { input ->
+                    temporary.outputStream().buffered().use { output -> input.copyTo(output) }
+                }
+                check(temporary.length() == expectedBytes) { "Mithi asset length mismatch: $relativePath" }
+                val digest = java.security.MessageDigest.getInstance("SHA-256")
+                temporary.inputStream().buffered().use { input ->
+                    val buffer = ByteArray(65536)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        digest.update(buffer, 0, count)
+                    }
+                }
+                val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
+                check(actualSha == expectedSha) { "Mithi asset SHA-256 mismatch: $relativePath" }
+                check(temporary.renameTo(target)) { "Could not stage Mithi asset: $relativePath" }
+            } finally {
+                temporary.delete()
+                (connection as? java.net.HttpURLConnection)?.disconnect()
+            }
+        }
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(downloadMithiEdgeAssets)
+}
+
 android {
     // Gradle evaluates this file for utility tasks such as wrapper generation.
     // Configure signing only when the complete CI signing environment is present;
