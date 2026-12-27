@@ -224,13 +224,6 @@ internal fun Timewheel(
                         textAlign = TextAlign.Center,
                         fontFamily = fieldFontFamily
                     )
-                    Text(
-                        text = "Scroll up or down to set hour, minute, and AM/PM",
-                        color = TimeWheelInk.copy(alpha = 0.72f),
-                        fontSize = 12.sp,
-                        textAlign = TextAlign.Center,
-                        fontFamily = fieldFontFamily
-                    )
                 }
                 Box(
                     modifier = Modifier
