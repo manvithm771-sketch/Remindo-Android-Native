@@ -74,7 +74,6 @@ internal fun AutomationCategoryScreen(
             androidx.compose.material3.TextButton(onClick = onAdd) {
                 val addLabel = when (category) {
                     "tablets" -> "Add Tablet Reminder"
-                    "auto" -> "Add Bill Reminder"
                     "hydration" -> "Add Hydration Reminder"
                     else -> "Add $title"
                 }
@@ -91,9 +90,9 @@ internal fun AutomationCategoryScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text("No bill reminders yet", color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text("Add your first bill reminder.", color = AutomationInk.copy(alpha = 0.7f), modifier = Modifier.padding(top = 6.dp))
-                        OutlinedButton(onClick = onAdd, modifier = Modifier.padding(top = 14.dp)) { Text("Add bill reminder") }
+                        Text("No reminders yet", color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text("Add your first reminder.", color = AutomationInk.copy(alpha = 0.7f), modifier = Modifier.padding(top = 6.dp))
+                        OutlinedButton(onClick = onAdd, modifier = Modifier.padding(top = 14.dp)) { Text("Add reminder") }
                     }
                 } else {
                     LazyColumn(
