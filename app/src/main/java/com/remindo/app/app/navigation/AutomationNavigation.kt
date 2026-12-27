@@ -321,20 +321,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
                         Text("This automation could not be found.", color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
-                category == "credit_card" -> AddCreditReminderScreen(
-                    item = selected,
-                    onBack = { navController.popBackStack() },
-                    onSave = { item ->
-                        automationViewModel.save(item)
-                        if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
-                            navController.popBackStack()
-                        }
-                    },
-                    onDelete = { itemId ->
-                        automationViewModel.delete(itemId)
-                        navController.popBackStack()
-                    }
-                )
                 else -> AutomationEditorScreen(
                     category = category,
                     item = selected,
