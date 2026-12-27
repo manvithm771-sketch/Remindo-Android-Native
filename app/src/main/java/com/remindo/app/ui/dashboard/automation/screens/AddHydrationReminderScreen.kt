@@ -89,6 +89,7 @@ fun AddHydrationReminderScreen(
             hour24 = hour,
             minute = minute,
             isEmpty = !hasTime,
+            emptyText = "",
             modifier = Modifier.height(48.dp),
             selectedDateMillis = selectedDate,
             allowPastTime = false,
