@@ -28,6 +28,7 @@ class WeatherBriefingService private constructor(context: Context) {
         }
         return buildString {
             append("Weather report for ").append(location).append(". ")
+            append("Weather data provided by WeatherAPI.com. ")
             append("Current temperature is ").append(weather.temperatureC)
                 .append(" degrees Celsius, and it feels like ")
                 .append(weather.feelsLikeC).append(" degrees. ")
@@ -44,6 +45,7 @@ class WeatherBriefingService private constructor(context: Context) {
             if (weather.sunset.isNotBlank() && weather.sunset != "Unavailable") {
                 append("Sunset is ").append(weather.sunset).append(".")
             }
+            append("This information is for general use only. Forecasts may not be accurate for your exact location or time. Do not rely on it for safety-critical decisions.")
         }.trim()
     }
 
