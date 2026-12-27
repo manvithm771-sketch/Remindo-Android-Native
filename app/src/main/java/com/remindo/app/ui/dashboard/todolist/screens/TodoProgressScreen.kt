@@ -180,16 +180,18 @@ internal fun TodoProgressScreen(
             Spacer(Modifier.height(20.dp))
             Text(
                 "All Tasks",
+                modifier = Modifier.fillMaxWidth(),
                 color = ProgressWhite,
                 fontFamily = RemindoFonts.Fredoka,
                 fontSize = 21.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(8.dp))
             val groups = listOf(completed, missed, pending)
             val labels = listOf("Completed", "Missed", "Pending")
             TabRow(
-                modifier = Modifier.requiredWidth(LocalConfiguration.current.screenWidthDp.dp).offset(x = (-18).dp),
+                modifier = Modifier.requiredWidth((LocalConfiguration.current.screenWidthDp + 18).dp).offset(x = (-18).dp),
                 selectedTabIndex = selectedTab,
                 containerColor = Color(0xD925262D),
                 contentColor = ProgressMint
