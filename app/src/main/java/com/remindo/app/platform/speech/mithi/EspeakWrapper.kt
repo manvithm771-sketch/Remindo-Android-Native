@@ -17,7 +17,7 @@ class EspeakWrapper {
         init {
             isLibraryLoaded =
                 try {
-                    System.loadLibrary("ttsespeak")
+                    System.loadLibrary("nekospeak")
                     true
                 } catch (t: Throwable) {
                     Log.e(TAG, "Failed to load native lib 'nekospeak'", t)
