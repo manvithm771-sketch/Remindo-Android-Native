@@ -1,20 +1,24 @@
 package com.remindo.app.features.automation.presentation.screens.auto
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,18 +29,25 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.remindo.app.common.designsystem.components.CalendarPickerDialog
 import com.remindo.app.common.designsystem.components.SwipeActionButton
+import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import java.util.UUID
 
 private val CreditPaper = Color(0xFFFADFB6)
 private val CreditInk = Color(0xFF302216)
+private val CreditShape = RoundedCornerShape(14.dp)
 
 @Composable
 fun AddCreditReminderScreen(
@@ -49,14 +60,27 @@ fun AddCreditReminderScreen(
     fun savedValue(label: String): String = oldDetails.lineSequence()
         .firstOrNull { it.startsWith("$label:") }?.substringAfter(":")?.trim().orEmpty()
 
-    var spend by remember(item?.id) {
-        mutableStateOf(savedValue("Spend").removePrefix("₹").trim())
-    }
-    var spendDate by remember(item?.id) { mutableStateOf(savedValue("Date")) }
-    var reminderDate by remember(item?.id) { mutableStateOf(item?.startAt?.let { formatCreditDate(it) }.orEmpty()) }
+    val dateParser = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply { isLenient = false } }
+    val savedSpendDate = remember(item?.id) { runCatching { dateParser.parse(savedValue("Date"))?.time }.getOrNull() }
+    var spend by remember(item?.id) { mutableStateOf(savedValue("Spend").removePrefix("₹").trim()) }
+    var spendDate by remember(item?.id) { mutableStateOf(savedSpendDate) }
+    var reminderDate by remember(item?.id) { mutableStateOf(item?.startAt ?: System.currentTimeMillis()) }
+    var hour by remember(item?.id) { mutableIntStateOf(item?.hour ?: 9) }
+    var minute by remember(item?.id) { mutableIntStateOf(item?.minute ?: 0) }
+    var hasTime by remember(item?.id) { mutableStateOf(item != null) }
     var bank by remember(item?.id) { mutableStateOf(item?.title.orEmpty()) }
+    var showSpendPicker by remember { mutableStateOf(false) }
+    var showReminderPicker by remember { mutableStateOf(false) }
     var validation by remember(item?.id) { mutableStateOf<String?>(null) }
     var pendingSave by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
+
+    val todayUtcMillis = remember {
+        val today = Calendar.getInstance()
+        Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH))
+        }.timeInMillis
+    }
 
     Column(
         Modifier.fillMaxSize().background(CreditPaper).verticalScroll(rememberScrollState())
@@ -77,8 +101,25 @@ fun AddCreditReminderScreen(
         }
 
         CreditField("How much you spend", spend, { spend = it; validation = null }, "Enter spend amount", numeric = true)
-        CreditField("Spend date", spendDate, { spendDate = it; validation = null }, "Enter spend date")
-        CreditField("Reminder date", reminderDate, { reminderDate = it; validation = null }, "Enter reminder date")
+        CreditDateField("Spend date", spendDate, { showSpendPicker = true })
+        CreditDateField("Reminder date", reminderDate, { showReminderPicker = true })
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            Text("Reminder time", color = CreditInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
+            Timewheel(
+                hour24 = hour,
+                minute = minute,
+                isEmpty = !hasTime,
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                selectedDateMillis = reminderDate,
+                allowPastTime = false,
+                emptyText = "Select time",
+                fieldShape = CreditShape,
+                fieldBorderColor = CreditInk,
+                fieldFontFamily = RemindoFonts.Sniglet,
+                alignFieldTextStart = true,
+                onChange = { h, m -> hour = h; minute = m; hasTime = true; validation = null }
+            )
+        }
         CreditField("Bank", bank, { bank = it; validation = null }, "Enter bank name")
 
         validation?.let {
@@ -93,30 +134,18 @@ fun AddCreditReminderScreen(
             knobContentColor = Color(0xFFF28C28),
             delayMillis = 700L,
             onBegin = {
-                val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply { isLenient = false }
-                val parsedSpendDate = runCatching { formatter.parse(spendDate.trim())?.time }.getOrNull()
-                val parsedReminderDate = runCatching { formatter.parse(reminderDate.trim())?.time }.getOrNull()
-                val today = Calendar.getInstance().apply {
-                    set(Calendar.HOUR_OF_DAY, 0)
-                    set(Calendar.MINUTE, 0)
+                val scheduledAt = Calendar.getInstance().apply {
+                    timeInMillis = reminderDate
+                    set(Calendar.HOUR_OF_DAY, hour)
+                    set(Calendar.MINUTE, minute)
                     set(Calendar.SECOND, 0)
                     set(Calendar.MILLISECOND, 0)
-                }
-                val reminderAtNine = parsedReminderDate?.let { millis ->
-                    Calendar.getInstance().apply {
-                        timeInMillis = millis
-                        set(Calendar.HOUR_OF_DAY, 9)
-                        set(Calendar.MINUTE, 0)
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }.timeInMillis
-                }
+                }.timeInMillis
                 validation = when {
-                    spend.toDoubleOrNull() == null || spend.toDouble() <= 0 ->
-                        "Enter a valid spend amount."
-                    parsedSpendDate == null -> "Enter the spend date as DD/MM/YYYY."
-                    parsedReminderDate == null -> "Enter the reminder date as DD/MM/YYYY."
-                    reminderAtNine!! < today.timeInMillis -> "Reminder date cannot be in the past."
+                    spend.toDoubleOrNull() == null || spend.toDouble() <= 0 -> "Enter a valid spend amount."
+                    spendDate == null -> "Select the spend date."
+                    !hasTime -> "Select the reminder time."
+                    scheduledAt <= System.currentTimeMillis() -> "Choose a future reminder date and time."
                     bank.isBlank() -> "Enter the bank name."
                     else -> null
                 }
@@ -126,15 +155,15 @@ fun AddCreditReminderScreen(
                         type = "REMINDER",
                         title = bank.trim(),
                         city = "",
-                        hour = 9,
-                        minute = 0,
+                        hour = hour,
+                        minute = minute,
                         language = item?.language ?: "en",
                         enabled = item?.enabled ?: true,
                         category = "credit_card",
-                        subtitle = "Spend: ₹${spend.trim()}\\nDate: ${spendDate.trim()}",
+                        subtitle = "Spend: ₹${spend.trim()}\\nDate: ${dateParser.format(Date(spendDate!!))}",
                         mealTiming = "",
                         days = emptyList(),
-                        startAt = reminderAtNine!!
+                        startAt = scheduledAt
                     )
                     true
                 } else {
@@ -157,10 +186,71 @@ fun AddCreditReminderScreen(
             )
         }
     }
+
+    if (showSpendPicker) {
+        CreditCalendarPopup(
+            selectedDateMillis = spendDate,
+            minimumDateMillis = null,
+            onDismiss = { showSpendPicker = false },
+            onDateSelected = { spendDate = it; validation = null; showSpendPicker = false }
+        )
+    }
+    if (showReminderPicker) {
+        CreditCalendarPopup(
+            selectedDateMillis = reminderDate,
+            minimumDateMillis = todayUtcMillis,
+            onDismiss = { showReminderPicker = false },
+            onDateSelected = { reminderDate = it; validation = null; showReminderPicker = false }
+        )
+    }
 }
 
-private fun formatCreditDate(millis: Long): String =
-    SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(millis)
+@Composable
+private fun CreditCalendarPopup(
+    selectedDateMillis: Long?,
+    minimumDateMillis: Long?,
+    onDismiss: () -> Unit,
+    onDateSelected: (Long) -> Unit
+) {
+    val selectedUtc = selectedDateMillis?.let { millis ->
+        val local = Calendar.getInstance().apply { timeInMillis = millis }
+        Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
+        }.timeInMillis
+    }
+    CalendarPickerDialog(
+        selectedDateMillis = selectedUtc,
+        minimumDateMillis = minimumDateMillis,
+        onDismiss = onDismiss,
+        onDateSelected = { utcMillis ->
+            val utc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { timeInMillis = utcMillis }
+            val localDate = Calendar.getInstance().apply {
+                clear()
+                set(utc.get(Calendar.YEAR), utc.get(Calendar.MONTH), utc.get(Calendar.DAY_OF_MONTH))
+                set(Calendar.HOUR_OF_DAY, 12)
+            }
+            onDateSelected(localDate.timeInMillis)
+        }
+    )
+}
+
+@Composable
+private fun CreditDateField(label: String, value: Long?, onClick: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        Text(label, color = CreditInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
+        Box(
+            Modifier.fillMaxWidth().height(48.dp).border(1.2.dp, CreditInk, CreditShape)
+                .clickable(onClick = onClick).padding(horizontal = 14.dp),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            Text(
+                value?.let { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(it)) } ?: "Select date",
+                color = CreditInk, fontSize = 15.sp, fontFamily = RemindoFonts.Sniglet
+            )
+        }
+    }
+}
 
 @Composable
 private fun CreditField(
@@ -171,28 +261,16 @@ private fun CreditField(
     numeric: Boolean = false
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = label,
-            color = CreditInk,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = RemindoFonts.Sniglet
-        )
+        Text(label, color = CreditInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = RemindoFonts.Sniglet)
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth(),
-            textStyle = TextStyle(
-                color = CreditInk,
-                fontSize = 16.sp,
-                fontFamily = RemindoFonts.Sniglet
-            ),
+            textStyle = TextStyle(color = CreditInk, fontSize = 16.sp, fontFamily = RemindoFonts.Sniglet),
             placeholder = { Text(placeholder, fontFamily = RemindoFonts.Sniglet) },
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text
-            )
+            shape = CreditShape,
+            keyboardOptions = KeyboardOptions(keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text)
         )
     }
 }
