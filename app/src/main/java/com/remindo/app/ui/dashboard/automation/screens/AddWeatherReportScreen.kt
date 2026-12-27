@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Icon
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.text.BasicTextField
@@ -40,6 +42,7 @@ import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.domain.automation.model.AutomationItem
+import com.remindo.app.platform.speech.mithi.MithiVoicePreferences
 import java.text.DateFormat
 import java.util.Date
 import java.util.Calendar
@@ -51,6 +54,8 @@ private val WeatherAddInk=Color(0xFF263B32)
 @Composable
 fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Unit,onSave:(AutomationItem)->Unit,onDelete:(String)->Unit){
     var city by remember(item?.id,defaultCity){mutableStateOf(item?.city?.ifBlank{null}?:defaultCity)}
+    var language by remember(item?.id){mutableStateOf(item?.language?.ifBlank{null}?:"en")}
+    var languageMenuExpanded by remember { mutableStateOf(false) }
     var selectedDate by remember(item?.id){mutableStateOf(item?.startAt ?: System.currentTimeMillis())}
     var hour by remember(item?.id){mutableStateOf(item?.hour?:7)}
     var minute by remember(item?.id){mutableStateOf(item?.minute?:0)}
@@ -81,6 +86,36 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
                     innerTextField()
                 }
             )
+        }
+        Text("Language",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
+        Box {
+            Row(
+                modifier=Modifier.fillMaxWidth().height(48.dp)
+                    .border(1.2.dp, WeatherAddInk, RoundedCornerShape(14.dp))
+                    .clickable { languageMenuExpanded = true }
+                    .padding(horizontal=14.dp),
+                verticalAlignment=Alignment.CenterVertically
+            ) {
+                Text(
+                    MithiVoicePreferences.languages.firstOrNull { it.code == language }?.name ?: "English",
+                    color=WeatherAddInk,
+                    fontSize=15.sp,
+                    fontFamily=RemindoFonts.Sniglet,
+                    modifier=Modifier.weight(1f)
+                )
+                Text("⌄",color=WeatherAddInk,fontSize=20.sp,fontFamily=RemindoFonts.Sniglet)
+            }
+            DropdownMenu(
+                expanded=languageMenuExpanded,
+                onDismissRequest={languageMenuExpanded=false}
+            ) {
+                MithiVoicePreferences.languages.forEach { option ->
+                    DropdownMenuItem(
+                        text={Text(option.name,fontFamily=RemindoFonts.Sniglet)},
+                        onClick={language=option.code;languageMenuExpanded=false}
+                    )
+                }
+            }
         }
         Text("Date",color=WeatherAddInk,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
@@ -131,7 +166,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
             val currentMinute=Calendar.getInstance().apply { set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0) }.timeInMillis
             val chosenMillis=combineCalendarDateAndTime(selectedDate,hour,minute)
             error=when{city.trim().isBlank()->"Enter a city for the weather report.";!hasTime->"Choose a report time.";chosenMillis<=System.currentTimeMillis()->"Choose an upcoming time.";else->null}
-            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=item?.language?:"en",enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
+            if(error==null){pending=AutomationItem(id=item?.id?:UUID.randomUUID().toString(),type="WEATHER",title="Weather - ${city.trim()}",city=city.trim(),hour=hour,minute=minute,language=language,enabled=item?.enabled?:true,category="weather",startAt=chosenMillis,followUpMinutes=selectedFollowUps);true}else false
         },onComplete={pending?.let(onSave)})
         if(item!=null) SwipeActionButton(label="Delete Weather Report",activeLabel="Deleting...",doneLabel="Deleted",trackColor=Color(0xFFDC2626),knobContentColor=Color(0xFFDC2626),delayMillis=1200L,labelFontFamily=RemindoFonts.Sniglet,onComplete={onDelete(item.id)})
     }
