@@ -17,8 +17,9 @@ For a local Gradle build, provide `WEATHER_API_KEY` as an environment variable b
 - The app requests weather when the Weather screen loads or when the user explicitly refreshes it.
 - A scheduled Weather Report requests weather only when its Android alarm fires.
 - Responses are cached on the device for 15 minutes, keyed by normalized city and language. Concurrent requests in the same app process are serialized.
-- If the network is unavailable, a cached response up to six hours old may be used. Provider errors such as an invalid key are surfaced rather than silently treated as a network outage.
+- If the network is unavailable, a cached response up to 60 minutes old may be used, staying within WeatherAPI’s current-conditions cache limit. Provider errors such as an invalid key are surfaced rather than silently treated as a network outage.
 - There is no polling loop and no separate current-weather API call.
+- The Weather screen credits WeatherAPI.com and displays the required general-information / safety disclaimer; the spoken report also identifies the data source and gives a short disclaimer.
 
 ## Security and cost trade-off
 
