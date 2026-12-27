@@ -2,6 +2,8 @@ package com.remindo.app.features.automation.presentation.digitaldetox
 
 import android.content.Context
 import android.content.Intent
+import android.app.AppOpsManager
+import android.os.Process
 import android.graphics.drawable.Drawable
 import android.provider.Settings
 import androidx.compose.foundation.Image
@@ -105,7 +107,7 @@ internal fun AppOpeningScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) { apps = loadLaunchableApps(context) }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("App Opening", onBack)
-        Text("Select any installed app. Remindo will use its existing call system when that app opens.",
+        UsageAccessNotice()\n        Text("Select any installed app. Remindo will use its existing call system when that app opens.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
         if (apps.isEmpty()) {
@@ -132,7 +134,7 @@ internal fun AppUsageScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) { apps = loadLaunchableApps(context) }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("App Usage", onBack)
-        Text("Set a time limit separately for each app. If it remains in the foreground when the limit ends, Remindo requests the original call.",
+        UsageAccessNotice()\n        Text("Set a time limit separately for each app. If it remains in the foreground when the limit ends, Remindo requests the original call.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -168,15 +170,30 @@ internal fun DoomScrollingScreen(onBack: () -> Unit) {
     val targets = apps.filter { it.packageName == "com.instagram.android" || it.packageName == "com.google.android.youtube" }
     Column(Modifier.fillMaxSize().background(DetoxPaper).padding(horizontal = 18.dp, vertical = 10.dp)) {
         DetoxHeader("Doom Scrolling", onBack)
-        Text("Choose a continuous-use threshold for Instagram and YouTube. When the app stays in the foreground until the threshold, Remindo requests its existing call.",
+        UsageAccessNotice()\n        Text("Choose a continuous-use threshold for Instagram and YouTube. When the app stays in the foreground until the threshold, Remindo requests its existing call.",
             color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 14.sp,
             modifier = Modifier.padding(vertical = 10.dp))
+        Card(colors = CardDefaults.cardColors(containerColor = DetoxCard), shape = RoundedCornerShape(18.dp)) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Enable Doom Scrolling", color = DetoxInk, fontFamily = RemindoFonts.Sniglet, fontSize = 15.sp)
+                    Text("Monitor Instagram and YouTube", color = DetoxMuted, fontFamily = RemindoFonts.ComicNeue, fontSize = 12.sp)
+                }
+                Switch(checked = enabled, onCheckedChange = { checked ->
+                    enabled = checked
+                    DigitalDetoxPreferences.setDoomEnabled(context, checked)
+                    DigitalDetoxMonitorService.sync(context)
+                })
+            }
+        }
         targets.forEach { app ->
-            AppRuleRow(app, enabled, { checked ->
-                enabled = checked
-                DigitalDetoxPreferences.setDoomEnabled(context, checked)
-                DigitalDetoxMonitorService.sync(context)
-            }, null)
+            Card(colors = CardDefaults.cardColors(containerColor = DetoxCard), shape = RoundedCornerShape(18.dp)) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(bitmap = remember(app.packageName) { app.icon.toBitmap(96, 96).asImageBitmap() },
+                        contentDescription = app.label, modifier = Modifier.size(40.dp))
+                    Text(app.label, color = DetoxInk, fontFamily = RemindoFonts.Sniglet, modifier = Modifier.padding(start = 12.dp))
+                }
+            }
         }
         if (targets.isEmpty()) {
             Text("Install Instagram or YouTube to configure this section.", color = DetoxMuted, fontFamily = RemindoFonts.Sniglet)
