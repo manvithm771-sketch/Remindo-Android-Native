@@ -299,33 +299,6 @@ internal fun AutomationScreen(
         }
 
         Card(
-            modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("digital_detox") },
-            shape = RoundedCornerShape(21.dp),
-            colors = CardDefaults.cardColors(containerColor = AutomationCard),
-            border = BorderStroke(1.5.dp, AutomationBrown),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("⏳", fontSize = 42.sp)
-                Spacer(Modifier.width(18.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Digital Detox", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka, fontWeight = FontWeight.Medium)
-                    Text(
-                        "Build awareness of app opening\nand continuous app usage.",
-                        color = Color(0xFF514943),
-                        fontSize = 12.sp,
-                        fontFamily = RemindoFonts.ComicNeue,
-                        fontWeight = FontWeight.Normal,
-                        lineHeight = 16.sp
-                    )
-                }
-            }
-        }
-
-        Card(
             modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("hydration") },
             shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = AutomationCard),
@@ -351,6 +324,33 @@ internal fun AutomationScreen(
                         fontSize = 12.sp,
                         fontFamily = RemindoFonts.ComicNeue,
                             fontWeight = FontWeight.Normal,
+                        lineHeight = 16.sp
+                    )
+                }
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth().height(114.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("digital_detox") },
+            shape = RoundedCornerShape(21.dp),
+            colors = CardDefaults.cardColors(containerColor = AutomationCard),
+            border = BorderStroke(1.5.dp, AutomationBrown),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("⏳", fontSize = 42.sp)
+                Spacer(Modifier.width(18.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Digital Detox", color = AutomationInk, fontSize = 17.sp, fontFamily = RemindoFonts.Fredoka, fontWeight = FontWeight.Medium)
+                    Text(
+                        "Build awareness of app opening\nand continuous app usage.",
+                        color = Color(0xFF514943),
+                        fontSize = 12.sp,
+                        fontFamily = RemindoFonts.ComicNeue,
+                        fontWeight = FontWeight.Normal,
                         lineHeight = 16.sp
                     )
                 }
