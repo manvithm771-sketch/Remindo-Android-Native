@@ -107,6 +107,9 @@ dependencies {
     implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
     implementation("androidx.core:core-ktx:1.15.0")
 
+    // ONNX Runtime powers the Mithi v1 Edge inference graphs.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
+
     // Firebase SDKs used by the Parents Care backend.
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-auth")
