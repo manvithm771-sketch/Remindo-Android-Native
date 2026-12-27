@@ -45,7 +45,8 @@ private val DetoxMuted = Color(0xFF62564C)
 
 @Composable
 internal fun DigitalDetoxScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenAppOpening: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -80,7 +81,8 @@ internal fun DigitalDetoxScreen(
         DetoxSectionCard(
             icon = "📲",
             title = "App Opening",
-            description = "Get an awareness call when you open an app you have selected."
+            description = "Get an awareness call when you open an app you have selected.",
+            onClick = onOpenAppOpening
         )
         DetoxSectionCard(
             icon = "⏳",
@@ -95,12 +97,14 @@ internal fun DigitalDetoxScreen(
 private fun DetoxSectionCard(
     icon: String,
     title: String,
-    description: String
+    description: String,
+    onClick: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .height(132.dp)
+            .clickable(onClick = onClick)
             .detoxDimensionalShadow(21.dp),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = DetoxCard),
