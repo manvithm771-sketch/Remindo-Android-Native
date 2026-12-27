@@ -45,7 +45,7 @@ private val TabletBg = Color(0xFFFADFB6)
 private val TabletInk = Color(0xFF302216)
 
 @Composable
-fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> Unit, onEdit: (AutomationItem) -> Unit) {
+fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () -> Unit, onOpenDetails: (AutomationItem) -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val entries = (state.automations as? RemindoUiState.Success)?.data
         ?.filter { it.type == "REMINDER" && it.category == "tablets" }
@@ -83,7 +83,7 @@ fun TabletsScreen(viewModel: AutomationViewModel, onBack: () -> Unit, onAdd: () 
                             title = item.title,
                             subtitle = "${item.mealTiming.ifBlank { "Every day" }}\n${String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute)} · ${if (item.enabled) "Active" else "Paused"}",
                             showSerialNumber = false,
-                            onClick = { onEdit(item) }
+                            onClick = { onOpenDetails(item) }
                         )
                     }
                 }
