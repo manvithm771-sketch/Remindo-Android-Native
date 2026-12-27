@@ -203,7 +203,9 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 onBack = { navController.popBackStack() },
                 onSave = { item ->
                     vm.save(item)
-                    navController.popBackStack()
+                    if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
+                        navController.popBackStack()
+                    }
                 },
                 onDelete = { itemId ->
                     vm.delete(itemId)
@@ -418,7 +420,9 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     onBack = { navController.popBackStack() },
                     onSave = { item ->
                         automationViewModel.save(item)
-                        navController.popBackStack()
+                        if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
+                            navController.popBackStack()
+                        }
                     },
                     onDelete = { itemId ->
                         automationViewModel.delete(itemId)
