@@ -88,8 +88,13 @@ fun AddHydrationReminderScreen(
             hour24 = hour,
             minute = minute,
             isEmpty = !hasTime,
+            modifier = Modifier.height(48.dp),
             selectedDateMillis = selectedDate,
             allowPastTime = false,
+            fieldShape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+            fieldBorderColor = Color(0xFF17130F),
+            fieldFontFamily = RemindoFonts.Sniglet,
+            alignFieldTextStart = true,
             onChange = { h, m ->
                 hour = h
                 minute = m
