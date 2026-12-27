@@ -67,6 +67,14 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Validate WeatherAPI key configuration
+        shell: bash
+        run: |
+          if [ -z "${WEATHER_API_KEY:-}" ]; then
+            echo "::error::Add the regenerated key as repository secret WEATHER_API_KEY before building Remindo."
+            exit 1
+          fi
+
       - name: Install Android SDK components
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
