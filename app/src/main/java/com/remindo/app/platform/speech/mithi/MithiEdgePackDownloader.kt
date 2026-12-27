@@ -40,6 +40,7 @@ class MithiEdgePackDownloader(context: Context) {
                 }
                 check(temporary.length() == part.bytes) { "Bundled Mithi asset length mismatch: " + part.path }
                 check(sha256(temporary) == part.sha256) { "Bundled Mithi asset SHA-256 mismatch: " + part.path }
+                target.delete()
                 check(temporary.renameTo(target)) { "Could not install bundled Mithi asset: " + part.path }
             } finally {
                 temporary.delete()
