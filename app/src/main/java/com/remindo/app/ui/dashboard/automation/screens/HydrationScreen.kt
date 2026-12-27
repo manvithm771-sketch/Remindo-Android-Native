@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.core.presentation.state.RemindoUiState
@@ -86,8 +87,11 @@ fun HydrationScreen(
         ) {
             Text(
                 "Add Hydration Reminder",
-                style = MaterialTheme.typography.titleMedium,
-                fontFamily = RemindoFonts.Sniglet
+                style = TextStyle(
+                    fontFamily = RemindoFonts.Sniglet,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Normal
+                )
             )
         }
 
