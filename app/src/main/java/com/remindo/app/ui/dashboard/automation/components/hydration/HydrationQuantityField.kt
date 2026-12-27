@@ -1,6 +1,7 @@
 package com.remindo.app.features.automation.presentation.hydration
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.SnapPosition
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.remindo.app.platform.audio.WheelTickPlayer
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -65,9 +67,19 @@ internal fun HydrationQuantityField(
             selectedIndex = HydrationQuantityOptions.indexOf(value)
             dialogOpen = 1
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().height(48.dp),
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.2.dp, Color(0xFF17130F)),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF17130F))
     ) {
-        Text(value.ifBlank { "Tap to set quantity (100 mL – 10 L)" })
+        Text(
+            value.ifBlank { "Tap to set quantity (100 mL – 10 L)" },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+            color = Color(0xFF17130F),
+            fontSize = 15.sp,
+            fontFamily = RemindoFonts.Sniglet,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Start
+        )
     }
 
     if (dialogOpen == 1) {
