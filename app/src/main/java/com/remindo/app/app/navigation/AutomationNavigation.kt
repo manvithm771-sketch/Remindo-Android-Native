@@ -207,7 +207,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 },
                 onDelete = { itemId ->
                     vm.delete(itemId)
-                    navController.popBackStack()
+                    navController.popBackStack(RemindoDestination.Tablets.route, false)
                 }
             )
         }
