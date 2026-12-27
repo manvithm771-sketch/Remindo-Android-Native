@@ -237,39 +237,7 @@ internal fun AutomationScreen(
                         )
                     }
                 }
-                Card(
-                    modifier = Modifier.fillMaxWidth().height(238.dp).automationDimensionalShadow(22.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("auto") },
-                    shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = AutomationCard),
-                    border = BorderStroke(1.5.dp, AutomationBrown),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 15.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text("Bill Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka)
-                        Spacer(Modifier.height(12.dp))
-                        Image(
-                            painter = painterResource(id = R.drawable.bill_icon),
-                            contentDescription = "Bill reminder icon",
-                            modifier = Modifier.size(width = 105.dp, height = 84.dp),
-                            contentScale = ContentScale.Fit
-                        )
-                        Spacer(Modifier.weight(1f))
-                        Text(
-                            "Keep track of upcoming bills,\namounts and payment reminders.",
-                            color = Color(0xFF514943),
-                            fontSize = 12.sp,
-                            fontFamily = RemindoFonts.ComicNeue,
-                            fontWeight = FontWeight.Normal,
-                            lineHeight = 16.sp,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-            }
-        }
+
 
         Card(
             modifier = Modifier.fillMaxWidth().height(149.dp).automationDimensionalShadow(21.dp).clickable { hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress); onOpenCategory("family_care") },
