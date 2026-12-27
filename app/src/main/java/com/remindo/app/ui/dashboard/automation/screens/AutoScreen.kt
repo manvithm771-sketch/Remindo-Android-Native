@@ -51,7 +51,7 @@ fun AutoScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val entries = (state.automations as? RemindoUiState.Success)?.data
-        ?.filter { it.type == "REMINDER" && it.category == "auto" }
+        ?.filter { it.type == "REMINDER" && it.category in setOf("credit_card", "bill", "emi") }
         ?.sortedWith(compareBy<AutomationItem> { it.hour }.thenBy { it.minute }).orEmpty()
 
     Column(
