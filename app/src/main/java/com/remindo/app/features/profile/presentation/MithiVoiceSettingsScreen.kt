@@ -59,6 +59,26 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
     val scope = rememberCoroutineScope()
+    val previewVoice: (MithiVoicePreferences.Voice) -> Unit = { item ->
+        if (previewingVoice == null) {
+            scope.launch {
+                previewingVoice = item.id
+                previewStatus = "Preparing " + item.name + " in " + MithiVoicePreferences.languages.first { it.code == language }.name + "…"
+                try {
+                    if (!runtime.isLoaded) runtime.load()
+                    speechEngine.initialize()
+                    val sample = previewSamples[language] ?: error("No preview phrase is configured for this language.")
+                    val audio = speechEngine.synthesizePreview(item.id, language, sample)
+                    previewPlayer.play(audio)
+                    previewStatus = item.name + " preview completed."
+                } catch (error: Throwable) {
+                    previewStatus = "Preview failed: " + (error.localizedMessage ?: "Mithi could not generate audio.")
+                } finally {
+                    previewingVoice = null
+                }
+            }
+        }
+    }
 
     LaunchedEffect(downloader) {
         installed = withContext(Dispatchers.IO) { downloader.isInstalled() }
@@ -139,25 +159,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                     },
                     previewingVoice = previewingVoice,
                     previewEnabled = installed && !downloading && !checking,
-                    onPreview = { item ->
-                        if (previewingVoice != null) return@VoiceGenderColumn
-                        scope.launch {
-                            previewingVoice = item.id
-                            previewStatus = "Preparing " + item.name + " in " + MithiVoicePreferences.languages.first { it.code == language }.name + "…"
-                            try {
-                                if (!runtime.isLoaded) runtime.load()
-                                speechEngine.initialize()
-                                val sample = previewSamples[language] ?: error("No preview phrase is configured for this language.")
-                                val audio = speechEngine.synthesizePreview(item.id, language, sample)
-                                previewPlayer.play(audio)
-                                previewStatus = item.name + " preview completed."
-                            } catch (error: Throwable) {
-                                previewStatus = "Preview failed: " + (error.localizedMessage ?: "Mithi could not generate audio.")
-                            } finally {
-                                previewingVoice = null
-                            }
-                        }
-                    }
+                    onPreview = previewVoice
                 )
                 VoiceGenderColumn(
                     title = "Female voices",
@@ -167,7 +169,10 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                     onSelect = { item ->
                         voice = item.id
                         preferences.voiceId = item.id
-                    }
+                    },
+                    previewingVoice = previewingVoice,
+                    previewEnabled = installed && !downloading && !checking,
+                    onPreview = previewVoice
                 )
             }
 
