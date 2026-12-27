@@ -52,6 +52,7 @@ android {
         }
     }
 
+    ndkVersion = "27.2.12479018"
     namespace = "com.remindo.app"
     compileSdk = 35
 
