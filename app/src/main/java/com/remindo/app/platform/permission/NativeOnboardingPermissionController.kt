@@ -2,11 +2,13 @@ package com.remindo.app.platform.permission
 
 import android.Manifest
 import android.app.Activity
+import android.app.AppOpsManager
 import android.app.AlarmManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Process
 import android.provider.Settings
 import android.telecom.TelecomManager
 import androidx.core.content.ContextCompat
@@ -48,6 +50,7 @@ internal class NativeOnboardingPermissionController(
         // isIncomingCallPermitted() is not an account-enabled check and can throw
         // MANAGE_OWN_CALLS SecurityException on devices that enforce that permission.
         val overlayEnabled = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(activity)
+        val usageAccessEnabled = hasUsageAccess()
         val callingAccountEnabled = phoneStateGranted && runCatching {
             telecom?.callCapablePhoneAccounts?.contains(accountHandle) == true
         }.getOrDefault(false)
@@ -57,7 +60,8 @@ internal class NativeOnboardingPermissionController(
             exactAlarms = exactAlarmsGranted,
             phoneState = phoneStateGranted,
             callingAccount = callingAccountEnabled,
-            overlay = overlayEnabled
+            overlay = overlayEnabled,
+            usageAccess = usageAccessEnabled
         )
     }
 
@@ -99,6 +103,23 @@ internal class NativeOnboardingPermissionController(
             )
             activity.startActivity(intent)
         }
+    }
+
+    /** Opens Android's special Usage Access page; the user must enable Remindo manually. */
+    fun openUsageAccessSettings() {
+        if (!hasUsageAccess()) {
+            activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        }
+    }
+
+    private fun hasUsageAccess(): Boolean {
+        val appOps = activity.getSystemService(AppOpsManager::class.java) ?: return false
+        val mode = appOps.checkOpNoThrow(
+            AppOpsManager.OPSTR_GET_USAGE_STATS,
+            Process.myUid(),
+            activity.packageName
+        )
+        return mode == AppOpsManager.MODE_ALLOWED
     }
 
     private companion object {
