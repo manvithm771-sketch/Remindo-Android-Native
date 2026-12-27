@@ -2,7 +2,6 @@ package com.remindo.app.features.automation.presentation
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,10 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.res.imageResource
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontFamily
@@ -190,16 +185,12 @@ internal fun AutomationScreen(
                     ) {
                         Text("Tablets Reminder", color = AutomationInk, fontSize = 15.sp, fontFamily = RemindoFonts.Fredoka, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(19.dp))
-                        val tabletImage = ImageBitmap.imageResource(R.drawable.tablet_icon)
-                        Canvas(
-                            modifier = Modifier.size(width = 105.dp, height = 76.dp)
-                        ) {
-                            drawImage(
-                                image = tabletImage,
-                                dstSize = IntSize(size.width.toInt(), size.height.toInt()),
-                                blendMode = BlendMode.Screen
-                            )
-                        }
+                        Image(
+                            painter = painterResource(id = R.drawable.tablet_icon),
+                            contentDescription = "Tablet reminder icon",
+                            modifier = Modifier.size(width = 105.dp, height = 76.dp),
+                            contentScale = ContentScale.Fit
+                        )
                         Spacer(Modifier.weight(1f))
                         Text(
                             "Set once your Tablet Reminder,\nIt's auto Remind you every day.",
