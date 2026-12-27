@@ -77,16 +77,6 @@ internal fun DigitalDetoxScreen(
             )
         }
 
-        Text(
-            text = "Build awareness of how and when you use your apps.",
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            color = DetoxMuted,
-            fontFamily = RemindoFonts.ComicNeue,
-            fontSize = 15.sp,
-            lineHeight = 21.sp,
-            textAlign = TextAlign.Center
-        )
-
         DetoxSectionCard(
             icon = "📲",
             title = "App Opening",
@@ -96,15 +86,6 @@ internal fun DigitalDetoxScreen(
             icon = "⏳",
             title = "Doom Scrolling",
             description = "Set a continuous-use time limit and get an awareness call when that time is reached."
-        )
-        Text(
-            text = "Your app activity stays on this device. You control which apps are monitored.",
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-            color = DetoxMuted,
-            fontFamily = RemindoFonts.ComicNeue,
-            fontSize = 13.sp,
-            lineHeight = 19.sp,
-            textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(12.dp))
     }
