@@ -1,3 +1,8 @@
+import File
+import URL
+import HttpURLConnection
+import MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -32,11 +37,11 @@ val downloadMithiEdgeAssets by tasks.registering {
         val root = assetRoot.asFile
         val baseUrl = "https://huggingface.co/Oomni/mithi-v1-edge/resolve/7daa03162a35644293950c8db367d9690e9552ee/"
         for ((relativePath, expectedBytes, expectedSha) in mithiEdgeBuildAssets) {
-            val target = java.io.File(root, relativePath)
+            val target = File(root, relativePath)
             target.parentFile?.mkdirs()
             val valid = target.isFile && target.length() == expectedBytes &&
                 target.inputStream().buffered().use { input ->
-                    val digest = java.security.MessageDigest.getInstance("SHA-256")
+                    val digest = MessageDigest.getInstance("SHA-256")
                     val buffer = ByteArray(65536)
                     while (true) {
                         val count = input.read(buffer)
@@ -46,9 +51,9 @@ val downloadMithiEdgeAssets by tasks.registering {
                     digest.digest().joinToString("") { "%02x".format(it) } == expectedSha
                 }
             if (valid) continue
-            val temporary = java.io.File(target.parentFile, target.name + ".part")
+            val temporary = File(target.parentFile, target.name + ".part")
             temporary.delete()
-            val connection = java.net.URL(baseUrl + relativePath).openConnection().apply {
+            val connection = URL(baseUrl + relativePath).openConnection().apply {
                 connectTimeout = 30000
                 readTimeout = 120000
             }
@@ -57,7 +62,7 @@ val downloadMithiEdgeAssets by tasks.registering {
                     temporary.outputStream().buffered().use { output -> input.copyTo(output) }
                 }
                 check(temporary.length() == expectedBytes) { "Mithi asset length mismatch: $relativePath" }
-                val digest = java.security.MessageDigest.getInstance("SHA-256")
+                val digest = MessageDigest.getInstance("SHA-256")
                 temporary.inputStream().buffered().use { input ->
                     val buffer = ByteArray(65536)
                     while (true) {
@@ -71,7 +76,7 @@ val downloadMithiEdgeAssets by tasks.registering {
                 check(temporary.renameTo(target)) { "Could not stage Mithi asset: $relativePath" }
             } finally {
                 temporary.delete()
-                (connection as? java.net.HttpURLConnection)?.disconnect()
+                (connection as? HttpURLConnection)?.disconnect()
             }
         }
     }
