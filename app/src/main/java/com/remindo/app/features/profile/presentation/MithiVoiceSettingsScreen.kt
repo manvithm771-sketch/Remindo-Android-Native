@@ -18,19 +18,27 @@ import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.platform.speech.mithi.MithiEdgePackDownloader
 import com.remindo.app.platform.speech.mithi.MithiVoicePreferences
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun MithiVoiceSettingsScreen() {
     val context = LocalContext.current
     val preferences = remember { MithiVoicePreferences(context) }
     val downloader = remember { MithiEdgePackDownloader(context) }
-    var installed by remember { mutableStateOf(downloader.isInstalled()) }
+    var installed by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(true) }
     var downloading by remember { mutableStateOf(false) }
     var progress by remember { mutableFloatStateOf(0f) }
     var status by remember { mutableStateOf(if (installed) "Verified and ready" else "Download the voice pack to use offline speech") }
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
     val scope = rememberCoroutineScope()
+    LaunchedEffect(downloader) {
+        installed = withContext(Dispatchers.IO) { downloader.isInstalled() }
+        checking = false
+        status = if (installed) "Verified and ready" else "Download the voice pack to use offline speech"
+    }
 
     Column(Modifier.fillMaxSize().background(Color(0xFF09090B)).padding(horizontal = 20.dp, vertical = 18.dp)) {
         Text("Voice", color = Color.White, fontSize = 27.sp, fontFamily = RemindoFonts.Fredoka)
@@ -58,11 +66,11 @@ fun MithiVoiceSettingsScreen() {
                         } finally { downloading = false }
                     }
                 },
-                enabled = !downloading && !installed,
+                enabled = !checking && !downloading && !installed,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB9E8C5), contentColor = Color(0xFF173B25))
             ) {
-                Text(if (installed) "Voice pack installed" else if (downloading) "Downloading…" else "Download voice pack", fontFamily = RemindoFonts.Sniglet)
+                Text(if (checking) "Checking voice pack…" else if (installed) "Voice pack installed" else if (downloading) "Downloading…" else "Download voice pack", fontFamily = RemindoFonts.Sniglet)
             }
         }
         Spacer(Modifier.height(18.dp))
