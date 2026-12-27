@@ -2,7 +2,7 @@ package com.remindo.app.domain.weather.model
 
 /**
  * Weather data consumed by the native weather feature.
- * Values retain the existing Open-Meteo-derived meanings and units.
+ * Provider-neutral weather values consumed by the native weather feature.
  */
 data class DetailedWeather(
     val city: String,
