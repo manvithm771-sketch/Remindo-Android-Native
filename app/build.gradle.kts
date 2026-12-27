@@ -74,6 +74,7 @@ val downloadMithiEdgeAssets by tasks.registering {
                 }
                 val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
                 check(actualSha == expectedSha) { "Mithi asset SHA-256 mismatch: $relativePath" }
+                target.delete()
                 check(temporary.renameTo(target)) { "Could not stage Mithi asset: $relativePath" }
             } finally {
                 temporary.delete()
