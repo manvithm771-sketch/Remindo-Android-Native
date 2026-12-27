@@ -76,14 +76,18 @@ fun HydrationScreen(
 
         Button(
             onClick = onAddHydrationReminder,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxWidth().height(54.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFF28C28),
+                containerColor = Color(0xFF23865C),
                 contentColor = Color.White
             )
         ) {
-            Text("Add Hydration Reminder", style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Fredoka)
+            Text(
+                "Add Hydration Reminder",
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = RemindoFonts.Sniglet
+            )
         }
 
         when (val result = state.automations) {
