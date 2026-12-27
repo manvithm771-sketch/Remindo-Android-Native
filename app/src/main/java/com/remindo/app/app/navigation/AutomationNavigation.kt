@@ -37,11 +37,6 @@ import com.remindo.app.features.automation.presentation.hydration.HydrationScree
 import com.remindo.app.features.automation.presentation.hydration.AddHydrationReminderScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.TabletsScreen
 import com.remindo.app.features.automation.presentation.screens.tablets.AddTabletReminderScreen
-import com.remindo.app.features.automation.presentation.screens.auto.AutoScreen
-import com.remindo.app.features.automation.presentation.screens.auto.BillReminderCategoryScreen
-import com.remindo.app.features.automation.presentation.screens.auto.AddCreditReminderScreen
-import com.remindo.app.features.automation.presentation.screens.auto.AddBillReminderScreen
-import com.remindo.app.features.automation.presentation.screens.auto.AddEmiReminderScreen
 import com.remindo.app.features.automation.presentation.screens.auto.AddAutoReminderScreen
 import com.remindo.app.features.automation.presentation.screens.weather.add.AddWeatherReportScreen
 import com.remindo.app.features.automation.presentation.AutomationViewModel
@@ -214,115 +209,6 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 }
             )
         }
-        composable(RemindoDestination.AutoReminder.route) {
-            val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
-            val vm: AutomationViewModel=viewModel(parentEntry,factory=appContainer.automationViewModelFactory)
-            AutomationEventEffect(vm)
-            AutoScreen(
-                viewModel = vm,
-                onBack = { navController.popBackStack() },
-                onAdd = { navController.navigate(RemindoDestination.AutoReminderAdd.route) },
-                onEdit = { item ->
-                    when (item.category) {
-                        "bill" -> navController.navigate(RemindoDestination.BillReminderAdd.route + "?id=" + Uri.encode(item.id))
-                        "emi" -> navController.navigate(RemindoDestination.EmiReminderAdd.route + "?id=" + Uri.encode(item.id))
-                        "credit_card" -> navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&id=" + Uri.encode(item.id) + "&city=")
-                        else -> navController.navigate(RemindoDestination.AutoReminderAdd.route + "?id=" + Uri.encode(item.id))
-                    }
-                },
-                onOpenCategory = { category ->
-                    when (category) {
-                        "bill" -> navController.navigate(RemindoDestination.BillReminderAdd.route)
-                        "emi" -> navController.navigate(RemindoDestination.EmiReminderAdd.route)
-                        "credit_card" -> navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
-                    }
-                }
-            )
-        }
-        composable(RemindoDestination.CreditCardReminders.route) {
-            val parentEntry = remember(navController) { navController.getBackStackEntry(RemindoDestination.Automation.route) }
-            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
-            val profileViewModel: ProfileViewModel = viewModel(parentEntry, factory = appContainer.profileViewModelFactory)
-            AutomationEventEffect(vm)
-            BillReminderCategoryScreen(vm, category = "credit_card", profileViewModel = profileViewModel, onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&city=")
-            }, onEdit = { item ->
-                navController.navigate(RemindoDestination.AutomationEditor.route + "?category=credit_card&id=" + Uri.encode(item.id) + "&city=")
-            })
-        }
-        composable(RemindoDestination.BillReminders.route) {
-            val parentEntry = remember(navController) { navController.getBackStackEntry(RemindoDestination.Automation.route) }
-            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
-            val profileViewModel: ProfileViewModel = viewModel(parentEntry, factory = appContainer.profileViewModelFactory)
-            AutomationEventEffect(vm)
-            BillReminderCategoryScreen(vm, category = "bill", profileViewModel = profileViewModel, onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.BillReminderAdd.route)
-            }, onEdit = { item ->
-                navController.navigate(RemindoDestination.BillReminderAdd.route + "?id=" + Uri.encode(item.id))
-            })
-        }
-        composable(
-            route = RemindoDestination.BillReminderAdd.route + "?id={id}",
-            arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })
-        ) { entry ->
-            val parentEntry = remember(navController) {
-                navController.getBackStackEntry(RemindoDestination.Automation.route)
-            }
-            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
-            AutomationEventEffect(vm)
-            val state by vm.uiState.collectAsStateWithLifecycle()
-            val id = entry.arguments?.getString("id")
-            val selected = (state.automations as? RemindoUiState.Success)?.data?.firstOrNull {
-                it.id == id && it.category == "bill"
-            }
-            AddBillReminderScreen(
-                item = selected,
-                onBack = { navController.popBackStack() },
-                onSave = { item ->
-                    vm.save(item)
-                    if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
-                        navController.popBackStack()
-                    }
-                }
-            )
-        }
-        composable(RemindoDestination.EmiReminders.route) {
-            val parentEntry = remember(navController) { navController.getBackStackEntry(RemindoDestination.Automation.route) }
-            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
-            val profileViewModel: ProfileViewModel = viewModel(parentEntry, factory = appContainer.profileViewModelFactory)
-            AutomationEventEffect(vm)
-            BillReminderCategoryScreen(vm, category = "emi", profileViewModel = profileViewModel, onBack = { navController.popBackStack() }, onAdd = {
-                navController.navigate(RemindoDestination.EmiReminderAdd.route)
-            }, onEdit = { item ->
-                navController.navigate(RemindoDestination.EmiReminderAdd.route + "?id=" + Uri.encode(item.id))
-            })
-        }
-        composable(
-            route = RemindoDestination.EmiReminderAdd.route + "?id={id}",
-            arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })
-        ) { entry ->
-            val parentEntry = remember(navController) {
-                navController.getBackStackEntry(RemindoDestination.Automation.route)
-            }
-            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
-            AutomationEventEffect(vm)
-            val state by vm.uiState.collectAsStateWithLifecycle()
-            val id = entry.arguments?.getString("id")
-            val selected = (state.automations as? RemindoUiState.Success)?.data?.firstOrNull {
-                it.id == id && it.category == "emi"
-            }
-            AddEmiReminderScreen(
-                item = selected,
-                onBack = { navController.popBackStack() },
-                onSave = { item ->
-                    vm.save(item)
-                    if (!navController.popBackStack(RemindoDestination.AutoReminder.route, false)) {
-                        navController.popBackStack()
-                    }
-                }
-            )
-        }
-
         composable(RemindoDestination.AutoReminderAdd.route + "?id={id}",arguments=listOf(navArgument("id"){type=NavType.StringType;nullable=true;defaultValue=null})){entry->
             val parentEntry=remember(navController){navController.getBackStackEntry(RemindoDestination.Automation.route)}
             val vm:AutomationViewModel=viewModel(parentEntry,factory=appContainer.automationViewModelFactory)
