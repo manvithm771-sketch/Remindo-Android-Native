@@ -156,6 +156,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    androidResources {
+        // Preserve the compressed Mithi pack bytes and .gz asset names; the runtime verifies
+        // the pinned compressed SHA-256 values before expanding ONNX graphs into cache.
+        noCompress += "gz"
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
