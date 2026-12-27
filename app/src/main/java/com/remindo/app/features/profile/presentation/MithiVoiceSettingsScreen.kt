@@ -173,7 +173,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                         preferences.voiceId = item.id
                     },
                     previewingVoice = previewingVoice,
-                    previewEnabled = installed && !downloading && !checking,
+                    previewEnabled = installed && !checking,
                     onPreview = previewVoice
                 )
             }
