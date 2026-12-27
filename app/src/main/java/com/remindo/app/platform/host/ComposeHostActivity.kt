@@ -51,6 +51,8 @@ open class ComposeHostActivity :
 
     override fun openOverlaySettings() = onboardingPermissionController.openOverlaySettings()
 
+    override fun openUsageAccessSettings() = onboardingPermissionController.openUsageAccessSettings()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         RemindoHostLifecycle.initialize(this)
