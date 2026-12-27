@@ -21,7 +21,7 @@ object WeatherCallCoordinator {
         Thread {
             try {
                 val report = runBlocking(Dispatchers.IO) {
-                    WeatherBriefingService.create(context).createSpokenReport(city)
+                    WeatherBriefingService.create(context).createSpokenReport(city, language)
                 }
                 ReminderNotification.show(
                     context,
@@ -34,7 +34,7 @@ object WeatherCallCoordinator {
                         context = context,
                         title = "Weather",
                         callerName = "Weather",
-                        speechLanguage = "en",
+                        speechLanguage = language,
                         spokenMessage = report
                     )
                 ) {
