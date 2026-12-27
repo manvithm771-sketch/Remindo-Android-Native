@@ -25,6 +25,9 @@ import com.remindo.app.R
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.platform.speech.mithi.MithiEdgePackDownloader
 import com.remindo.app.platform.speech.mithi.MithiVoicePreferences
+import com.remindo.app.platform.speech.mithi.MithiEdgeOnnxRuntime
+import com.remindo.app.platform.speech.mithi.MithiEdgeSpeechEngine
+import com.remindo.app.platform.speech.mithi.MithiEdgePreviewPlayer
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -40,6 +43,14 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     val context = LocalContext.current
     val preferences = remember { MithiVoicePreferences(context) }
     val downloader = remember { MithiEdgePackDownloader(context) }
+    val runtime = remember(context) { MithiEdgeOnnxRuntime(context) }
+    val speechEngine = remember(context) { MithiEdgeSpeechEngine(context, runtime) }
+    val previewPlayer = remember { MithiEdgePreviewPlayer() }
+    var previewingVoice by remember { mutableStateOf<String?>(null) }
+    var previewStatus by remember { mutableStateOf("Choose a language, then tap Preview beside any voice.") }
+    DisposableEffect(runtime, previewPlayer) {
+        onDispose { previewPlayer.stop(); runtime.close() }
+    }
     var installed by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(true) }
     var downloading by remember { mutableStateOf(false) }
@@ -125,6 +136,27 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                     onSelect = { item ->
                         voice = item.id
                         preferences.voiceId = item.id
+                    },
+                    previewingVoice = previewingVoice,
+                    previewEnabled = installed && !downloading && !checking,
+                    onPreview = { item ->
+                        if (previewingVoice != null) return@VoiceGenderColumn
+                        scope.launch {
+                            previewingVoice = item.id
+                            previewStatus = "Preparing " + item.name + " in " + MithiVoicePreferences.languages.first { it.code == language }.name + "…"
+                            try {
+                                if (!runtime.isLoaded) runtime.load()
+                                speechEngine.initialize()
+                                val sample = previewSamples[language] ?: error("No preview phrase is configured for this language.")
+                                val audio = speechEngine.synthesizePreview(item.id, language, sample)
+                                previewPlayer.play(audio)
+                                previewStatus = item.name + " preview completed."
+                            } catch (error: Throwable) {
+                                previewStatus = "Preview failed: " + (error.localizedMessage ?: "Mithi could not generate audio.")
+                            } finally {
+                                previewingVoice = null
+                            }
+                        }
                     }
                 )
                 VoiceGenderColumn(
@@ -192,10 +224,11 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                "Voice preview will appear when Mithi inference and audio playback are connected.",
-                color = VoiceMuted,
+                previewStatus,
+                color = if (previewStatus.startsWith("Preview failed")) Color(0xFFFFB4AB) else VoiceMuted,
                 fontFamily = RemindoFonts.Sniglet,
-                fontSize = 12.sp
+                fontSize = 12.sp,
+                modifier = Modifier.fillMaxWidth()
             )
         }
     }
@@ -231,7 +264,10 @@ private fun VoiceGenderColumn(
     voices: List<MithiVoicePreferences.Voice>,
     selectedVoice: String,
     modifier: Modifier = Modifier,
-    onSelect: (MithiVoicePreferences.Voice) -> Unit
+    previewingVoice: String?,
+    previewEnabled: Boolean,
+    onSelect: (MithiVoicePreferences.Voice) -> Unit,
+    onPreview: (MithiVoicePreferences.Voice) -> Unit
 ) {
     Column(modifier) {
         Text(
@@ -270,10 +306,44 @@ private fun VoiceGenderColumn(
                     item.name,
                     color = VoiceWhite,
                     fontFamily = RemindoFonts.Sniglet,
-                    fontSize = 13.sp,
-                    maxLines = 1
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    modifier = Modifier.weight(1f)
                 )
+                Button(
+                    onClick = { onPreview(item) },
+                    enabled = previewEnabled && previewingVoice == null,
+                    contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
+                    modifier = Modifier.height(30.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFB9E8C5),
+                        contentColor = Color(0xFF173B25),
+                        disabledContainerColor = Color(0x664A6652),
+                        disabledContentColor = VoiceMuted
+                    )
+                ) {
+                    Text(
+                        if (previewingVoice == item.id) "Playing" else "Preview",
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 10.sp,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
 }
+
+private val previewSamples = mapOf(
+    "hi" to "नमस्ते, यह रेमिंडो की आवाज़ का नमूना है।",
+    "en" to "Hello, this is a preview of the Remindo voice.",
+    "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা।",
+    "gu" to "નમસ્તે, આ રેમિન્ડોના અવાજનો નમૂનો છે.",
+    "kn" to "ನಮಸ್ಕಾರ, ಇದು ರೆಮಿಂಡೋ ಧ್ವನಿಯ ಮಾದರಿಯಾಗಿದೆ.",
+    "ml" to "നമസ്കാരം, ഇത് റെമിൻഡോ ശബ്ദത്തിന്റെ ഒരു മാതൃകയാണ്.",
+    "mr" to "नमस्कार, हा रेमिंडोच्या आवाजाचा नमुना आहे.",
+    "or" to "ନମସ୍କାର, ଏହା ରେମିଣ୍ଡୋ ସ୍ୱରର ଏକ ନମୁନା।",
+    "pa" to "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਇਹ ਰੇਮਿੰਡੋ ਦੀ ਆਵਾਜ਼ ਦਾ ਨਮੂਨਾ ਹੈ।",
+    "ta" to "வணக்கம், இது ரெமிண்டோ குரலின் மாதிரி.",
+    "te" to "నమస్కారం, ఇది రెమిండో స్వర నమూనా."
+)
