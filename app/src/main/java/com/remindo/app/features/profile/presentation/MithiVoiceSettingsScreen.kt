@@ -220,6 +220,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                     },
                     previewingVoice = previewingVoice,
                     previewEnabled = installed && engineReady && !checking && preparingVoice == null,
+                    readyPreviewIds = readyPreviewIds,
                     onPreview = previewVoice
                 )
             }
