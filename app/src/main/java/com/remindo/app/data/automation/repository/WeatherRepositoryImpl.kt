@@ -8,6 +8,8 @@ import com.remindo.app.core.data.local.room.toEntity
 import com.remindo.app.domain.weather.model.DetailedWeather
 import com.remindo.app.domain.weather.model.WeatherSettings
 import com.remindo.app.domain.weather.repository.WeatherRepository
+import com.remindo.app.domain.weather.provider.WeatherProvider
+import com.remindo.app.features.weather.data.provider.WeatherApiProvider
 import com.remindo.app.domain.weather.scheduling.WeatherAlarmController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,10 +21,14 @@ import kotlinx.coroutines.withContext
  */
 class WeatherRepositoryImpl(
     private val database: RemindoDatabase,
-    private val alarmController: WeatherAlarmController
+    private val alarmController: WeatherAlarmController,
+    private val weatherProvider: WeatherProvider? = null
 ) : WeatherRepository {
+    constructor(database: RemindoDatabase, alarmController: WeatherAlarmController, context: Context) :
+        this(database, alarmController, WeatherApiProvider(context))
+
     constructor(context: Context, alarmController: WeatherAlarmController) :
-        this(RemindoDatabaseProvider.get(context), alarmController)
+        this(RemindoDatabaseProvider.get(context), alarmController, WeatherApiProvider(context))
 
     override suspend fun getSettings(): WeatherSettings = withContext(Dispatchers.IO) {
         database.weatherSettingsDao().get()?.toDomain() ?: WeatherSettings()
@@ -52,7 +58,9 @@ class WeatherRepositoryImpl(
         }
     }
 
-    override suspend fun getDetailedWeather(city: String): DetailedWeather {
-        throw IllegalStateException("Weather provider is not configured.")
+    override suspend fun getDetailedWeather(city: String): DetailedWeather = withContext(Dispatchers.IO) {
+        val language = database.weatherSettingsDao().get()?.toDomain()?.language ?: "en"
+        requireNotNull(weatherProvider) { "Weather provider is not configured." }
+            .getDetailedWeather(city, language)
     }
 }
