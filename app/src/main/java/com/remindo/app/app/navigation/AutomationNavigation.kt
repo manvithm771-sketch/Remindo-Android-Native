@@ -341,6 +341,13 @@ fun NavGraphBuilder.registerAutomationDestinations(
 
         composable(RemindoDestination.DigitalDetox.route) {
             com.remindo.app.features.automation.presentation.digitaldetox.DigitalDetoxScreen(
+                onBack = { navController.popBackStack() },
+                onOpenAppOpening = { navController.navigate(RemindoDestination.AppOpening.route) }
+            )
+        }
+
+        composable(RemindoDestination.AppOpening.route) {
+            com.remindo.app.features.automation.presentation.digitaldetox.AppOpeningScreen(
                 onBack = { navController.popBackStack() }
             )
         }
