@@ -5,7 +5,6 @@ import android.util.Log
 import com.remindo.app.app.alarm.AlarmReconciliationService
 import com.remindo.app.platform.identity.InstallIdentity
 import com.remindo.app.platform.notification.ReminderNotification
-import com.remindo.app.platform.tts.ReminderTtsPreloader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,9 +28,6 @@ object RemindoHostLifecycle {
 
         runStartupStep("installation identity") {
             InstallIdentity.initialize(appContext)
-        }
-        runStartupStep("TTS preload") {
-            ReminderTtsPreloader.prepare(appContext)
         }
         runStartupStep("notification channel") {
             ReminderNotification.createChannel(appContext)
