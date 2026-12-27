@@ -7,6 +7,7 @@ import com.remindo.app.common.designsystem.theme.RemindoFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -30,7 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.remindo.app.common.designsystem.components.CalendarDateField
@@ -47,6 +50,8 @@ import java.util.UUID
 
 private val TabletAddBg=Color(0xFFFADFB6)
 private val TabletAddInk=Color(0xFF302216)
+private val TabletFieldInk=Color(0xFF17130F)
+private val TabletFieldShape=RoundedCornerShape(14.dp)
 
 @Composable
 fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(AutomationItem)->Unit, onDelete:(String)->Unit) {
@@ -68,11 +73,40 @@ fun AddTabletReminderScreen(item: AutomationItem?, onBack:()->Unit, onSave:(Auto
             Text(if(item==null) "Add Tablets Reminder" else "Edit Tablets Reminder", color=TabletAddInk, style=MaterialTheme.typography.titleLarge, fontWeight=FontWeight.Bold, fontFamily=RemindoFonts.Fredoka)
         }
         Text("Tablet Name", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
-        androidx.compose.material3.OutlinedTextField(value=name,onValueChange={name=it;error=null},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Enter tablet name", fontFamily=RemindoFonts.Sniglet)}, textStyle=androidx.compose.ui.text.TextStyle(fontFamily=RemindoFonts.Sniglet))
+        Box(
+            modifier=Modifier.fillMaxWidth().height(48.dp)
+                .border(1.2.dp,TabletFieldInk,TabletFieldShape)
+                .padding(horizontal=14.dp),
+            contentAlignment=Alignment.CenterStart
+        ) {
+            if(name.isEmpty()) {
+                Text("Enter tablet name",color=TabletFieldInk.copy(alpha=0.55f),fontSize=15.sp,fontFamily=RemindoFonts.Sniglet)
+            }
+            BasicTextField(
+                value=name,
+                onValueChange={name=it;error=null},
+                modifier=Modifier.fillMaxWidth(),
+                singleLine=true,
+                textStyle=TextStyle(fontFamily=RemindoFonts.Sniglet,fontSize=15.sp,color=Color.Black),
+                cursorBrush=SolidColor(Color.Black)
+            )
+        }
         Text("Date", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
         CalendarDateField(selectedDateMillis=selectedDate,onDateSelected={selectedDate=it;error=null},fontFamily=RemindoFonts.Sniglet)
         Text("Time", color=TabletAddInk, style=MaterialTheme.typography.titleMedium, fontWeight=FontWeight.SemiBold, fontFamily=RemindoFonts.Sniglet)
-        Timewheel(hour24=hour,minute=minute,isEmpty=!hasTime,selectedDateMillis=selectedDate,allowPastTime=false,fieldFontFamily=RemindoFonts.Sniglet,onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null})
+        Timewheel(
+            hour24=hour,
+            minute=minute,
+            isEmpty=!hasTime,
+            modifier=Modifier.fillMaxWidth().height(48.dp),
+            selectedDateMillis=selectedDate,
+            allowPastTime=false,
+            fieldShape=TabletFieldShape,
+            fieldBorderColor=TabletFieldInk,
+            fieldFontFamily=RemindoFonts.Sniglet,
+            alignFieldTextStart=true,
+            onChange={h,m->hour=h;minute=m;hasTime=true;if(TabletMealTimingPolicy.availableOptions(h).none{it==meal})meal="";error=null}
+        )
         if (hasTime && options.isNotEmpty()) {
             TabletMealTimingSelector(
                 options=options,
