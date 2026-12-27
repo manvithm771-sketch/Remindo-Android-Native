@@ -151,14 +151,16 @@ internal fun AppUsageScreen(onBack: () -> Unit) {
                     DigitalDetoxPreferences.setUsageMinutes(context, app.packageName, minutes)
                     DigitalDetoxMonitorService.sync(context)
                 }, if (minutes > 0) {
-                    Column(Modifier.fillMaxWidth().padding(start = 64.dp, end = 12.dp, bottom = 10.dp)) {
-                        Text("Limit: $minutes minutes", color = DetoxInk, fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp)
-                        Slider(value = minutes.toFloat(), onValueChange = { minutes = it.toInt().coerceAtLeast(1) },
-                            valueRange = 1f..120f, steps = 118,
-                            onValueChangeFinished = {
-                                DigitalDetoxPreferences.setUsageMinutes(context, app.packageName, minutes)
-                                DigitalDetoxMonitorService.sync(context)
-                            })
+                    {
+                        Column(Modifier.fillMaxWidth().padding(start = 64.dp, end = 12.dp, bottom = 10.dp)) {
+                            Text("Limit: $minutes minutes", color = DetoxInk, fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp)
+                            Slider(value = minutes.toFloat(), onValueChange = { minutes = it.toInt().coerceAtLeast(1) },
+                                valueRange = 1f..120f, steps = 118,
+                                onValueChangeFinished = {
+                                    DigitalDetoxPreferences.setUsageMinutes(context, app.packageName, minutes)
+                                    DigitalDetoxMonitorService.sync(context)
+                                })
+                        }
                     }
                 } else null)
             }
