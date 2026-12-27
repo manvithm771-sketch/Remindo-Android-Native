@@ -34,6 +34,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.core.graphics.drawable.toBitmap
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.platform.digitaldetox.DigitalDetoxMonitorService
@@ -223,6 +227,16 @@ internal fun DoomScrollingScreen(onBack: () -> Unit) {
 @Composable
 private fun UsageAccessNotice() {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME && DigitalDetoxPreferences.hasAnyRule(context)) {
+                DigitalDetoxMonitorService.sync(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val appOps = context.getSystemService(AppOpsManager::class.java)
     val granted = appOps?.checkOpNoThrow(
         AppOpsManager.OPSTR_GET_USAGE_STATS,
