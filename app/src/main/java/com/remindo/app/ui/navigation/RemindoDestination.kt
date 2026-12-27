@@ -31,6 +31,9 @@ sealed class RemindoDestination(
     data object EmiReminderAdd : RemindoDestination("automation/bills/emi/add", "Add EMI Reminder", "", "")
     data object Hydration : RemindoDestination("hydration", "Hydration", "", "")
     data object DigitalDetox : RemindoDestination("digital-detox", "Digital Detox", "", "")
+    data object DigitalDetoxAppOpening : RemindoDestination("digital-detox/app-opening", "App Opening", "", "")
+    data object DigitalDetoxDoomScrolling : RemindoDestination("digital-detox/doom-scrolling", "Doom Scrolling", "", "")
+    data object DigitalDetoxAppUsage : RemindoDestination("digital-detox/app-usage", "App Usage", "", "")
     data object FamilyCare : RemindoDestination("family-care", "Family Care", "", "")
     data object HydrationAdd : RemindoDestination("automation/hydration/add", "Add Hydration Reminder", "", "")
 
@@ -56,7 +59,7 @@ sealed class RemindoDestination(
             get() = listOf(
                 Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
                 Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd, TabletsDetails,
-                AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, BillReminderAdd, EmiReminders, EmiReminderAdd, Hydration, HydrationAdd, DigitalDetox, FamilyCare,
+                AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, BillReminderAdd, EmiReminders, EmiReminderAdd, Hydration, HydrationAdd, DigitalDetox, DigitalDetoxAppOpening, DigitalDetoxDoomScrolling, DigitalDetoxAppUsage, FamilyCare,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
                 Profile, AccountSetup, SettingsFaq, SettingsVoice,
                 SettingsFeatureRequest, SettingsPermissions,
