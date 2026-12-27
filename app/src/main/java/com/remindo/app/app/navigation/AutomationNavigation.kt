@@ -70,7 +70,9 @@ fun NavGraphBuilder.registerAutomationDestinations(
                         hour = item.hour,
                         minute = item.minute,
                         days = item.days.map { it.toString() },
-                        enabled = item.enabled
+                        enabled = item.enabled,
+                        startAt = item.startAt,
+                        followUpMinutes = item.followUpMinutes
                     )
                 }
                 .orEmpty()
@@ -80,8 +82,41 @@ fun NavGraphBuilder.registerAutomationDestinations(
                 scheduledReports = scheduledWeatherReports,
                 onBack = { navController.popBackStack() },
                 onAddWeatherReport = { navController.navigate(RemindoDestination.WeatherAdd.route + "?city=" + Uri.encode((automationViewModel.uiState.value.settings as? RemindoUiState.Success)?.data?.city.orEmpty())) },
-                onEditWeatherReport = { reportId -> navController.navigate(RemindoDestination.WeatherAdd.route + "?id=" + Uri.encode(reportId)) }
+                onOpenWeatherReportDetails = { reportId -> navController.navigate(RemindoDestination.WeatherDetails.route + "?id=" + Uri.encode(reportId)) }
             )
+        }
+
+        composable(
+            route = RemindoDestination.WeatherDetails.route + "?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { entry ->
+            val parentEntry = remember(navController) {
+                navController.getBackStackEntry(RemindoDestination.Automation.route)
+            }
+            val vm: AutomationViewModel = viewModel(parentEntry, factory = appContainer.automationViewModelFactory)
+            AutomationEventEffect(vm)
+            val state by vm.uiState.collectAsStateWithLifecycle()
+            val weatherItems = (state.automations as? RemindoUiState.Success)?.data
+                ?.filter { it.type == "WEATHER" }
+                ?.sortedWith(compareBy({ it.hour }, { it.minute }))
+                .orEmpty()
+            val selected = weatherItems.firstOrNull { it.id == entry.arguments?.getString("id") }
+            if (selected == null) {
+                Text("Weather report could not be found.", modifier = Modifier.padding(24.dp))
+            } else {
+                com.remindo.app.features.weather.presentation.WeatherReportDetailsScreen(
+                    item = selected,
+                    index = weatherItems.indexOf(selected),
+                    onBack = { navController.popBackStack() },
+                    onEdit = { report ->
+                        navController.navigate(RemindoDestination.WeatherAdd.route + "?id=" + Uri.encode(report.id))
+                    },
+                    onDelete = { reportId ->
+                        vm.delete(reportId)
+                        navController.popBackStack(RemindoDestination.Weather.route, false)
+                    }
+                )
+            }
         }
 
         composable(RemindoDestination.Automation.route) {
