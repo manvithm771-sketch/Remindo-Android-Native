@@ -53,6 +53,9 @@ android {
     compileSdk = 35
 
     defaultConfig {
+        val weatherApiKey = providers.environmentVariable("WEATHER_API_KEY").orElse("").get()
+        val escapedWeatherApiKey = weatherApiKey.replace("\\", "\\\\").replace("\"", "\\\"")
+        buildConfigField("String", "WEATHER_API_KEY", "\"$escapedWeatherApiKey\"")
         applicationId = "com.remindo.app"
         minSdk = 26
         targetSdk = 35
