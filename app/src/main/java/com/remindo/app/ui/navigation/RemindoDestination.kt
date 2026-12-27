@@ -18,6 +18,7 @@ sealed class RemindoDestination(
     data object AutomationEditor : RemindoDestination("automation/editor", "Automation Editor", "", "")
     data object Weather : RemindoDestination("weather", "Weather", "", "")
     data object WeatherAdd : RemindoDestination("automation/weather/add", "Add Weather Report", "", "")
+    data object WeatherDetails : RemindoDestination("weather/details", "Weather Report Details", "", "")
     data object Tablets : RemindoDestination("tablets", "Tablets", "", "")
     data object TabletsAdd : RemindoDestination("automation/tablets/add", "Add Tablet Reminder", "", "")
     data object AutoReminder : RemindoDestination("auto-reminder", "Auto", "", "")
@@ -52,7 +53,7 @@ sealed class RemindoDestination(
         val all: List<RemindoDestination>
             get() = listOf(
                 Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
-                Automation, AutomationEditor, Weather, WeatherAdd, Tablets, TabletsAdd,
+                Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd,
                 AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, BillReminderAdd, EmiReminders, EmiReminderAdd, Hydration, HydrationAdd, FamilyCare,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
                 Profile, AccountSetup, SettingsFaq, SettingsVoice,
