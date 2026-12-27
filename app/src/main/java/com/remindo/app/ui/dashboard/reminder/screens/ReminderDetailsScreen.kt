@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.SwipeActionButton
+import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.reminder.model.ReminderItem
 import java.text.SimpleDateFormat
@@ -89,27 +90,14 @@ internal fun ReminderDetailsScreen(
             }
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color(0xFFEBD2AE), RoundedCornerShape(16.dp))
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                text = item.title,
-                color = DetailPaperInk,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                fontFamily = RemindoFonts.Sniglet
-            )
-            Text(
-                text = timeLabel,
-                color = DetailPaperInk,
-                style = MaterialTheme.typography.titleMedium,
-                fontFamily = RemindoFonts.Sniglet
-            )
-        }
+        BrushStrokeRow(
+            index = index,
+            title = item.title,
+            subtitle = timeLabel,
+            showSerialNumber = true,
+            modifier = Modifier.fillMaxWidth(),
+            titleFontFamily = RemindoFonts.Sniglet
+        )
 
         Card(
             modifier = Modifier.fillMaxWidth(),
