@@ -29,8 +29,6 @@ import com.remindo.app.platform.speech.mithi.MithiEdgeOnnxRuntime
 import com.remindo.app.platform.speech.mithi.MithiEdgeSpeechEngine
 import com.remindo.app.platform.speech.mithi.MithiEdgePreviewPlayer
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 private val VoiceWhite = Color.White
 private val VoiceMuted = Color(0xFFD5D5D8)
@@ -53,8 +51,6 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     }
     var installed by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(true) }
-    var downloading by remember { mutableStateOf(false) }
-    var progress by remember { mutableFloatStateOf(0f) }
     var status by remember { mutableStateOf("Checking voice pack…") }
     var voice by remember { mutableStateOf(preferences.voiceId) }
     var language by remember { mutableStateOf(preferences.languageCode) }
@@ -81,9 +77,15 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     }
 
     LaunchedEffect(downloader) {
-        installed = withContext(Dispatchers.IO) { downloader.isInstalled() }
-        checking = false
-        status = if (installed) "Verified and ready" else "Download the voice pack to use offline speech"
+        try {
+            installed = downloader.installBundledAssets()
+            status = "Included in app, verified and ready for offline use."
+        } catch (error: Exception) {
+            installed = false
+            status = "Voice pack setup failed: " + (error.localizedMessage ?: "Please reinstall the app.")
+        } finally {
+            checking = false
+        }
     }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
@@ -158,7 +160,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                         preferences.voiceId = item.id
                     },
                     previewingVoice = previewingVoice,
-                    previewEnabled = installed && !downloading && !checking,
+                    previewEnabled = installed && !checking,
                     onPreview = previewVoice
                 )
                 VoiceGenderColumn(
@@ -184,48 +186,17 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             ) {
                 Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
                 Text(
-                    "About 37.6 MB · 10 voices · 11 languages · offline after download",
+                    "Included in app · 10 voices · 11 languages · fully offline",
                     color = VoiceMuted,
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 13.sp
                 )
                 Spacer(Modifier.height(10.dp))
-                if (downloading) LinearProgressIndicator(
-                    progress = { progress },
+                if (checking) LinearProgressIndicator(
                     modifier = Modifier.fillMaxWidth(),
                     color = Color(0xFFB9E8C5)
                 )
                 Text(status, color = Color(0xFFD4F0DB), fontFamily = RemindoFonts.Sniglet, fontSize = 13.sp)
-                Spacer(Modifier.height(9.dp))
-                Button(
-                    onClick = {
-                        scope.launch {
-                            downloading = true
-                            status = "Downloading and verifying model files…"
-                            try {
-                                downloader.download { done, total -> progress = done.toFloat() / total.toFloat() }
-                                installed = true
-                                status = "Installed and verified. Ready for offline use."
-                            } catch (error: Exception) {
-                                status = "Download failed: " + (error.localizedMessage ?: "Please retry")
-                            } finally {
-                                downloading = false
-                            }
-                        }
-                    },
-                    enabled = !checking && !downloading && !installed,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFB9E8C5),
-                        contentColor = Color(0xFF173B25)
-                    )
-                ) {
-                    Text(
-                        if (checking) "Checking voice pack…" else if (installed) "Voice pack installed"
-                        else if (downloading) "Downloading…" else "Download voice pack",
-                        fontFamily = RemindoFonts.Sniglet
-                    )
-                }
             }
             Spacer(Modifier.height(10.dp))
             Text(
