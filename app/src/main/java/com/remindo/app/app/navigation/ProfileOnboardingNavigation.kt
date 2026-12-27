@@ -264,7 +264,9 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
 
         // Settings pages use their real native screens, not migration placeholders.
         composable(RemindoDestination.SettingsVoice.route) {
-            com.remindo.app.features.profile.presentation.MithiVoiceSettingsScreen()
+            com.remindo.app.features.profile.presentation.MithiVoiceSettingsScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
 
         composable(RemindoDestination.SettingsFaq.route) {
