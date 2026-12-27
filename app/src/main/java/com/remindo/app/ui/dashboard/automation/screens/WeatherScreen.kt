@@ -79,7 +79,7 @@ fun WeatherScreen(
             .fillMaxSize()
             .background(Color(0xFFFADFB6))
             .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, top = 15.dp, end = 20.dp, bottom = 20.dp),
+            .padding(start = 20.dp, top = 9.dp, end = 20.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         androidx.compose.foundation.layout.Box(
@@ -130,12 +130,6 @@ fun WeatherScreen(
                 cityDialogOpen = true
             }) { Text("Change city") }
         }
-        Text(
-            "Set your city and weather reminder preferences.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
         Button(
             onClick = onAddWeatherReport,
             modifier = Modifier.fillMaxWidth().height(54.dp),
