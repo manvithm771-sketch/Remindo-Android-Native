@@ -223,7 +223,9 @@ private fun EmiCategoryCard(onClick: () -> Unit) {
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Row(
-            Modifier.fillMaxWidth().height(112.dp).padding(horizontal = 18.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().height(112.dp)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
