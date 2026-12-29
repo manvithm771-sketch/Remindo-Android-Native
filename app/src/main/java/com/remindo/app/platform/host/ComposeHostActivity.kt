@@ -21,10 +21,6 @@ import com.remindo.app.platform.permission.NativeOnboardingPermissionHost
  * This is the release and debug launcher. The legacy MainActivity remains
  * temporarily compiled for bridge-retirement work, but it is no longer an
  * exported launcher and is not used for visible app navigation.
- *
- * Window ownership is split deliberately: this Activity configures only the
- * navigation bar; the active Compose destination owns status-bar colour and
- * status-icon contrast through ApplyNativeSystemBarStyle.
  */
 open class ComposeHostActivity :
     ComponentActivity(),
@@ -52,6 +48,8 @@ open class ComposeHostActivity :
     override fun openOverlaySettings() = onboardingPermissionController.openOverlaySettings()
 
     override fun openUsageAccessSettings() = onboardingPermissionController.openUsageAccessSettings()
+
+    override fun openAccessibilitySettings() = onboardingPermissionController.openAccessibilitySettings()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
