@@ -51,7 +51,11 @@ class AutomationAlarmReceiver : BroadcastReceiver() {
                 "hydration" -> "Water"
                 else -> item.title.trim().ifBlank { "Reminder" }
             }
-            ReminderNotification.show(context, item.title, spoken, "automation:${item.id}")
+            if (item.category.equals("hydration", ignoreCase = true)) {
+                ReminderNotification.showHydration(context, item.title, spoken, "automation:${item.id}")
+            } else {
+                ReminderNotification.show(context, item.title, spoken, "automation:${item.id}")
+            }
             check(ReminderTelecomGateway.requestIncomingCall(
                 context = context,
                 title = item.title,
