@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.AppOpsManager
 import android.app.AlarmManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -13,6 +14,7 @@ import android.provider.Settings
 import android.telecom.TelecomManager
 import androidx.core.content.ContextCompat
 import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
+import com.remindo.app.platform.accessibility.RemindoAccessibilityService
 import com.remindo.app.platform.telecom.account.TelecomAccountCoordinator
 import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
 
@@ -47,10 +49,9 @@ internal class NativeOnboardingPermissionController(
             activity.getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
         // Remindo registers a managed call-provider account. The enabled-account
         // list is protected by READ_PHONE_STATE and reflects the user's setting.
-        // isIncomingCallPermitted() is not an account-enabled check and can throw
-        // MANAGE_OWN_CALLS SecurityException on devices that enforce that permission.
         val overlayEnabled = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(activity)
         val usageAccessEnabled = hasUsageAccess()
+        val accessibilityEnabled = isAccessibilityServiceEnabled()
         val callingAccountEnabled = phoneStateGranted && runCatching {
             telecom?.callCapablePhoneAccounts?.contains(accountHandle) == true
         }.getOrDefault(false)
@@ -61,7 +62,8 @@ internal class NativeOnboardingPermissionController(
             phoneState = phoneStateGranted,
             callingAccount = callingAccountEnabled,
             overlay = overlayEnabled,
-            usageAccess = usageAccessEnabled
+            usageAccess = usageAccessEnabled,
+            accessibilityService = accessibilityEnabled
         )
     }
 
@@ -110,6 +112,23 @@ internal class NativeOnboardingPermissionController(
         if (!hasUsageAccess()) {
             activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
         }
+    }
+
+    /** Opens Android Accessibility settings; the user must enable Remindo manually. */
+    fun openAccessibilitySettings() {
+        if (!isAccessibilityServiceEnabled()) {
+            activity.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+    }
+
+    private fun isAccessibilityServiceEnabled(): Boolean {
+        val expected = ComponentName(activity, RemindoAccessibilityService::class.java)
+            .flattenToString()
+        val enabledServices = Settings.Secure.getString(
+            activity.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        return enabledServices.split(':').any { it.equals(expected, ignoreCase = true) }
     }
 
     private fun hasUsageAccess(): Boolean {
