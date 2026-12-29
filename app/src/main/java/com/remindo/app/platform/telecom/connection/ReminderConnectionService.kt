@@ -1,7 +1,5 @@
 package com.remindo.app.platform.telecom.connection
 
-import android.os.Handler
-import android.os.Looper
 import android.telecom.Connection
 import android.telecom.ConnectionRequest
 import android.telecom.ConnectionService
@@ -42,7 +40,6 @@ class ReminderConnectionService : ConnectionService() {
         Log.i(TAG, "Local reminder alert created; titleLength=${title.length}")
 
         return object : Connection() {
-            private val mainHandler = Handler(Looper.getMainLooper())
             private var connectionEnded = false
             private var answeredAtMs = 0L
             private var completionHandled = false
@@ -74,7 +71,6 @@ class ReminderConnectionService : ConnectionService() {
 
             private fun releaseConnection() {
                 connectionEnded = true
-                mainHandler.removeCallbacksAndMessages(null)
             }
 
             override fun onReject() {
@@ -88,7 +84,6 @@ class ReminderConnectionService : ConnectionService() {
                 if (answeredAtMs > 0L) markReminderOccurrenceCompleted()
                 releaseConnection()
                 setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
-                schedulePostCallPromotion()
                 destroy()
             }
 
