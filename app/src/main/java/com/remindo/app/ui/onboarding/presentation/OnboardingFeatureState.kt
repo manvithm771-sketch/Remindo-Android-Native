@@ -13,7 +13,8 @@ enum class OnboardingPermissionAction {
     OpenExactAlarmSettings,
     OpenCallingAccountSettings,
     OpenOverlaySettings,
-    OpenUsageAccessSettings
+    OpenUsageAccessSettings,
+    OpenAccessibilitySettings
 }
 
 sealed interface OnboardingFeatureEvent {
