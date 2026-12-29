@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remindo_accessibility_service_description">Remindo uses accessibility events and visible interface changes in supported apps to identify short-video feed transitions for Doom Scroll Protection. This data is processed on this device.</string>
+</resources>
