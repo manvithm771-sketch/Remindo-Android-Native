@@ -9,6 +9,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.GenericShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
@@ -47,6 +57,44 @@ fun HydrationScreen(
             painter = painterResource(R.drawable.hydration_screen),
             contentDescription = "Hydration screen with a water bottle and water splash",
             modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillBounds
+        )
+
+        // Re-draw only the lower water artwork through a clipped layer. The
+        // original image remains underneath, so no artwork, text, or controls
+        // are changed; the tiny translation creates a continuous water drift.
+        val waterMotion = rememberInfiniteTransition(label = "hydration-water-motion")
+        val waterOffsetX by waterMotion.animateFloat(
+            initialValue = -1.5f,
+            targetValue = 1.5f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 12000, easing = androidx.compose.animation.core.LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "hydration-water-x"
+        )
+        val waterOffsetY by waterMotion.animateFloat(
+            initialValue = 0f,
+            targetValue = 1.2f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 9000, easing = androidx.compose.animation.core.LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "hydration-water-y"
+        )
+        Image(
+            painter = painterResource(R.drawable.hydration_screen),
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    translationX = waterOffsetX * density
+                    translationY = waterOffsetY * density
+                    clip = true
+                    shape = GenericShape { size, _ ->
+                        addRect(Rect(0f, size.height * 0.68f, size.width, size.height))
+                    }
+                },
             contentScale = ContentScale.FillBounds
         )
 
