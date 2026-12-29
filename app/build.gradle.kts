@@ -165,18 +165,12 @@ android {
 
     buildTypes {
         getByName("debug") {
-            buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"/21775744923/example/interstitial\"")
-            buildConfigField("String", "ADMOB_NATIVE_UNIT_ID", "\"/21775744923/example/native\"")
             if (remindoDebugSigningConfigured) {
                 signingConfig = signingConfigs.getByName("remindoDebug")
             }
         }
 
         getByName("release") {
-            buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-1810025369075094~5094011471\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"ca-app-pub-1810025369075094/6396494019\"")
-            buildConfigField("String", "ADMOB_NATIVE_UNIT_ID", "\"ca-app-pub-1810025369075094/5345981275\"")
             if (releaseSigningConfigured) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -191,7 +185,6 @@ kotlin {
 }
 
 dependencies {
-    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")
     implementation("androidx.core:core-ktx:1.15.0")
 
     // ONNX Runtime powers the Mithi v1 Edge inference graphs.
