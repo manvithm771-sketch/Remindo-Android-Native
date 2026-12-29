@@ -9,8 +9,14 @@ class MithiVoicePreferences(context: Context) {
         get() = store.getString("voice_id", "charvi") ?: "charvi"
         set(value) { require(voices.any { it.id == value }); store.edit().putString("voice_id", value).apply() }
     var languageCode: String
-        get() = store.getString("language_code", "en") ?: "en"
-        set(value) { require(languages.any { it.code == value }); store.edit().putString("language_code", value).apply() }
+        get() {
+            val saved = store.getString("language_code", "en") ?: "en"
+            return saved.takeIf { code -> languages.any { it.code == code } } ?: "en"
+        }
+        set(value) {
+            require(languages.any { it.code == value })
+            store.edit().putString("language_code", value).apply()
+        }
 
     data class Voice(val id: String, val name: String, val gender: String)
     data class Language(val code: String, val name: String)
@@ -23,10 +29,12 @@ class MithiVoicePreferences(context: Context) {
             Voice("malini","Malini","Female"), Voice("jahnavi","Jahnavi","Female")
         )
         val languages = listOf(
-            Language("hi","Hindi"), Language("en","English"), Language("bn","Bengali"),
-            Language("gu","Gujarati"), Language("kn","Kannada"), Language("ml","Malayalam"),
-            Language("mr","Marathi"), Language("or","Odia"), Language("pa","Punjabi"),
-            Language("ta","Tamil"), Language("te","Telugu")
+            Language("en", "English"),
+            Language("hi", "Hindi"),
+            Language("kn", "Kannada"),
+            Language("ta", "Tamil"),
+            Language("te", "Telugu"),
+            Language("bn", "Bengali")
         )
     }
 }
