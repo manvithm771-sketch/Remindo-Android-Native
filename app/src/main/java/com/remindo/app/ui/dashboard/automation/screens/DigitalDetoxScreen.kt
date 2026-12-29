@@ -46,7 +46,8 @@ private val DetoxMuted = Color(0xFF62564C)
 @Composable
 internal fun DigitalDetoxScreen(
     onBack: () -> Unit,
-    onOpenAppOpening: () -> Unit
+    onOpenAppOpening: () -> Unit,
+    onOpenDoomScrolling: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -87,7 +88,8 @@ internal fun DigitalDetoxScreen(
         DetoxSectionCard(
             icon = "⏳",
             title = "Doom Scrolling",
-            description = "Set a continuous-use time limit and get an awareness call when that time is reached."
+            description = "Track short-video scrolling and get an awareness call.",
+            onClick = onOpenDoomScrolling
         )
         Spacer(Modifier.height(12.dp))
     }
