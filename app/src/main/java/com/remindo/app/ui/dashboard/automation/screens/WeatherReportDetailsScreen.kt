@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.BrushStrokeRow
+import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.SimpleDateFormat
