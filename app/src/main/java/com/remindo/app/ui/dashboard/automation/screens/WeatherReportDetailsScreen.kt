@@ -28,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remindo.app.common.designsystem.components.BrushStrokeRow
-import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.text.SimpleDateFormat
@@ -41,15 +40,13 @@ private val WeatherDetailPaperInk = Color(0xFF382315)
 private val WeatherDetailMuted = Color(0xFFB7DDBB)
 private val WeatherDetailCard = Color(0xFF183D29)
 private val WeatherDetailBorder = Color(0xFFB8B19A)
-private val WeatherDetailDanger = Color(0xFFDC2626)
 
 @Composable
 fun WeatherReportDetailsScreen(
     item: AutomationItem,
     index: Int,
     onBack: () -> Unit,
-    onEdit: (AutomationItem) -> Unit,
-    onDelete: (String) -> Unit
+    onEdit: (AutomationItem) -> Unit
 ) {
     val scheduledAt = remember(item.id, item.startAt, item.hour, item.minute) {
         item.startAt ?: System.currentTimeMillis()
@@ -168,16 +165,6 @@ fun WeatherReportDetailsScreen(
             onComplete = { onEdit(item) }
         )
 
-        SwipeActionButton(
-            label = "Delete Weather Report",
-            activeLabel = "Deleting...",
-            doneLabel = "Deleted",
-            trackColor = WeatherDetailDanger,
-            knobContentColor = WeatherDetailDanger,
-            delayMillis = 2_000L,
-            labelFontFamily = RemindoFonts.Sniglet,
-            onComplete = { onDelete(item.id) }
-        )
     }
 }
 
