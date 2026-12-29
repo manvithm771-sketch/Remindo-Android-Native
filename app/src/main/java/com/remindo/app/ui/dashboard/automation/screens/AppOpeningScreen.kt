@@ -137,7 +137,7 @@ internal fun AppOpeningScreen(onBack: () -> Unit) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = AppInk)
             }
             Text(
-                "App Opening Reminder",
+                "App Opening",
                 modifier = Modifier.weight(1f).padding(end = 44.dp),
                 color = AppInk,
                 fontFamily = RemindoFonts.Fredoka,
@@ -153,6 +153,13 @@ internal fun AppOpeningScreen(onBack: () -> Unit) {
             fontSize = 15.sp
         )
 
+        Text(
+            "Installed apps",
+            color = AppInk,
+            fontFamily = RemindoFonts.Fredoka,
+            fontSize = 18.sp
+        )
+
         if (!usageGranted) {
             Card(
                 colors = CardDefaults.cardColors(containerColor = AppCard),
@@ -166,8 +173,6 @@ internal fun AppOpeningScreen(onBack: () -> Unit) {
                     Text("Android requires this special access so Remindo can detect when a selected app comes to the foreground. Tap here to open system settings.", fontFamily = RemindoFonts.ComicNeue, color = AppInk, fontSize = 13.sp)
                 }
             }
-        } else {
-            Text("Select apps", color = AppInk, fontFamily = RemindoFonts.Fredoka, fontSize = 18.sp)
         }
 
         if (apps.isEmpty()) {
