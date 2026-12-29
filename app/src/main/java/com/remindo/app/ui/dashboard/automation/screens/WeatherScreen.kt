@@ -168,18 +168,7 @@ fun WeatherScreen(
                 )
             }
         }
-        Text(
-            text = "Weather data by WeatherAPI.com",
-            style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF263B32),
-            fontFamily = RemindoFonts.Sniglet
-        )
-        Text(
-            text = "Weather information is for general informational purposes only. Forecasts and conditions may not be accurate for your exact location or time. Do not use this information as the sole basis for personal safety, emergency, aviation, marine, or other safety-critical decisions.",
-            style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF263B32),
-            fontFamily = RemindoFonts.Sniglet
-        )
+
     }
 
     if (cityDialogOpen) {
