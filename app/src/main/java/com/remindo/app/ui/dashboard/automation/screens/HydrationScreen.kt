@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -113,10 +112,8 @@ fun HydrationScreen(
                 style = Stroke(width = 1.6.dp.toPx())
             )
             drawLine(
-                color = Color(0x248FFFFFF),
-                start = Offset(0f, size.height * 0.835f),
-                end = Offset(size.width, size.height * 0.835f),
-                strokeWidth = 1.dp.toPx()
+                color = Color(0x248FFFFF),
+                style = Stroke(width = 1.dp.toPx())
             )
         }
 
