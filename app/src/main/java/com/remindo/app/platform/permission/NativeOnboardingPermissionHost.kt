@@ -18,6 +18,7 @@ internal interface NativeOnboardingPermissionHost {
     fun openCallingAccountSettings()
     fun openOverlaySettings()
     fun openUsageAccessSettings()
+    fun openAccessibilitySettings()
 
     companion object {
         fun find(context: Context): NativeOnboardingPermissionHost? {
