@@ -2,7 +2,6 @@ package com.remindo.app.app
 
 import android.app.Application
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.ads.RemindoAds
 
 /**
  * Process-level application root.
@@ -18,6 +17,5 @@ class RemindoApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        RemindoAds.initialize(this)
     }
 }
