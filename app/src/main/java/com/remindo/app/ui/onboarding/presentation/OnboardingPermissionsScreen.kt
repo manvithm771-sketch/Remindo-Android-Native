@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,8 +34,6 @@ private val SetupPeach = Color(0xFFFADFB6)
 private val SetupInk = Color(0xFF171719)
 private val SetupMuted = Color(0xFF77736F)
 private val SetupSoft = Color(0xFFF8F5F0)
-private val SetupPill = Color(0xFFF3F0E9)
-private val SetupGold = Color(0xFF92743A)
 private val SetupGreen = Color(0xFF27804E)
 private val SetupTrack = Color(0xFFD9CCB9)
 
@@ -51,7 +48,7 @@ private val permissionSteps = listOf(
     PermissionStep(
         title = "Notifications",
         description = "",
-        explanation = "Required to Remindo Send you the notification.",
+        explanation = "Required for Remindo to send notifications.",
         button = "Allow notifications"
     ),
     PermissionStep(
@@ -83,6 +80,12 @@ private val permissionSteps = listOf(
         description = "",
         explanation = "Required for Digital Detox. It lets Remindo detect when you open selected apps and measure continuous foreground usage. App activity is processed on this device and is not uploaded to Firebase.",
         button = "Enable usage access"
+    ),
+    PermissionStep(
+        title = "Accessibility Access",
+        description = "",
+        explanation = "Required for Doom Scroll Protection. With your permission, Remindo observes accessibility events and visible interface changes in supported apps to detect transitions between Reels and Shorts. This access is used for the scrolling detector.",
+        button = "Enable accessibility access"
     )
 )
 
@@ -101,7 +104,8 @@ fun OnboardingPermissionsScreen(
         status?.phoneState == true,
         status?.callingAccount == true,
         status?.overlay == true,
-        status?.usageAccess == true
+        status?.usageAccess == true,
+        status?.accessibilityService == true
     )
     val completedCount = granted.count { it }
     val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) permissionSteps.size else it }
@@ -186,7 +190,6 @@ fun OnboardingPermissionsScreen(
                             fontSize = 14.sp,
                             lineHeight = 23.sp
                         )
-
                         Spacer(Modifier.height(17.dp))
                     }
 
@@ -222,6 +225,7 @@ fun OnboardingPermissionsScreen(
                                     3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
                                     4 -> viewModel.request(OnboardingPermissionAction.OpenOverlaySettings)
                                     5 -> viewModel.request(OnboardingPermissionAction.OpenUsageAccessSettings)
+                                    6 -> viewModel.request(OnboardingPermissionAction.OpenAccessibilitySettings)
                                 }
                             },
                         contentAlignment = Alignment.Center
