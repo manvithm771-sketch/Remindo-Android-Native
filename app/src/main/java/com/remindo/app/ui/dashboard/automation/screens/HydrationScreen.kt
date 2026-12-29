@@ -111,10 +111,6 @@ fun HydrationScreen(
                 color = Color(0x5587DDF2),
                 style = Stroke(width = 1.6.dp.toPx())
             )
-            drawLine(
-                color = Color(0x248FFFFF),
-                style = Stroke(width = 1.dp.toPx())
-            )
         }
 
         // The artwork already contains the back arrow. This transparent hit area
