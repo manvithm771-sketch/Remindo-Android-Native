@@ -10,11 +10,34 @@ internal object ReminderNotification {
     }
 
     fun show(context: Context, title: String, message: String, stableKey: String) {
-        NotificationChannelManager.createChannel(context)
-        val notification = NotificationCompat.Builder(
+        showOnChannel(
             context,
+            title,
+            message,
+            stableKey,
             NotificationConstants.REMINDER_CHANNEL_ID
         )
+    }
+
+    fun showHydration(context: Context, title: String, message: String, stableKey: String) {
+        NotificationChannelManager.createHydrationChannel(context)
+        showOnChannel(
+            context,
+            title,
+            message,
+            stableKey,
+            NotificationConstants.HYDRATION_CHANNEL_ID
+        )
+    }
+
+    private fun showOnChannel(
+        context: Context,
+        title: String,
+        message: String,
+        stableKey: String,
+        channelId: String
+    ) {
+        val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.remindo_app_icon)
             .setContentTitle(title.ifBlank { "Remindo reminder" })
             .setContentText(message)
