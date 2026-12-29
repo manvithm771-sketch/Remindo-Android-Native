@@ -94,7 +94,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             runtime.load()
             speechEngine.initialize()
             engineReady = true
-            status = "Offline voice engine ready · 10 voices · 11 languages."
+            status = "Offline voice engine ready · 10 voices · 6 languages."
             previewStatus = "Preparing the selected voice preview…"
         } catch (error: Exception) {
             installed = false
@@ -233,7 +233,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             ) {
                 Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
                 Text(
-                    "Included in app · 10 voices · 11 languages · fully offline",
+                    "Included in app · 10 voices · 6 languages · fully offline",
                     color = VoiceMuted,
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 13.sp
@@ -362,15 +362,10 @@ private fun VoiceGenderColumn(
 }
 
 private val previewSamples = mapOf(
-    "hi" to "नमस्ते, यह रेमिंडो की आवाज़ का नमूना है।",
     "en" to "Hello, this is a preview of the Remindo voice.",
-    "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা।",
-    "gu" to "નમસ્તે, આ રેમિન્ડોના અવાજનો નમૂનો છે.",
+    "hi" to "नमस्ते, यह रेमिंडो की आवाज़ का नमूना है।",
     "kn" to "ನಮಸ್ಕಾರ, ಇದು ರೆಮಿಂಡೋ ಧ್ವನಿಯ ಮಾದರಿಯಾಗಿದೆ.",
-    "ml" to "നമസ്കാരം, ഇത് റെമിൻഡോ ശബ്ദത്തിന്റെ ഒരു മാതൃകയാണ്.",
-    "mr" to "नमस्कार, हा रेमिंडोच्या आवाजाचा नमुना आहे.",
-    "or" to "ନମସ୍କାର, ଏହା ରେମିଣ୍ଡୋ ସ୍ୱରର ଏକ ନମୁନା।",
-    "pa" to "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਇਹ ਰੇਮਿੰਡੋ ਦੀ ਆਵਾਜ਼ ਦਾ ਨਮੂਨਾ ਹੈ।",
     "ta" to "வணக்கம், இது ரெமிண்டோ குரலின் மாதிரி.",
-    "te" to "నమస్కారం, ఇది రెమిండో స్వర నమూనా."
+    "te" to "నమస్కారం, ఇది రెమిండో స్వర నమూనా.",
+    "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা."
 )
