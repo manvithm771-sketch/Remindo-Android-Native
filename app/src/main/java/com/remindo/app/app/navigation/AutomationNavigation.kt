@@ -105,10 +105,7 @@ fun NavGraphBuilder.registerAutomationDestinations(
                     onEdit = { report ->
                         navController.navigate(RemindoDestination.WeatherAdd.route + "?id=" + Uri.encode(report.id))
                     },
-                    onDelete = { reportId ->
-                        vm.delete(reportId)
-                        navController.popBackStack(RemindoDestination.Weather.route, false)
-                    }
+
                 )
             }
         }
