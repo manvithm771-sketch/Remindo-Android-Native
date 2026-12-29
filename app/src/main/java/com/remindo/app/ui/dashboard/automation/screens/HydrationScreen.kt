@@ -1,29 +1,29 @@
 package com.remindo.app.features.automation.presentation.hydration
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -38,6 +38,8 @@ import com.remindo.app.features.automation.presentation.AutomationViewModel
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.sin
 
 @Composable
 fun HydrationScreen(
@@ -60,43 +62,63 @@ fun HydrationScreen(
             contentScale = ContentScale.FillBounds
         )
 
-        // Re-draw only the lower water artwork through a clipped layer. The
-        // original image remains underneath, so no artwork, text, or controls
-        // are changed; the tiny translation creates a continuous water drift.
-        val waterMotion = rememberInfiniteTransition(label = "hydration-water-motion")
-        val waterOffsetX by waterMotion.animateFloat(
-            initialValue = -1.5f,
-            targetValue = 1.5f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 12000, easing = androidx.compose.animation.core.LinearEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "hydration-water-x"
-        )
-        val waterOffsetY by waterMotion.animateFloat(
+        // Animate only the water surface inside the bottom water area. The
+        // supplied artwork remains untouched underneath this translucent overlay.
+        val waterMotion = rememberInfiniteTransition(label = "hydration-water-wave")
+        val wavePhase by waterMotion.animateFloat(
             initialValue = 0f,
-            targetValue = 1.2f,
+            targetValue = (2f * PI).toFloat(),
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 9000, easing = androidx.compose.animation.core.LinearEasing),
-                repeatMode = RepeatMode.Reverse
+                animation = tween(durationMillis = 6500, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
             ),
-            label = "hydration-water-y"
+            label = "hydration-water-wave-phase"
         )
-        Image(
-            painter = painterResource(R.drawable.hydration_screen),
-            contentDescription = null,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    translationX = waterOffsetX * density
-                    translationY = waterOffsetY * density
-                    clip = true
-                    shape = GenericShape { size, _ ->
-                        addRect(Rect(0f, size.height * 0.68f, size.width, size.height))
-                    }
-                },
-            contentScale = ContentScale.FillBounds
-        )
+
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val amplitude = 11.dp.toPx()
+            val wavelength = size.width * 0.82f
+            val startY = size.height * 0.755f
+
+            fun makeWave(baseY: Float, waveAmplitude: Float, phase: Float): Path {
+                val path = Path()
+                var x = 0f
+                path.moveTo(
+                    0f,
+                    baseY + sin(phase.toDouble()).toFloat() * waveAmplitude
+                )
+                while (x <= size.width) {
+                    val angle = (x / wavelength) * (2f * PI.toFloat()) + phase
+                    val y = baseY + sin(angle.toDouble()).toFloat() * waveAmplitude
+                    path.lineTo(x, y)
+                    x += 3.dp.toPx()
+                }
+                return path
+            }
+
+            // A soft moving highlight and a second slower-looking ripple make
+            // the motion readable without repainting the bottle or upper splash.
+            drawPath(
+                path = makeWave(startY, amplitude, wavePhase),
+                color = Color(0xB8E9FFFF),
+                style = Stroke(width = 2.2.dp.toPx())
+            )
+            drawPath(
+                path = makeWave(
+                    startY + 25.dp.toPx(),
+                    amplitude * 0.52f,
+                    -wavePhase * 0.72f + 1.1f
+                ),
+                color = Color(0x5587DDF2),
+                style = Stroke(width = 1.6.dp.toPx())
+            )
+            drawLine(
+                color = Color(0x248FFFFFF),
+                start = Offset(0f, size.height * 0.835f),
+                end = Offset(size.width, size.height * 0.835f),
+                strokeWidth = 1.dp.toPx()
+            )
+        }
 
         // The artwork already contains the back arrow. This transparent hit area
         // connects that pictured control to the existing navigation callback.
