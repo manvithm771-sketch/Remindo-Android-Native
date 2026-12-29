@@ -77,17 +77,10 @@ class ReminderConnectionService : ConnectionService() {
                 mainHandler.removeCallbacksAndMessages(null)
             }
 
-            private fun schedulePostCallPromotion() {
-                mainHandler.postDelayed({
-                    PostCallPromotionOverlay.show(applicationContext)
-                }, 650L)
-            }
-
             override fun onReject() {
                 markReminderOccurrenceCompleted()
                 releaseConnection()
                 setDisconnected(DisconnectCause(DisconnectCause.REJECTED))
-                schedulePostCallPromotion()
                 destroy()
             }
 
