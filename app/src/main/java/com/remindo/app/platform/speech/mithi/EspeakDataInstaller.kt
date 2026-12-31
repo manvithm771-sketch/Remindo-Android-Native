@@ -3,7 +3,7 @@ package com.remindo.app.platform.speech.mithi
 import android.content.Context
 import java.io.File
 
-/** Installs the six-language eSpeak-NG phoneme data into app-private storage. */
+/** Installs the six Mithi phonemizer languages plus the independent French eSpeak voice data. */
 internal class EspeakDataInstaller(context: Context) {
     private val app = context.applicationContext
     private val destination = File(app.filesDir, "espeak-ng-data")
@@ -14,7 +14,8 @@ internal class EspeakDataInstaller(context: Context) {
             "phondata", "phonindex", "phontab", "intonations",
             "en_dict", "hi_dict", "kn_dict", "ta_dict", "te_dict", "bn_dict",
             "lang/gmw/en", "lang/inc/hi", "lang/inc/bn",
-            "lang/dra/kn", "lang/dra/ta", "lang/dra/te"
+            "lang/dra/kn", "lang/dra/ta", "lang/dra/te",
+            "lang/roa/fr", "dictsource/fr_list", "dictsource/fr_rules"
         )
         val currentInstallIsValid =
             marker.isFile &&
@@ -23,9 +24,6 @@ internal class EspeakDataInstaller(context: Context) {
                     File(destination, relative).let { it.isFile && it.length() > 0L }
                 }
 
-        // The previous installer marker did not include a data revision. Reinstall
-        // once so devices that already copied the removed language assets receive
-        // the cleaned six-language bundle from the updated APK.
         if (currentInstallIsValid) return
 
         destination.deleteRecursively()
@@ -38,7 +36,7 @@ internal class EspeakDataInstaller(context: Context) {
             File(destination, relative).let { it.isFile && it.length() > 0L }
         }
         check(missing.isEmpty()) {
-            "The six-language eSpeak-NG bundle is incomplete: " + missing.joinToString()
+            "The eSpeak-NG language bundle is incomplete: " + missing.joinToString()
         }
         marker.writeText(DATA_VERSION)
     }
@@ -59,6 +57,6 @@ internal class EspeakDataInstaller(context: Context) {
     }
 
     private companion object {
-        const val DATA_VERSION = "Remindo eSpeak-NG six-language data v2"
+        const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French G2P v3"
     }
 }
