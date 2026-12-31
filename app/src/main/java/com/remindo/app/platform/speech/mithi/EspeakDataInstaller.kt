@@ -17,7 +17,8 @@ internal class EspeakDataInstaller(context: Context) {
             "lang/gmw/en", "lang/inc/hi", "lang/inc/bn",
             "lang/dra/kn", "lang/dra/ta", "lang/dra/te",
             "lang/roa/fr", "dictsource/fr_list", "dictsource/fr_rules",
-            "lang/roa/es", "dictsource/es_list", "dictsource/es_rules"
+            "lang/roa/es", "dictsource/es_list", "dictsource/es_rules",
+            "lang/gmw/de", "dictsource/de_list", "dictsource/de_rules"
         )
         val currentInstallIsValid =
             marker.isFile &&
@@ -61,6 +62,6 @@ internal class EspeakDataInstaller(context: Context) {
 
     private companion object {
         val INSTALL_LOCK = Any()
-        const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French and Spanish G2P v4"
+        const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French, Spanish and German G2P v5"
     }
 }
