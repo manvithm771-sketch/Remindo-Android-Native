@@ -8,7 +8,8 @@ internal class EspeakDataInstaller(context: Context) {
     private val app = context.applicationContext
     private val destination = File(app.filesDir, "espeak-ng-data")
 
-    fun install() = synchronized(INSTALL_LOCK) {
+    fun install() {
+        synchronized(INSTALL_LOCK) {
         val marker = File(destination, ".remindo-complete")
         val requiredFiles = listOf(
             "phondata", "phonindex", "phontab", "intonations",
@@ -24,7 +25,7 @@ internal class EspeakDataInstaller(context: Context) {
                     File(destination, relative).let { it.isFile && it.length() > 0L }
                 }
 
-        if (currentInstallIsValid) return
+        if (currentInstallIsValid) return@synchronized
 
         destination.deleteRecursively()
         check(destination.mkdirs() || destination.isDirectory) {
@@ -39,6 +40,7 @@ internal class EspeakDataInstaller(context: Context) {
             "The eSpeak-NG language bundle is incomplete: " + missing.joinToString()
         }
         marker.writeText(DATA_VERSION)
+        }
     }
 
     private fun copyAssetTree(assetPath: String, target: File) {
