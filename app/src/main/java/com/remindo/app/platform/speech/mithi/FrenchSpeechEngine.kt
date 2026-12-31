@@ -2,6 +2,7 @@ package com.remindo.app.platform.speech.mithi
 
 import android.content.Context
 import java.io.File
+import java.text.Normalizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -42,13 +43,79 @@ class FrenchSpeechEngine(context: Context) {
         initialized = true
     }
 
+    /** Returns eSpeak-NG's French IPA output for pronunciation diagnostics. */
+    fun phonemize(text: String): String {
+        check(initialized) { "French speech engine is not initialized." }
+        require(text.isNotBlank()) { "French text is empty." }
+        val normalized = Normalizer.normalize(text, Normalizer.Form.NFC)
+        val phonemes = espeak.textToPhonemesSafe(normalized, "fr", tie = true)
+        check(phonemes.isNotBlank()) { "French phonemization failed." }
+        return phonemes
+    }
+
+    /**
+     * Synthesize arbitrarily long French passages in safe UTF-8 chunks. The
+     * native JNI bridge intentionally limits each request, so split on sentence
+     * and word boundaries rather than truncating or splitting accented letters.
+     */
     suspend fun synthesize(text: String, rate: Int = 175): Audio = withContext(Dispatchers.IO) {
         check(initialized) { "French speech engine is not initialized." }
         require(text.isNotBlank()) { "French text is empty." }
-        require(text.length <= 4000) { "French text is too long for one synthesis request." }
-        val pcm = espeak.readAloud(text, "fr", rate)
-            ?: error("French eSpeak-NG synthesis failed. Check the installed French language data.")
-        check(pcm.isNotEmpty()) { "French speech engine returned empty audio." }
-        Audio(pcm, outputSampleRate)
+        val normalized = Normalizer.normalize(text, Normalizer.Form.NFC).trim()
+        val chunks = splitForNative(normalized)
+        val parts = chunks.map { chunk ->
+            espeak.readAloud(chunk, "fr", rate)
+                ?: error("French eSpeak-NG synthesis failed for a text segment.")
+        }
+        check(parts.isNotEmpty() && parts.all { it.isNotEmpty() }) {
+            "French speech engine returned empty audio."
+        }
+        val pause = (outputSampleRate * 0.14f).toInt()
+        val total = parts.sumOf { it.size } + pause * (parts.size - 1)
+        val output = ShortArray(total)
+        var offset = 0
+        parts.forEachIndexed { index, samples ->
+            samples.copyInto(output, offset)
+            offset += samples.size
+            if (index != parts.lastIndex) offset += pause
+        }
+        Audio(output, outputSampleRate)
+    }
+
+    private fun splitForNative(text: String, maxUtf8Bytes: Int = 3400): List<String> {
+        val sentences = text.split(Regex("(?<=[.!?;:])\\s+")).filter { it.isNotBlank() }
+        val chunks = ArrayList<String>()
+        var current = StringBuilder()
+
+        fun flush() {
+            if (current.isNotEmpty()) {
+                chunks += current.toString().trim()
+                current = StringBuilder()
+            }
+        }
+
+        for (sentence in sentences) {
+            val candidate = if (current.isEmpty()) sentence else current.toString() + " " + sentence
+            if (candidate.toByteArray(Charsets.UTF_8).size <= maxUtf8Bytes) {
+                if (current.isNotEmpty()) current.append(' ')
+                current.append(sentence)
+                continue
+            }
+
+            flush()
+            val words = sentence.split(Regex("\\s+")).filter { it.isNotBlank() }
+            for (word in words) {
+                val next = if (current.isEmpty()) word else current.toString() + " " + word
+                require(word.toByteArray(Charsets.UTF_8).size <= maxUtf8Bytes) {
+                    "A French token is too large for native synthesis."
+                }
+                if (next.toByteArray(Charsets.UTF_8).size > maxUtf8Bytes) flush()
+                if (current.isNotEmpty()) current.append(' ')
+                current.append(word)
+            }
+            flush()
+        }
+        flush()
+        return chunks
     }
 }
