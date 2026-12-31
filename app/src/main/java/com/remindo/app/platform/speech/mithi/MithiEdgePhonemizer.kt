@@ -29,7 +29,7 @@ internal class MithiEdgePhonemizer(context: Context) {
     fun phonemize(text: String, language: String): String {
         check(ready) { "Mithi phonemizer is not initialized." }
         val lang = language.lowercase(Locale.ROOT)
-        require(MithiVoicePreferences.languages.any { it.code == lang }) { "Unsupported Mithi language: $lang" }
+        require(MithiVoicePreferences.modelLanguages.any { it.code == lang }) { "Unsupported Mithi language: $lang" }
         val normalized = Normalizer.normalize(text, Normalizer.Form.NFC)
             .replace('।', '.').replace('॥', '.')
         val tokenPattern = Regex("[A-Za-z]+(?:['’][A-Za-z]+)*|[\\p{L}\\p{M}]+|[0-9]+|[^\\p{L}\\p{M}\\d\\s]+")
