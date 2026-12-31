@@ -34,7 +34,8 @@ class MithiVoicePreferences(context: Context) {
             Language("kn", "Kannada"),
             Language("ta", "Tamil"),
             Language("te", "Telugu"),
-            Language("bn", "Bengali")
+            Language("bn", "Bengali"),
+            Language("fr", "French")
         )
     }
 }
