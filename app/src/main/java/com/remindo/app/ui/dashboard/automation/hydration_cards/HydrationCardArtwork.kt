@@ -36,12 +36,18 @@ private data class HydrationPalette(
     val glass: Color
 )
 
+// Values sampled and tuned against the five approved reference backgrounds.
 private val hydrationPalettes = listOf(
-    HydrationPalette(Color(0xFFB4E51A), Color(0xFF6C9F05), Color(0xFF234A00), Color(0xFFD7F66B), Color(0xFFDFF0A5)),
-    HydrationPalette(Color(0xFF8B2CC0), Color(0xFF541078), Color(0xFF210038), Color(0xFFC98BEF), Color(0xFFE4D1F6)),
-    HydrationPalette(Color(0xFFFF7A08), Color(0xFFE43A08), Color(0xFF9E1600), Color(0xFFFFC06B), Color(0xFFFFD6A0)),
-    HydrationPalette(Color(0xFF27A653), Color(0xFF08733A), Color(0xFF00391B), Color(0xFF8DE6A8), Color(0xFFC8F2D5)),
-    HydrationPalette(Color(0xFFFF3448), Color(0xFFD40927), Color(0xFF8E0018), Color(0xFFFFA0A8), Color(0xFFFFD4D6))
+    // Lime: olive top, luminous yellow-green left/bottom, deep forest right.
+    HydrationPalette(Color(0xFF7BA90B), Color(0xFF416A02), Color(0xFF183A00), Color(0xFFB4D91A), Color(0xFFDDE9A8)),
+    // Violet: saturated purple light falling into almost-black plum.
+    HydrationPalette(Color(0xFF7C20A5), Color(0xFF3B075E), Color(0xFF19002F), Color(0xFF8C25B9), Color(0xFFE4D6F5)),
+    // Orange: hot tangerine illumination against a burnt vermilion field.
+    HydrationPalette(Color(0xFFF15A08), Color(0xFFD52B02), Color(0xFF951500), Color(0xFFFF8A13), Color(0xFFFFD5A0)),
+    // Emerald: vivid green left glow, dark bottle-green right and upper edge.
+    HydrationPalette(Color(0xFF168B43), Color(0xFF07552A), Color(0xFF003017), Color(0xFF31A957), Color(0xFFC8F0D2)),
+    // Crimson: luminous coral-red left and lower glow, deep crimson right.
+    HydrationPalette(Color(0xFFF0203A), Color(0xFFC90020), Color(0xFF850014), Color(0xFFFF4B58), Color(0xFFFFD4D6))
 )
 
 @Composable
@@ -60,10 +66,12 @@ fun HydrationCardArtwork(
             .aspectRatio(1439f / 1536f)
             .clip(RoundedCornerShape(25.dp))
             .background(
-                Brush.linearGradient(
-                    colors = listOf(palette.bright, palette.middle, palette.deep),
-                    start = Offset.Zero,
-                    end = Offset(1200f, 1450f)
+                Brush.horizontalGradient(
+                    colorStops = arrayOf(
+                        0.0f to palette.middle,
+                        0.48f to palette.middle,
+                        1.0f to palette.deep
+                    )
                 )
             )
     ) {
@@ -75,18 +83,52 @@ fun HydrationCardArtwork(
 
             // Radial studio lighting: the left side is illuminated while the
             // right side remains deep enough for the cream typography.
+            // Reference lighting is deliberately asymmetric: a soft coloured
+            // hotspot blooms behind the bottle, while the right text field stays
+            // darker and cleaner. A second low hotspot creates the glossy floor.
             drawRect(
                 brush = Brush.radialGradient(
-                    colors = listOf(palette.glow.copy(alpha = .72f), palette.glow.copy(alpha = .12f), Color.Transparent),
-                    center = pt(340f, 600f),
-                    radius = size.width * .78f
+                    colors = listOf(
+                        palette.bright.copy(alpha = .94f),
+                        palette.bright.copy(alpha = .60f),
+                        palette.bright.copy(alpha = .18f),
+                        Color.Transparent
+                    ),
+                    center = pt(275f, 700f),
+                    radius = size.width * .62f
+                )
+            )
+            drawRect(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        palette.glow.copy(alpha = .72f),
+                        palette.glow.copy(alpha = .32f),
+                        Color.Transparent
+                    ),
+                    center = pt(485f, 1450f),
+                    radius = size.width * .58f
                 )
             )
             drawRect(
                 brush = Brush.linearGradient(
-                    colors = listOf(Color.White.copy(.12f), Color.Transparent, Color.Black.copy(.22f)),
+                    colorStops = arrayOf(
+                        0.0f to Color.Black.copy(alpha = .16f),
+                        .28f to Color.Transparent,
+                        .70f to Color.Transparent,
+                        1.0f to Color.Black.copy(alpha = .26f)
+                    ),
                     start = pt(0f, 0f),
-                    end = pt(1439f, 1536f)
+                    end = pt(1439f, 0f)
+                )
+            )
+            drawRect(
+                brush = Brush.verticalGradient(
+                    colorStops = arrayOf(
+                        0.0f to Color.Black.copy(alpha = .13f),
+                        .22f to Color.Transparent,
+                        .78f to Color.Transparent,
+                        1.0f to Color.Black.copy(alpha = .12f)
+                    )
                 )
             )
 
@@ -242,6 +284,15 @@ fun HydrationCardArtwork(
             }
             drawLine(Color.White.copy(.64f), pt(175f, 565f), pt(405f, 565f), 3f * sx)
             drawLine(Color.White.copy(.42f), pt(160f, 1298f), pt(425f, 1298f), 3f * sx)
+
+            // Delicate luminous inner rim and a soft highlight at the card edge.
+            drawRoundRect(
+                color = Color.White.copy(alpha = .20f),
+                topLeft = Offset(1.2f * sx, 1.2f * sy),
+                size = Size(size.width - 2.4f * sx, size.height - 2.4f * sy),
+                cornerRadius = CornerRadius(34f * sx),
+                style = Stroke(width = 2.2f * sx)
+            )
         }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
