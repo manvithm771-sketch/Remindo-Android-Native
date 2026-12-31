@@ -40,7 +40,10 @@ import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
 import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import java.util.UUID
 
 private val AddHydrationPaper = Color(0xFFFADFB6)
@@ -81,7 +84,18 @@ fun AddHydrationReminderScreen(
         }
 
         // Approved artwork is recreated with Compose drawing and typography.
-        HydrationCardCarousel(modifier = Modifier.fillMaxWidth())
+        val cardDateTime = if (hasTime) {
+            SimpleDateFormat("hh:mm a, EEEE, MMMM d", Locale.getDefault()).format(
+                Date(combineCalendarDateAndTime(selectedDate, hour, minute))
+            )
+        } else {
+            "10:30 AM, Monday, October 24"
+        }
+        HydrationCardCarousel(
+            modifier = Modifier.fillMaxWidth(),
+            quantityText = quantity.ifBlank { "250 ml" },
+            dateTimeText = cardDateTime
+        )
 
         Text("Water Quantity", color = AddHydrationInk, style = MaterialTheme.typography.titleMedium, fontFamily = RemindoFonts.Sniglet, fontWeight = FontWeight.SemiBold)
         HydrationQuantityField(value = quantity, onChange = { quantity = it; validation = null })
