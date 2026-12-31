@@ -47,8 +47,13 @@ private val hydrationPalettes = listOf(
 @Composable
 fun HydrationCardArtwork(
     variant: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    quantityText: String = "250 ml",
+    dateTimeText: String = "10:30 AM, Monday, October 24"
 ) {
+    val quantityParts = quantityText.trim().ifBlank { "250 ml" }.split(Regex("\\s+"), limit = 2)
+    val quantityNumber = quantityParts.firstOrNull().orEmpty()
+    val quantityUnit = quantityParts.getOrNull(1).orEmpty()
     val palette = hydrationPalettes[variant.coerceIn(0, hydrationPalettes.lastIndex)]
     Box(
         modifier = modifier
@@ -255,7 +260,7 @@ fun HydrationCardArtwork(
                 maxLines = 1
             )
             Text(
-                text = "250",
+                text = quantityNumber,
                 modifier = Modifier
                     .offset(x = maxWidth * .42f, y = maxHeight * .335f)
                     .width(maxWidth * .31f),
@@ -267,7 +272,7 @@ fun HydrationCardArtwork(
                 maxLines = 1
             )
             Text(
-                text = "ml",
+                text = quantityUnit,
                 modifier = Modifier
                     .offset(x = maxWidth * .735f, y = maxHeight * .395f)
                     .width(maxWidth * .18f),
@@ -288,7 +293,7 @@ fun HydrationCardArtwork(
                 maxLines = 1
             )
             Text(
-                text = "10:30 AM, Monday, October 24",
+                text = dateTimeText,
                 modifier = Modifier
                     .offset(x = maxWidth * .425f, y = maxHeight * .595f)
                     .width(maxWidth * .55f),
@@ -302,16 +307,16 @@ fun HydrationCardArtwork(
 }
 
 @Composable
-fun HydrationCardOne(modifier: Modifier = Modifier) = HydrationCardArtwork(0, modifier)
+fun HydrationCardOne(modifier: Modifier = Modifier, quantityText: String = "250 ml", dateTimeText: String = "10:30 AM, Monday, October 24") = HydrationCardArtwork(0, modifier, quantityText, dateTimeText)
 
 @Composable
-fun HydrationCardTwo(modifier: Modifier = Modifier) = HydrationCardArtwork(1, modifier)
+fun HydrationCardTwo(modifier: Modifier = Modifier, quantityText: String = "250 ml", dateTimeText: String = "10:30 AM, Monday, October 24") = HydrationCardArtwork(1, modifier, quantityText, dateTimeText)
 
 @Composable
-fun HydrationCardThree(modifier: Modifier = Modifier) = HydrationCardArtwork(2, modifier)
+fun HydrationCardThree(modifier: Modifier = Modifier, quantityText: String = "250 ml", dateTimeText: String = "10:30 AM, Monday, October 24") = HydrationCardArtwork(2, modifier, quantityText, dateTimeText)
 
 @Composable
-fun HydrationCardFour(modifier: Modifier = Modifier) = HydrationCardArtwork(3, modifier)
+fun HydrationCardFour(modifier: Modifier = Modifier, quantityText: String = "250 ml", dateTimeText: String = "10:30 AM, Monday, October 24") = HydrationCardArtwork(3, modifier, quantityText, dateTimeText)
 
 @Composable
-fun HydrationCardFive(modifier: Modifier = Modifier) = HydrationCardArtwork(4, modifier)
+fun HydrationCardFive(modifier: Modifier = Modifier, quantityText: String = "250 ml", dateTimeText: String = "10:30 AM, Monday, October 24") = HydrationCardArtwork(4, modifier, quantityText, dateTimeText)
