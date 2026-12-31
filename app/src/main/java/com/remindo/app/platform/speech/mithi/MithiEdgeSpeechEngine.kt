@@ -56,7 +56,7 @@ class MithiEdgeSpeechEngine(
         withContext(Dispatchers.Default) {
             check(initialized) { "Mithi Edge is not initialized." }
             require(MithiVoicePreferences.voices.any { it.id == voiceId }) { "Unknown Mithi voice." }
-            require(MithiVoicePreferences.languages.any { it.code == languageCode }) { "Unsupported Mithi language." }
+            require(MithiVoicePreferences.modelLanguages.any { it.code == languageCode }) { "Unsupported Mithi language." }
             require(text.isNotBlank()) { "Preview text is empty." }
             synthesize(text, languageCode, voiceId)
         }
