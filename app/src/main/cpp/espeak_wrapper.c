@@ -141,3 +141,57 @@ JNIEXPORT jshortArray JNICALL Java_com_nekospeak_tts_engine_EspeakWrapper_reader
   if(res==EE_OK && !pcm.failed && pcm.size>0){result=(*env)->NewShortArray(env,(jsize)pcm.size);if(result)(*env)->SetShortArrayRegion(env,result,0,(jsize)pcm.size,(jshort*)pcm.data);}
   free(pcm.data);return result;
 }
+
+
+/**
+ * Compile a language dictionary from its source _rules and _list files.
+ * The language voice selects the correct phoneme table; eSpeak writes the
+ * compiled dictionary into its active espeak-ng-data directory.
+ */
+JNIEXPORT jboolean JNICALL
+Java_com_nekospeak_tts_engine_EspeakWrapper_compileDictionaryNative(
+    JNIEnv *env, jobject self, jstring language, jstring sourceDirectory) {
+  (void)self;
+  if (language == NULL || sourceDirectory == NULL) return JNI_FALSE;
+
+  const char *lang = (*env)->GetStringUTFChars(env, language, NULL);
+  const char *source = (*env)->GetStringUTFChars(env, sourceDirectory, NULL);
+  if (lang == NULL || source == NULL) {
+    if (lang != NULL) (*env)->ReleaseStringUTFChars(env, language, lang);
+    if (source != NULL) (*env)->ReleaseStringUTFChars(env, sourceDirectory, source);
+    return JNI_FALSE;
+  }
+
+  espeak_VOICE criteria = {0};
+  criteria.languages = lang;
+  const espeak_VOICE **matches = espeak_ListVoices(&criteria);
+  espeak_ERROR selected =
+      (matches != NULL && matches[0] != NULL)
+          ? espeak_SetVoiceByProperties(&criteria)
+          : EE_NOT_FOUND;
+
+  if (selected != EE_OK) {
+    LOGE("Could not select dictionary language: %s", lang);
+    (*env)->ReleaseStringUTFChars(env, language, lang);
+    (*env)->ReleaseStringUTFChars(env, sourceDirectory, source);
+    return JNI_FALSE;
+  }
+
+  size_t source_len = strlen(source);
+  int needs_slash = source_len > 0 && source[source_len - 1] != '/';
+  char *directory = (char *)malloc(source_len + (needs_slash ? 2 : 1));
+  if (directory == NULL) {
+    (*env)->ReleaseStringUTFChars(env, language, lang);
+    (*env)->ReleaseStringUTFChars(env, sourceDirectory, source);
+    return JNI_FALSE;
+  }
+  memcpy(directory, source, source_len);
+  if (needs_slash) directory[source_len++] = '/';
+  directory[source_len] = '\0';
+
+  espeak_CompileDictionary(directory, NULL, 0);
+  free(directory);
+  (*env)->ReleaseStringUTFChars(env, language, lang);
+  (*env)->ReleaseStringUTFChars(env, sourceDirectory, source);
+  return JNI_TRUE;
+}
