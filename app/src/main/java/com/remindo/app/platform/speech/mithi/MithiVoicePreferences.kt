@@ -28,14 +28,14 @@ class MithiVoicePreferences(context: Context) {
             Voice("ahana","Ahana","Female"), Voice("vaidehi","Vaidehi","Female"),
             Voice("malini","Malini","Female"), Voice("jahnavi","Jahnavi","Female")
         )
-        val languages = listOf(
+        val modelLanguages = listOf(
             Language("en", "English"),
             Language("hi", "Hindi"),
             Language("kn", "Kannada"),
             Language("ta", "Tamil"),
             Language("te", "Telugu"),
-            Language("bn", "Bengali"),
-            Language("fr", "French")
+            Language("bn", "Bengali")
         )
+        val languages = modelLanguages + Language("fr", "French")
     }
 }
