@@ -30,6 +30,8 @@ import com.remindo.app.platform.speech.mithi.MithiEdgeSpeechEngine
 import com.remindo.app.platform.speech.mithi.MithiEdgePreviewPlayer
 import com.remindo.app.platform.speech.mithi.FrenchSpeechEngine
 import com.remindo.app.platform.speech.mithi.FrenchPreviewPlayer
+import com.remindo.app.platform.speech.mithi.SpanishSpeechEngine
+import com.remindo.app.platform.speech.mithi.SpanishPreviewPlayer
 import kotlinx.coroutines.launch
 
 private val VoiceWhite = Color.White
@@ -48,14 +50,18 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     val previewPlayer = remember { MithiEdgePreviewPlayer() }
     val frenchSpeechEngine = remember(context) { FrenchSpeechEngine(context) }
     val frenchPreviewPlayer = remember { FrenchPreviewPlayer() }
+    val spanishSpeechEngine = remember(context) { SpanishSpeechEngine(context) }
+    val spanishPreviewPlayer = remember { SpanishPreviewPlayer() }
     val previewCache = remember { mutableStateMapOf<String, FloatArray>() }
     var previewingVoice by remember { mutableStateOf<String?>(null) }
     var preparingVoice by remember { mutableStateOf<String?>(null) }
     var previewStatus by remember { mutableStateOf("Loading the offline voice engine…") }
     var frenchReady by remember { mutableStateOf(false) }
     var frenchPreviewing by remember { mutableStateOf(false) }
-    DisposableEffect(runtime, previewPlayer, frenchPreviewPlayer) {
-        onDispose { previewPlayer.stop(); frenchPreviewPlayer.stop(); runtime.close() }
+    var spanishReady by remember { mutableStateOf(false) }
+    var spanishPreviewing by remember { mutableStateOf(false) }
+    DisposableEffect(runtime, previewPlayer, frenchPreviewPlayer, spanishPreviewPlayer) {
+        onDispose { previewPlayer.stop(); frenchPreviewPlayer.stop(); spanishPreviewPlayer.stop(); runtime.close() }
     }
     var installed by remember { mutableStateOf(false) }
     var engineReady by remember { mutableStateOf(false) }
@@ -102,6 +108,17 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
         }
     }
 
+    LaunchedEffect(spanishSpeechEngine) {
+        try {
+            spanishSpeechEngine.initialize()
+            spanishReady = true
+            if (language == "es") previewStatus = "Spanish offline voice ready. Tap Preview Spanish voice."
+        } catch (error: Exception) {
+            spanishReady = false
+            if (language == "es") previewStatus = "Spanish engine setup failed: " + (error.localizedMessage ?: "Check the Spanish language data.")
+        }
+    }
+
     // Load the five ONNX sessions before the user presses Preview. Previously this
     // expensive cold-start work happened inside the Preview click handler.
     LaunchedEffect(downloader, runtime, speechEngine) {
@@ -126,7 +143,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     // Warm the currently selected voice/language in the background. Changing either
     // selection starts preparing its clip before the user taps Preview.
     LaunchedEffect(engineReady, voice, language) {
-        if (language == "fr" || !engineReady) return@LaunchedEffect
+        if (language == "fr" || language == "es" || !engineReady) return@LaunchedEffect
         val key = "$language:$voice"
         if (previewCache.containsKey(key)) {
             preparingVoice = null
@@ -254,6 +271,49 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                         Text("Preparing French pronunciation data…", color = VoiceMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
                     }
                 }
+            } else if (language == "es") {
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                        .background(VoicePanel).border(1.dp, VoiceBorder, RoundedCornerShape(20.dp))
+                        .padding(16.dp)
+                ) {
+                    Text("Spanish offline voice", color = VoiceWhite, fontSize = 19.sp, fontFamily = RemindoFonts.Fredoka)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Spanish (Spain) pronunciation rules and dictionary · eSpeak-NG synthesis",
+                        color = VoiceMuted,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 12.sp
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                spanishPreviewing = true
+                                try {
+                                    val audio = spanishSpeechEngine.synthesize(previewSamples.getValue("es"))
+                                    previewStatus = "Playing Spanish voice preview…"
+                                    spanishPreviewPlayer.play(audio.samples, audio.sampleRate)
+                                    previewStatus = "Spanish voice preview completed."
+                                } catch (error: Throwable) {
+                                    previewStatus = "Spanish preview failed: " + (error.localizedMessage ?: "Spanish synthesis failed.")
+                                } finally {
+                                    spanishPreviewing = false
+                                }
+                            }
+                        },
+                        enabled = spanishReady && !spanishPreviewing,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFB9E8C5),
+                            contentColor = Color(0xFF173B25)
+                        )
+                    ) {
+                        Text(if (spanishPreviewing) "Playing…" else "Preview Spanish voice", fontFamily = RemindoFonts.Sniglet)
+                    }
+                    if (!spanishReady) {
+                        Text("Preparing Spanish pronunciation data…", color = VoiceMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
+                    }
+                }
             } else {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     VoiceGenderColumn(
@@ -295,7 +355,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             ) {
                 Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
                 Text(
-                    "10 Mithi voices · 6 Mithi languages + French offline voice",
+                    "10 Mithi voices · 6 Mithi languages + French and Spanish offline voices",
                     color = VoiceMuted,
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 13.sp
@@ -430,5 +490,6 @@ private val previewSamples = mapOf(
     "ta" to "வணக்கம், இது ரெமிண்டோ குரலின் மாதிரி.",
     "te" to "నమస్కారం, ఇది రెమిండో స్వర నమూనా.",
     "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা.",
-    "fr" to "Bonjour ! Ceci est un aperçu de la voix française de Remindo. Nous vérifions la prononciation des mots, des accents et des liaisons."
+    "fr" to "Bonjour ! Ceci est un aperçu de la voix française de Remindo. Nous vérifions la prononciation des mots, des accents et des liaisons.",
+    "es" to "¡Hola! Esta es una muestra de la voz española de Remindo. Comprobamos la pronunciación de las palabras, los acentos y el ritmo natural del idioma."
 )
