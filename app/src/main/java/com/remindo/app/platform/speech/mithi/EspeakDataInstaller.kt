@@ -8,7 +8,7 @@ internal class EspeakDataInstaller(context: Context) {
     private val app = context.applicationContext
     private val destination = File(app.filesDir, "espeak-ng-data")
 
-    fun install() {
+    fun install() = synchronized(INSTALL_LOCK) {
         val marker = File(destination, ".remindo-complete")
         val requiredFiles = listOf(
             "phondata", "phonindex", "phontab", "intonations",
@@ -57,6 +57,7 @@ internal class EspeakDataInstaller(context: Context) {
     }
 
     private companion object {
+        val INSTALL_LOCK = Any()
         const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French G2P v3"
     }
 }
