@@ -28,6 +28,8 @@ import com.remindo.app.platform.speech.mithi.MithiVoicePreferences
 import com.remindo.app.platform.speech.mithi.MithiEdgeOnnxRuntime
 import com.remindo.app.platform.speech.mithi.MithiEdgeSpeechEngine
 import com.remindo.app.platform.speech.mithi.MithiEdgePreviewPlayer
+import com.remindo.app.platform.speech.mithi.FrenchSpeechEngine
+import com.remindo.app.platform.speech.mithi.FrenchPreviewPlayer
 import kotlinx.coroutines.launch
 
 private val VoiceWhite = Color.White
@@ -44,12 +46,16 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     val runtime = remember(context) { MithiEdgeOnnxRuntime(context) }
     val speechEngine = remember(context) { MithiEdgeSpeechEngine(context, runtime) }
     val previewPlayer = remember { MithiEdgePreviewPlayer() }
+    val frenchSpeechEngine = remember(context) { FrenchSpeechEngine(context) }
+    val frenchPreviewPlayer = remember { FrenchPreviewPlayer() }
     val previewCache = remember { mutableStateMapOf<String, FloatArray>() }
     var previewingVoice by remember { mutableStateOf<String?>(null) }
     var preparingVoice by remember { mutableStateOf<String?>(null) }
     var previewStatus by remember { mutableStateOf("Loading the offline voice engine…") }
-    DisposableEffect(runtime, previewPlayer) {
-        onDispose { previewPlayer.stop(); runtime.close() }
+    var frenchReady by remember { mutableStateOf(false) }
+    var frenchPreviewing by remember { mutableStateOf(false) }
+    DisposableEffect(runtime, previewPlayer, frenchPreviewPlayer) {
+        onDispose { previewPlayer.stop(); frenchPreviewPlayer.stop(); runtime.close() }
     }
     var installed by remember { mutableStateOf(false) }
     var engineReady by remember { mutableStateOf(false) }
@@ -85,6 +91,17 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
         }
     }
 
+    LaunchedEffect(frenchSpeechEngine) {
+        try {
+            frenchSpeechEngine.initialize()
+            frenchReady = true
+            if (language == "fr") previewStatus = "French offline voice ready. Tap Preview French voice."
+        } catch (error: Exception) {
+            frenchReady = false
+            if (language == "fr") previewStatus = "French engine setup failed: " + (error.localizedMessage ?: "Check the French language data.")
+        }
+    }
+
     // Load the five ONNX sessions before the user presses Preview. Previously this
     // expensive cold-start work happened inside the Preview click handler.
     LaunchedEffect(downloader, runtime, speechEngine) {
@@ -109,7 +126,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
     // Warm the currently selected voice/language in the background. Changing either
     // selection starts preparing its clip before the user taps Preview.
     LaunchedEffect(engineReady, voice, language) {
-        if (!engineReady) return@LaunchedEffect
+        if (language == "fr" || !engineReady) return@LaunchedEffect
         val key = "$language:$voice"
         if (previewCache.containsKey(key)) {
             preparingVoice = null
@@ -194,35 +211,80 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             }
 
             Spacer(Modifier.height(12.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                VoiceGenderColumn(
-                    title = "Male voices",
-                    voices = MithiVoicePreferences.voices.filter { it.gender.equals("male", true) },
-                    selectedVoice = voice,
-                    modifier = Modifier.weight(1f),
-                    onSelect = { item ->
-                        voice = item.id
-                        preferences.voiceId = item.id
-                    },
-                    previewingVoice = previewingVoice,
-                    previewEnabled = installed && engineReady && !checking && preparingVoice == null,
-                    readyPreviewIds = readyPreviewIds,
-                    onPreview = previewVoice
-                )
-                VoiceGenderColumn(
-                    title = "Female voices",
-                    voices = MithiVoicePreferences.voices.filter { it.gender.equals("female", true) },
-                    selectedVoice = voice,
-                    modifier = Modifier.weight(1f),
-                    onSelect = { item ->
-                        voice = item.id
-                        preferences.voiceId = item.id
-                    },
-                    previewingVoice = previewingVoice,
-                    previewEnabled = installed && engineReady && !checking && preparingVoice == null,
-                    readyPreviewIds = readyPreviewIds,
-                    onPreview = previewVoice
-                )
+            if (language == "fr") {
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                        .background(VoicePanel).border(1.dp, VoiceBorder, RoundedCornerShape(20.dp))
+                        .padding(16.dp)
+                ) {
+                    Text("French offline voice", color = VoiceWhite, fontSize = 19.sp, fontFamily = RemindoFonts.Fredoka)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Dedicated French pronunciation rules and dictionary · eSpeak-NG synthesis",
+                        color = VoiceMuted,
+                        fontFamily = RemindoFonts.Sniglet,
+                        fontSize = 12.sp
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                frenchPreviewing = true
+                                try {
+                                    val audio = frenchSpeechEngine.synthesize(previewSamples.getValue("fr"))
+                                    previewStatus = "Playing French voice preview…"
+                                    frenchPreviewPlayer.play(audio.samples, audio.sampleRate)
+                                    previewStatus = "French voice preview completed."
+                                } catch (error: Throwable) {
+                                    previewStatus = "French preview failed: " + (error.localizedMessage ?: "French synthesis failed.")
+                                } finally {
+                                    frenchPreviewing = false
+                                }
+                            }
+                        },
+                        enabled = frenchReady && !frenchPreviewing,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFB9E8C5),
+                            contentColor = Color(0xFF173B25)
+                        )
+                    ) {
+                        Text(if (frenchPreviewing) "Playing…" else "Preview French voice", fontFamily = RemindoFonts.Sniglet)
+                    }
+                    if (!frenchReady) {
+                        Text("Preparing French pronunciation data…", color = VoiceMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
+                    }
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    VoiceGenderColumn(
+                        title = "Male voices",
+                        voices = MithiVoicePreferences.voices.filter { it.gender.equals("male", true) },
+                        selectedVoice = voice,
+                        modifier = Modifier.weight(1f),
+                        onSelect = { item ->
+                            voice = item.id
+                            preferences.voiceId = item.id
+                        },
+                        previewingVoice = previewingVoice,
+                        previewEnabled = installed && engineReady && !checking && preparingVoice == null,
+                        readyPreviewIds = readyPreviewIds,
+                        onPreview = previewVoice
+                    )
+                    VoiceGenderColumn(
+                        title = "Female voices",
+                        voices = MithiVoicePreferences.voices.filter { it.gender.equals("female", true) },
+                        selectedVoice = voice,
+                        modifier = Modifier.weight(1f),
+                        onSelect = { item ->
+                            voice = item.id
+                            preferences.voiceId = item.id
+                        },
+                        previewingVoice = previewingVoice,
+                        previewEnabled = installed && engineReady && !checking && preparingVoice == null,
+                        readyPreviewIds = readyPreviewIds,
+                        onPreview = previewVoice
+                    )
+                }
             }
 
             Spacer(Modifier.height(18.dp))
@@ -233,7 +295,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             ) {
                 Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
                 Text(
-                    "Included in app · 10 voices · 6 languages · fully offline",
+                    "10 Mithi voices · 6 Mithi languages + French offline voice",
                     color = VoiceMuted,
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 13.sp
@@ -367,5 +429,6 @@ private val previewSamples = mapOf(
     "kn" to "ನಮಸ್ಕಾರ, ಇದು ರೆಮಿಂಡೋ ಧ್ವನಿಯ ಮಾದರಿಯಾಗಿದೆ.",
     "ta" to "வணக்கம், இது ரெமிண்டோ குரலின் மாதிரி.",
     "te" to "నమస్కారం, ఇది రెమిండో స్వర నమూనా.",
-    "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা."
+    "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা.",
+    "fr" to "Bonjour ! Ceci est un aperçu de la voix française de Remindo. Nous vérifions la prononciation des mots, des accents et des liaisons."
 )
