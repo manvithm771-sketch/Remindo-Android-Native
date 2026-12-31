@@ -4,8 +4,11 @@ import androidx.compose.ui.unit.sp
 
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,14 +28,19 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.remindo.app.R
 import com.remindo.app.common.designsystem.components.CalendarDateField
 import com.remindo.app.common.designsystem.components.combineCalendarDateAndTime
 import com.remindo.app.common.designsystem.components.SwipeActionButton
@@ -40,6 +48,7 @@ import com.remindo.app.common.designsystem.components.Timewheel
 import com.remindo.app.domain.automation.model.AutomationItem
 import java.util.Calendar
 import java.util.UUID
+import kotlin.math.abs
 
 private val AddHydrationPaper = Color(0xFFFADFB6)
 private val AddHydrationInk = Color(0xFF302216)
@@ -60,6 +69,14 @@ fun AddHydrationReminderScreen(
     var hasTime by remember(item?.id) { mutableStateOf(item != null) }
     var validation by remember(item?.id) { mutableStateOf<String?>(null) }
     var pending by remember(item?.id) { mutableStateOf<AutomationItem?>(null) }
+    var selectedCard by remember(item?.id) { mutableIntStateOf(0) }
+
+    val hydrationCards = listOf(
+        R.drawable.hydration_card_1,
+        R.drawable.hydration_card_2,
+        R.drawable.hydration_card_3,
+        R.drawable.hydration_card_4
+    )
 
     Column(
         modifier = Modifier.fillMaxSize().background(AddHydrationPaper).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
@@ -75,6 +92,38 @@ fun AddHydrationReminderScreen(
                 fontSize = 25.sp,
                 fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Bold
+            )
+        }
+
+        // The supplied hydration artwork is shown as a centered, four-card
+        // carousel. A horizontal swipe changes exactly one card per gesture.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(190.dp)
+                .pointerInput(hydrationCards.size, selectedCard) {
+                    var dragDistance = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, dragAmount -> dragDistance += dragAmount },
+                        onDragEnd = {
+                            if (abs(dragDistance) >= 48.dp.toPx()) {
+                                selectedCard = when {
+                                    dragDistance < 0f -> (selectedCard + 1) % hydrationCards.size
+                                    else -> (selectedCard - 1 + hydrationCards.size) % hydrationCards.size
+                                }
+                            }
+                            dragDistance = 0f
+                        },
+                        onDragCancel = { dragDistance = 0f }
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(hydrationCards[selectedCard]),
+                contentDescription = "Hydration card ${selectedCard + 1} of ${hydrationCards.size}. Swipe left or right to change card.",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
             )
         }
 
