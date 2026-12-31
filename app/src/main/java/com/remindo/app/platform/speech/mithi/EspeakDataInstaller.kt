@@ -3,7 +3,7 @@ package com.remindo.app.platform.speech.mithi
 import android.content.Context
 import java.io.File
 
-/** Installs the six Mithi phonemizer languages plus the independent French eSpeak voice data. */
+/** Installs the six Mithi phonemizer languages plus independent French and Spanish eSpeak voice data. */
 internal class EspeakDataInstaller(context: Context) {
     private val app = context.applicationContext
     private val destination = File(app.filesDir, "espeak-ng-data")
@@ -16,7 +16,8 @@ internal class EspeakDataInstaller(context: Context) {
             "en_dict", "hi_dict", "kn_dict", "ta_dict", "te_dict", "bn_dict",
             "lang/gmw/en", "lang/inc/hi", "lang/inc/bn",
             "lang/dra/kn", "lang/dra/ta", "lang/dra/te",
-            "lang/roa/fr", "dictsource/fr_list", "dictsource/fr_rules"
+            "lang/roa/fr", "dictsource/fr_list", "dictsource/fr_rules",
+            "lang/roa/es", "dictsource/es_list", "dictsource/es_rules"
         )
         val currentInstallIsValid =
             marker.isFile &&
@@ -60,6 +61,6 @@ internal class EspeakDataInstaller(context: Context) {
 
     private companion object {
         val INSTALL_LOCK = Any()
-        const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French G2P v3"
+        const val DATA_VERSION = "Remindo eSpeak-NG six Mithi languages plus French and Spanish G2P v4"
     }
 }
