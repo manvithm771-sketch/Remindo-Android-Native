@@ -19,7 +19,9 @@ import kotlin.math.abs
 
 @Composable
 fun HydrationCardCarousel(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    quantityText: String = "250 ml",
+    dateTimeText: String = "10:30 AM, Monday, October 24"
 ) {
     var selectedCard by remember { mutableIntStateOf(0) }
     Box(
@@ -43,11 +45,11 @@ fun HydrationCardCarousel(
         contentAlignment = Alignment.Center
     ) {
         when (selectedCard) {
-            0 -> HydrationCardOne(Modifier.fillMaxWidth())
-            1 -> HydrationCardTwo(Modifier.fillMaxWidth())
-            2 -> HydrationCardThree(Modifier.fillMaxWidth())
-            3 -> HydrationCardFour(Modifier.fillMaxWidth())
-            else -> HydrationCardFive(Modifier.fillMaxWidth())
+            0 -> HydrationCardOne(Modifier.fillMaxWidth(), quantityText, dateTimeText)
+            1 -> HydrationCardTwo(Modifier.fillMaxWidth(), quantityText, dateTimeText)
+            2 -> HydrationCardThree(Modifier.fillMaxWidth(), quantityText, dateTimeText)
+            3 -> HydrationCardFour(Modifier.fillMaxWidth(), quantityText, dateTimeText)
+            else -> HydrationCardFive(Modifier.fillMaxWidth(), quantityText, dateTimeText)
         }
     }
 }
