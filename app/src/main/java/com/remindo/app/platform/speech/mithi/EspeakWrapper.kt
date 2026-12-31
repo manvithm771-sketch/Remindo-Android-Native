@@ -120,6 +120,19 @@ class EspeakWrapper {
 
     private external fun readerPcm(utf8: ByteArray, language: String, rate:Int): ShortArray?
 
+    private external fun compileDictionaryNative(language: String, sourceDirectory: String): Boolean
+
+    /** Compile an eSpeak dictionary from its upstream _rules and _list source files. */
+    fun compileDictionary(language: String, sourceDirectory: String): Boolean = synchronized(globalLock) {
+        if (!isReady()) return@synchronized false
+        try {
+            compileDictionaryNative(language, sourceDirectory)
+        } catch (t: Throwable) {
+            Log.e(TAG, "French dictionary compilation failed", t)
+            false
+        }
+    }
+
     fun readAloud(text:String, language:String, rate:Int):ShortArray? = synchronized(globalLock) {
         if (!isReady()) null else readerPcm(text.toByteArray(Charsets.UTF_8),language,rate.coerceIn(80,450))
     }
