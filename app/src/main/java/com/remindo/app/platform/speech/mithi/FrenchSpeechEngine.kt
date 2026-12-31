@@ -82,7 +82,7 @@ class FrenchSpeechEngine(context: Context) {
         Audio(output, outputSampleRate)
     }
 
-    private fun splitForNative(text: String, maxUtf8Bytes: Int = 3400): List<String> {
+    private fun splitForNative(text: String, maxUtf8Bytes: Int = 1000): List<String> {
         val sentences = text.split(Regex("(?<=[.!?;:])\\s+")).filter { it.isNotBlank() }
         val chunks = ArrayList<String>()
         var current = StringBuilder()
