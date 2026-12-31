@@ -36,6 +36,6 @@ class MithiVoicePreferences(context: Context) {
             Language("te", "Telugu"),
             Language("bn", "Bengali")
         )
-        val languages = modelLanguages + Language("fr", "French") + Language("es", "Spanish")
+        val languages = modelLanguages + Language("fr", "French") + Language("es", "Spanish") + Language("de", "German")
     }
 }
