@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,10 +20,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -38,6 +43,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.sin
 
 @Composable
@@ -48,6 +54,14 @@ fun HydrationScreen(
     onEditHydrationReminder: (AutomationItem) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var selectedHydrationCard by remember { mutableIntStateOf(0) }
+    val hydrationCards = listOf(
+        R.drawable.hydration_card_1,
+        R.drawable.hydration_card_2,
+        R.drawable.hydration_card_3,
+        R.drawable.hydration_card_4
+    )
+
     val records = (state.automations as? RemindoUiState.Success)?.data
         ?.filter { it.type == "REMINDER" && it.category == "hydration" }
         ?.sortedWith(compareBy<AutomationItem> { it.hour }.thenBy { it.minute })
@@ -133,6 +147,43 @@ fun HydrationScreen(
                 .semantics { contentDescription = "Add Hydration Reminder" }
                 .clickable(onClick = onAddHydrationReminder)
         )
+
+        // Four hydration cards sit between the add button and reminder list.
+        // Swipe left/right to move through the cards; the carousel wraps at both ends.
+        Box(
+            modifier = Modifier
+                .offset(x = maxWidth * 0.08f, y = maxHeight * 0.205f)
+                .width(maxWidth * 0.84f)
+                .height(maxHeight * 0.34f)
+                .pointerInput(hydrationCards.size, selectedHydrationCard) {
+                    var dragDistance = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, dragAmount -> dragDistance += dragAmount },
+                        onDragEnd = {
+                            if (abs(dragDistance) >= 48.dp.toPx()) {
+                                selectedHydrationCard = if (dragDistance < 0f) {
+                                    (selectedHydrationCard + 1) % hydrationCards.size
+                                } else {
+                                    (selectedHydrationCard - 1 + hydrationCards.size) % hydrationCards.size
+                                }
+                            }
+                            dragDistance = 0f
+                        },
+                        onDragCancel = { dragDistance = 0f }
+                    )
+                }
+                .semantics {
+                    contentDescription = "Hydration card ${selectedHydrationCard + 1} of ${hydrationCards.size}. Swipe left or right to change card."
+                },
+            contentAlignment = androidx.compose.ui.Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(hydrationCards[selectedHydrationCard]),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
+        }
 
         if (records.isNotEmpty()) {
             LazyColumn(
