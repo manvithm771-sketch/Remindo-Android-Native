@@ -10,6 +10,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -21,6 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.remindo.app.common.designsystem.theme.RemindoFonts
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -32,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remindo.app.R
 import com.remindo.app.core.presentation.state.RemindoUiState
-import com.remindo.app.common.designsystem.components.BrushStrokeRow
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import java.text.SimpleDateFormat
@@ -149,13 +157,38 @@ fun HydrationScreen(
                             set(Calendar.MINUTE, item.minute)
                         }.time
                     )
-                    BrushStrokeRow(
-                        index = index,
-                        title = item.title,
-                        subtitle = "Every day\\n$timeLabel · ${if (item.enabled) "Active" else "Paused"}",
-                        showSerialNumber = false,
-                        onClick = { onEditHydrationReminder(item) }
-                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 10.dp)
+                            .background(
+                                color = Color(0xFFF9E8C9).copy(alpha = 0.96f),
+                                shape = RoundedCornerShape(16.dp)
+                            )
+                            .clickable { onEditHydrationReminder(item) }
+                            .padding(horizontal = 16.dp, vertical = 13.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = item.title,
+                                color = Color(0xFF302216),
+                                fontFamily = RemindoFonts.Sniglet,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "Every day · $timeLabel",
+                                color = Color(0xFF65513B),
+                                fontFamily = RemindoFonts.Sniglet
+                            )
+                        }
+                        Text(
+                            text = if (item.enabled) "Active" else "Paused",
+                            color = if (item.enabled) Color(0xFF26733D) else Color(0xFF8A5B35),
+                            fontFamily = RemindoFonts.Sniglet,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
