@@ -262,10 +262,10 @@ fun HydrationCardArtwork(
             Text(
                 text = quantityNumber,
                 modifier = Modifier
-                    .offset(x = maxWidth * .42f, y = maxHeight * .335f)
-                    .width(maxWidth * .31f),
+                    .offset(x = maxWidth * .35f, y = maxHeight * .29f)
+                    .width(maxWidth * .25f),
                 color = cream,
-                fontSize = (maxWidth.value * .19f).sp,
+                fontSize = (maxWidth.value * .15f).sp,
                 fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Start,
@@ -274,10 +274,10 @@ fun HydrationCardArtwork(
             Text(
                 text = quantityUnit,
                 modifier = Modifier
-                    .offset(x = maxWidth * .735f, y = maxHeight * .395f)
-                    .width(maxWidth * .18f),
+                    .offset(x = maxWidth * .55f, y = maxHeight * .355f)
+                    .width(maxWidth * .16f),
                 color = cream,
-                fontSize = (maxWidth.value * .105f).sp,
+                fontSize = (maxWidth.value * .052f).sp,
                 fontFamily = RemindoFonts.Fredoka,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
@@ -285,20 +285,20 @@ fun HydrationCardArtwork(
             Text(
                 text = "Date & Time",
                 modifier = Modifier
-                    .offset(x = maxWidth * .425f, y = maxHeight * .55f)
-                    .width(maxWidth * .48f),
+                    .offset(x = maxWidth * .35f, y = maxHeight * .455f)
+                    .width(maxWidth * .55f),
                 color = cream,
-                fontSize = (maxWidth.value * .032f).sp,
+                fontSize = (maxWidth.value * .034f).sp,
                 fontFamily = RemindoFonts.Sniglet,
                 maxLines = 1
             )
             Text(
                 text = dateTimeText,
                 modifier = Modifier
-                    .offset(x = maxWidth * .425f, y = maxHeight * .595f)
-                    .width(maxWidth * .55f),
+                    .offset(x = maxWidth * .35f, y = maxHeight * .50f)
+                    .width(maxWidth * .60f),
                 color = cream,
-                fontSize = (maxWidth.value * .031f).sp,
+                fontSize = (maxWidth.value * .033f).sp,
                 fontFamily = RemindoFonts.Sniglet,
                 maxLines = 1
             )
