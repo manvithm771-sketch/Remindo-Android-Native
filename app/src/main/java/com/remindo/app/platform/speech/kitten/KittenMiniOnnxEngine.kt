@@ -7,7 +7,6 @@ import ai.onnxruntime.OrtSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.io.ByteArrayInputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -17,6 +16,7 @@ import java.util.Locale
 import java.util.zip.ZipInputStream
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Native ONNX inference for Kitten TTS 2 Mini INT4.
@@ -50,7 +50,7 @@ class KittenMiniOnnxEngine(context: Context) : AutoCloseable {
         }
         synchronized(lock) {
             if (session != null && loadedLanguage == language.code &&
-                loadedVoice.equals(voiceName, ignoreCase = true)
+                loadedVoice?.equals(voiceName, ignoreCase = true) == true
             ) return@withContext
         }
 
@@ -150,19 +150,22 @@ class KittenMiniOnnxEngine(context: Context) : AutoCloseable {
                 }
 
                 val totalFrames = durations.sum().coerceAtLeast(1L)
-                val samplesPerFrame = max(1, (waveform.size.toDouble() / totalFrames).toInt())
+                val samplesPerFrame = max(1, (waveform.size.toDouble() / totalFrames).roundToInt())
                 val lead = if (keepStart) 0 else max(0, durations.first().toInt() - 1) * samplesPerFrame
                 val trail = max(0, durations.last().toInt() - 1) * samplesPerFrame
-                val end = if (trail > 0) waveform.size - trail else waveform.size
-                val start = min(lead, max(0, end - 1))
-                val audio = waveform.copyOfRange(start, max(start + 1, end))
+                val audio = if (lead + trail + samplesPerFrame < waveform.size) {
+                    waveform.copyOfRange(lead, if (trail > 0) waveform.size - trail else waveform.size)
+                } else {
+                    waveform
+                }
                 audio.indices.forEach { i -> audio[i] = audio[i].coerceIn(-1f, 1f) }
 
                 val fade = min(120, audio.size / 8)
                 if (fade > 0) {
+                    val fadeDenominator = max(1, fade - 1)
                     for (i in 0 until fade) {
-                        audio[i] *= i.toFloat() / fade
-                        audio[audio.lastIndex - i] *= (fade - i).toFloat() / fade
+                        audio[i] *= i.toFloat() / fadeDenominator
+                        audio[audio.lastIndex - i] *= (fade - 1 - i).toFloat() / fadeDenominator
                     }
                 }
                 return audio
@@ -261,5 +264,6 @@ class KittenMiniOnnxEngine(context: Context) : AutoCloseable {
         const val STYLE_ROWS = 510
         const val STYLE_DIM = 256
         const val GAP_SAMPLES = 3_600 // 150 ms at 24 kHz
+        const val MAX_PHONEMES_PER_CHUNK = 350
     }
 }
