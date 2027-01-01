@@ -28,7 +28,7 @@ internal object ReminderTelecomGateway {
         spokenMessage: String? = null,
         reminderId: String? = null,
         occurrenceTimeMillis: Long? = null,
-        speechLanguage: String = "en"
+        speechLanguage: String = "hi"
     ): Boolean {
         val payload = ReminderCallPayloadPolicy.create(
             title = title,
