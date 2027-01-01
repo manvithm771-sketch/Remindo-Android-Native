@@ -14,7 +14,7 @@ object ReminderCallContract {
     fun createExtras(
         title: String,
         callerName: String? = null,
-        speechLanguage: String = "en",
+        speechLanguage: String = "hi",
         spokenMessage: String? = null,
         reminderId: String? = null,
         occurrenceTimeMillis: Long? = null
