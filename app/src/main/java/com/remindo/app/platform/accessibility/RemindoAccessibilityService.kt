@@ -25,7 +25,7 @@ class RemindoAccessibilityService : AccessibilityService() {
     private var lastCallAt = 0L
     private var videoCount = 0
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+    override fun onServiceConnected() {\n        super.onServiceConnected()\n        val preferences = getSharedPreferences(PREFS, Context.MODE_PRIVATE)\n        videoCount = preferences.getInt(COUNT_KEY, 0).coerceIn(0, TARGET_VIDEOS)\n        lastCallAt = preferences.getLong(LAST_CALL_KEY, 0L)\n    }\n\n    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
         if (!getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)) {
             resetSession()
@@ -40,24 +40,23 @@ class RemindoAccessibilityService : AccessibilityService() {
             return
         }
 
-        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED &&
-            event.eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED &&
-            event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
-        ) return
+        // Count only in response to a real scroll event. Content-change events
+        // alone (likes, comments, counters, playback UI) must never add a video.
+        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
 
-        if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
-            val now = System.currentTimeMillis()
-            if (now - lastCountedAt < SCROLL_DEBOUNCE_MS) return
-            activePackage = packageName
-            scheduleSettledPageCheck(packageName)
-        } else if (activePackage == packageName && pendingCheck == null) {
-            // Content-change events help the page settle after a swipe without
-            // counting a second video by themselves.
-            scheduleSettledPageCheck(packageName)
-        }
+        val now = System.currentTimeMillis()
+        if (now - lastCountedAt < SCROLL_DEBOUNCE_MS) return
+        activePackage = packageName
+        scheduleSettledPageCheck(
+            packageName,
+            event.fromIndex,
+            event.toIndex,
+            event.scrollY,
+            event.maxScrollY
+        )
     }
 
-    private fun scheduleSettledPageCheck(packageName: String) {
+    private fun scheduleSettledPageCheck(\n        packageName: String,\n        fromIndex: Int,\n        toIndex: Int,\n        scrollY: Int,\n        maxScrollY: Int\n    ) {
         cancelPendingCheck()
         val check = Runnable {
             pendingCheck = null
@@ -71,7 +70,7 @@ class RemindoAccessibilityService : AccessibilityService() {
                     !isShortVideoSurface(root, packageName)
                 ) return@Runnable
 
-                val fingerprint = buildVideoFingerprint(root)
+                val fingerprint = buildVideoFingerprint(root, fromIndex, toIndex, scrollY, maxScrollY)
                 if (fingerprint.isBlank() || fingerprint == lastCountedFingerprint) {
                     return@Runnable
                 }
@@ -141,7 +140,7 @@ class RemindoAccessibilityService : AccessibilityService() {
     ): Boolean {
         if (depth > MAX_NODE_DEPTH) return false
         val viewId = node.viewIdResourceName?.lowercase().orEmpty()
-        if (ids.any { viewId.contains(it) }) return true
+        if (node.isVisibleToUser && ids.any { viewId.contains(it) }) return true
         for (index in 0 until node.childCount) {
             val child = node.getChild(index) ?: continue
             val found = containsKnownPlayerId(child, ids, depth + 1)
@@ -190,7 +189,7 @@ class RemindoAccessibilityService : AccessibilityService() {
         return labels
     }
 
-    private fun buildVideoFingerprint(root: AccessibilityNodeInfo): String {
+    private fun buildVideoFingerprint(\n        root: AccessibilityNodeInfo,\n        fromIndex: Int,\n        toIndex: Int,\n        scrollY: Int,\n        maxScrollY: Int\n    ): String {
         val screenHeight = resources.displayMetrics.heightPixels
         val screenWidth = resources.displayMetrics.widthPixels
         val parts = ArrayList<String>()
@@ -255,9 +254,9 @@ class RemindoAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "RemindoDoomScroll"
         private const val PREFS = "remindo_doom_scroll"
-        private const val KEY_ENABLED = "enabled"
+        private const val KEY_ENABLED = "enabled"\n        private const val COUNT_KEY = "count"\n        private const val LAST_CALL_KEY = "last_call_at"
         private const val TARGET_VIDEOS = 10
-        private const val PAGE_SETTLE_MS = 1_600L
+        private const val PAGE_SETTLE_MS = 2_000L
         private const val SCROLL_DEBOUNCE_MS = 1_000L
         private const val CALL_COOLDOWN_MS = 60_000L
         private const val MAX_NODE_DEPTH = 22
@@ -277,7 +276,7 @@ class RemindoAccessibilityService : AccessibilityService() {
         private val PLAYER_VIEW_IDS = mapOf(
             YOUTUBE to setOf("reel_watch_fragment_root", "reel_recycler", "shorts_container", "reel_player_page"),
             INSTAGRAM to setOf("clips_viewer_container", "reel_viewer_fragment", "clips_recycler_view"),
-            SNAPCHAT to setOf("spotlight_container", "stories_feed_recycler_view", "snap_view")
+            SNAPCHAT to setOf("spotlight_container", "spotlight_viewpager")
         )
         private val SURFACE_MARKERS = mapOf(
             YOUTUBE to setOf("shorts"),
