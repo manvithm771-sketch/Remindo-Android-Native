@@ -7,6 +7,8 @@
         </intent>
     </queries>
 
+    <!-- Required for the App Opening picker to display installed apps and their system-provided icons. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
