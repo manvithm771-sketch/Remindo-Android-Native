@@ -282,7 +282,6 @@ class RemindoAccessibilityService : AccessibilityService() {
         activePackage = null
         lastCountedFingerprint = null
         lastCountedAt = 0L
-        videoCount = 0
     }
 
     override fun onInterrupt() {
@@ -293,8 +292,6 @@ class RemindoAccessibilityService : AccessibilityService() {
         private const val TAG = "RemindoDoomScroll"
         private const val PREFS = "remindo_doom_scroll"
         private const val KEY_ENABLED = "enabled"
-        private const val COUNT_KEY = "count"
-        private const val LAST_CALL_KEY = "last_call_at"
         private const val COUNT_KEY = "count"
         private const val LAST_CALL_KEY = "last_call_at"
         private const val TARGET_VIDEOS = 10
