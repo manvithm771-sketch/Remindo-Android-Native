@@ -7,7 +7,7 @@ class MithiVoicePreferences(context: Context) {
     private val store = context.applicationContext.getSharedPreferences("mithi_voice", Context.MODE_PRIVATE)
 
     var voiceId: String
-        get() = store.getString("voice_id", "charvi") ?: "charvi"
+        get() = store.getString("voice_id", "anirban")?.takeIf { saved -> voices.any { it.id == saved } } ?: "anirban"
         set(value) {
             require(voices.any { it.id == value })
             store.edit().putString("voice_id", value).apply()
@@ -30,13 +30,9 @@ class MithiVoicePreferences(context: Context) {
         const val DEFAULT_LANGUAGE_CODE = "hi"
 
         val voices = listOf(
-            Voice("satvik", "Satvik", "Male"),
             Voice("anirban", "Anirban", "Male"),
             Voice("nakul", "Nakul", "Male"),
             Voice("vasant", "Vasant", "Male"),
-            Voice("siddhant", "Siddhant", "Male"),
-            Voice("charvi", "Charvi", "Female"),
-            Voice("ahana", "Ahana", "Female"),
             Voice("vaidehi", "Vaidehi", "Female"),
             Voice("malini", "Malini", "Female"),
             Voice("jahnavi", "Jahnavi", "Female")
