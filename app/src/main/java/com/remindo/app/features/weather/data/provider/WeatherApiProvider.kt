@@ -37,7 +37,7 @@ class WeatherApiProvider(context: Context) : WeatherProvider {
             val normalizedCity = city.trim()
             require(normalizedCity.isNotEmpty()) { "Enter a city to load weather." }
             val normalizedLanguage = language.trim().lowercase(Locale.ROOT)
-                .takeIf { LANGUAGE_CODE.matches(it) } ?: "en"
+                .takeIf { LANGUAGE_CODE.matches(it) } ?: "hi"
 
             requestMutex.withLock {
                 val cacheKey = cacheKey(normalizedCity, normalizedLanguage)
