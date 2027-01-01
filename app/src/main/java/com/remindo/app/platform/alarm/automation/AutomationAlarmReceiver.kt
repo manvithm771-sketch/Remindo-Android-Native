@@ -60,7 +60,7 @@ class AutomationAlarmReceiver : BroadcastReceiver() {
                 context = context,
                 title = item.title,
                 callerName = callerName,
-                speechLanguage = "en",
+                speechLanguage = item.language,
                 spokenMessage = spoken
             )) { "Android Telecom did not accept the automation call request" }
             Log.i(TAG, "Daily reminder call requested: ${item.title}")
