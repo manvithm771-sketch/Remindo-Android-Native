@@ -24,7 +24,8 @@ internal object WeatherSettingsLocalDataSource {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         return Settings(
             city = prefs.getString(KEY_CITY, "") ?: "",
-            language = (prefs.getString(KEY_LANGUAGE, "hi") ?: "hi")\n                .takeIf { it in SUPPORTED_SPEECH_LANGUAGES } ?: "hi",
+            language = (prefs.getString(KEY_LANGUAGE, "hi") ?: "hi")
+                .takeIf { it in SUPPORTED_SPEECH_LANGUAGES } ?: "hi",
             enabled = prefs.getBoolean(KEY_ENABLED, false)
         )
     }
