@@ -71,6 +71,7 @@ object ReminderAlarmScheduler {
                 putExtra("id", item.id)
                 putExtra("title", item.title)
                 putExtra("description", item.description)
+                putExtra("language", item.language)
                 putExtra("occurrenceTimeMillis", occurrenceTimeMillis)
                 putExtra("offsetMinutes", offset)
             }
