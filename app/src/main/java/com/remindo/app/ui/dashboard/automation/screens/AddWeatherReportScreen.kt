@@ -54,7 +54,7 @@ private val WeatherAddInk=Color(0xFF263B32)
 @Composable
 fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Unit,onSave:(AutomationItem)->Unit,onDelete:(String)->Unit){
     var city by remember(item?.id,defaultCity){mutableStateOf(item?.city?.ifBlank{null}?:defaultCity)}
-    var language by remember(item?.id){mutableStateOf(item?.language?.ifBlank{null}?:"en")}
+    var language by remember(item?.id){mutableStateOf(item?.language?.ifBlank{null}?:"hi")}
     var languageMenuExpanded by remember { mutableStateOf(false) }
     var selectedDate by remember(item?.id){mutableStateOf(item?.startAt ?: System.currentTimeMillis())}
     var hour by remember(item?.id){mutableStateOf(item?.hour?:7)}
