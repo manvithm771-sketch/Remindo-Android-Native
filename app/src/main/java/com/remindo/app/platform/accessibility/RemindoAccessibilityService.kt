@@ -2,102 +2,295 @@ package com.remindo.app.platform.accessibility
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import com.remindo.app.platform.telecom.gateway.ReminderTelecomGateway
+import java.security.MessageDigest
 
 /**
- * Counts distinct vertical feed-scroll gestures on supported short-video surfaces.
- * Accessibility must be explicitly enabled by the device owner.
+ * Detects distinct short-form video pages locally through app-specific accessibility
+ * surfaces. A video is counted only after a scroll settles and its visible content
+ * fingerprint differs from the previous page.
  */
 class RemindoAccessibilityService : AccessibilityService() {
-    private var lastCountedScrollAt = 0L
-    private var reelSwipeCount = 0
+    private val handler = Handler(Looper.getMainLooper())
+    private var pendingCheck: Runnable? = null
+    private var activePackage: String? = null
+    private var lastCountedFingerprint: String? = null
+    private var lastCountedAt = 0L
     private var lastCallAt = 0L
+    private var videoCount = 0
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
         if (!getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)) {
-            reelSwipeCount = 0
+            resetSession()
             return
         }
 
         val packageName = event.packageName?.toString() ?: return
-        if (packageName !in SUPPORTED_PACKAGES) return
-        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+        if (packageName !in SUPPORTED_PACKAGES) {
+            activePackage = null
+            lastCountedFingerprint = null
+            cancelPendingCheck()
+            return
+        }
 
-        val now = System.currentTimeMillis()
-        if (now - lastCountedScrollAt < SCROLL_DEBOUNCE_MS) return
-        if (!isShortVideoSurface(rootInActiveWindow, packageName)) return
+        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED &&
+            event.eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED &&
+            event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        ) return
 
-        lastCountedScrollAt = now
-        reelSwipeCount += 1
-        Log.d(TAG, "Short-video swipe counted: $reelSwipeCount/10 ($packageName)")
+        if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+            val now = System.currentTimeMillis()
+            if (now - lastCountedAt < SCROLL_DEBOUNCE_MS) return
+            activePackage = packageName
+            scheduleSettledPageCheck(packageName)
+        } else if (activePackage == packageName && pendingCheck == null) {
+            // Content-change events help the page settle after a swipe without
+            // counting a second video by themselves.
+            scheduleSettledPageCheck(packageName)
+        }
+    }
 
-        if (reelSwipeCount >= TARGET_SWIPES && now - lastCallAt >= CALL_COOLDOWN_MS) {
-            val requested = ReminderTelecomGateway.requestIncomingCall(
-                context = this,
-                title = "Doom Scrolling Alert",
-                callerName = "Remindo",
-                spokenMessage = "You have watched ten short videos. Take a mindful break.",
-                speechLanguage = "en"
-            )
-            if (requested) {
-                lastCallAt = now
-                reelSwipeCount = 0
-            } else {
-                // Keep the threshold reached and retry on a later eligible swipe.
-                reelSwipeCount = TARGET_SWIPES
-                Log.w(TAG, "Could not request the Doom Scrolling awareness call")
+    private fun scheduleSettledPageCheck(packageName: String) {
+        cancelPendingCheck()
+        val check = Runnable {
+            pendingCheck = null
+            if (!getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .getBoolean(KEY_ENABLED, false)
+            ) return@Runnable
+
+            val root = rootInActiveWindow ?: return@Runnable
+            try {
+                if (root.packageName?.toString() != packageName ||
+                    !isShortVideoSurface(root, packageName)
+                ) return@Runnable
+
+                val fingerprint = buildVideoFingerprint(root)
+                if (fingerprint.isBlank() || fingerprint == lastCountedFingerprint) {
+                    return@Runnable
+                }
+
+                val now = System.currentTimeMillis()
+                if (now - lastCountedAt < SCROLL_DEBOUNCE_MS) return@Runnable
+
+                lastCountedFingerprint = fingerprint
+                lastCountedAt = now
+                videoCount += 1
+                Log.d(TAG, "Distinct short video: $videoCount/$TARGET_VIDEOS ($packageName)")
+
+                if (videoCount >= TARGET_VIDEOS &&
+                    now - lastCallAt >= CALL_COOLDOWN_MS
+                ) {
+                    val requested = ReminderTelecomGateway.requestIncomingCall(
+                        context = this,
+                        title = "Doom Scrolling Alert",
+                        callerName = "Remindo",
+                        spokenMessage = "You have watched ten short videos. Take a mindful break.",
+                        speechLanguage = "en"
+                    )
+                    if (requested) {
+                        lastCallAt = now
+                        videoCount = 0
+                        lastCountedFingerprint = null
+                    } else {
+                        // Keep the threshold reached and retry on a later new video.
+                        videoCount = TARGET_VIDEOS
+                        Log.w(TAG, "Could not request the Doom Scrolling awareness call")
+                    }
+                }
+            } finally {
+                root.recycle()
             }
         }
+        pendingCheck = check
+        handler.postDelayed(check, PAGE_SETTLE_MS)
     }
 
-    private fun isShortVideoSurface(root: AccessibilityNodeInfo?, packageName: String): Boolean {
-        if (root == null) return false
-        val markers = when (packageName) {
-            YOUTUBE -> listOf("shorts")
-            INSTAGRAM -> listOf("reels", "reel")
-            SNAPCHAT -> listOf("spotlight")
-            else -> emptyList()
-        }
-        return containsMarker(root, markers, 0)
+    private fun isShortVideoSurface(root: AccessibilityNodeInfo, packageName: String): Boolean {
+        val ids = PLAYER_VIEW_IDS[packageName].orEmpty()
+        if (containsKnownPlayerId(root, ids, 0)) return true
+
+        // Fallback for app versions that rename/remove internal view IDs:
+        // require both a large vertical player surface and multiple player controls.
+        val screenHeight = resources.displayMetrics.heightPixels
+        val screenWidth = resources.displayMetrics.widthPixels
+        val hasLargeVerticalSurface = hasLargeScrollableSurface(
+            root, screenWidth, screenHeight, 0
+        )
+        if (!hasLargeVerticalSurface) return false
+
+        val labels = collectVisibleLabels(root, 0).joinToString(" ").lowercase()
+        val hasSurfaceMarker = SURFACE_MARKERS[packageName].orEmpty()
+            .any { labels.contains(it) }
+        if (!hasSurfaceMarker) return false
+
+        val controls = PLAYER_CONTROL_MARKERS.count { labels.contains(it) }
+        return controls >= MIN_PLAYER_CONTROLS
     }
 
-    private fun containsMarker(
+    private fun containsKnownPlayerId(
         node: AccessibilityNodeInfo,
-        markers: List<String>,
+        ids: Set<String>,
         depth: Int
     ): Boolean {
         if (depth > MAX_NODE_DEPTH) return false
-        val text = buildString {
-            node.text?.let { append(it).append(' ') }
-            node.contentDescription?.let { append(it) }
-        }.lowercase()
-        if (markers.any { marker -> text.contains(marker) }) return true
+        val viewId = node.viewIdResourceName?.lowercase().orEmpty()
+        if (ids.any { viewId.contains(it) }) return true
         for (index in 0 until node.childCount) {
             val child = node.getChild(index) ?: continue
-            val found = containsMarker(child, markers, depth + 1)
+            val found = containsKnownPlayerId(child, ids, depth + 1)
             child.recycle()
             if (found) return true
         }
         return false
     }
 
-    override fun onInterrupt() = Unit
+    private fun hasLargeScrollableSurface(
+        node: AccessibilityNodeInfo,
+        screenWidth: Int,
+        screenHeight: Int,
+        depth: Int
+    ): Boolean {
+        if (depth > MAX_NODE_DEPTH) return false
+        if (node.isVisibleToUser && node.isScrollable) {
+            val bounds = Rect()
+            node.getBoundsInScreen(bounds)
+            if (bounds.width() >= screenWidth * MIN_SURFACE_WIDTH_RATIO &&
+                bounds.height() >= screenHeight * MIN_SURFACE_HEIGHT_RATIO
+            ) return true
+        }
+        for (index in 0 until node.childCount) {
+            val child = node.getChild(index) ?: continue
+            val found = hasLargeScrollableSurface(child, screenWidth, screenHeight, depth + 1)
+            child.recycle()
+            if (found) return true
+        }
+        return false
+    }
+
+    private fun collectVisibleLabels(
+        node: AccessibilityNodeInfo,
+        depth: Int
+    ): List<String> {
+        if (depth > MAX_NODE_DEPTH || !node.isVisibleToUser) return emptyList()
+        val labels = ArrayList<String>()
+        node.text?.toString()?.takeIf { it.isNotBlank() }?.let(labels::add)
+        node.contentDescription?.toString()?.takeIf { it.isNotBlank() }?.let(labels::add)
+        for (index in 0 until node.childCount) {
+            val child = node.getChild(index) ?: continue
+            labels.addAll(collectVisibleLabels(child, depth + 1))
+            child.recycle()
+        }
+        return labels
+    }
+
+    private fun buildVideoFingerprint(root: AccessibilityNodeInfo): String {
+        val screenHeight = resources.displayMetrics.heightPixels
+        val screenWidth = resources.displayMetrics.widthPixels
+        val parts = ArrayList<String>()
+        collectFingerprintParts(root, parts, screenWidth, screenHeight, 0)
+        val normalized = parts
+            .map { it.trim().lowercase().replace(Regex("\\s+"), " ") }
+            .filter { it.length >= MIN_FINGERPRINT_TEXT_LENGTH }
+            .filterNot { text -> CHROME_LABELS.any { text == it } }
+            .distinct()
+            .take(MAX_FINGERPRINT_PARTS)
+            .joinToString("|")
+        if (normalized.isBlank()) return ""
+        return MessageDigest.getInstance("SHA-256")
+            .digest(normalized.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    private fun collectFingerprintParts(
+        node: AccessibilityNodeInfo,
+        output: MutableList<String>,
+        screenWidth: Int,
+        screenHeight: Int,
+        depth: Int
+    ) {
+        if (depth > MAX_NODE_DEPTH || !node.isVisibleToUser) return
+        val bounds = Rect()
+        node.getBoundsInScreen(bounds)
+        val centerY = bounds.centerY()
+        val centerX = bounds.centerX()
+        if (bounds.width() > 0 && bounds.height() > 0 &&
+            centerY in (screenHeight * FINGERPRINT_TOP_RATIO).toInt()..
+                (screenHeight * FINGERPRINT_BOTTOM_RATIO).toInt() &&
+            centerX in 0..screenWidth
+        ) {
+            node.text?.toString()?.takeIf { it.isNotBlank() }?.let(output::add)
+            node.contentDescription?.toString()?.takeIf { it.isNotBlank() }?.let(output::add)
+        }
+        for (index in 0 until node.childCount) {
+            val child = node.getChild(index) ?: continue
+            collectFingerprintParts(child, output, screenWidth, screenHeight, depth + 1)
+            child.recycle()
+        }
+    }
+
+    private fun cancelPendingCheck() {
+        pendingCheck?.let(handler::removeCallbacks)
+        pendingCheck = null
+    }
+
+    private fun resetSession() {
+        cancelPendingCheck()
+        activePackage = null
+        lastCountedFingerprint = null
+        lastCountedAt = 0L
+        videoCount = 0
+    }
+
+    override fun onInterrupt() {
+        cancelPendingCheck()
+    }
 
     companion object {
         private const val TAG = "RemindoDoomScroll"
         private const val PREFS = "remindo_doom_scroll"
         private const val KEY_ENABLED = "enabled"
-        private const val TARGET_SWIPES = 10
-        private const val SCROLL_DEBOUNCE_MS = 900L
+        private const val TARGET_VIDEOS = 10
+        private const val PAGE_SETTLE_MS = 1_600L
+        private const val SCROLL_DEBOUNCE_MS = 1_000L
         private const val CALL_COOLDOWN_MS = 60_000L
-        private const val MAX_NODE_DEPTH = 18
+        private const val MAX_NODE_DEPTH = 22
+        private const val MIN_PLAYER_CONTROLS = 2
+        private const val MIN_SURFACE_WIDTH_RATIO = 0.72f
+        private const val MIN_SURFACE_HEIGHT_RATIO = 0.62f
+        private const val FINGERPRINT_TOP_RATIO = 0.08f
+        private const val FINGERPRINT_BOTTOM_RATIO = 0.92f
+        private const val MIN_FINGERPRINT_TEXT_LENGTH = 3
+        private const val MAX_FINGERPRINT_PARTS = 24
+
         private const val YOUTUBE = "com.google.android.youtube"
         private const val INSTAGRAM = "com.instagram.android"
         private const val SNAPCHAT = "com.snapchat.android"
         private val SUPPORTED_PACKAGES = setOf(YOUTUBE, INSTAGRAM, SNAPCHAT)
+
+        private val PLAYER_VIEW_IDS = mapOf(
+            YOUTUBE to setOf("reel_watch_fragment_root", "reel_recycler", "shorts_container", "reel_player_page"),
+            INSTAGRAM to setOf("clips_viewer_container", "reel_viewer_fragment", "clips_recycler_view"),
+            SNAPCHAT to setOf("spotlight_container", "stories_feed_recycler_view", "snap_view")
+        )
+        private val SURFACE_MARKERS = mapOf(
+            YOUTUBE to setOf("shorts"),
+            INSTAGRAM to setOf("reels", "reel"),
+            SNAPCHAT to setOf("spotlight")
+        )
+        private val PLAYER_CONTROL_MARKERS = setOf(
+            "like", "likes", "comment", "comments", "share", "send", "dislike"
+        )
+        private val CHROME_LABELS = setOf(
+            "shorts", "reels", "reel", "spotlight", "like", "likes",
+            "comment", "comments", "share", "send", "dislike", "home",
+            "search", "create", "inbox", "profile", "subscribe"
+        )
     }
 }
