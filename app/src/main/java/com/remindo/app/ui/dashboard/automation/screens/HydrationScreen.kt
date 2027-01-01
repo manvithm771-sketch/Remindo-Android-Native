@@ -163,14 +163,14 @@ private const val HYDRATION_WATER_SHADER = """
             + 0.38 * sin(x * 29.0 + time * 0.82);
 
         // A small vertical displacement animates the existing irregular crest.
-        float verticalShift = travellingRipple * 3.2 * crestMask;
+        float verticalShift = travellingRipple * 5.8 * crestMask;
 
         // Subtle lateral flow moves the original reflections inside the water.
         // It is restricted below the crest and creates no drawn lines.
         float waterMask = smoothstep(originalCrest + 0.004, originalCrest + 0.055, uv.y);
         float horizontalShift =
-            (sin(uv.y * 92.0 - time * 1.1) * 1.15
-            + sin(uv.y * 47.0 + time * 0.72) * 0.65) * waterMask;
+            (sin(uv.y * 92.0 - time * 1.1) * 1.8
+            + sin(uv.y * 47.0 + time * 0.72) * 0.9) * waterMask;
 
         return input.eval(coord + float2(horizontalShift, verticalShift));
     }
