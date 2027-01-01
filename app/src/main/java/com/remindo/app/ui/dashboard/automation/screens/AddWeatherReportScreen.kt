@@ -97,7 +97,7 @@ fun AddWeatherReportScreen(item:AutomationItem?,defaultCity:String,onBack:()->Un
                 verticalAlignment=Alignment.CenterVertically
             ) {
                 Text(
-                    MithiVoicePreferences.languages.firstOrNull { it.code == language }?.name ?: "English",
+                    MithiVoicePreferences.languages.firstOrNull { it.code == language }?.name ?: "Hindi",
                     color=WeatherAddInk,
                     fontSize=15.sp,
                     fontFamily=RemindoFonts.Sniglet,
