@@ -37,7 +37,7 @@ class ReminderFollowUpAlarmReceiver : BroadcastReceiver() {
                 spokenMessage = "$reminderText. This is your reminder again.",
                 reminderId = id,
                 occurrenceTimeMillis = occurrenceTime,
-                speechLanguage = "en"
+                speechLanguage = intent.getStringExtra("language") ?: "hi"
             )
         } catch (error: Exception) {
             Log.e("ReminderFollowUp", "Could not deliver reminder follow-up id=$id", error)
