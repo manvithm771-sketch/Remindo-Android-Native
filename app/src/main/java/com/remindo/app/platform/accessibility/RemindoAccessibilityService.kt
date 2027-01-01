@@ -25,7 +25,14 @@ class RemindoAccessibilityService : AccessibilityService() {
     private var lastCallAt = 0L
     private var videoCount = 0
 
-    override fun onServiceConnected() {\n        super.onServiceConnected()\n        val preferences = getSharedPreferences(PREFS, Context.MODE_PRIVATE)\n        videoCount = preferences.getInt(COUNT_KEY, 0).coerceIn(0, TARGET_VIDEOS)\n        lastCallAt = preferences.getLong(LAST_CALL_KEY, 0L)\n    }\n\n    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        val preferences = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        videoCount = preferences.getInt(COUNT_KEY, 0).coerceIn(0, TARGET_VIDEOS)
+        lastCallAt = preferences.getLong(LAST_CALL_KEY, 0L)
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
         if (!getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)) {
             resetSession()
@@ -56,7 +63,13 @@ class RemindoAccessibilityService : AccessibilityService() {
         )
     }
 
-    private fun scheduleSettledPageCheck(\n        packageName: String,\n        fromIndex: Int,\n        toIndex: Int,\n        scrollY: Int,\n        maxScrollY: Int\n    ) {
+    private fun scheduleSettledPageCheck(
+        packageName: String,
+        fromIndex: Int,
+        toIndex: Int,
+        scrollY: Int,
+        maxScrollY: Int
+    ) {
         cancelPendingCheck()
         val check = Runnable {
             pendingCheck = null
@@ -80,7 +93,10 @@ class RemindoAccessibilityService : AccessibilityService() {
 
                 lastCountedFingerprint = fingerprint
                 lastCountedAt = now
-                videoCount += 1
+                videoCount = (videoCount + 1).coerceAtMost(TARGET_VIDEOS)
+                getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putInt(COUNT_KEY, videoCount)
+                    .apply()
                 Log.d(TAG, "Distinct short video: $videoCount/$TARGET_VIDEOS ($packageName)")
 
                 if (videoCount >= TARGET_VIDEOS &&
@@ -96,6 +112,10 @@ class RemindoAccessibilityService : AccessibilityService() {
                     if (requested) {
                         lastCallAt = now
                         videoCount = 0
+                        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                            .putLong(LAST_CALL_KEY, lastCallAt)
+                            .putInt(COUNT_KEY, 0)
+                            .apply()
                         lastCountedFingerprint = null
                     } else {
                         // Keep the threshold reached and retry on a later new video.
@@ -189,17 +209,31 @@ class RemindoAccessibilityService : AccessibilityService() {
         return labels
     }
 
-    private fun buildVideoFingerprint(\n        root: AccessibilityNodeInfo,\n        fromIndex: Int,\n        toIndex: Int,\n        scrollY: Int,\n        maxScrollY: Int\n    ): String {
+    private fun buildVideoFingerprint(
+        root: AccessibilityNodeInfo,
+        fromIndex: Int,
+        toIndex: Int,
+        scrollY: Int,
+        maxScrollY: Int
+    ): String {
         val screenHeight = resources.displayMetrics.heightPixels
         val screenWidth = resources.displayMetrics.widthPixels
         val parts = ArrayList<String>()
         collectFingerprintParts(root, parts, screenWidth, screenHeight, 0)
-        val normalized = parts
+        val textFingerprint = parts
             .map { it.trim().lowercase().replace(Regex("\\s+"), " ") }
             .filter { it.length >= MIN_FINGERPRINT_TEXT_LENGTH }
             .filterNot { text -> CHROME_LABELS.any { text == it } }
             .distinct()
             .take(MAX_FINGERPRINT_PARTS)
+            .joinToString("|")
+        val positionFingerprint = when {
+            fromIndex >= 0 || toIndex >= 0 -> "index:$fromIndex:$toIndex"
+            maxScrollY > 0 -> "position:$scrollY:$maxScrollY"
+            else -> ""
+        }
+        val normalized = listOf(textFingerprint, positionFingerprint)
+            .filter { it.isNotBlank() }
             .joinToString("|")
         if (normalized.isBlank()) return ""
         return MessageDigest.getInstance("SHA-256")
@@ -241,6 +275,10 @@ class RemindoAccessibilityService : AccessibilityService() {
 
     private fun resetSession() {
         cancelPendingCheck()
+        videoCount = 0
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(COUNT_KEY, 0)
+            .apply()
         activePackage = null
         lastCountedFingerprint = null
         lastCountedAt = 0L
@@ -254,7 +292,11 @@ class RemindoAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "RemindoDoomScroll"
         private const val PREFS = "remindo_doom_scroll"
-        private const val KEY_ENABLED = "enabled"\n        private const val COUNT_KEY = "count"\n        private const val LAST_CALL_KEY = "last_call_at"
+        private const val KEY_ENABLED = "enabled"
+        private const val COUNT_KEY = "count"
+        private const val LAST_CALL_KEY = "last_call_at"
+        private const val COUNT_KEY = "count"
+        private const val LAST_CALL_KEY = "last_call_at"
         private const val TARGET_VIDEOS = 10
         private const val PAGE_SETTLE_MS = 2_000L
         private const val SCROLL_DEBOUNCE_MS = 1_000L
