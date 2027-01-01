@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.sp
 
 import com.remindo.app.common.designsystem.theme.RemindoFonts
 import com.remindo.app.common.designsystem.components.BrushStrokeRow
+import com.remindo.app.ui.dashboard.automation.hydration_cards.HydrationCardArtwork
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -91,9 +92,20 @@ internal fun AutomationCategoryScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text("No bill reminders yet", color = AutomationInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text("Add your first bill reminder.", color = AutomationInk.copy(alpha = 0.7f), modifier = Modifier.padding(top = 6.dp))
-                        OutlinedButton(onClick = onAdd, modifier = Modifier.padding(top = 14.dp)) { Text("Add bill reminder") }
+                        Text(
+                            if (category == "hydration") "No hydration reminders" else "No bill reminders yet",
+                            color = AutomationInk,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            if (category == "hydration") "Add your first hydration reminder." else "Add your first bill reminder.",
+                            color = AutomationInk.copy(alpha = 0.7f),
+                            modifier = Modifier.padding(top = 6.dp)
+                        )
+                        OutlinedButton(onClick = onAdd, modifier = Modifier.padding(top = 14.dp)) {
+                            Text(if (category == "hydration") "Add hydration reminder" else "Add bill reminder")
+                        }
                     }
                 } else {
                     LazyColumn(
@@ -101,18 +113,29 @@ internal fun AutomationCategoryScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         itemsIndexed(records, key = { _, item -> item.id }) { index, item ->
-                            val detail = when {
-                                category == "tablets" && item.mealTiming.isNotBlank() -> item.mealTiming
-                                category == "auto" && item.subtitle.isNotBlank() -> item.subtitle
-                                else -> "Every day"
+                            if (category == "hydration") {
+                                HydrationCardArtwork(
+                                    variant = index % 5,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { onEdit(item) },
+                                    quantityText = item.title,
+                                    dateTimeText = "${formatAutomationTime(item.hour, item.minute)} · Every day"
+                                )
+                            } else {
+                                val detail = when {
+                                    category == "tablets" && item.mealTiming.isNotBlank() -> item.mealTiming
+                                    category == "auto" && item.subtitle.isNotBlank() -> item.subtitle
+                                    else -> "Every day"
+                                }
+                                BrushStrokeRow(
+                                    index = index,
+                                    title = item.title,
+                                    subtitle = "$detail\n${formatAutomationTime(item.hour, item.minute)} · ${if (item.enabled) "Active" else "Paused"}",
+                                    showSerialNumber = false,
+                                    onClick = { onEdit(item) }
+                                )
                             }
-                            BrushStrokeRow(
-                                index = index,
-                                title = item.title,
-                                subtitle = "$detail\n${formatAutomationTime(item.hour, item.minute)} · ${if (item.enabled) "Active" else "Paused"}",
-                                showSerialNumber = false,
-                                onClick = { onEdit(item) }
-                            )
                         }
                     }
                 }
