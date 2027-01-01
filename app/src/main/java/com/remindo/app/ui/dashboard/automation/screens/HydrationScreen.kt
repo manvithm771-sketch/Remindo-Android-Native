@@ -45,6 +45,7 @@ import com.remindo.app.R
 import com.remindo.app.core.presentation.state.RemindoUiState
 import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
+import com.remindo.app.ui.dashboard.automation.hydration_cards.HydrationCardArtwork
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -153,44 +154,19 @@ fun HydrationScreen(
                     .height(maxHeight * 0.31f),
             ) {
                 itemsIndexed(records, key = { _, item -> item.id }) { index, item ->
-                    val timeLabel = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(
-                        Calendar.getInstance().apply {
-                            set(Calendar.HOUR_OF_DAY, item.hour)
-                            set(Calendar.MINUTE, item.minute)
-                        }.time
-                    )
-                    Row(
+                    val dateTimeLabel = SimpleDateFormat(
+                        "hh:mm a, EEEE, MMMM d",
+                        Locale.getDefault()
+                    ).format(Date(item.startAt))
+                    HydrationCardArtwork(
+                        variant = index % 5,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 10.dp)
-                            .background(
-                                color = Color(0xFFF9E8C9).copy(alpha = 0.96f),
-                                shape = RoundedCornerShape(16.dp)
-                            )
-                            .clickable { onEditHydrationReminder(item) }
-                            .padding(horizontal = 16.dp, vertical = 13.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(
-                                text = item.title,
-                                color = Color(0xFF302216),
-                                fontFamily = RemindoFonts.Sniglet,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                text = "Every day · $timeLabel",
-                                color = Color(0xFF65513B),
-                                fontFamily = RemindoFonts.Sniglet
-                            )
-                        }
-                        Text(
-                            text = if (item.enabled) "Active" else "Paused",
-                            color = if (item.enabled) Color(0xFF26733D) else Color(0xFF8A5B35),
-                            fontFamily = RemindoFonts.Sniglet,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
+                            .padding(bottom = 12.dp)
+                            .clickable { onEditHydrationReminder(item) },
+                        quantityText = item.title,
+                        dateTimeText = dateTimeLabel
+                    )
                 }
             }
         }
