@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -63,6 +65,7 @@ internal fun TodoProgressScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedMonthOffset by remember { mutableIntStateOf(0) }
     val all = (state.todos as? RemindoUiState.Success)?.data.orEmpty()
     val now = System.currentTimeMillis()
     val todayStart = progressStartOfDay(now)
@@ -77,14 +80,22 @@ internal fun TodoProgressScreen(
         set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
         set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
     }.timeInMillis
-    val monthStart = Calendar.getInstance().apply {
+    val weekItems = all.filter { (it.dueAt ?: it.createdAt) >= weekStart && (it.dueAt ?: it.createdAt) <= now }
+    val selectedMonth = Calendar.getInstance().apply {
         timeInMillis = now
         set(Calendar.DAY_OF_MONTH, 1)
-        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
-    val weekItems = all.filter { (it.dueAt ?: it.createdAt) >= weekStart && (it.dueAt ?: it.createdAt) <= now }
-    val monthItems = all.filter { (it.dueAt ?: it.createdAt) >= monthStart && (it.dueAt ?: it.createdAt) <= now }
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+        add(Calendar.MONTH, selectedMonthOffset)
+    }
+    val selectedMonthStart = selectedMonth.timeInMillis
+    val selectedMonthEnd = (selectedMonth.clone() as Calendar).apply { add(Calendar.MONTH, 1) }.timeInMillis
+    val monthItems = all.filter {
+        val taskDate = it.dueAt ?: it.createdAt
+        taskDate >= selectedMonthStart && taskDate < selectedMonthEnd
+    }
 
     Box(Modifier.fillMaxSize()) {
         Image(
@@ -175,7 +186,23 @@ internal fun TodoProgressScreen(
             }
 
             Spacer(Modifier.height(18.dp))
-            ProgressPeriodCard("Monthly Overview", monthItems, Modifier.fillMaxWidth())
+            ProgressPeriodCard(
+                "Monthly Overview",
+                monthItems,
+                selectedMonth,
+                Modifier.fillMaxWidth().pointerInput(selectedMonthOffset) {
+                    var dragDistance = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, dragAmount -> dragDistance += dragAmount },
+                        onDragEnd = {
+                            if (dragDistance < -48f) selectedMonthOffset -= 1
+                            else if (dragDistance > 48f) selectedMonthOffset += 1
+                            dragDistance = 0f
+                        },
+                        onDragCancel = { dragDistance = 0f }
+                    )
+                }
+            )
 
             Spacer(Modifier.height(20.dp))
             Text(
@@ -237,10 +264,16 @@ internal fun TodoProgressScreen(
 }
 
 @Composable
-private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: Modifier = Modifier) {
+private fun ProgressPeriodCard(title: String, items: List<TodoItem>, month: Calendar, modifier: Modifier = Modifier) {
     val completed = items.count { it.completed }
-    val missed = items.count { !it.completed && (it.missed || (it.dueAt ?: it.createdAt) < progressStartOfDay(System.currentTimeMillis())) }
-    val pending = items.size - completed - missed
+    val monthStart = month.timeInMillis
+    val monthEnd = (month.clone() as Calendar).apply { add(Calendar.MONTH, 1) }.timeInMillis
+    val todayStart = progressStartOfDay(System.currentTimeMillis())
+    val missed = items.count {
+        val taskDate = it.dueAt ?: it.createdAt
+        !it.completed && (it.missed || (taskDate < todayStart && taskDate >= monthStart && taskDate < monthEnd))
+    }
+    val pending = (items.size - completed - missed).coerceAtLeast(0)
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
@@ -260,8 +293,9 @@ private fun ProgressPeriodCard(title: String, items: List<TodoItem>, modifier: M
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             )
-            val monthName = Calendar.getInstance().getDisplayName(Calendar.MONTH, Calendar.LONG, java.util.Locale.getDefault()) ?: "Month"
-            Text(monthName, color = ProgressMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            val monthName = month.getDisplayName(Calendar.MONTH, Calendar.LONG, java.util.Locale.getDefault()) ?: "Month"
+            val monthYear = month.get(Calendar.YEAR)
+            Text("$" + "{monthName} $" + "{monthYear}", color = ProgressMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             ProgressCount("Total Tasks", items.size, ProgressMint)
             ProgressCount("Completed", completed, ProgressGreen)
             ProgressCount("Missed", missed, ProgressRed)
