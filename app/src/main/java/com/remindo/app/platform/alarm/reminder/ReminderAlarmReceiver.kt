@@ -38,7 +38,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     "occurrenceTimeMillis",
                     System.currentTimeMillis()
                 ),
-                speechLanguage = "en"
+                speechLanguage = intent.getStringExtra("language") ?: "hi"
             )) { "Android Telecom did not accept the reminder call request" }
 
             if (repeat != "Daily" && repeat != "Weekly") {
