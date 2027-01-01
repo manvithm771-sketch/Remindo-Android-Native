@@ -6,7 +6,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Single JSON contract for automation records shared by persistence and the legacy bridge. */
-internal object AutomationJsonCodec {\n    private val supportedSpeechLanguages = setOf("hi", "kn", "te", "ta", "bn")
+internal object AutomationJsonCodec {
+    private val supportedSpeechLanguages = setOf("hi", "kn", "te", "ta", "bn")
     fun decodeArray(raw: String): List<AutomationItem> = try {
         decodeArrayStrict(raw)
     } catch (_: Exception) {
