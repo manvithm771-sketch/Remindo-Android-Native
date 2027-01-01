@@ -294,7 +294,7 @@ internal fun AddReminderScreen(
                             id = item?.id ?: UUID.randomUUID().toString(),
                             title = trimmedTitle,
                             timeMillis = scheduled,
-                            language = item?.language ?: "en",
+                            language = item?.language ?: "hi",
                             repeat = "None",
                             enabled = true,
                             description = trimmedDescription,
