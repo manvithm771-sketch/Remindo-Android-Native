@@ -30,11 +30,20 @@ class KittenMiniPackDownloader(context: Context) {
 
     fun isInstalled(languageCode: String): Boolean {
         val language = KittenMiniCatalog.language(languageCode)
+        val marker = File(root, ".complete-${language.code}")
+        if (!marker.isFile) return false
+        val recorded = marker.readLines().mapNotNull { line ->
+            val separator = line.indexOf('=')
+            if (separator <= 0) null else line.substring(0, separator) to line.substring(separator + 1)
+        }.toMap()
+        val model = File(root, KittenMiniCatalog.MODEL_FILE)
+        val voice = File(root, language.voicePackFile)
         return validFile(KittenMiniCatalog.MODEL_FILE, MIN_MODEL_BYTES, MAX_MODEL_BYTES) &&
             validFile(KittenMiniCatalog.CONFIG_FILE, MIN_CONFIG_BYTES, MAX_CONFIG_BYTES) &&
             validFile(KittenMiniCatalog.VOCAB_FILE, MIN_VOCAB_BYTES, MAX_VOCAB_BYTES) &&
             validFile(language.voicePackFile, MIN_VOICE_BYTES, MAX_VOICE_BYTES) &&
-            File(root, ".complete-${language.code}").isFile
+            recorded["modelSha256"] == sha256(model) &&
+            recorded["voiceSha256"] == sha256(voice)
     }
 
     suspend fun install(
@@ -44,6 +53,16 @@ class KittenMiniPackDownloader(context: Context) {
         val language = KittenMiniCatalog.language(languageCode)
         check(!isInstalled(language.code)) { "Kitten Mini assets for ${language.name} are already installed." }
         check(root.mkdirs() || root.isDirectory) { "Could not create Kitten Mini model directory." }
+        val previousMarker = File(root, ".complete-${language.code}")
+        if (previousMarker.exists()) {
+            previousMarker.delete()
+            listOf(
+                KittenMiniCatalog.CONFIG_FILE,
+                KittenMiniCatalog.VOCAB_FILE,
+                KittenMiniCatalog.MODEL_FILE,
+                language.voicePackFile
+            ).forEach { File(root, it).delete() }
+        }
 
         downloadIfMissing(
             KittenMiniCatalog.CONFIG_FILE, MIN_CONFIG_BYTES, MAX_CONFIG_BYTES, onProgress
