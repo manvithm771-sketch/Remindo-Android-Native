@@ -38,6 +38,7 @@ import com.remindo.app.domain.automation.model.AutomationItem
 import com.remindo.app.features.automation.presentation.AutomationViewModel
 import com.remindo.app.ui.dashboard.automation.hydration_cards.HydrationCardArtwork
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -124,7 +125,12 @@ fun HydrationScreen(
                     val dateTimeLabel = SimpleDateFormat(
                         "hh:mm a, EEEE, MMMM d",
                         Locale.getDefault()
-                    ).format(Date(item.startAt))
+                    ).format(Date(item.startAt ?: Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, item.hour)
+                        set(Calendar.MINUTE, item.minute)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }.timeInMillis))
                     HydrationCardArtwork(
                         variant = index % 5,
                         modifier = Modifier
