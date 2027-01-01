@@ -11,7 +11,7 @@ internal object WeatherSettingsLocalDataSource {
     const val PREFS = "call_reminder_weather"
     const val KEY_CITY = "weather_city"
     const val KEY_LANGUAGE = "weather_language"
-    const val KEY_ENABLED = "weather_enabled"
+    const val KEY_ENABLED = "weather_enabled"\n    private val SUPPORTED_SPEECH_LANGUAGES = setOf("hi", "kn", "te", "ta", "bn")
 
     data class Settings(val city: String, val language: String, val enabled: Boolean) {
         fun toJson(): JSONObject = JSONObject()
@@ -24,7 +24,7 @@ internal object WeatherSettingsLocalDataSource {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         return Settings(
             city = prefs.getString(KEY_CITY, "") ?: "",
-            language = prefs.getString(KEY_LANGUAGE, "hi") ?: "hi",
+            language = (prefs.getString(KEY_LANGUAGE, "hi") ?: "hi")\n                .takeIf { it in SUPPORTED_SPEECH_LANGUAGES } ?: "hi",
             enabled = prefs.getBoolean(KEY_ENABLED, false)
         )
     }
@@ -32,7 +32,7 @@ internal object WeatherSettingsLocalDataSource {
     fun save(context: Context, city: String, language: String, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_CITY, city)
-            .putString(KEY_LANGUAGE, language)
+            .putString(KEY_LANGUAGE, language.takeIf { it in SUPPORTED_SPEECH_LANGUAGES } ?: "hi")
             .putBoolean(KEY_ENABLED, enabled)
             .apply()
     }
