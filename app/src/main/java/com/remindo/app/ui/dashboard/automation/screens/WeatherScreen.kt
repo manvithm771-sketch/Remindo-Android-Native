@@ -192,7 +192,7 @@ fun WeatherScreen(
                         val nextCity = cityDialogInput.trim()
                         viewModel.saveWeatherSettings(
                             city = nextCity,
-                            language = settings?.language ?: "en",
+                            language = settings?.language ?: "hi",
                             enabled = settings?.enabled ?: false
                         )
                         cityDialogOpen = false
