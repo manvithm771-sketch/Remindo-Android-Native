@@ -71,21 +71,21 @@ private fun hasUsageAccess(context: Context): Boolean {
 
 private fun loadLaunchableApps(context: Context): List<LaunchableApp> {
     val pm = context.packageManager
-    val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-    return pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
-        .mapNotNull { resolve ->
-            val packageName = resolve.activityInfo?.packageName ?: return@mapNotNull null
-            if (packageName == context.packageName) return@mapNotNull null
+    return pm.getInstalledApplications(PackageManager.MATCH_ALL)
+        .asSequence()
+        .filter { it.packageName != context.packageName }
+        .mapNotNull { appInfo ->
             runCatching {
                 LaunchableApp(
-                    packageName = packageName,
-                    label = resolve.loadLabel(pm).toString(),
-                    icon = resolve.loadIcon(pm)
+                    packageName = appInfo.packageName,
+                    label = pm.getApplicationLabel(appInfo).toString(),
+                    icon = pm.getApplicationIcon(appInfo)
                 )
             }.getOrNull()
         }
         .distinctBy { it.packageName }
         .sortedBy { it.label.lowercase() }
+        .toList()
 }
 
 private fun android.graphics.drawable.Drawable.toAppBitmap(): Bitmap {
