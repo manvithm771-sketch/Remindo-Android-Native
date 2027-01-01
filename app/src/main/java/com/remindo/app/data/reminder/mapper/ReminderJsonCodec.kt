@@ -5,7 +5,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Maps reminder records between the domain model and their durable JSON representation. */
-internal object ReminderJsonCodec {\n    private val supportedSpeechLanguages = setOf("hi", "kn", "te", "ta", "bn")
+internal object ReminderJsonCodec {
+    private val supportedSpeechLanguages = setOf("hi", "kn", "te", "ta", "bn")
     fun decodeArray(raw: String): List<ReminderItem> = try {
         decodeArrayStrict(raw)
     } catch (_: Exception) {
