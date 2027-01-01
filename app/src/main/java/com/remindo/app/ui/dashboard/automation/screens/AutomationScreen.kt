@@ -530,7 +530,7 @@ internal fun AutomationEditorScreen(
                         city = if (isWeather) city.trim() else "",
                         hour = hour,
                         minute = minute,
-                        language = item?.language ?: "en",
+                        language = item?.language ?: "hi",
                         enabled = item?.enabled ?: true,
                         category = category,
                         subtitle = if (isTablets || isHydration) "" else cleanNote,
