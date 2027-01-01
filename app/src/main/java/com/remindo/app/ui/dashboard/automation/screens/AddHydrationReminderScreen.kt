@@ -160,7 +160,7 @@ fun AddHydrationReminderScreen(
                         city = "",
                         hour = hour,
                         minute = minute,
-                        language = item?.language ?: "en",
+                        language = item?.language ?: "hi",
                         enabled = item?.enabled ?: true,
                         category = "hydration",
                         subtitle = "",
