@@ -101,7 +101,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             runtime.load()
             speechEngine.initialize()
             engineReady = true
-            status = "Offline voice engine ready · 10 voices · 5 Indian languages."
+            status = "Offline voice engine ready · 6 voices · 5 Indian languages."
             previewStatus = "Preparing the selected voice preview…"
         } catch (error: Exception) {
             installed = false
@@ -245,7 +245,7 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
             ) {
                 Text("Voice pack", color = VoiceWhite, fontSize = 18.sp, fontFamily = RemindoFonts.Fredoka)
                 Text(
-                    "10 Mithi voices · 5 Indian languages",
+                    "6 Mithi voices · 5 Indian languages",
                     color = VoiceMuted,
                     fontFamily = RemindoFonts.Sniglet,
                     fontSize = 13.sp
