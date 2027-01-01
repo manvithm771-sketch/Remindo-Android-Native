@@ -295,7 +295,7 @@ private fun ProgressPeriodCard(title: String, items: List<TodoItem>, month: Cale
             )
             val monthName = month.getDisplayName(Calendar.MONTH, Calendar.LONG, java.util.Locale.getDefault()) ?: "Month"
             val monthYear = month.get(Calendar.YEAR)
-            Text("$" + "{monthName} $" + "{monthYear}", color = ProgressMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("${monthName} ${monthYear}", color = ProgressMuted, fontFamily = RemindoFonts.Sniglet, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             ProgressCount("Total Tasks", items.size, ProgressMint)
             ProgressCount("Completed", completed, ProgressGreen)
             ProgressCount("Missed", missed, ProgressRed)
