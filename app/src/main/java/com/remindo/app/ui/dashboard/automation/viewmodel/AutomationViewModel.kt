@@ -104,7 +104,7 @@ class AutomationViewModel(
 
     fun saveWeatherSettings(city: String, language: String, enabled: Boolean) {
         val normalizedCity = city.trim()
-        val normalizedLanguage = language.trim().ifBlank { "en" }
+        val normalizedLanguage = language.trim().ifBlank { "hi" }
         if (enabled && normalizedCity.isBlank()) {
             emitMessage("Enter a city before enabling weather reminders.")
             return
