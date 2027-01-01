@@ -6,7 +6,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Single JSON contract for automation records shared by persistence and the legacy bridge. */
-internal object AutomationJsonCodec {
+internal object AutomationJsonCodec {\n    private val supportedSpeechLanguages = setOf("hi", "kn", "te", "ta", "bn")
     fun decodeArray(raw: String): List<AutomationItem> = try {
         decodeArrayStrict(raw)
     } catch (_: Exception) {
@@ -38,7 +38,7 @@ internal object AutomationJsonCodec {
             city = json.optString("city"),
             hour = json.optInt("hour", 8).coerceIn(0, 23),
             minute = json.optInt("minute", 0).coerceIn(0, 59),
-            language = json.optString("language", "en"),
+            language = json.optString("language", "hi").takeIf { it in supportedSpeechLanguages } ?: "hi",
             enabled = json.optBoolean("enabled", true),
             category = json.optString("category", "auto"),
             subtitle = json.optString("subtitle", ""),
