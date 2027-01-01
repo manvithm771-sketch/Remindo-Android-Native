@@ -11,7 +11,8 @@ internal object WeatherSettingsLocalDataSource {
     const val PREFS = "call_reminder_weather"
     const val KEY_CITY = "weather_city"
     const val KEY_LANGUAGE = "weather_language"
-    const val KEY_ENABLED = "weather_enabled"\n    private val SUPPORTED_SPEECH_LANGUAGES = setOf("hi", "kn", "te", "ta", "bn")
+    const val KEY_ENABLED = "weather_enabled"
+    private val SUPPORTED_SPEECH_LANGUAGES = setOf("hi", "kn", "te", "ta", "bn")
 
     data class Settings(val city: String, val language: String, val enabled: Boolean) {
         fun toJson(): JSONObject = JSONObject()
