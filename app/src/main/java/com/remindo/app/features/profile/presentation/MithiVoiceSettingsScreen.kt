@@ -423,7 +423,7 @@ private fun KittenMiniVoiceCard() {
     ) {
         Text("Kitten Mini", color = VoiceWhite, fontSize = 20.sp, fontFamily = RemindoFonts.Fredoka)
         Text(
-            "Lightweight global voice engine · 24 kHz · model downloads on first use",
+            "Lightweight offline voice engine · 24 kHz · model downloads on first use",
             color = VoiceMuted,
             fontFamily = RemindoFonts.Sniglet,
             fontSize = 12.sp
