@@ -7,17 +7,11 @@ import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
-import com.remindo.app.platform.speech.kitten.KittenMiniAudioPlayer
 import com.remindo.app.platform.speech.kitten.KittenMiniCatalog
 import com.remindo.app.platform.speech.kitten.KittenMiniPreferences
-import com.remindo.app.platform.speech.kitten.KittenMiniSpeechController
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
+import com.remindo.app.app.RemindoApplication
 import com.remindo.app.app.alarm.ReminderAlarmEventService
+import com.remindo.app.platform.telecom.voice.ReminderCallVoiceSession
 import com.remindo.app.platform.telecom.contract.ReminderCallContract
 
 /**
@@ -53,9 +47,7 @@ class ReminderConnectionService : ConnectionService() {
             private var connectionEnded = false
             private var answeredAtMs = 0L
             private var completionHandled = false
-            private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-            private val speechPlayer = KittenMiniAudioPlayer()
-            private var speechController: KittenMiniSpeechController? = null
+            private var voiceSession: ReminderCallVoiceSession? = null
 
             init {
                 setCallerDisplayName(callerName, TelecomManager.PRESENTATION_ALLOWED)
@@ -87,25 +79,17 @@ class ReminderConnectionService : ConnectionService() {
                 } else {
                     KittenMiniCatalog.language(language).defaultVoice
                 }
-                speechScope.launch {
-                    try {
-                        val controller = KittenMiniSpeechController(this@ReminderConnectionService)
-                        speechController = controller
-                        val audio = controller.synthesize(
-                            text = message,
-                            languageCode = language,
-                            voiceName = voice
-                        )
-                        if (!connectionEnded) speechPlayer.play(audio)
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (error: Throwable) {
-                        Log.e(TAG, "Kitten Mini reminder speech failed", error)
-                    } finally {
-                        speechController?.close()
-                        speechController = null
-                    }
-                }
+                val repository = (application as RemindoApplication).appContainer.reminderRepository
+                voiceSession = ReminderCallVoiceSession(
+                    context = this@ReminderConnectionService,
+                    reminderTitle = title,
+                    openingMessage = message,
+                    reminderId = reminderId,
+                    languageCode = language,
+                    voiceName = voice,
+                    reminderRepository = repository,
+                    onConversationFinished = { endCall() }
+                ).also { it.start() }
             }
 
             private fun markReminderOccurrenceCompleted() {
@@ -120,10 +104,15 @@ class ReminderConnectionService : ConnectionService() {
 
             private fun releaseConnection() {
                 connectionEnded = true
-                speechScope.cancel()
-                speechPlayer.stop()
-                speechController?.close()
-                speechController = null
+                voiceSession?.close()
+                voiceSession = null
+            }
+
+            private fun endCall() {
+                if (connectionEnded) return
+                releaseConnection()
+                setDisconnected(DisconnectCause(DisconnectCause.LOCAL))
+                destroy()
             }
 
             override fun onReject() {
