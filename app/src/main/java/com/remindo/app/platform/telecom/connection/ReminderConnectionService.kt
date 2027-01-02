@@ -7,12 +7,22 @@ import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
+import com.remindo.app.platform.speech.kitten.KittenMiniAudioPlayer
+import com.remindo.app.platform.speech.kitten.KittenMiniCatalog
+import com.remindo.app.platform.speech.kitten.KittenMiniPreferences
+import com.remindo.app.platform.speech.kitten.KittenMiniSpeechController
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import com.remindo.app.app.alarm.ReminderAlarmEventService
 import com.remindo.app.platform.telecom.contract.ReminderCallContract
 
 /**
  * Owns Android Telecom connection lifecycle for Remindo's locally generated reminder calls.
- * Speech playback is temporarily disconnected while the replacement offline engine is integrated.
+ * Kitten Mini speech is synthesized locally after the user answers the reminder call.
  */
 class ReminderConnectionService : ConnectionService() {
     companion object {
@@ -43,6 +53,9 @@ class ReminderConnectionService : ConnectionService() {
             private var connectionEnded = false
             private var answeredAtMs = 0L
             private var completionHandled = false
+            private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+            private val speechPlayer = KittenMiniAudioPlayer()
+            private var speechController: KittenMiniSpeechController? = null
 
             init {
                 setCallerDisplayName(callerName, TelecomManager.PRESENTATION_ALLOWED)
@@ -55,8 +68,44 @@ class ReminderConnectionService : ConnectionService() {
                 if (connectionEnded) return
                 answeredAtMs = System.currentTimeMillis()
                 markReminderOccurrenceCompleted()
-                Log.i(TAG, "Reminder answered; voice engine integration is pending")
                 setActive()
+                val message = request.extras
+                    ?.getString(ReminderCallContract.EXTRA_SPOKEN_MESSAGE)
+                    ?.trim()
+                    .orEmpty()
+                    .ifBlank { title }
+                val requestedLanguage = request.extras
+                    ?.getString(ReminderCallContract.EXTRA_SPEECH_LANGUAGE)
+                    ?.lowercase()
+                    .orEmpty()
+                val preferences = KittenMiniPreferences(this@ReminderConnectionService)
+                val language = requestedLanguage.takeIf {
+                    it in KittenMiniPreferences.FRONTEND_LANGUAGES
+                } ?: preferences.languageCode
+                val voice = if (preferences.languageCode == language) {
+                    preferences.voiceName
+                } else {
+                    KittenMiniCatalog.language(language).defaultVoice
+                }
+                speechScope.launch {
+                    try {
+                        val controller = KittenMiniSpeechController(this@ReminderConnectionService)
+                        speechController = controller
+                        val audio = controller.synthesize(
+                            text = message,
+                            languageCode = language,
+                            voiceName = voice
+                        )
+                        if (!connectionEnded) speechPlayer.play(audio)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Throwable) {
+                        Log.e(TAG, "Kitten Mini reminder speech failed", error)
+                    } finally {
+                        speechController?.close()
+                        speechController = null
+                    }
+                }
             }
 
             private fun markReminderOccurrenceCompleted() {
@@ -71,6 +120,10 @@ class ReminderConnectionService : ConnectionService() {
 
             private fun releaseConnection() {
                 connectionEnded = true
+                speechScope.cancel()
+                speechPlayer.stop()
+                speechController?.close()
+                speechController = null
             }
 
             override fun onReject() {
