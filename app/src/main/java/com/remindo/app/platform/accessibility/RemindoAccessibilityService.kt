@@ -90,8 +90,8 @@ class RemindoAccessibilityService : AccessibilityService() {
                 // navigation signal; the debounce prevents event bursts counting twice.
                 val effectiveFingerprint = when {
                     fingerprint.isNotBlank() && fingerprint != lastCountedFingerprint -> fingerprint
-                    packageName == YOUTUBE && fingerprint.isBlank() ->
-                        "youtube-scroll:" + (SystemClock.uptimeMillis() / SCROLL_DEBOUNCE_MS)
+                    packageName == YOUTUBE ->
+                        "youtube-scroll:" + SystemClock.uptimeMillis()
                     else -> return@Runnable
                 }
                 if (effectiveFingerprint == lastCountedFingerprint) return@Runnable
