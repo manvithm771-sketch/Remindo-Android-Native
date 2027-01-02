@@ -33,10 +33,10 @@ class KittenMiniPreferences(context: Context) {
 
     companion object {
         const val DEFAULT_LANGUAGE = "en"
-        /** English plus the 14 eSpeak languages implemented by Kitten Mini v2. */
+        /** All 16 Kitten Mini languages: English, 14 eSpeak languages, and Japanese G2P. */
         val FRONTEND_LANGUAGES = setOf(
             "en", "de", "es", "it", "pt", "ru", "hi", "fr",
-            "da", "fi", "ko", "nl", "sv", "sw", "tr"
+            "da", "fi", "ja", "ko", "nl", "sv", "sw", "tr"
         )
         private const val KEY_LANGUAGE = "language"
         private const val KEY_VOICE = "voice"
