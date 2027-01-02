@@ -54,6 +54,27 @@ class ReminderCallConversationEngineTest {
         assertEquals("I drink water", repository.saved.single().title)
     }
 
+
+    @Test
+    fun reminderWithoutTaskNameUsesCurrentReminder() = runBlocking {
+        val repository = FakeReminderRepository()
+        val engine = ReminderCallConversationEngine(repository, "current", "Take medicine", "en")
+
+        engine.respond("Remind me in 20 minutes")
+
+        assertEquals("Take medicine", repository.saved.single().title)
+    }
+
+    @Test
+    fun directSnoozeDurationUsesCurrentReminder() = runBlocking {
+        val repository = FakeReminderRepository()
+        val engine = ReminderCallConversationEngine(repository, "current", "Drink water", "en")
+
+        engine.respond("Snooze for 10 minutes")
+
+        assertEquals("Drink water", repository.saved.single().title)
+    }
+
     private class FakeReminderRepository : ReminderRepository {
         val saved = mutableListOf<ReminderItem>()
         override suspend fun getAll() = saved.toList()
