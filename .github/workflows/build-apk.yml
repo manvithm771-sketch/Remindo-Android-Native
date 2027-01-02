@@ -138,6 +138,7 @@ jobs:
       - name: Verify Gradle signing configuration
         run: ./gradlew --no-daemon :app:signingReport
 
+# This build includes the Telecom-bound, on-device two-way reminder-call voice session.
       - name: Build debug APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
 
