@@ -100,13 +100,14 @@ internal class ReminderCallConversationEngine(
     }
 
     private fun extractTitle(original: String, durationRange: IntRange): String {
-        var title = original.removeRange(durationRange).trim()
+        var title = original.removeRange(durationRange).trim().trim('.', ',', '!', '?')
         title = title.replace(
             Regex("(?i)^(please[, ]*)?(remind me( to)?|set (a )?reminder( to| for)?|create (a )?reminder( to| for)?|add (a )?reminder( to| for)?|snooze)([, ]*)"),
             ""
-        )
-        title = title.replace(Regex("(?i)\\b(in|after)\\s*$"), "")
+        ).trim()
+        title = title.replace(Regex("(?i)^(in|after)\\s+"), "")
             .replace(Regex("(?i)^to\\s+"), "")
+            .replace(Regex("(?i)\\s+(in|after)$"), "")
             .trim().trim('.', ',', '!', '?')
         return title.ifBlank { currentReminderTitle }
     }
