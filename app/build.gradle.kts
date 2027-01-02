@@ -166,7 +166,10 @@ android {
     // Kuromoji core and IPADIC both package this documentation resource.
     packaging {
         resources {
-            excludes += "META-INF/CONTRIBUTORS.md"
+            excludes += setOf(
+                "META-INF/CONTRIBUTORS.md",
+                "META-INF/LICENSE.md"
+            )
         }
     }
 
