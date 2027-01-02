@@ -8,6 +8,7 @@ sealed class RemindoDestination(
     val navigationMark: String
 ) {
     data object Home : RemindoDestination("home", "Remindo", "Reminder", "R")
+    data object Conversation : RemindoDestination("conversation", "Talk to Remindo", "", "")
     data object Reminders : RemindoDestination("reminders", "Reminder", "Reminder", "R")
     data object ReminderDetail : RemindoDestination("reminders/detail", "Reminder Details", "", "")
     data object ReminderEditor : RemindoDestination("reminders/editor", "Add Reminder", "", "")
@@ -56,7 +57,7 @@ sealed class RemindoDestination(
     companion object {
         val all: List<RemindoDestination>
             get() = listOf(
-                Home, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
+                Home, Conversation, Reminders, ReminderDetail, ReminderEditor, ReminderCalendar, ReminderEdit,
                 Automation, AutomationEditor, Weather, WeatherAdd, WeatherDetails, Tablets, TabletsAdd, TabletsDetails,
                 AutoReminder, AutoReminderAdd, CreditCardReminders, BillReminders, BillReminderAdd, EmiReminders, EmiReminderAdd, Hydration, HydrationAdd, DigitalDetox, AppOpening, DoomScrolling, FamilyCare,
                 Todo, TodoEditor, TodoCalendar, TodoTaskDetails, TodoProgress,
