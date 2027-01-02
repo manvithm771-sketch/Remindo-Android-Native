@@ -70,7 +70,7 @@ class RemindoConversationEngine(private val reminders: ReminderRepository) {
         var title = text.substring(0, durationRange.first).trim()
         title = title.replace(Regex("(?i)^(remindo[, ]*|please[, ]*)"), "")
         title = title.replace(Regex("(?i)^(remind me to|remind me|set a reminder to|set reminder to|set a reminder for|reminder for|don't let me forget to|dont let me forget to)\\s*"), "")
-        title = title.replace(Regex("(?i)\\\\s+(in|after)$"), "").trim().trimEnd('.', ',', '!', '?')
+        title = title.replace(Regex("(?i)\\s+(in|after)$"), "").trim().trimEnd('.', ',', '!', '?')
         return title.ifBlank { "complete your task" }.replaceFirstChar { it.lowercase() }
     }
 
