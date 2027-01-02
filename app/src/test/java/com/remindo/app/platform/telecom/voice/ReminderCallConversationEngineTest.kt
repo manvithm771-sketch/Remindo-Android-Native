@@ -41,6 +41,19 @@ class ReminderCallConversationEngineTest {
         assertEquals("Drink water", repository.saved.single().title)
     }
 
+
+    @Test
+    fun createsReminderAcrossThreeConversationTurns() = runBlocking {
+        val repository = FakeReminderRepository()
+        val engine = ReminderCallConversationEngine(repository, "current", "Read chemistry", "en")
+
+        assertTrue(engine.respond("Set reminder").message.contains("What should I remind"))
+        assertTrue(engine.respond("I drink water").message.contains("When should I remind"))
+        engine.respond("20 minutes")
+
+        assertEquals("I drink water", repository.saved.single().title)
+    }
+
     private class FakeReminderRepository : ReminderRepository {
         val saved = mutableListOf<ReminderItem>()
         override suspend fun getAll() = saved.toList()
