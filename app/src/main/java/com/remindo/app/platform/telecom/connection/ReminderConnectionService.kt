@@ -22,7 +22,7 @@ import com.remindo.app.platform.telecom.contract.ReminderCallContract
 
 /**
  * Owns Android Telecom connection lifecycle for Remindo's locally generated reminder calls.
- * Kitten Mini speech is synthesized locally after the user answers the reminder call.
+ * Kitten Mini speech and on-device speech recognition provide a two-way local conversation after answer.
  */
 class ReminderConnectionService : ConnectionService() {
     companion object {
@@ -103,7 +103,7 @@ class ReminderConnectionService : ConnectionService() {
 
             private fun startMicrophoneForeground() {
                 try {
-                    val manager = getSystemService(NotificationManager::class.java)
+                    val manager = this@ReminderConnectionService.getSystemService(NotificationManager::class.java)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         manager?.createNotificationChannel(
                             NotificationChannel(
@@ -129,13 +129,13 @@ class ReminderConnectionService : ConnectionService() {
                         .setOnlyAlertOnce(true)
                         .build()
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        startForeground(
+                        this@ReminderConnectionService.startForeground(
                             VOICE_NOTIFICATION_ID,
                             notification,
                             ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
                         )
                     } else {
-                        startForeground(VOICE_NOTIFICATION_ID, notification)
+                        this@ReminderConnectionService.startForeground(VOICE_NOTIFICATION_ID, notification)
                     }
                 } catch (error: Exception) {
                     Log.e(TAG, "Could not promote active reminder call for microphone access", error)
@@ -156,7 +156,7 @@ class ReminderConnectionService : ConnectionService() {
                 connectionEnded = true
                 voiceSession?.close()
                 voiceSession = null
-                if (answeredAtMs > 0L) stopForeground(STOP_FOREGROUND_REMOVE)
+                if (answeredAtMs > 0L) this@ReminderConnectionService.stopForeground(STOP_FOREGROUND_REMOVE)
             }
 
             private fun endCall() {
