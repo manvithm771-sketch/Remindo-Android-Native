@@ -21,7 +21,7 @@ class RemindoConversationEngine(private val reminders: ReminderRepository) {
                 if (active.size > 5) ". And ${active.size - 5} more." else "."
         }
 
-        if (normalized.matches(Regex(".*\\b(i drank water|i just drank water|i have drunk water|water done)\\b.*"))) {
+        if (normalized.matches(Regex(".*\\b(i drank water|i just drank water|i have drunk water|i drink water|water done)\\b.*"))) {
             return "Great. I've understood that you've had water."
         }
 
