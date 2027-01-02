@@ -9,7 +9,8 @@ data class OnboardingFeatureState(
 
 enum class OnboardingPermissionAction {
     RequestNotifications,
-    RequestPhoneState,\n    RequestMicrophone,
+    RequestPhoneState,
+    RequestMicrophone,
     OpenExactAlarmSettings,
     OpenCallingAccountSettings,
     OpenOverlaySettings,
