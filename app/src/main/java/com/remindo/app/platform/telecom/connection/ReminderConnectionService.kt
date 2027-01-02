@@ -1,5 +1,10 @@
 package com.remindo.app.platform.telecom.connection
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.ServiceInfo
+import android.os.Build
 import android.telecom.Connection
 import android.telecom.ConnectionRequest
 import android.telecom.ConnectionService
@@ -9,6 +14,7 @@ import android.telecom.TelecomManager
 import android.util.Log
 import com.remindo.app.platform.speech.kitten.KittenMiniCatalog
 import com.remindo.app.platform.speech.kitten.KittenMiniPreferences
+import com.remindo.app.R
 import com.remindo.app.app.RemindoApplication
 import com.remindo.app.app.alarm.ReminderAlarmEventService
 import com.remindo.app.platform.telecom.voice.ReminderCallVoiceSession
@@ -27,6 +33,8 @@ class ReminderConnectionService : ConnectionService() {
         const val EXTRA_REMINDER_ID = ReminderCallContract.EXTRA_REMINDER_ID
         const val EXTRA_OCCURRENCE_TIME = ReminderCallContract.EXTRA_OCCURRENCE_TIME
         private const val TAG = "ReminderTelecom"
+        private const val VOICE_CHANNEL_ID = "remindo_call_conversation"
+        private const val VOICE_NOTIFICATION_ID = 7421
     }
 
     override fun onCreateIncomingConnection(
@@ -61,6 +69,7 @@ class ReminderConnectionService : ConnectionService() {
                 answeredAtMs = System.currentTimeMillis()
                 markReminderOccurrenceCompleted()
                 setActive()
+                startMicrophoneForeground()
                 val message = request.extras
                     ?.getString(ReminderCallContract.EXTRA_SPOKEN_MESSAGE)
                     ?.trim()
@@ -92,6 +101,47 @@ class ReminderConnectionService : ConnectionService() {
                 ).also { it.start() }
             }
 
+            private fun startMicrophoneForeground() {
+                try {
+                    val manager = getSystemService(NotificationManager::class.java)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        manager?.createNotificationChannel(
+                            NotificationChannel(
+                                VOICE_CHANNEL_ID,
+                                "Remindo reminder conversations",
+                                NotificationManager.IMPORTANCE_LOW
+                            )
+                        )
+                    }
+                    val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        Notification.Builder(this@ReminderConnectionService, VOICE_CHANNEL_ID)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        Notification.Builder(this@ReminderConnectionService)
+                    }
+                    val notification = builder
+                        .setSmallIcon(R.drawable.remindo_app_icon)
+                        .setContentTitle("Remindo reminder call")
+                        .setContentText("Two-way voice conversation is active.")
+                        .setCategory(Notification.CATEGORY_CALL)
+                        .setPriority(Notification.PRIORITY_LOW)
+                        .setOngoing(true)
+                        .setOnlyAlertOnce(true)
+                        .build()
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        startForeground(
+                            VOICE_NOTIFICATION_ID,
+                            notification,
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                        )
+                    } else {
+                        startForeground(VOICE_NOTIFICATION_ID, notification)
+                    }
+                } catch (error: Exception) {
+                    Log.e(TAG, "Could not promote active reminder call for microphone access", error)
+                }
+            }
+
             private fun markReminderOccurrenceCompleted() {
                 if (completionHandled || reminderId.isBlank() || occurrenceTimeMillis <= 0L) return
                 completionHandled = true
@@ -106,6 +156,7 @@ class ReminderConnectionService : ConnectionService() {
                 connectionEnded = true
                 voiceSession?.close()
                 voiceSession = null
+                if (answeredAtMs > 0L) stopForeground(STOP_FOREGROUND_REMOVE)
             }
 
             private fun endCall() {
