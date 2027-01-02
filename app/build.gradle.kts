@@ -163,6 +163,13 @@ android {
         buildConfig = true
     }
 
+    // Kuromoji core and IPADIC both package this documentation resource.
+    packaging {
+        resources {
+            excludes += "META-INF/CONTRIBUTORS.md"
+        }
+    }
+
     buildTypes {
         getByName("debug") {
             if (remindoDebugSigningConfigured) {
