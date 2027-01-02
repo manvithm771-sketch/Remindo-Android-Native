@@ -386,6 +386,24 @@ private fun VoiceGenderColumn(
     }
 }
 
+private val kittenMiniPreviewSamples = mapOf(
+    "en" to "Hello. This is a Kitten Mini voice preview from Remindo.",
+    "de" to "Hallo. Dies ist eine Sprachprobe von Remindo.",
+    "es" to "Hola. Esta es una muestra de voz de Remindo.",
+    "it" to "Ciao. Questo è un esempio di voce di Remindo.",
+    "pt" to "Olá. Esta é uma amostra de voz do Remindo.",
+    "ru" to "Здравствуйте. Это пример голоса Remindo.",
+    "hi" to "नमस्ते। यह रेमिंडो की किटन मिनी आवाज़ का नमूना है।",
+    "fr" to "Bonjour. Voici un aperçu de la voix de Remindo.",
+    "da" to "Hej. Dette er en stemmeprøve fra Remindo.",
+    "fi" to "Hei. Tämä on Remindon äänen esittely.",
+    "ko" to "안녕하세요. Remindo 음성 미리 듣기입니다.",
+    "nl" to "Hallo. Dit is een stemvoorbeeld van Remindo.",
+    "sv" to "Hej. Det här är ett röstprov från Remindo.",
+    "sw" to "Habari. Huu ni mfano wa sauti ya Remindo.",
+    "tr" to "Merhaba. Bu, Remindo sesinin bir örneğidir."
+)
+
 private val previewSamples = mapOf(
     "hi" to "नमस्ते, यह रेमिंडो की आवाज़ का नमूना है।",
     "kn" to "ನಮಸ್ಕಾರ, ಇದು ರೆಮಿಂಡೋ ಧ್ವನಿಯ ಮಾದರಿಯಾಗಿದೆ.",
@@ -404,8 +422,9 @@ private fun KittenMiniVoiceCard() {
     var language by remember { mutableStateOf(preferences.languageCode) }
     var voice by remember { mutableStateOf(preferences.voiceName) }
     var menuExpanded by remember { mutableStateOf(false) }
+    var languageMenuExpanded by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf("On-device Kitten Mini · English and Hindi frontend") }
+    var status by remember { mutableStateOf("On-device Kitten Mini · 15 text frontends available") }
     val scope = rememberCoroutineScope()
 
     val languageInfo = com.remindo.app.platform.speech.kitten.KittenMiniCatalog.language(language)
@@ -429,18 +448,34 @@ private fun KittenMiniVoiceCard() {
             fontSize = 12.sp
         )
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("en" to "English", "hi" to "Hindi").forEach { (code, label) ->
-                LanguageChoice(
-                    name = label,
-                    selected = language == code,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    language = code
-                    preferences.languageCode = code
-                    voice = preferences.voiceName
-                    status = "Selected $label. The model and voice pack load on first preview or reminder."
-                }
+        Box {
+            OutlinedButton(
+                onClick = { languageMenuExpanded = true },
+                enabled = !busy,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = VoiceWhite)
+            ) {
+                Text("Language: ${languageInfo.name}", fontFamily = RemindoFonts.Sniglet)
+            }
+            DropdownMenu(
+                expanded = languageMenuExpanded,
+                onDismissRequest = { languageMenuExpanded = false }
+            ) {
+                com.remindo.app.platform.speech.kitten.KittenMiniPreferences.FRONTEND_LANGUAGES
+                    .sorted()
+                    .forEach { code ->
+                        val item = com.remindo.app.platform.speech.kitten.KittenMiniCatalog.language(code)
+                        DropdownMenuItem(
+                            text = { Text(item.name) },
+                            onClick = {
+                                language = code
+                                preferences.languageCode = code
+                                voice = preferences.voiceName
+                                languageMenuExpanded = false
+                                status = "Selected ${item.name}. Its text frontend and voice pack load on first preview or reminder."
+                            }
+                        )
+                    }
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -475,11 +510,8 @@ private fun KittenMiniVoiceCard() {
                         status = "Preparing Kitten Mini model and $voice voice pack…"
                         val controller = com.remindo.app.platform.speech.kitten.KittenMiniSpeechController(context)
                         try {
-                            val sample = if (language == "hi") {
-                                "नमस्ते। यह रेमिंडो की किटन मिनी आवाज़ का नमूना है।"
-                            } else {
-                                "Hello. This is a Kitten Mini voice preview from Remindo."
-                            }
+                            val sample = kittenMiniPreviewSamples[language]
+                                ?: "Hello. This is a Kitten Mini voice preview from Remindo."
                             val audio = controller.synthesize(sample, language, voice)
                             status = "Playing $voice preview…"
                             player.play(audio)
