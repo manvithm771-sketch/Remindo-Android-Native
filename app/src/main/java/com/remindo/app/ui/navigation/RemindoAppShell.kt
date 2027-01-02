@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -79,16 +78,6 @@ fun RemindoAppShell(
                 selectedDashboard == RemindoDestination.Automation ||
                     selectedDashboard == RemindoDestination.Todo -> DashboardPaper
                 else -> Color.Transparent
-            },
-            floatingActionButton = {
-                if (selectedDashboard != null && currentRoute != RemindoDestination.Conversation.route) {
-                    ExtendedFloatingActionButton(
-                        onClick = { navController.navigate(RemindoDestination.Conversation.route) },
-                        containerColor = BottomBrown,
-                        contentColor = BottomTan,
-                        text = { Text("Talk to Remindo", fontFamily = RemindoFonts.Sniglet) }
-                    )
-                }
             },
             bottomBar = {
                 if (selectedDashboard != null) {
