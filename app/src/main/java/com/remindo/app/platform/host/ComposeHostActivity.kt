@@ -39,7 +39,7 @@ open class ComposeHostActivity :
 
     override fun requestNotifications() = onboardingPermissionController.requestNotifications()
 
-    override fun requestPhoneState() = onboardingPermissionController.requestPhoneState()
+    override fun requestPhoneState() = onboardingPermissionController.requestPhoneState()\n\n    override fun requestMicrophone() = onboardingPermissionController.requestMicrophone()
 
     override fun openExactAlarmSettings() = onboardingPermissionController.openExactAlarmSettings()
 
