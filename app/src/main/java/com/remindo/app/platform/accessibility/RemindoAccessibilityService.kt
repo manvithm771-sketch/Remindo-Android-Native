@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -84,14 +85,21 @@ class RemindoAccessibilityService : AccessibilityService() {
                 ) return@Runnable
 
                 val fingerprint = buildVideoFingerprint(root, fromIndex, toIndex, scrollY, maxScrollY)
-                if (fingerprint.isBlank() || fingerprint == lastCountedFingerprint) {
-                    return@Runnable
+                // Some YouTube Shorts versions expose no changing accessibility text
+                // or useful scroll indices. A verified Shorts scroll event is still a
+                // navigation signal; the debounce prevents event bursts counting twice.
+                val effectiveFingerprint = when {
+                    fingerprint.isNotBlank() && fingerprint != lastCountedFingerprint -> fingerprint
+                    packageName == YOUTUBE && fingerprint.isBlank() ->
+                        "youtube-scroll:" + (SystemClock.uptimeMillis() / SCROLL_DEBOUNCE_MS)
+                    else -> return@Runnable
                 }
+                if (effectiveFingerprint == lastCountedFingerprint) return@Runnable
 
                 val now = System.currentTimeMillis()
                 if (now - lastCountedAt < SCROLL_DEBOUNCE_MS) return@Runnable
 
-                lastCountedFingerprint = fingerprint
+                lastCountedFingerprint = effectiveFingerprint
                 lastCountedAt = now
                 videoCount = (videoCount + 1).coerceAtMost(TARGET_VIDEOS)
                 getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
@@ -135,22 +143,36 @@ class RemindoAccessibilityService : AccessibilityService() {
         val ids = PLAYER_VIEW_IDS[packageName].orEmpty()
         if (containsKnownPlayerId(root, ids, 0)) return true
 
-        // Fallback for app versions that rename/remove internal view IDs:
-        // require both a large vertical player surface and multiple player controls.
         val screenHeight = resources.displayMetrics.heightPixels
         val screenWidth = resources.displayMetrics.widthPixels
-        val hasLargeVerticalSurface = hasLargeScrollableSurface(
-            root, screenWidth, screenHeight, 0
-        )
-        if (!hasLargeVerticalSurface) return false
-
         val labels = collectVisibleLabels(root, 0).joinToString(" ").lowercase()
         val hasSurfaceMarker = SURFACE_MARKERS[packageName].orEmpty()
             .any { labels.contains(it) }
-        if (!hasSurfaceMarker) return false
+        if (!hasSurfaceMarker) {
+            if (packageName == YOUTUBE) Log.d(TAG, "YouTube scroll ignored: no Shorts marker")
+            return false
+        }
 
-        val controls = PLAYER_CONTROL_MARKERS.count { labels.contains(it) }
-        return controls >= MIN_PLAYER_CONTROLS
+        val controls = PLAYER_CONTROL_MARKERS.count { marker -> labels.contains(marker) }
+        if (controls < MIN_PLAYER_CONTROLS) {
+            if (packageName == YOUTUBE) {
+                Log.d(TAG, "YouTube scroll ignored: only $controls Shorts controls found")
+            }
+            return false
+        }
+
+        // YouTube Shorts may dispatch scroll events from a pager that is not marked
+        // scrollable in its accessibility node. Instagram retains the strict check.
+        val hasLargeSurface = hasLargePlayerSurface(
+            root, screenWidth, screenHeight, packageName == YOUTUBE, 0
+        )
+        if (!hasLargeSurface) {
+            if (packageName == YOUTUBE) {
+                Log.d(TAG, "YouTube scroll ignored: no full-height Shorts player surface")
+            }
+            return false
+        }
+        return true
     }
 
     private fun containsKnownPlayerId(
@@ -170,23 +192,27 @@ class RemindoAccessibilityService : AccessibilityService() {
         return false
     }
 
-    private fun hasLargeScrollableSurface(
+    private fun hasLargePlayerSurface(
         node: AccessibilityNodeInfo,
         screenWidth: Int,
         screenHeight: Int,
+        allowNonScrollablePager: Boolean,
         depth: Int
     ): Boolean {
         if (depth > MAX_NODE_DEPTH) return false
-        if (node.isVisibleToUser && node.isScrollable) {
+        if (node.isVisibleToUser && (node.isScrollable || allowNonScrollablePager)) {
             val bounds = Rect()
             node.getBoundsInScreen(bounds)
-            if (bounds.width() >= screenWidth * MIN_SURFACE_WIDTH_RATIO &&
+            val largeEnough = bounds.width() >= screenWidth * MIN_SURFACE_WIDTH_RATIO &&
                 bounds.height() >= screenHeight * MIN_SURFACE_HEIGHT_RATIO
-            ) return true
+            val portraitSurface = bounds.height() >= bounds.width() * MIN_PORTRAIT_SURFACE_RATIO
+            if (largeEnough && portraitSurface) return true
         }
         for (index in 0 until node.childCount) {
             val child = node.getChild(index) ?: continue
-            val found = hasLargeScrollableSurface(child, screenWidth, screenHeight, depth + 1)
+            val found = hasLargePlayerSurface(
+                child, screenWidth, screenHeight, allowNonScrollablePager, depth + 1
+            )
             child.recycle()
             if (found) return true
         }
@@ -302,6 +328,7 @@ class RemindoAccessibilityService : AccessibilityService() {
         private const val MIN_PLAYER_CONTROLS = 2
         private const val MIN_SURFACE_WIDTH_RATIO = 0.72f
         private const val MIN_SURFACE_HEIGHT_RATIO = 0.62f
+        private const val MIN_PORTRAIT_SURFACE_RATIO = 0.90f
         private const val FINGERPRINT_TOP_RATIO = 0.08f
         private const val FINGERPRINT_BOTTOM_RATIO = 0.92f
         private const val MIN_FINGERPRINT_TEXT_LENGTH = 3
