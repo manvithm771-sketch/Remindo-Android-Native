@@ -21,20 +21,25 @@ class KittenMiniTextFrontend(context: Context) {
     private val app = context.applicationContext
     private val espeak = EspeakWrapper()
     private val languageData = KittenMiniEspeakDataInstaller(app)
+    private val japanese = KittenMiniJapaneseG2P()
 
     suspend fun phonemize(text: String, languageCode: String): List<String> =
         withContext(Dispatchers.IO) {
             val language = languageCode.lowercase()
             require(language in KittenMiniPreferences.FRONTEND_LANGUAGES) {
-                if (language == "ja") {
-                    "Japanese requires Kitten's dedicated Misaki/Cutlet G2P and UniDic data; it is not available in this build yet."
-                } else {
-                    "Kitten Mini text frontend does not support $language."
-                }
+                "Kitten Mini text frontend does not support $language."
             }
             val source = text.trim()
             require(source.isNotEmpty()) { "Reminder text is empty." }
             require(source.length <= 4_000) { "Reminder text is too long." }
+
+            if (language == "ja") {
+                val japanesePhonemes = japanese.phonemize(source)
+                check(japanesePhonemes.isNotBlank()) {
+                    "Japanese G2P could not read this reminder. Try standard Japanese text."
+                }
+                return@withContext splitAtWordBoundaries(japanesePhonemes, MAX_PHONEMES)
+            }
 
             EspeakDataInstaller(app).install()
             if (language != "en") languageData.ensure(language)
