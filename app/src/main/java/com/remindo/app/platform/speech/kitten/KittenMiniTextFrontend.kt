@@ -35,12 +35,20 @@ class KittenMiniTextFrontend(context: Context) {
             }
 
             val prepared = EspeakG2pMapping.protectPunctuation(source)
-            val raw = espeak.textToPhonemesSafe(prepared, if (language == "en") "en-us" else "hi", tie = true)
-            check(raw.isNotBlank()) { "eSpeak-NG returned no phonemes for this reminder." }
-            val mapped = if (language == "en") {
-                EspeakG2pMapping.english(raw, british = false)
-            } else {
-                EspeakG2pMapping.generic(raw, version2 = false)
+            val mapped = EspeakG2pMapping.withClausePunctuation(prepared) { clause ->
+                val raw = espeak.textToPhonemesSafe(
+                    clause,
+                    if (language == "en") "en-us" else "hi",
+                    tie = true
+                )
+                check(raw.isNotBlank()) {
+                    "eSpeak-NG returned no phonemes for part of this reminder."
+                }
+                if (language == "en") {
+                    EspeakG2pMapping.english(raw, british = false)
+                } else {
+                    EspeakG2pMapping.generic(raw, version2 = false)
+                }
             }.let(EspeakG2pMapping::restoreParens)
                 .replace(Regex("\\s+"), " ")
                 .trim()
