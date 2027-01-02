@@ -50,12 +50,14 @@ internal class ReminderCallConversationEngine(
             return Reply("I've turned off this reminder, including its future repeats. Would you like anything else?")
         }
 
-        if (Regex("\\b(not now|later|remind me later|snooze|give me more time)\\b").containsMatchIn(text)) {
+        val durationMatch = DURATION.find(text)
+        if (Regex("\\b(not now|later|remind me later|snooze|give me more time)\\b").containsMatchIn(text) &&
+            durationMatch == null
+        ) {
             awaitingSnoozeDuration = true
             return Reply("Of course. How many minutes should I wait before reminding you again?")
         }
-
-        val durationMatch = DURATION.find(text)
+        if (durationMatch != null && text.contains("snooze")) awaitingSnoozeDuration = true
         if (awaitingNewReminderTitle && durationMatch == null) {
             pendingReminderTitle = spoken.trim().trim('.', ',', '!', '?')
             awaitingNewReminderTitle = false
@@ -109,7 +111,7 @@ internal class ReminderCallConversationEngine(
             return Reply("Okay. I'll remind you about $title. When should I remind you?")
         }
 
-        if (Regex("\\b(done|finished|completed|already did it|i did it|i have done it|i drank|i drink|task complete|yes, done)\\b").containsMatchIn(text)) {
+        if (Regex("\\b(done|finished|completed|already did it|i did it|i have done it|i just drank|i have drunk|i drank|i drink|water done|task complete|yes, done)\\b").containsMatchIn(text)) {
             return Reply("Well done. I've recorded that you've completed this reminder. Is there anything else I can help with?")
         }
 
