@@ -86,6 +86,12 @@ private val permissionSteps = listOf(
         description = "",
         explanation = "Required for Doom Scroll Protection. With your permission, Remindo observes accessibility events and visible interface changes in supported apps to detect transitions between Reels and Shorts. This access is used for the scrolling detector.",
         button = "Enable accessibility access"
+    ),
+    PermissionStep(
+        title = "Microphone Access",
+        description = "",
+        explanation = "Required for two-way conversations during Remindo reminder calls. Speech is processed on this device using Android on-device speech recognition. Remindo does not save microphone recordings.",
+        button = "Allow microphone access"
     )
 )
 
@@ -105,7 +111,8 @@ fun OnboardingPermissionsScreen(
         status?.callingAccount == true,
         status?.overlay == true,
         status?.usageAccess == true,
-        status?.accessibilityService == true
+        status?.accessibilityService == true,
+        status?.microphone == true
     )
     val completedCount = granted.count { it }
     val stepIndex = granted.indexOfFirst { !it }.let { if (it == -1) permissionSteps.size else it }
@@ -225,7 +232,8 @@ fun OnboardingPermissionsScreen(
                                     3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
                                     4 -> viewModel.request(OnboardingPermissionAction.OpenOverlaySettings)
                                     5 -> viewModel.request(OnboardingPermissionAction.OpenUsageAccessSettings)
-                                    6 -> viewModel.request(OnboardingPermissionAction.OpenAccessibilitySettings)\n                                    7 -> viewModel.request(OnboardingPermissionAction.RequestMicrophone)
+                                    6 -> viewModel.request(OnboardingPermissionAction.OpenAccessibilitySettings)
+                                    7 -> viewModel.request(OnboardingPermissionAction.RequestMicrophone)
                                 }
                             },
                         contentAlignment = Alignment.Center
