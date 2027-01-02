@@ -271,6 +271,9 @@ fun MithiVoiceSettingsScreen(onBack: () -> Unit = {}) {
                 fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Spacer(Modifier.height(18.dp))
+            KittenMiniVoiceCard()
         }
     }
 }
@@ -390,3 +393,116 @@ private val previewSamples = mapOf(
     "ta" to "வணக்கம், இது ரெமிண்டோ குரலின் மாதிரி.",
     "bn" to "নমস্কার, এটি রেমিন্ডোর কণ্ঠের নমুনা."
 )
+
+
+@Composable
+private fun KittenMiniVoiceCard() {
+    val context = LocalContext.current
+    val preferences = remember(context) {
+        com.remindo.app.platform.speech.kitten.KittenMiniPreferences(context)
+    }
+    var language by remember { mutableStateOf(preferences.languageCode) }
+    var voice by remember { mutableStateOf(preferences.voiceName) }
+    var menuExpanded by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf("On-device Kitten Mini · English and Hindi frontend") }
+    val scope = rememberCoroutineScope()
+
+    val languageInfo = com.remindo.app.platform.speech.kitten.KittenMiniCatalog.language(language)
+    val player = remember { com.remindo.app.platform.speech.kitten.KittenMiniAudioPlayer() }
+    DisposableEffect(player) {
+        onDispose { player.stop() }
+    }
+
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(VoicePanel)
+            .border(1.dp, VoiceBorder, RoundedCornerShape(20.dp))
+            .padding(15.dp)
+    ) {
+        Text("Kitten Mini", color = VoiceWhite, fontSize = 20.sp, fontFamily = RemindoFonts.Fredoka)
+        Text(
+            "Lightweight global voice engine · 24 kHz · model downloads on first use",
+            color = VoiceMuted,
+            fontFamily = RemindoFonts.Sniglet,
+            fontSize = 12.sp
+        )
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("en" to "English", "hi" to "Hindi").forEach { (code, label) ->
+                LanguageChoice(
+                    name = label,
+                    selected = language == code,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    language = code
+                    preferences.languageCode = code
+                    voice = preferences.voiceName
+                    status = "Selected $label. The model and voice pack load on first preview or reminder."
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Box {
+            OutlinedButton(
+                onClick = { menuExpanded = true },
+                enabled = !busy,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = VoiceWhite)
+            ) {
+                Text("Voice: $voice", fontFamily = RemindoFonts.Sniglet)
+            }
+            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                languageInfo.voices.forEach { name ->
+                    DropdownMenuItem(
+                        text = { Text(name) },
+                        onClick = {
+                            voice = name
+                            preferences.voiceName = name
+                            menuExpanded = false
+                        }
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Button(
+            onClick = {
+                if (!busy) {
+                    scope.launch {
+                        busy = true
+                        status = "Preparing Kitten Mini model and $voice voice pack…"
+                        val controller = com.remindo.app.platform.speech.kitten.KittenMiniSpeechController(context)
+                        try {
+                            val sample = if (language == "hi") {
+                                "नमस्ते। यह रेमिंडो की किटन मिनी आवाज़ का नमूना है।"
+                            } else {
+                                "Hello. This is a Kitten Mini voice preview from Remindo."
+                            }
+                            val audio = controller.synthesize(sample, language, voice)
+                            status = "Playing $voice preview…"
+                            player.play(audio)
+                            status = "$voice preview completed."
+                        } catch (error: Throwable) {
+                            status = "Kitten Mini failed: " + (error.localizedMessage ?: "Unknown error")
+                        } finally {
+                            controller.close()
+                            busy = false
+                        }
+                    }
+                }
+            },
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFB9E8C5),
+                contentColor = Color(0xFF173B25)
+            )
+        ) {
+            Text(if (busy) "Preparing…" else "Preview Kitten Mini voice", fontFamily = RemindoFonts.Sniglet)
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(status, color = Color(0xFFD4F0DB), fontFamily = RemindoFonts.Sniglet, fontSize = 12.sp)
+    }
+}
