@@ -1,0 +1,17 @@
+Kitten TTS 2 Mini multilingual text frontend
+
+eSpeak-NG 1.52.0 language data
+- License: GNU General Public License, version 3 or later (GPL-3.0-or-later).
+- Source: https://github.com/espeak-ng/espeak-ng
+- Language data source: https://huggingface.co/datasets/dewan-sl/kitten-tts-2-text
+- A copy of GPL-3.0 is included in third_party_licenses/GPL-3.0.txt.
+
+Kuromoji Japanese morphological analyzer
+- Copyright 2010-2018 Atilika Inc. and contributors.
+- Code license: Apache License 2.0; see third_party_licenses/Apache-2.0-Kuromoji.txt.
+- The bundled IPADIC dictionary contains mecab-ipadic-2.7.0-20070801 data. Its attribution and no-warranty notice are included in third_party_licenses/IPADIC-NOTICE.txt.
+- Source: https://github.com/atilika/kuromoji
+
+Kitten TTS 2 Mini model and voice packs
+- Model and voice pack licensing: Apache-2.0.
+- Source: https://huggingface.co/KittenML/kitten-tts-2-mini
