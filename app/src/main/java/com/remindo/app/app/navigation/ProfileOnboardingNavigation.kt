@@ -337,7 +337,8 @@ fun NavGraphBuilder.registerProfileAndOnboardingDestinations(
                             is OnboardingFeatureEvent.PerformPermissionAction -> {
                                 when (event.action) {
                                     OnboardingPermissionAction.RequestNotifications -> permissionHost.requestNotifications()
-                                    OnboardingPermissionAction.RequestPhoneState -> permissionHost.requestPhoneState()\n                                    OnboardingPermissionAction.RequestMicrophone -> permissionHost.requestMicrophone()
+                                    OnboardingPermissionAction.RequestPhoneState -> permissionHost.requestPhoneState()
+                                    OnboardingPermissionAction.RequestMicrophone -> permissionHost.requestMicrophone()
                                     OnboardingPermissionAction.OpenExactAlarmSettings -> permissionHost.openExactAlarmSettings()
                                     OnboardingPermissionAction.OpenCallingAccountSettings -> permissionHost.openCallingAccountSettings()
                                     OnboardingPermissionAction.OpenOverlaySettings -> permissionHost.openOverlaySettings()
