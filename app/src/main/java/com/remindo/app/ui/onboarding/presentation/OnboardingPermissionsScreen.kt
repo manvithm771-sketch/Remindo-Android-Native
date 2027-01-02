@@ -225,7 +225,7 @@ fun OnboardingPermissionsScreen(
                                     3 -> viewModel.request(OnboardingPermissionAction.OpenCallingAccountSettings)
                                     4 -> viewModel.request(OnboardingPermissionAction.OpenOverlaySettings)
                                     5 -> viewModel.request(OnboardingPermissionAction.OpenUsageAccessSettings)
-                                    6 -> viewModel.request(OnboardingPermissionAction.OpenAccessibilitySettings)
+                                    6 -> viewModel.request(OnboardingPermissionAction.OpenAccessibilitySettings)\n                                    7 -> viewModel.request(OnboardingPermissionAction.RequestMicrophone)
                                 }
                             },
                         contentAlignment = Alignment.Center
