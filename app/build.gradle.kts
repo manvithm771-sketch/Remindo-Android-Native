@@ -190,6 +190,9 @@ dependencies {
     // ONNX Runtime powers the Mithi v1 Edge inference graphs.
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
+    // Japanese word segmentation and kanji readings for Kitten Mini G2P.
+    implementation("com.atilika.kuromoji:kuromoji-ipadic:0.9.0")
+
     // Firebase SDKs used by the Parents Care backend.
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-auth")
