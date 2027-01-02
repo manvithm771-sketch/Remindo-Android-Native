@@ -88,7 +88,8 @@ fun RemindoConversationScreen(
         }
         tts = speech
         onDispose {
-            if (canReadCallState) telephony.listen(callListener, PhoneStateListener.LISTEN_NONE)\n            speechRecognizer?.cancel()
+            if (canReadCallState) telephony.listen(callListener, PhoneStateListener.LISTEN_NONE)
+            speechRecognizer?.cancel()
             speechRecognizer?.destroy()
             speechRecognizer = null
             speech.stop()
