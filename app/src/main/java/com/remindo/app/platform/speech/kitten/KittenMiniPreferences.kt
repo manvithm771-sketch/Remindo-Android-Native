@@ -10,7 +10,9 @@ class KittenMiniPreferences(context: Context) {
         get() = store.getString(KEY_LANGUAGE, DEFAULT_LANGUAGE)?.takeIf { it in FRONTEND_LANGUAGES }
             ?: DEFAULT_LANGUAGE
         set(value) {
-            require(value in FRONTEND_LANGUAGES) { "The installed text frontend supports English and Hindi." }
+            require(value in FRONTEND_LANGUAGES) {
+                if (value == "ja") "Japanese G2P is not integrated yet." else "Unsupported Kitten Mini text frontend: $value."
+            }
             store.edit().putString(KEY_LANGUAGE, value).apply()
             val voices = KittenMiniCatalog.language(value).voices
             if (voiceName !in voices) voiceName = KittenMiniCatalog.language(value).defaultVoice
@@ -31,7 +33,11 @@ class KittenMiniPreferences(context: Context) {
 
     companion object {
         const val DEFAULT_LANGUAGE = "en"
-        val FRONTEND_LANGUAGES = setOf("en", "hi")
+        /** English plus the 14 eSpeak languages implemented by Kitten Mini v2. */
+        val FRONTEND_LANGUAGES = setOf(
+            "en", "de", "es", "it", "pt", "ru", "hi", "fr",
+            "da", "fi", "ko", "nl", "sv", "sw", "tr"
+        )
         private const val KEY_LANGUAGE = "language"
         private const val KEY_VOICE = "voice"
     }
