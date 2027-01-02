@@ -146,7 +146,8 @@ internal class ReminderCallConversationEngine(
             .replace(Regex("(?i)^to\\s+"), "")
             .replace(Regex("(?i)\\s+(in|after)$"), "")
             .trim().trim('.', ',', '!', '?')
-        return title.ifBlank { currentReminderTitle }
+        val cleaned = title.takeUnless { it.equals("in", true) || it.equals("after", true) }.orEmpty()
+        return cleaned.ifBlank { currentReminderTitle }
     }
 
     private companion object {
