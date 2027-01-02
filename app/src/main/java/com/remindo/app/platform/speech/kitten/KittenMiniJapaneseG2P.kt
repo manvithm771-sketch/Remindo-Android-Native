@@ -22,7 +22,8 @@ internal class KittenMiniJapaneseG2P {
         if (normalized.isEmpty()) return ""
 
         val readings = tokenizer.tokenize(normalized).mapNotNull { token ->
-            val reading = token.reading
+            val pronunciation = token.pronunciation
+            val reading = pronunciation.takeIf { it.isNotBlank() && it != "*" } ?: token.reading
             when {
                 !reading.isNullOrBlank() && reading != "*" -> kanaToPhonemes(toHiragana(reading))
                 token.surface.all { it.isDigit() } -> token.surface.mapNotNull { digit ->
