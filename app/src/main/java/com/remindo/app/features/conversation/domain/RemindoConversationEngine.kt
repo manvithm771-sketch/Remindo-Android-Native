@@ -51,9 +51,10 @@ class RemindoConversationEngine(private val reminders: ReminderRepository) {
                 title = title,
                 timeMillis = whenMillis,
                 language = "en",
-                repeat = "Once",
+                repeat = "None",
                 enabled = true,
-                description = "Created by Remindo voice assistant"
+                description = "Created by Remindo voice assistant",
+                startAt = whenMillis
             )
             reminders.save(item)
             return "Okay. I'll remind you to $title in ${amount} ${unit}."
