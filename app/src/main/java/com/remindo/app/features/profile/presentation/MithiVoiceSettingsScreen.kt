@@ -394,6 +394,7 @@ private val kittenMiniPreviewSamples = mapOf(
     "pt" to "Olá. Esta é uma amostra de voz do Remindo.",
     "ru" to "Здравствуйте. Это пример голоса Remindo.",
     "hi" to "नमस्ते। यह रेमिंडो की किटन मिनी आवाज़ का नमूना है।",
+    "ja" to "こんにちは。これはレミンドの音声サンプルです。",
     "fr" to "Bonjour. Voici un aperçu de la voix de Remindo.",
     "da" to "Hej. Dette er en stemmeprøve fra Remindo.",
     "fi" to "Hei. Tämä on Remindon äänen esittely.",
@@ -424,7 +425,7 @@ private fun KittenMiniVoiceCard() {
     var menuExpanded by remember { mutableStateOf(false) }
     var languageMenuExpanded by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf("On-device Kitten Mini · 15 text frontends available") }
+    var status by remember { mutableStateOf("On-device Kitten Mini · 16 language frontends available") }
     val scope = rememberCoroutineScope()
 
     val languageInfo = com.remindo.app.platform.speech.kitten.KittenMiniCatalog.language(language)
