@@ -8,6 +8,8 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
+import android.telephony.PhoneStateListener
+import android.telephony.TelephonyManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -60,17 +62,33 @@ fun RemindoConversationScreen(
     var heard by remember { mutableStateOf("Tap the microphone and speak naturally.") }
     var reply by remember { mutableStateOf("Hello. I can create, list and cancel reminders.") }
     var listening by remember { mutableStateOf(false) }
+    var callStatus by remember { mutableStateOf("Phone call status is not being monitored.") }
     var speechRecognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
     val engine = remember(appContainer) { RemindoConversationEngine(appContainer.reminderRepository) }
 
     DisposableEffect(context) {
+        val telephony = context.getSystemService(android.content.Context.TELEPHONY_SERVICE) as TelephonyManager
+        val callListener = object : PhoneStateListener() {
+            override fun onCallStateChanged(state: Int, phoneNumber: String?) {
+                callStatus = when (state) {
+                    TelephonyManager.CALL_STATE_RINGING -> "Incoming phone call detected."
+                    TelephonyManager.CALL_STATE_OFFHOOK -> "Phone call active. Android may limit microphone and speaker routing."
+                    else -> "No active cellular call."
+                }
+            }
+        }
+        val canReadCallState = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
+        if (canReadCallState) {
+            telephony.listen(callListener, PhoneStateListener.LISTEN_CALL_STATE)
+            callStatus = if (telephony.callState == TelephonyManager.CALL_STATE_IDLE) "No active cellular call." else "Phone call active. Android may limit microphone and speaker routing."
+        }
         val speech = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) tts?.language = Locale.getDefault()
         }
         tts = speech
         onDispose {
-            speechRecognizer?.cancel()
+            if (canReadCallState) telephony.listen(callListener, PhoneStateListener.LISTEN_NONE)\n            speechRecognizer?.cancel()
             speechRecognizer?.destroy()
             speechRecognizer = null
             speech.stop()
