@@ -11,10 +11,9 @@ import kotlinx.coroutines.withContext
  * Kitten TTS 2 Mini phonemizer.
  *
  * English uses the app's eSpeak fallback plus the Kitten/Misaki inventory fold.
- * The other 14 eSpeak languages use the same eSpeak-NG 1.52 language files and
- * v2 symbol folding used by Kitten's Mini frontend. Japanese is deliberately
- * rejected here: Kitten Mini requires Misaki's MeCab/Cutlet G2P and UniDic,
- * not eSpeak's Japanese voice. It must not be silently routed through the
+ * The other 14 eSpeak languages use eSpeak-NG 1.52 data and Kitten v2 symbol
+ * folding. Japanese uses a native Kuromoji/IPADIC reading frontend converted
+ * to Kitten's IPA-like inventory (not byte-identical to official Cutlet/UniDic). It must not be silently routed through the
  * wrong phonemizer.
  */
 class KittenMiniTextFrontend(context: Context) {
