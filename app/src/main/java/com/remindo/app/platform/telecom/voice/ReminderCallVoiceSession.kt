@@ -1,6 +1,9 @@
 package com.remindo.app.platform.telecom.voice
 
 import android.Manifest
+import android.media.AudioAttributes
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -16,12 +19,14 @@ import com.remindo.app.domain.reminder.repository.ReminderRepository
 import com.remindo.app.platform.speech.kitten.KittenMiniAudioPlayer
 import com.remindo.app.platform.speech.kitten.KittenMiniSpeechController
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.UUID
 import java.util.Locale
 
 /**
@@ -49,6 +54,7 @@ internal class ReminderCallVoiceSession(
         languageCode = languageCode
     )
     private var speechController: KittenMiniSpeechController? = null
+    private var androidSpeech: TextToSpeech? = null
     private var recognizer: SpeechRecognizer? = null
     private var closed = false
     private var listening = false
@@ -169,15 +175,76 @@ internal class ReminderCallVoiceSession(
         override fun onEvent(eventType: Int, params: android.os.Bundle?) = Unit
     }
 
+    /**
+     * Prefer the selected Kitten Mini voice. If its model pack, frontend or
+     * ONNX runtime is unavailable, fall back to Android's installed TTS engine
+     * so an answered reminder call never becomes silently dependent on Kitten.
+     */
     private suspend fun speak(message: String) {
         if (closed || message.isBlank()) return
-        val controller = speechController ?: return
-        val audio = controller.synthesize(
-            text = message,
-            languageCode = languageCode,
-            voiceName = voiceName
+        try {
+            val controller = speechController ?: KittenMiniSpeechController(appContext).also {
+                speechController = it
+            }
+            val audio = controller.synthesize(
+                text = message,
+                languageCode = languageCode,
+                voiceName = voiceName
+            )
+            if (!closed) audioPlayer.play(audio)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Throwable) {
+            Log.e(TAG, "Kitten Mini speech failed; falling back to Android TTS", error)
+            if (!closed) speakWithAndroidTts(message)
+        }
+    }
+
+    private suspend fun speakWithAndroidTts(message: String) {
+        val engine = androidSpeech ?: run {
+            val initialized = CompletableDeferred<TextToSpeech>()
+            val created = TextToSpeech(appContext) { status ->
+                if (status == TextToSpeech.SUCCESS) initialized.complete(requireNotNull(androidSpeech))
+                else initialized.completeExceptionally(IllegalStateException("Android TTS initialization failed: $status"))
+            }
+            androidSpeech = created
+            initialized.await()
+        }
+        val locale = Locale.forLanguageTag(languageCode)
+        val languageStatus = engine.setLanguage(locale)
+        if (languageStatus == TextToSpeech.LANG_MISSING_DATA ||
+            languageStatus == TextToSpeech.LANG_NOT_SUPPORTED
+        ) {
+            engine.setLanguage(Locale.getDefault())
+        }
+        engine.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build()
         )
-        if (!closed) audioPlayer.play(audio)
+        val completed = CompletableDeferred<Unit>()
+        val utteranceId = "remindo-call-${UUID.randomUUID()}"
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(id: String?) {
+                if (id == utteranceId) completed.complete(Unit)
+            }
+            @Deprecated("Deprecated by Android")
+            override fun onError(id: String?) {
+                if (id == utteranceId) completed.completeExceptionally(
+                    IllegalStateException("Android TTS playback failed.")
+                )
+            }
+            override fun onError(id: String?, errorCode: Int) {
+                if (id == utteranceId) completed.completeExceptionally(
+                    IllegalStateException("Android TTS playback failed: $errorCode")
+                )
+            }
+        })
+        val result = engine.speak(message, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        check(result == TextToSpeech.SUCCESS) { "Android TTS rejected the reminder message." }
+        completed.await()
     }
 
     private fun listen() {
@@ -216,6 +283,9 @@ internal class ReminderCallVoiceSession(
         audioPlayer.stop()
         speechController?.close()
         speechController = null
+        androidSpeech?.stop()
+        androidSpeech?.shutdown()
+        androidSpeech = null
         scope.cancel()
     }
 
