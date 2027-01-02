@@ -12,7 +12,6 @@ import com.remindo.app.app.navigation.registerReminderDestinations
 import com.remindo.app.app.navigation.registerTodoDestinations
 import com.remindo.app.core.navigation.RemindoDestination
 import com.remindo.app.di.RemindoAppContainer
-import com.remindo.app.features.conversation.presentation.registerConversationDestination
 
 /** Composes the four dashboard graphs and their registered subpage destinations. */
 @Composable
@@ -31,7 +30,6 @@ fun RemindoNavHost(
         modifier = modifier
     ) {
         registerReminderDestinations(navController, appContainer)
-        registerConversationDestination(navController, appContainer)
         registerTodoDestinations(navController, appContainer)
         registerAutomationDestinations(navController, appContainer)
         registerProfileAndOnboardingDestinations(navController, appContainer, context, sessionScope)
