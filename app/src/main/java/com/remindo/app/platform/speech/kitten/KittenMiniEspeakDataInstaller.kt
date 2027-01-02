@@ -22,7 +22,7 @@ import java.util.zip.GZIPInputStream
 internal class KittenMiniEspeakDataInstaller(context: Context) {
     private val root = File(context.applicationContext.filesDir, "espeak-ng-data")
     private val repositoryUrl =
-        "https://huggingface.co/datasets/dewan-sl/kitten-tts-2-text/resolve/main/"
+        "https://huggingface.co/dewan-sl/kitten-tts-2-text/resolve/main/"
     private var cachedManifest: JSONObject? = null
 
     suspend fun ensure(language: String) = withContext(Dispatchers.IO) {
