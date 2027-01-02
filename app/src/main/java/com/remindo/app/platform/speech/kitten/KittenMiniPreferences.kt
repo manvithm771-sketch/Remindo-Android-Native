@@ -11,7 +11,7 @@ class KittenMiniPreferences(context: Context) {
             ?: DEFAULT_LANGUAGE
         set(value) {
             require(value in FRONTEND_LANGUAGES) {
-                if (value == "ja") "Japanese G2P is not integrated yet." else "Unsupported Kitten Mini text frontend: $value."
+                "Unsupported Kitten Mini text frontend: $value."
             }
             store.edit().putString(KEY_LANGUAGE, value).apply()
             val voices = KittenMiniCatalog.language(value).voices
