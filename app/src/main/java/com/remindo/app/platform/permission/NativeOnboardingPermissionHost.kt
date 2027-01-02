@@ -13,7 +13,7 @@ import com.remindo.app.domain.onboarding.model.OnboardingPermissionStatus
 internal interface NativeOnboardingPermissionHost {
     fun readPermissionStatus(): OnboardingPermissionStatus
     fun requestNotifications()
-    fun requestPhoneState()
+    fun requestPhoneState()\n    fun requestMicrophone()
     fun openExactAlarmSettings()
     fun openCallingAccountSettings()
     fun openOverlaySettings()
