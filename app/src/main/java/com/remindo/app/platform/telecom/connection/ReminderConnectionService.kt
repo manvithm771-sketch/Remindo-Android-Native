@@ -156,7 +156,7 @@ class ReminderConnectionService : ConnectionService() {
                 connectionEnded = true
                 voiceSession?.close()
                 voiceSession = null
-                if (answeredAtMs > 0L) this@ReminderConnectionService.stopForeground(STOP_FOREGROUND_REMOVE)
+                if (answeredAtMs > 0L) this@ReminderConnectionService.stopForeground(android.app.Service.STOP_FOREGROUND_REMOVE)
             }
 
             private fun endCall() {
