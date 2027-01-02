@@ -15,6 +15,9 @@ internal class ReminderCallConversationEngine(
     data class Reply(val message: String, val keepCallOpen: Boolean = true)
 
     private var awaitingSnoozeDuration = false
+    private var awaitingNewReminderTitle = false
+    private var awaitingNewReminderTime = false
+    private var pendingReminderTitle = ""
 
     suspend fun respond(spokenText: String): Reply {
         val spoken = spokenText.trim()
@@ -53,20 +56,28 @@ internal class ReminderCallConversationEngine(
         }
 
         val durationMatch = DURATION.find(text)
-        if (awaitingSnoozeDuration && durationMatch == null) {
-            return Reply("Please tell me a duration, such as 10 minutes or 1 hour.")
+        if (awaitingNewReminderTitle && durationMatch == null) {
+            pendingReminderTitle = spoken.trim().trim('.', ',', '!', '?')
+            awaitingNewReminderTitle = false
+            awaitingNewReminderTime = true
+            return Reply("Okay. I'll remind you about $pendingReminderTitle. When should I remind you?")
         }
 
-        val isReminderRequest = Regex("\\b(remind me|set (a )?reminder|create (a )?reminder|add (a )?reminder|snooze)\\b").containsMatchIn(text)
-        if (durationMatch != null && (isReminderRequest || awaitingSnoozeDuration)) {
+        val isReminderRequest = Regex("\\b(remind me|set (a )?reminders?|create (a )?reminders?|add (a )?reminders?|snooze)\\b").containsMatchIn(text)
+        if (awaitingNewReminderTime && durationMatch == null) {
+            return Reply("Please tell me when, for example in 20 minutes or in 2 hours.")
+        }
+
+        if (durationMatch != null && (isReminderRequest || awaitingSnoozeDuration || awaitingNewReminderTime)) {
             val amount = durationMatch.groupValues[1].toLongOrNull()
                 ?: return Reply("I couldn't understand that duration. Please try again.")
             val unit = durationMatch.groupValues[2]
             if (amount !in 1..720) return Reply("Please choose a duration from 1 minute to 12 hours.")
             val multiplier = if (unit.startsWith("hour") || unit.startsWith("hr")) 3_600_000L else 60_000L
             val delayMillis = amount * multiplier
-            val title = if (awaitingSnoozeDuration) currentReminderTitle else extractTitle(spoken, durationMatch.range)
-            val safeTitle = title.ifBlank { currentReminderTitle }.ifBlank { "Your reminder" }
+            val extracted = if (awaitingNewReminderTime) pendingReminderTitle else extractTitle(spoken, durationMatch.range)
+            val safeTitle = (if (awaitingSnoozeDuration) currentReminderTitle else extracted)
+                .ifBlank { currentReminderTitle }.ifBlank { "Your reminder" }
             val dueAt = System.currentTimeMillis() + delayMillis
             reminders.save(
                 ReminderItem(
@@ -81,7 +92,21 @@ internal class ReminderCallConversationEngine(
                 )
             )
             awaitingSnoozeDuration = false
+            awaitingNewReminderTitle = false
+            awaitingNewReminderTime = false
+            pendingReminderTitle = ""
             return Reply("Done. I'll remind you about $safeTitle in $amount $unit.")
+        }
+
+        if (isReminderRequest) {
+            val title = extractRequestTitle(spoken)
+            if (title.isBlank()) {
+                awaitingNewReminderTitle = true
+                return Reply("Sure. What should I remind you about?")
+            }
+            pendingReminderTitle = title
+            awaitingNewReminderTime = true
+            return Reply("Okay. I'll remind you about $title. When should I remind you?")
         }
 
         if (Regex("\\b(done|finished|completed|already did it|i did it|i have done it|i drank|i drink|task complete|yes, done)\\b").containsMatchIn(text)) {
@@ -99,10 +124,20 @@ internal class ReminderCallConversationEngine(
         return Reply("I can help with this reminder. You can say mark it done, remind me in 20 minutes, create a reminder to drink water in 20 minutes, repeat, or list my reminders.")
     }
 
+    private fun extractRequestTitle(original: String): String {
+        return original.trim()
+            .replace(
+                Regex("(?i)^(please[, ]*)?(remind me( to)?|set (a )?reminders?( to| for)?|create (a )?reminders?( to| for)?|add (a )?reminders?( to| for)?)([, ]*)"),
+                ""
+            )
+            .replace(Regex("(?i)^to\\s+"), "")
+            .trim().trim('.', ',', '!', '?')
+    }
+
     private fun extractTitle(original: String, durationRange: IntRange): String {
         var title = original.removeRange(durationRange).trim().trim('.', ',', '!', '?')
         title = title.replace(
-            Regex("(?i)^(please[, ]*)?(remind me( to)?|set (a )?reminder( to| for)?|create (a )?reminder( to| for)?|add (a )?reminder( to| for)?|snooze)([, ]*)"),
+            Regex("(?i)^(please[, ]*)?(remind me( to)?|set (a )?reminders?( to| for)?|create (a )?reminders?( to| for)?|add (a )?reminders?( to| for)?|snooze)([, ]*)"),
             ""
         ).trim()
         title = title.replace(Regex("(?i)^(in|after)\\s+"), "")
