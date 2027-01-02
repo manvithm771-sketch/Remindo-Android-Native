@@ -41,7 +41,7 @@ internal class NativeOnboardingPermissionController(
                 activity,
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
-        val phoneStateGranted = ContextCompat.checkSelfPermission(
+        val microphoneGranted = ContextCompat.checkSelfPermission(\n            activity, Manifest.permission.RECORD_AUDIO\n        ) == PackageManager.PERMISSION_GRANTED\n        val phoneStateGranted = ContextCompat.checkSelfPermission(
             activity,
             Manifest.permission.READ_PHONE_STATE
         ) == PackageManager.PERMISSION_GRANTED
@@ -76,7 +76,7 @@ internal class NativeOnboardingPermissionController(
         }
     }
 
-    fun requestPhoneState() {
+    fun requestMicrophone() {\n        activity.requestPermissions(\n            arrayOf(Manifest.permission.RECORD_AUDIO),\n            REQUEST_MICROPHONE\n        )\n    }\n\n    fun requestPhoneState() {
         activity.requestPermissions(
             arrayOf(Manifest.permission.READ_PHONE_STATE),
             REQUEST_PHONE_STATE
@@ -143,6 +143,6 @@ internal class NativeOnboardingPermissionController(
 
     private companion object {
         const val REQUEST_NOTIFICATIONS = 7401
-        const val REQUEST_PHONE_STATE = 7402
+        const val REQUEST_PHONE_STATE = 7402\n        const val REQUEST_MICROPHONE = 7403
     }
 }
