@@ -94,6 +94,9 @@ class KittenMiniOnnxEngine(context: Context) : AutoCloseable {
 
             val outputs = ArrayList<FloatArray>(phonemeChunks.size)
             phonemeChunks.filter { it.isNotBlank() }.forEachIndexed { index, phonemes ->
+                require(phonemes.length <= MAX_PHONEMES_PER_CHUNK) {
+                    "Kitten Mini phoneme chunks must not exceed $MAX_PHONEMES_PER_CHUNK symbols."
+                }
                 outputs += runChunk(phonemes, speed, keepStart = index == 0)
             }
             val total = outputs.sumOf { it.size } +
